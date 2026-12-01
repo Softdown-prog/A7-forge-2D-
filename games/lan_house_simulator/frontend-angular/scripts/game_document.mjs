@@ -5,7 +5,7 @@ export const ANGULAR_GAME_HOSTS=Object.freeze([
  'angular-save-transfer','angular-menu-preferences','angular-notice-inbox',
  'angular-time-weather','angular-player-account','angular-shop-overview',
  'angular-shop-catalog','angular-stock-workspace','angular-merchandise-catalog',
- 'angular-finance-workspace','angular-prices-workspace',
+ 'angular-finance-workspace','angular-bank-panel','angular-prices-workspace',
  'angular-licenses-workspace','angular-consoles-workspace'
 ]);
 

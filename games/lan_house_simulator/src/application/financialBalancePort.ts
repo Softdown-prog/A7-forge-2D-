@@ -6,6 +6,7 @@ import {monthlyBills} from "../sim/economy.js";
 export interface FinancialBalanceView {
  cash:string; summary:string; profit:string; negative:boolean;
  opening:string; income:string; outgoing:string; available:string;
+ financing:string|null;
  reconciliation:string|null;
 }
 export interface BillWatchView {
@@ -30,10 +31,11 @@ export function createFinancialBalancePort(getState:()=>GameState):FinancialBala
     opening:currency(statement.openingCash),
     income:currency(statement.income),
     outgoing:currency(statement.outgoing),
+    financing:statement.financing===undefined?null:currency(statement.financing),
     available:currency(statement.availableCash),
     reconciliation:statement.differenceCents===0?null:
      "Atenção: o caixa deste salvamento difere em "+currency(statement.differenceCents/100)+
-     " do cálculo pelo capital inicial e pelos lançamentos. Confira o histórico em Finanças."
+     " do cálculo pelo capital inicial, pelos lançamentos e pelos financiamentos. Confira o histórico em Finanças."
    };
   },
   billWatch(){

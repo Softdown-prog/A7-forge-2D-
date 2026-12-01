@@ -118,6 +118,7 @@ export interface GameState {
   /** Última conta mensal paga, com as cinco parcelas e data do fechamento.
    * Ausente em saves de versões anteriores. */
   lastPaidMonthlyBill?: import("./financialClarity.js").PaidMonthlyBill;
+  bank?: import("./bankLoan.js").BankAccount;
   /** Métricas opcionais; saves antigos começam a coletar após carregar. */
   stationLedger?: StationAccount[];
   reputation: number;

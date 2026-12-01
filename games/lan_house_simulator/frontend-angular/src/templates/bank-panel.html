@@ -1,0 +1,56 @@
+@if (view(); as bank) {
+ <section class="bank" aria-labelledby="bank-title">
+  <header>
+   <h4 id="bank-title">Banco</h4>
+   <p>Crédito de até {{bank.maximum}} em dinheiro do jogo.</p>
+  </header>
+  @if (bank.debt; as debt) {
+   <dl class="bank-amounts">
+    <div><dt>Saldo a pagar</dt><dd id="bank-debt">{{debt.remaining}}</dd></div>
+    @if (debt.next) {
+     <div><dt>Próxima parcela</dt><dd id="bank-next-payment">{{debt.next}}</dd></div>
+    }
+    @if (debt.overdue) {
+     <div><dt>Em atraso</dt><dd id="bank-overdue">{{debt.overdue}}</dd></div>
+    }
+   </dl>
+   @if (debt.overdue) {
+    <button type="button" id="bank-pay" class="slice primary" [disabled]="!debt.canPayOverdue" (click)="pay()">Pagar parcelas atrasadas</button>
+    @if (!debt.canPayOverdue) { <p>Caixa insuficiente para quitar as parcelas vencidas.</p> }
+   }
+   <p>No fechamento, o banco tenta cobrar depois das contas do salão. O saldo vencido acumula 1% de juros por mês.</p>
+  } @else if (bank.unavailable) {
+   <p id="bank-unavailable">{{bank.unavailable}}</p>
+  } @else {
+   <form class="bank-form" (submit)="simulate($event,amount.valueAsNumber)">
+    <label for="bank-amount">Valor do empréstimo em reais</label>
+    <div class="bank-action">
+     <input #amount id="bank-amount" type="number" inputmode="decimal" min="1" max="30000" step="0.01" required (input)="clearOffers()">
+     <button type="submit" class="slice primary">Simular empréstimo</button>
+    </div>
+   </form>
+   <p>Juros simples de 1% ao mês. As parcelas vencem no fechamento, depois das contas do salão. Em atraso, o saldo vencido acumula 1% ao mês.</p>
+   <div class="bank-offers">
+    @for (offer of offers(); track offer.term) {
+     <article class="bank-offer">
+      <h5>{{offer.term}} parcelas</h5>
+      <dl class="bank-amounts">
+       <div><dt>Parcela</dt><dd>{{offer.payment}}</dd></div>
+       @if (offer.lastPayment) { <div><dt>Última parcela</dt><dd>{{offer.lastPayment}}</dd></div> }
+       <div><dt>Total a pagar</dt><dd>{{offer.total}}</dd></div>
+       <div><dt>Primeiro vencimento</dt><dd>{{offer.firstDue}}</dd></div>
+      </dl>
+      <button type="button" class="slice" [attr.aria-pressed]="selected()===offer" (click)="selected.set(offer)">Escolher {{offer.term}} parcelas</button>
+     </article>
+    }
+   </div>
+   @if (selected(); as offer) {
+    <div class="bank-confirmation">
+     <p>Entram <strong>{{offer.received}}</strong> no caixa. Você assume <strong>{{offer.term}} parcelas</strong>, com total de <strong>{{offer.total}}</strong>.</p>
+     <button type="button" id="bank-contract" class="slice primary" (click)="confirm()">Confirmar empréstimo</button>
+    </div>
+   }
+  }
+  <p id="bank-message" role="status">{{message()}}</p>
+ </section>
+}

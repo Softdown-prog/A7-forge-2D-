@@ -12,6 +12,10 @@ on:
       - 'games/lan_house_simulator/scripts/verify_ps1_2002.mjs'
       - 'games/lan_house_simulator/scripts/verify_save_on_menu.mjs'
       - 'games/lan_house_simulator/scripts/verify_financial_clarity.mjs'
+      - 'games/lan_house_simulator/scripts/verify_bank.mjs'
+      - 'games/lan_house_simulator/src/application/bank*.ts'
+      - 'games/lan_house_simulator/src/sim/bankLoan.ts'
+      - 'games/lan_house_simulator/frontend-angular/src/**/bank-panel.*'
       - 'games/lan_house_simulator/scripts/verify_pc_placement.mjs'
       - 'games/lan_house_simulator/src/application/shopCatalog*.ts'
       - 'games/lan_house_simulator/src/sim/crowdNavigation.ts'
@@ -27,6 +31,8 @@ on:
     branches: [main]
     paths:
       - 'games/lan_house_simulator/scripts/verify_integrated_engine_campaign.mjs'
+      - 'games/lan_house_simulator/scripts/verify_bank.mjs'
+      - 'games/lan_house_simulator/frontend-angular/src/**/bank-panel.*'
       - 'games/lan_house_simulator/scripts/verify_pc_placement.mjs'
       - 'games/lan_house_simulator/src/sim/**'
       - 'games/lan_house_simulator/src/application/**'
@@ -81,6 +87,9 @@ jobs:
       - name: Verify finance summary and monthly bills on desktop and mobile
         working-directory: games/lan_house_simulator
         run: node scripts/verify_financial_clarity.mjs out/mobile-stability/finance
+      - name: Verify the bank on desktop and touch screens
+        working-directory: games/lan_house_simulator
+        run: node scripts/verify_bank.mjs out/mobile-stability/bank
       - name: Verify immediate menu and pagehide local saves
         working-directory: games/lan_house_simulator
         run: node scripts/verify_save_on_menu.mjs out/mobile-stability/saves

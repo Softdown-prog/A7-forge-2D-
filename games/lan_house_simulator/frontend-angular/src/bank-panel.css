@@ -1,0 +1,17 @@
+.bank { display: grid; gap: 12px; }
+.bank :is(h4,h5,p,dl,dd) { margin: 0; }
+.bank h4 { font-size: 1.25rem; }
+.bank h5 { font-size: 1rem; }
+.bank-form, .bank-amounts { display: grid; gap: 8px; }
+.bank-form label, .bank-amounts dd { font-weight: 700; }
+.bank-action { display: flex; flex-wrap: wrap; gap: 8px; }
+.bank-action input {
+ background: #faf6eb; color: #192e2a; border: 1px solid #82947d;
+ border-radius: 7px; min-height: 44px; padding: 8px 12px; width: min(100%, 13rem);
+}
+.bank-amounts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.bank-offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 10px; }
+.bank-offers:empty, #bank-message:empty { display: none; }
+.bank-offer, .bank-confirmation { display: grid; gap: 12px; padding: 12px; border: 1px solid #9ca78f; border-radius: 8px; }
+.bank-offer button[aria-pressed="true"] { outline: 2px solid #476544; outline-offset: 2px; }
+.bank-confirmation { background: #dce6c7; justify-items: start; }

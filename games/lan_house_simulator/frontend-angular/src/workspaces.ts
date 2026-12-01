@@ -18,6 +18,7 @@ export const TASKS={
   {id:'orders',label:'Entregas',desc:'Pedidos pendentes e recebimentos',icon:'▥'}],
  finance:[
   {id:'balance',label:'Caixa e contas',desc:'Receitas, despesas e pagamentos',icon:'R$'},
+  {id:'bank',label:'Banco',desc:'Empréstimos e parcelas',icon:'R$'},
   {id:'usage',label:'Ocupação e resultado',desc:'Movimento da lan house e expansão',icon:'▤'},
   {id:'events',label:'Primeira sexta',desc:'Encontros e resultados de eventos',icon:'◉'},
   {id:'promotion',label:'Divulgação',desc:'Campanhas e anúncios',icon:'◎'},

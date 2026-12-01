@@ -7,7 +7,7 @@ import {createConsolePorts} from "../dist/js/application/portGroups/consolePorts
 import {createFinanceReportsPorts} from "../dist/js/application/portGroups/financeReportsPorts.js";
 
 const consoleNames=["ps1Actions","ps2Port","ps1AdminPort","ps1ShopDiscPort","ps1ShopPlacementPort","ps1ShopOfferPort"];
-const reportNames=["stationLedgerPort","monthlyFinancePort","financialBalancePort","financialAdminOverviewPort"];
+const reportNames=["bankPort","stationLedgerPort","monthlyFinancePort","financialBalancePort","financialAdminOverviewPort"];
 const camera=()=>({originX:0,originY:0,zoom:1});
 
 test("console and finance factories keep every public GamePorts member",()=>{
@@ -46,6 +46,7 @@ test("grouped adapters use the replacement save rather than capturing stale stat
  assert.equal(grouped.financialBalancePort.balance().cash,"R$ 3.270");
  assert.deepEqual(grouped.financialBalancePort.balance(),directFinance.financialBalancePort.balance());
  assert.deepEqual(grouped.financialAdminOverviewPort.snapshot(),directFinance.financialAdminOverviewPort.snapshot());
+ assert.deepEqual(grouped.bankPort.snapshot(),directFinance.bankPort.snapshot());
 });
 
 test("gamePorts stays an adapter and never duplicates console or finance rules",()=>{

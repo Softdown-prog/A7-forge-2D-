@@ -37,7 +37,7 @@ export function parseImportedSave(input:string):GameState {
  const validCents=(value:number)=>Number.isFinite(value)&&
   Math.abs(value*100-Math.round(value*100))<1e-4;
  if(!Number.isInteger(state.totalMinutes)||state.totalMinutes<0||state.totalMinutes>1e9 ||
-    Math.abs(state.cash)>1e9||(historical?!validCents(state.cash):!Number.isInteger(state.cash))||
+    Math.abs(state.cash)>1e9||((historical||state.bank)?!validCents(state.cash):!Number.isInteger(state.cash))||
     !Number.isInteger(state.rng)||state.rng<0||
     (historical?(!validCents(state.pricePerHour)||state.pricePerHour<MIN_HOURLY_PRICE||
       state.pricePerHour>40):(!Number.isInteger(state.pricePerHour)||

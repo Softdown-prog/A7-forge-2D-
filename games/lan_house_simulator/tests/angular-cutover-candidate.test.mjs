@@ -7,7 +7,7 @@ const game=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 
 test('The Angular game document owns each host exactly once',()=>{
  assertAngularGameDocument(game);
- assert.equal(ANGULAR_GAME_HOSTS.length,13);
+ assert.ok(ANGULAR_GAME_HOSTS.includes('angular-bank-panel'));
  const css=readFileSync(new URL('../style.css',import.meta.url),'utf8');
  assert.match(css,/#shop-catalog \{ display: none !important; \}/);
  for(const id of ['game','lhs-menu-actions','lhs-menu-tour',

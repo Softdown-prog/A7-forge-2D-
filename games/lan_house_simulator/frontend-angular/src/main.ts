@@ -21,6 +21,7 @@ import {ShopOverviewComponent} from './shop-overview';
 import {ShopCatalogComponent} from './shop-catalog';
 import {AccountShellComponent} from './account-shell';
 import {MerchandiseCatalogComponent} from './merchandise-catalog';
+import {BankPanelComponent} from './bank-panel';
 
 async function mountUi():Promise<void> {
   const app=await createApplication();
@@ -105,6 +106,7 @@ async function mountUi():Promise<void> {
   // Secondary administration areas are optional presentation-only islands.
   // Their original TS task buttons remain mounted as stable command targets.
   const additionalAdminIslands=[
+    ['angular-bank-panel',BankPanelComponent],
     ['angular-prices-workspace',PricesWorkspaceComponent],
     ['angular-licenses-workspace',LicensesWorkspaceComponent],
     ['angular-consoles-workspace',ConsolesWorkspaceComponent]

@@ -4,6 +4,7 @@ import { createPanelRevisionCache } from "../application/panelRevisionCache.js";
 import { placementStatusSnapshot } from "../application/placementStatusPort.js";
 import { serviceAccessStatusSnapshot } from "../application/serviceAccessStatusPort.js";
 import { createAdminAreaTabs } from "./adminAreaTabs.js";
+import { installBankPanel } from "./bankPanel.js";
 import {publishAngularAdminSummary} from "./adminReactiveSummary.js";
 import { renderAdminComputerSections } from "./adminComputerSections.js";
 import { renderAdminFinanceActivity,renderAdminFinanceSummary } from "./adminFinanceSections.js";
@@ -51,6 +52,8 @@ ps1AdminPort,ps1ShopDiscPort,ps1ShopPlacementPort,ps1ShopOfferPort,shopServiceOf
  const nightTournamentHud=installNightTournamentHud();
  const fridayMeetupPanel=installFridayMeetupPanel(admin,ports.fridayMeetupPort,result=>{ports.recordResult(result);renderUI();save();});
  const managementPanels=installManagementPanels(admin,()=>renderUI(),()=>ports.status().year);
+ const bankPanel=installBankPanel(document,ports.bankPort,()=>state.isPlaying&&state.windows.adminOpen&&
+  state.windows.activeAdminTab==="finance"&&managementPanels.active("finance","bank"),()=>{save();renderUI();});
  const adminTabs=createAdminAreaTabs(admin,tab=>{state.windows.activeAdminTab=tab;managementPanels.syncArea(tab);},()=>renderUI());
  function activateAdminTab(tab:string):void{adminTabs.activate(tab);}
  const merchandisePanel=installMerchandisePanel(ports.merchandisePort,result=>{ports.recordResult(result);renderUI();save();});
@@ -82,6 +85,7 @@ const noticeWindowRefresh=createNoticeWindowRefresh({
 });
 const eventLogRefresh=createEventLogRefresh(()=>eventLogPort.snapshot(),snapshot=>renderEventLog(events,snapshot,document,iconMarkup));
 function renderUI(liveOnly=false):void {
+  bankPanel.render();
   nightTournamentHud.render(nightTournamentHudPort.snapshot());
   if(state.windows.adminOpen&&state.windows.activeAdminTab==="finance"&&managementPanels.active("finance","events"))
    fridayMeetupPanel.render();

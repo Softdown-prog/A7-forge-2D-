@@ -5,6 +5,7 @@ import {DAY_MINUTES} from "./types.js";
 import {monthlyBills,energyMonthlyEstimate} from "./economy.js";
 import {isHistorical,priceIndex,yearFromMinutes} from "./historicalEconomy.js";
 import {GAME_END_DAY} from "./mailCalendar.js";
+import {bankClosingProvision} from "./bankLoan.js";
 
 export interface FinancialSnapshot {
  openingCash:number;
@@ -12,16 +13,19 @@ export interface FinancialSnapshot {
  outgoing:number;
  netResult:number;
  availableCash:number;
+ financing?:number;
  /** Diferença em centavos, para não mascarar divergências de saves antigos. */
  differenceCents:number;
 }
 /** Apenas leitura dos lançamentos reais, sem alterar dinheiro, RNG ou save. */
-export function financialSnapshot(s:Pick<GameState,"cash"|"revenue"|"expenses">):FinancialSnapshot {
+export function financialSnapshot(s:Pick<GameState,"cash"|"revenue"|"expenses"|"bank">):FinancialSnapshot {
  const netResult=s.revenue-s.expenses;
- const expected=INITIAL_CASH+netResult;
+ const financing=s.bank?(s.bank.borrowed-s.bank.principalPaid)/100:0;
+ const expected=INITIAL_CASH+netResult+financing;
  return {
   openingCash:INITIAL_CASH,income:s.revenue,outgoing:s.expenses,
   netResult,availableCash:s.cash,
+  ...(financing?{financing}:{}),
   differenceCents:Math.round((s.cash-expected)*100),
  };
 }
@@ -39,7 +43,7 @@ export interface MonthlyClosingSnapshot {
 export function monthlyClosingSnapshot(s:GameState):MonthlyClosingSnapshot{
  const dayIndex=Math.floor(Math.max(0,s.totalMinutes)/DAY_MINUTES);
  const daysRemaining=30-dayIndex%30;
- const provision=monthlyBills(s);
+ const provision=Math.round((monthlyBills(s)+bankClosingProvision(s))*100)/100;
  const cashAfterIfChargedNow=Math.round((s.cash-provision)*100)/100;
  return {
   daysRemaining,provision,cashAfterIfChargedNow,

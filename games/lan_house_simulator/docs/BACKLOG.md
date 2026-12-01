@@ -15,6 +15,7 @@
 ## Painel atual de execução
 
 ### Entregas consolidadas
+- [x] Banco do Tony em **Administrar → Finanças → Banco**. Crédito de até R$ 30.000 desde março de 1998, simulação de 6, 12 e 24 parcelas, cobrança no fechamento e regularização de atrasos. [Regras e contabilidade](adr/0008-bank-loan.md)
 - [x] Refatoração arquitetural consolidada: bootstrap, sessão ativa, portas de aplicação, painéis sem `GameState`, loop e Canvas separados. Ver [arquitetura final](ui-engine-boundary.md) e [validações](architecture-refactor-report.md). Teste em aparelho físico permanece pendente.
 - [x] Jogo HTML5/TypeScript/Canvas, economia, fluxo dos clientes, expansões, equipamentos, eventos e saves.
 - [x] Caminhada aprovada: passada orientada pela distância real percorrida, poses isométricas e cache coerente (PR #36).

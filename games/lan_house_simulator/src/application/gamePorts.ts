@@ -56,7 +56,7 @@ export function createGamePorts(getState:()=>GameState,cameraForState:(state:Gam
  const shopOverviewPort=createShopOverviewPort(getState,()=>layoutEditorPort.objects().length,()=>placementActions.annexSlots().length);
  const gpuDownloadMetersPort=createGpuDownloadMetersPort(getState);
  const windowsLicensePort=createWindowsLicensePort(getState);
- const {stationLedgerPort,monthlyFinancePort,financialBalancePort,financialAdminOverviewPort}=createFinanceReportsPorts(getState);
+ const {bankPort,stationLedgerPort,monthlyFinancePort,financialBalancePort,financialAdminOverviewPort}=createFinanceReportsPorts(getState);
  const stationRevisionPort=createStationRevisionPort(getState);
  const adminPanelRevisionsPort=createAdminPanelRevisionsPort(getState);
  const {promotionStatusPort,pricingInsightsPort,hourlyPriceStatusPort,retailPriceStatusPort,deskPricingPort,pricingPort}=createPricingPorts(getState);
@@ -85,6 +85,7 @@ export function createGamePorts(getState:()=>GameState,cameraForState:(state:Gam
  const fridayMeetupPort=createFridayMeetupPort(getState);
  const nightTournamentHudPort=createNightTournamentHudPort(getState);
  return {
+  bankPort,
   layoutEditorPort,placementActions,ps2Port,ps1Actions,ps1AdminPort,ps1ShopDiscPort,ps1ShopPlacementPort,ps1ShopOfferPort,shopServiceOffersPort,topGamesShopPort,shopCatalogOffersPort,shopOverviewPort,gpuDownloadMetersPort,windowsLicensePort,stationLedgerPort,stationRevisionPort,adminPanelRevisionsPort,monthlyFinancePort,promotionStatusPort,financialBalancePort,financialAdminOverviewPort,staffStatusPort,pricingInsightsPort,hourlyPriceStatusPort,retailPriceStatusPort,deskPricingPort,commerceNetworkPort,pcOperationsPort,lcdMonitorsPort,hardwarePanelPort,gpuCatalogPort,classicGamesCatalogPort,gpuGamesCatalogPort,basicGamesLicenseStatusPort,noticeInboxPort,noticeWindowStatusPort,noticeInboxRevisionPort,eventLogPort,noticeActions,merchandisePort,pricingPort,serviceActions,gameLicensing,stationActions,shopActions,shopCatalogRevisionPort,fridayMeetupPort,nightTournamentHudPort,
   catalog:SHOP_CATALOG,rules:{wallCost:WALL_COST,annexPcCost:ANNEX_PC_COST},
   status(){const s=getState();return {year:gameYear(s),pcCount:pcCount(s),ps1Count:s.ps1Stations?.length??0,partitionsCount:(s.interiorWalls?.length??0)+(s.interiorDoors?.length??0)};},

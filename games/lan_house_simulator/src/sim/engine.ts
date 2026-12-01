@@ -14,6 +14,7 @@ import { demandFactor, energyCostPerMinute, monthlyBills } from "./economy.js";
 
 import { eraGameVisitorMultiplier } from "./eraGames.js";
 import { paidMonthlyBillReceipt } from "./financialClarity.js";
+import { closeBankMonth } from "./bankLoan.js";
 import { closeFinancialMonth, recordComputerUtilization } from "./financialReview.js";
 
 import { gpuGameSpec, gpuGameVisitorMultiplier, tickGpuGameInstallations } from "./gpuGames.js";
@@ -63,8 +64,10 @@ function nextDay(s: GameState): void {
     s.energyAccrued=0;
     s.employeePayrollAccrued=0;
     s.employeeWorkedDays={cleaner:0,technician:0};
-    closeFinancialMonth(s);
     addLog(s, "Contas do mês pagas: -R$ " + bill + " (energia R$ "+energy+"; salários R$ "+wages+"; aluguel, internet e manutenção).");
+    const bankPayment=closeBankMonth(s);
+    if(bankPayment)addLog(s,bankPayment.ok?bankPayment.message:"Banco: parcelas em atraso. Consulte Finanças para regularizar.");
+    closeFinancialMonth(s);
   }
   // A diária do novo dia só entra depois do fechamento mensal anterior.
   accrueEmployeeDay(s);
