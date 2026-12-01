@@ -3,7 +3,7 @@ import type {BankOfferView,BankRequest,BankResponse,BankView} from '../../src/ap
 
 @Component({
  selector:'lhs-bank-panel',standalone:true,
- templateUrl:'./templates/bank-panel.html',styleUrl:'./bank-panel.css',
+ templateUrl:'./templates/bank-panel.html',
  changeDetection:ChangeDetectionStrategy.OnPush
 })
 export class BankPanelComponent implements OnInit,OnDestroy{

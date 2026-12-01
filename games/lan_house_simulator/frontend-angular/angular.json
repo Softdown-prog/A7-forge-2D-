@@ -18,7 +18,8 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [],
             "styles": [
-              "src/workspace.css"
+              "src/workspace.css",
+              "src/bank-panel.css"
             ]
           },
           "configurations": {
