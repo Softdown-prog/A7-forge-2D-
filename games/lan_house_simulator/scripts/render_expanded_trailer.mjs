@@ -30,7 +30,7 @@ run('ffmpeg',['-hide_banner','-loglevel','error','-y',
 outputs.push(intro);
 function footage(id,file,seconds,header,footer){
  const dst=resolve(dir,id+'.mp4');
- const filter=[
+ const filters=[
   '[0:v]fps=30,split=2[background][source]',
   '[background]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=24:4[blur]',
   '[source]scale=670:-2:flags=lanczos,setsar=1[front]',
@@ -42,7 +42,8 @@ function footage(id,file,seconds,header,footer){
   title(footer,1053,22),
   'fade=t=in:st=0:d=0.22',
   `fade=t=out:st=${(seconds-0.27).toFixed(2)}:d=0.27`
- ].map((part,i)=>i<3?part+';':part).join('').replace(';[blur][front]', '[blur][front]').replace('shortest=1'+frame,'shortest=1,'+frame).replaceAll('t=5drawbox','t=5,drawbox').replaceAll('t=2drawbox','t=2,drawbox').replace('t=filldrawbox','t=fill,drawbox').replace('t=filldrawtext','t=fill,drawtext').replace('t=fillfade','t=fill,fade');
+ ];
+ const filter=filters.slice(0,3).join(';')+';'+filters.slice(3).join(',');
  run('ffmpeg',['-hide_banner','-loglevel','error','-y',
   '-i',resolve(dir,file),'-t',String(seconds),'-filter_complex',filter,
   ...enc,dst]);
