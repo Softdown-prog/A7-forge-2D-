@@ -20,6 +20,23 @@ jobs:
       - name: Regenerate lockfile after removing the unused Firebase CLI
         working-directory: games/lan_house_simulator/backend/nest-preview
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Audit all preview dependencies (diagnostic only)
+        working-directory: games/lan_house_simulator/backend/nest-preview
+        run: |
+          npm audit --json > audit-preview.json || audit_status=$?
+          node -e '
+            const f=require("node:fs");
+            const a=JSON.parse(f.readFileSync("audit-preview.json","utf8"));
+            console.log("LHS_AUDIT_REPORT:"+JSON.stringify({
+              counts:a.metadata?.vulnerabilities,
+              vulnerabilities:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({
+                name,range:v.range,severity:v.severity,isDirect:v.isDirect,
+                via:v.via.map(x=>typeof x==="string"?x:x.title),fixAvailable:v.fixAvailable
+              }))
+            }));
+          '
+          rm -f audit-preview.json
+          exit 0
       - name: Encode generated lockfile for reviewed commit
         working-directory: games/lan_house_simulator/backend/nest-preview
         run: |
