@@ -13,6 +13,13 @@ const accountApi=new URL(accountConfig.apiUrl);
 assert.ok(accountApi.protocol==='https:'&&!accountApi.username&&!accountApi.password&&
  accountApi.pathname==='/'&&!accountApi.search&&!accountApi.hash,'Invalid configured account API origin');
 const accountApiOrigin=accountApi.origin;
+const onlineConfig=JSON.parse(readFileSync(resolve(root,'online-config.json'),'utf8'));
+const externalIdentity=accountConfig.authProvider!=='postgres'||(onlineConfig.enabled&&onlineConfig.authProvider!=='postgres');
+const onlineApi=new URL(onlineConfig.apiUrl);
+if(onlineConfig.enabled)assert.ok(onlineApi.protocol==='https:'&&!onlineApi.username&&!onlineApi.password&&
+ onlineApi.pathname==='/'&&!onlineApi.search&&!onlineApi.hash,'Invalid configured online API origin');
+const connectOrigins=[...new Set([accountApiOrigin,...(onlineConfig.enabled?[onlineApi.origin]:[]),
+ ...(externalIdentity?['https://identitytoolkit.googleapis.com','https://securetoken.googleapis.com']:[])])].join(' ');
 const npm=process.platform==='win32'?'npm.cmd':'npm';
 function run(program,args,env=process.env){
  if(program===npm&&process.env.npm_execpath)execFileSync(process.execPath,[process.env.npm_execpath,...args],{cwd:root,stdio:'inherit',env});else execFileSync(program,args,{cwd:root,stdio:'inherit',env,shell:process.platform==='win32'&&program===npm});
@@ -90,7 +97,7 @@ writeFileSync(resolve(output,'_headers'),[
  '  Referrer-Policy: strict-origin-when-cross-origin',
  '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
  // Only explicitly configured authenticated service origins may receive connections.
- "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com "+accountApiOrigin+"; frame-src 'self'; object-src 'none'; base-uri 'self'",
+ "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' "+connectOrigins+"; frame-src 'self'; object-src 'none'; base-uri 'self'",
  // HTML and account configuration must never get year-long browser cache entries.
  ...paths.map(path=>path?'/'+path+'/':'/').flatMap(path=>
   [path,'  Cache-Control: no-cache, must-revalidate']),

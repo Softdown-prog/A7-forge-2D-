@@ -16,6 +16,7 @@ const SESSION_KEY='lhs.account.session.v1',SESSION_MAX_AGE=8*60*60*1000;
 export function createAccountClient(config,{request=fetch,storage,now=Date.now}={}){
  const url=new URL(config.apiUrl);
  if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw Error('Configuração de API inválida.');
+ if(config.authProvider==='postgres')return createPostgresAccountClient(url.origin,request);
  if(!config.firebaseApiKey)throw Error('Configuração de autenticação ausente.');
  let session=null,epoch=0,refreshing=null;
  if(storage===undefined){try{storage=globalThis.sessionStorage;}catch{storage=null;}}
@@ -98,5 +99,46 @@ export function createAccountClient(config,{request=fetch,storage,now=Date.now}=
   else await identity('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:session.idToken});
  }
  async function resetPassword(email){try{await identity('sendOobCode',{requestType:'PASSWORD_RESET',email});}catch(error){if(error.code!=='EMAIL_NOT_FOUND')throw error;}}
- return {signIn,signUp,signOut,profile,refresh,restore,api,sendVerification,hasSession:()=>session!==null,resetPassword};
+ return {signIn,signUp,signOut,logout:async()=>signOut(),profile,refresh,restore,api,sendVerification,hasSession:()=>session!==null,resetPassword};
+}
+
+
+function createPostgresAccountClient(origin,request){
+ let current=false,epoch=0;
+ async function json(path,body,headers={}){
+  const writing=body!==undefined;
+  let response;
+  try{response=await request(origin+path,{method:writing?'POST':'GET',credentials:'include',
+   signal:AbortSignal.timeout(30_000),referrerPolicy:'origin',
+   ...(writing?{body:JSON.stringify(body),headers:{...headers,'Content-Type':'application/json'}}:{headers})});}
+  catch{throw new AccountError('Sem conexão. Seu progresso local foi preservado.');}
+  const data=await response.json().catch(()=>null);
+  if(!response.ok)throw new AccountError(data?.code==='EMAIL_NOT_VERIFIED'?'Confirme seu email.':
+   typeof data?.error==='string'?data.error:'Não foi possível concluir. Tente novamente.',response.status,data?.code);
+  return data;
+ }
+ async function restore(){
+  const stamp=epoch,data=await json('/api/auth/get-session');
+  if(stamp!==epoch)return null;
+  const u=data?.user;
+  current=typeof u?.email==='string';
+  return current?{email:u.email,emailVerified:u.emailVerified===true}:null;
+ }
+ function signOut(){current=false;epoch++;}
+ return {
+  async signIn(email,password){
+   await json('/api/auth/sign-in/email',{email,password});
+   const profile=await restore();
+   if(!profile)throw new AccountError('Entre na conta.',401);
+   return profile;
+  },restore,signOut,hasSession:()=>current,
+  async logout(){await json('/api/auth/sign-out',{});signOut();},
+  async api(path,body,_retried,headers={}){
+   if(!current)throw new AccountError('Entre na conta.',401);
+   if(!/^\/v1\//.test(path))throw new AccountError('Caminho inválido.');
+   const stamp=epoch,data=await json(path,body,headers);
+   if(stamp!==epoch)throw new AccountError('Sessão encerrada.',401);
+   return data;
+  }
+ };
 }

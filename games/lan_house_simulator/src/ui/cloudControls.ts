@@ -30,7 +30,7 @@ export function mountCloudControls(
  const controls=Array.from(dialog.querySelectorAll<HTMLButtonElement>("button"));
  const cloudSaves=createCloudSaveController(port,{api:(path,body)=>api(path,body),hasSession:()=>!!client?.hasSession(),cloudState});
  const cosmeticName=(id:string)=>COOKIE_COSMETICS.find(i=>i.id===id)?.name??"Item "+id;
- const isConfigured=()=>!!(config?.enabled&&config.apiUrl.startsWith("https://")&&config.firebaseApiKey);
+ const isConfigured=()=>!!(config?.enabled&&config.apiUrl.startsWith("https://")&&(config.authProvider==="postgres"||config.firebaseApiKey));
  const status=(message:string,kind:"info"|"error"|"success"="info")=>{
   alert.textContent=message;alert.dataset.kind=kind;
  };
@@ -135,7 +135,7 @@ export function mountCloudControls(
  find("#account-signup").addEventListener("click",()=>window.open("/conta/?modo=cadastro","_top"));
  find("#account-recovery").addEventListener("click",()=>window.open("/conta/?modo=recuperar","_top"));
  find("#account-logout").addEventListener("click",()=>void action(async()=>{
-  clearAccount();password.value="";authBox.open=true;
+  await client?.logout();clearAccount();password.value="";authBox.open=true;
   status("Conta desconectada. Seu progresso local permanece salvo.");
  }));
  find("#account-cloud-check").addEventListener("click",()=>void action(()=>cloudSaves.read(false,false)));
@@ -157,7 +157,7 @@ export function mountCloudControls(
    const res=await fetch(config!.apiUrl+"/v1/config",{signal:AbortSignal.timeout(20_000)});
    if(!res.ok)throw Error("Configuração do servidor indisponível.");
    store=await res.json() as StoreConfig;
-   if(client.hasSession())await action(async()=>{const profile=await client!.restore();if(profile)await connected(profile);});
+   if(config!.authProvider==="postgres"||client.hasSession())await action(async()=>{const profile=await client!.restore();if(profile)await connected(profile);});
    else status("Entre na conta para consultar seus Cookies e cosméticos.");
   }catch{
    openOfflineReason="Não foi possível conectar à conta neste momento. Nenhum saldo foi alterado.";

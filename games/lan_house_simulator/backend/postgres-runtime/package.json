@@ -1,0 +1,23 @@
+{
+  "name": "lhs-backend-postgres",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^8.4.0",
+    "better-auth": "^1.7.29",
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  },
+  "overrides": {
+    "body-parser": "2.4.0",
+    "rimraf": "^6.0.1",
+    "glob": "^14.0.2",
+    "minimatch": "^11.0.1"
+  }
+}

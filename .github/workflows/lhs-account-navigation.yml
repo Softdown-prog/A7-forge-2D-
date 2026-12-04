@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'games/lan_house_simulator/website/**'
+      - 'games/lan_house_simulator/frontend-angular/src/site-rewrite/account*'
+      - 'games/lan_house_simulator/frontend-angular/src/site-rewrite/email-confirmation*'
+      - 'games/lan_house_simulator/scripts/verify_postgres_account_ui.mjs'
       - 'games/lan_house_simulator/src/ui/cloudControls.ts'
       - 'games/lan_house_simulator/src/ui/accountClient.d.ts'
       - 'games/lan_house_simulator/online-config.json'
@@ -14,6 +17,9 @@ on:
     branches: [main]
     paths:
       - 'games/lan_house_simulator/website/**'
+      - 'games/lan_house_simulator/frontend-angular/src/site-rewrite/account*'
+      - 'games/lan_house_simulator/frontend-angular/src/site-rewrite/email-confirmation*'
+      - 'games/lan_house_simulator/scripts/verify_postgres_account_ui.mjs'
       - 'games/lan_house_simulator/src/ui/cloudControls.ts'
       - 'games/lan_house_simulator/src/ui/accountClient.d.ts'
       - 'games/lan_house_simulator/online-config.json'
@@ -52,6 +58,7 @@ jobs:
       - run: npm run build:site:legacy && npm run check:site:legacy
       - run: node scripts/verify_legacy_account_navigation.mjs
       - run: npm run build:site && npm run check:site
+      - run: LHS_SITE_ROOT=out/site node scripts/verify_postgres_account_ui.mjs
       - run: node --test tests/account-client.test.mjs tests/donate.test.mjs tests/email-confirmation.test.mjs tests/website.test.mjs
       - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
       # Hosted Ubuntu 24.04 supplies the Chromium runtime libraries. Avoid apt/DNS failures.

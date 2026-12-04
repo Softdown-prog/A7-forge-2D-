@@ -1,4 +1,4 @@
-export interface CloudConfig {enabled:boolean;apiUrl:string;firebaseApiKey:string}
+export interface CloudConfig {enabled:boolean;apiUrl:string;firebaseApiKey?:string;authProvider?:'firebase'|'postgres'}
 export interface WalletEntry {id:string;type:string;delta:number;itemId:string|null;at:string|null;mode?:string}
 export interface Account {
  uid:string;cookiesBalance:number;cookiesSpentTotal:number;

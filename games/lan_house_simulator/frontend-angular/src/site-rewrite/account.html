@@ -20,6 +20,19 @@
     <p>Você pode continuar jogando sem login. Nenhum dado da partida foi alterado.</p>
    }
    @case('auth'){
+    @if(mode()==='new-password'){
+     <h2>Defina sua nova senha.</h2>
+     <form (submit)="submitNewPassword($event,newPassword,repeatPassword)">
+      <fieldset [disabled]="busy()">
+       <label for="lhs-new-password">Nova senha</label>
+       <input #newPassword id="lhs-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required/>
+       <label for="lhs-repeat-password">Repita a senha</label>
+       <input #repeatPassword id="lhs-repeat-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required/>
+       <button class="button" type="submit">Salvar nova senha</button>
+       <button class="account-link" type="button" (click)="setMode('reset')">Pedir um novo link</button>
+      </fieldset>
+     </form>
+    } @else {
     <div class="account-tabs" role="group" aria-label="Acesso">
      <button type="button" [attr.aria-pressed]="mode()==='login'" (click)="setMode('login')">Entrar</button>
      <button type="button" [attr.aria-pressed]="mode()==='signup'" (click)="setMode('signup')">Criar conta</button>
@@ -54,6 +67,7 @@
       }
      </fieldset>
     </form>
+    }
    }
    @case('verify'){
     <p class="eyebrow">CONFIRME SEU EMAIL</p>

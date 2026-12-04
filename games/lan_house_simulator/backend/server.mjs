@@ -1,8 +1,7 @@
 import express from 'express';
 import {randomUUID} from 'node:crypto';
-import {initializeApp,applicationDefault} from 'firebase-admin/app';
-import {getAuth} from 'firebase-admin/auth';
-import {getFirestore,FieldValue} from 'firebase-admin/firestore';
+import {openDataStore} from './data-store.mjs';
+import {createPostgresAuth,isPostgresAuthRoute} from './postgres-auth.mjs';
 import {Storage} from '@google-cloud/storage';
 import {parseImportedSave,serializeSave} from '../dist/js/sim/saveTransfer.js';
 import {MAX_SAVE_BYTES,fault,id,requireRevision,verifyWebhook} from './domain.mjs';
@@ -12,32 +11,64 @@ import {createPayments,assertProductionOrderIntent,assertSandboxOrderIntent} fro
 import {createVerificationEmail,authenticateAccount} from './verification-email.mjs';
 
 const projectId=process.env.GOOGLE_CLOUD_PROJECT;
-initializeApp({credential:applicationDefault(),projectId});
-const db=getFirestore(process.env.FIRESTORE_DATABASE_ID||'lhs-game');
+const authProvider=process.env.LHS_AUTH_PROVIDER||'firebase';
+if(!['firebase','postgres'].includes(authProvider))throw Error('LHS_AUTH_PROVIDER inválido.');
+if(authProvider==='firebase'||process.env.LHS_DATA_STORE!=='postgres'){
+ const {initializeApp,applicationDefault}=await import('firebase-admin/app');
+ initializeApp({credential:applicationDefault(),projectId});
+}
+const {db,FieldValue}=await openDataStore();
 const bucket=new Storage({projectId}).bucket(process.env.SAVES_BUCKET);
-const auth=getAuth();
+const auth=authProvider==='firebase'?(await import('firebase-admin/auth')).getAuth():null;
+const postgresAuth=authProvider==='postgres'?await createPostgresAuth({db}):null;
+if(postgresAuth)await postgresAuth.database.query('SELECT id FROM lhs_auth_user LIMIT 0');
 const app=express();app.disable('x-powered-by');app.set('trust proxy',1);
 const origins=new Set((process.env.ALLOWED_ORIGINS||'').split(',').filter(Boolean));
+const authSiteOrigin=postgresAuth?new URL(process.env.PUBLIC_SITE_URL).origin:null;
 const packages=DONATE_PACKAGES;
 const catalogue=Object.freeze({...COOKIE_ITEMS,...JSON.parse(process.env.COOKIE_ITEMS_JSON||'{}')});
 const paymentsEnabled=process.env.PAYMENTS_ENABLED==='true';
 const sandbox=process.env.PAYMENTS_MODE!=='production';
-const verificationEmailProvider=process.env.VERIFICATION_EMAIL_PROVIDER||'firebase';
+const verificationEmailProvider=postgresAuth?'resend':process.env.VERIFICATION_EMAIL_PROVIDER||'firebase';
 if(!['firebase','resend'].includes(verificationEmailProvider))throw Error('Provedor de confirmação inválido.');
-const sendVerification=verificationEmailProvider==='resend'?createVerificationEmail({auth,db,apiKey:process.env.RESEND_API_KEY,siteUrl:process.env.PUBLIC_SITE_URL,dailyLimit:Number(process.env.VERIFICATION_EMAIL_DAILY_LIMIT||100)}):null;
+const sendVerification=auth&&verificationEmailProvider==='resend'?createVerificationEmail({auth,db,apiKey:process.env.RESEND_API_KEY,siteUrl:process.env.PUBLIC_SITE_URL,dailyLimit:Number(process.env.VERIFICATION_EMAIL_DAILY_LIMIT||100)}):null;
 if(paymentsEnabled&&(!process.env.MP_ACCESS_TOKEN||!process.env.MP_WEBHOOK_SECRET||!process.env.PUBLIC_API_URL||!process.env.PUBLIC_SITE_URL||!process.env.MP_APPLICATION_ID))throw Error('Configuração de pagamento incompleta.');
 for(const p of Object.values(packages))if(!Number.isSafeInteger(p.priceCents)||p.priceCents<=0||!Number.isSafeInteger(p.cookies)||p.cookies<=0)throw Error('Pacote inválido.');
 app.use((req,res,next)=>{
  res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+ if(postgresAuth&&req.headers.origin===authSiteOrigin)res.set('Access-Control-Allow-Credentials','true');
  if(req.headers.origin){if(!origins.has(req.headers.origin))return res.status(403).json({error:'Origem não autorizada.'});res.set({'Access-Control-Allow-Origin':req.headers.origin,'Vary':'Origin','Access-Control-Allow-Headers':'Authorization, Content-Type, Idempotency-Key, X-LHS-Sandbox-Only','Access-Control-Allow-Methods':'GET, POST, OPTIONS'});}
  if(req.method==='OPTIONS')return res.sendStatus(204);next();
+});
+if(postgresAuth)app.all('/api/auth/*splat',(req,res,next)=>{
+ if(!isPostgresAuthRoute(req.method,req.path))return next();
+ req.headers['x-lhs-client-ip']=req.ip||req.socket.remoteAddress;
+ return postgresAuth.handler(req,res);
 });
 app.use(express.json({limit:MAX_SAVE_BYTES,strict:true}));
 app.use((req,res,next)=>{if(req.body===undefined)req.body={};next();});
 app.get(['/health','/healthz'],(req,res)=>res.json({ok:true,service:'lhs-backend',paymentsEnabled}));
-app.get('/v1/config',(req,res)=>res.json({paymentsEnabled,paymentsMode:sandbox?'sandbox':'production',packages,items:catalogue,verificationEmailProvider}));
+app.get('/v1/config',(req,res)=>res.json({paymentsEnabled,paymentsMode:sandbox?'sandbox':'production',packages,items:catalogue,verificationEmailProvider,...(postgresAuth?{authProvider}:{})}));
 
-app.use('/v1',authenticateAccount(auth));
+if(postgresAuth)app.use('/v1',(req,res,next)=>{
+ if(req.method==='POST'&&req.headers.origin!==authSiteOrigin)
+  return next(fault(403,'Origem não autorizada.'));
+ next();
+});
+if(postgresAuth)app.post('/v1/auth/confirm-email',async(req,res)=>{
+ const {token}=req.body;
+ if(typeof token!=='string'||!/^[A-Za-z0-9_.-]{16,2048}$/.test(token))
+  throw fault(400,'Link de confirmação inválido.');
+ try{
+  const result=await postgresAuth.auth.api.verifyEmail({query:{token}});
+  res.json({verified:result.status===true});
+ }catch(error){
+  if(typeof error.statusCode==='number'&&error.statusCode>=400&&error.statusCode<500)
+   throw fault(400,'Link de confirmação inválido ou expirado.');
+  throw error;
+ }
+});
+app.use('/v1',postgresAuth?.middleware??authenticateAccount(auth));
 // Unverified accounts can request only their own confirmation email.
 app.post('/v1/auth/verification-email',async(req,res)=>{
  if(!sendVerification)throw fault(503,'Confirmação por email temporariamente indisponível.');
@@ -131,6 +162,6 @@ app.post('/webhooks/mercadopago',async(req,res)=>{
  const payment=await mp(`/v1/payments/${paymentId}`);if(String(payment.id)!==paymentId)throw fault(400,'Pagamento incompatível.');
  await payments.applyPayment(payment);res.sendStatus(200);
 });
-app.use((err,req,res,next)=>{const status=err.status||500;if(status>=500)console.error(JSON.stringify({event:'request_failed',status,path:req.path}));res.status(status).json({error:status>=500?'Serviço temporariamente indisponível.':err.message});});
+app.use((err,req,res,next)=>{const status=Number.isInteger(err.status)?err.status:Number.isInteger(err.statusCode)?err.statusCode:500;if(status>=500)console.error(JSON.stringify({event:'request_failed',status,path:req.path}));res.status(status).json({error:status>=500?'Serviço temporariamente indisponível.':err.message});});
 if(paymentsEnabled){const seller=await mp('/users/me');payments=createPayments({db,FieldValue,mp,packages,sandbox,apiUrl:process.env.PUBLIC_API_URL,siteUrl:process.env.PUBLIC_SITE_URL,sellerId:seller.id,applicationId:process.env.MP_APPLICATION_ID,sellerIsTest:seller.tags?.includes('test_user')===true});}
 app.listen(Number(process.env.PORT||8080),'0.0.0.0');

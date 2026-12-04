@@ -4,7 +4,7 @@ import type {AccountProfile,MainSave} from './account-client';
 import {readDonateOrders,returnedOrderId} from './donate-history';
 import type {DonateOrder} from './donate-history';
 type View='loading'|'disabled'|'auth'|'verify'|'dashboard';
-type Mode='login'|'signup'|'reset';
+type Mode='login'|'signup'|'reset'|'new-password';
 type DashboardTab='salvamentos'|'apoios';
 /** Sole Angular owner of authentication, session, cloud save and account dashboard. */
 @Component({
@@ -32,10 +32,18 @@ export class AccountComponent implements OnInit {
  private uploadedSave:unknown=null;
  private uploadedInput:HTMLInputElement|null=null;
  private destroyed=false;
+ private resetToken:string|null=null;
  ngOnInit():void{
   const query=new URLSearchParams(location.search).get('modo');
   if(query==='cadastro')this.mode.set('signup');
   else if(query==='recuperar')this.mode.set('reset');
+  else if(query==='nova-senha'){
+   const token=new URLSearchParams(location.hash.slice(1)).getAll('redefinir');
+   history.replaceState(null,'',location.pathname);
+   if(token.length===1&&/^[A-Za-z0-9_-]{16,128}$/.test(token[0]!)){
+    this.resetToken=token[0]!;this.mode.set('new-password');
+   }else this.mode.set('reset');
+  }
   void this.initialize();
  }
  ngOnDestroy():void{this.destroyed=true;}
@@ -52,10 +60,12 @@ export class AccountComponent implements OnInit {
    this.client=new SiteAccountClient(config);
    this.view.set('auth');
    this.message.set('Conta opcional. Entre ou crie seu acesso.');
-   if(this.client.hasSession){
+   if(this.mode()==='new-password'&&!this.client.isPostgres){this.resetToken=null;this.mode.set('reset');}
+   if(this.client.hasSession&&this.mode()!=='new-password'){
     await this.execute(async()=>{
      const profile=await this.requireClient().restore();
      if(profile)await this.connected(profile);
+     else this.message.set('Conta opcional. Entre ou crie seu acesso.');
     });
    }
   }catch(error){
@@ -91,6 +101,7 @@ export class AccountComponent implements OnInit {
  }
  setMode(value:Mode):void{
   if(this.busy())return;
+  if(value!=='new-password')this.resetToken=null;
   this.mode.set(value);this.showPassword.set(false);this.message.set('');
  }
  togglePassword():void{this.showPassword.update(value=>!value);}
@@ -125,8 +136,25 @@ export class AccountComponent implements OnInit {
      throw error;
     }
    }else{
-    await this.connected(await this.requireClient().signIn(email,password));
+    try{await this.connected(await this.requireClient().signIn(email,password));}
+    catch(error){
+     if(this.requireClient().isPostgres&&error instanceof AccountError&&error.code==='EMAIL_NOT_VERIFIED'){
+      this.accountEmail.set(email);this.view.set('verify');
+     }
+     throw error;
+    }
    }
+  });
+ }
+ async submitNewPassword(event:Event,field:HTMLInputElement,confirmation:HTMLInputElement):Promise<void>{
+  event.preventDefault();if(this.busy()||!this.resetToken)return;
+  const password=field.value,same=password===confirmation.value;
+  field.value='';confirmation.value='';
+  if(!same||password.length<8){this.message.set('As senhas precisam ser iguais e ter pelo menos 8 caracteres.');return;}
+  const token=this.resetToken;
+  await this.execute(async()=>{
+   await this.requireClient().setNewPassword(token,password);
+   this.resetToken=null;this.mode.set('login');this.message.set('Senha atualizada. Entre com sua nova senha.');
   });
  }
  private async connected(profile:AccountProfile):Promise<void>{
@@ -166,13 +194,16 @@ export class AccountComponent implements OnInit {
  }
  async verifyAgain():Promise<void>{
   await this.execute(async()=>{
+   if(this.requireClient().isPostgres){
+    this.view.set('auth');this.mode.set('login');this.message.set('Se o email foi confirmado, entre com sua senha.');return;
+   }
    await this.requireClient().refresh();
    await this.connected(await this.requireClient().profile());
   });
  }
  async resendVerification():Promise<void>{
   await this.execute(async()=>{
-   await this.requireClient().sendVerification();
+   await this.requireClient().sendVerification(this.accountEmail());
    this.message.set('Email de confirmação reenviado. Confira também o spam.');
   });
  }
@@ -212,9 +243,11 @@ export class AccountComponent implements OnInit {
  }
  signOut():void{
   if(this.busy())return;
-  this.requireClient().signOut();this.clearDashboard();
-  this.view.set('auth');this.mode.set('login');
-  this.message.set('Você saiu da conta. Seus dados locais foram preservados.');
+  void this.execute(async()=>{
+   await this.requireClient().logout();this.clearDashboard();
+   this.view.set('auth');this.mode.set('login');
+   this.message.set('Você saiu da conta. Seus dados locais foram preservados.');
+  });
  }
  selectFile(event:Event):void{
   if(event.target instanceof HTMLInputElement)

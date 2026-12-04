@@ -51,12 +51,14 @@ async function main(){
  const projectId=process.env.GOOGLE_CLOUD_PROJECT;
  const database=process.env.FIRESTORE_DATABASE_ID;
  const bucketName=process.env.SAVES_BUCKET;
- if(!projectId||!database||!bucketName)throw Error('Explicit project, database and bucket are required.');
- const {initializeApp,applicationDefault}=await import('firebase-admin/app');
- const {getFirestore}=await import('firebase-admin/firestore');
+ if(!projectId||!bucketName||((!process.env.LHS_DATA_STORE||process.env.LHS_DATA_STORE==='firestore')&&!database))throw Error('Explicit project, bucket and Firestore database (when used) are required.');
+ const {openDataStore}=await import('./data-store.mjs');
  const {Storage}=await import('@google-cloud/storage');
- initializeApp({credential:applicationDefault(),projectId});
- const db=getFirestore(database);
+ if(process.env.LHS_DATA_STORE!=='postgres'){
+  const {initializeApp,applicationDefault}=await import('firebase-admin/app');
+  initializeApp({credential:applicationDefault(),projectId});
+ }
+ const {db}=await openDataStore();
  try{
   const result=await reconcileSaves({bucket:new Storage({projectId}).bucket(bucketName),db,apply,pageToken:process.env.RECONCILE_PAGE_TOKEN});
   console.log(JSON.stringify({event:'save_reconciliation',...result}));

@@ -11,8 +11,11 @@ export function prepareBackendSource(destination){
   cpSync(resolve(root,name),resolve(destination,name));
  cpSync(resolve(root,'src'),resolve(destination,'src'),{recursive:true});
  mkdirSync(resolve(destination,'backend'));
- for(const name of readdirSync(resolve(root,'backend')).filter(n=>n.endsWith('.mjs')||/^package(?:-lock)?\.json$/.test(n)))
+ for(const name of readdirSync(resolve(root,'backend')).filter(n=>n.endsWith('.mjs')||n==='postgres-schema.sql'||/^package(?:-lock)?\.json$/.test(n)))
   cpSync(resolve(root,'backend',name),resolve(destination,'backend',name));
+ mkdirSync(resolve(destination,'backend/postgres-runtime'));
+ for(const name of ['package.json','package-lock.json'])
+  cpSync(resolve(root,'backend/postgres-runtime',name),resolve(destination,'backend/postgres-runtime',name));
  cpSync(resolve(root,'backend/Dockerfile'),resolve(destination,'Dockerfile'));
  return destination;
 }

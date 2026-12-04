@@ -44,6 +44,21 @@ jobs:
       - run: npm ci
         working-directory: games/lan_house_simulator/backend
       - run: node --test backend/tests/*.test.mjs
+      - name: Exercise PostgreSQL on an isolated disposable instance
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg_name="lhs-postgres-test-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          docker run -d --rm --name "$pg_name" -p 127.0.0.1::5432 \
+            -e POSTGRES_USER=lhs_test -e POSTGRES_PASSWORD=lhs_test -e POSTGRES_DB=lhs_test postgres:18.6-bookworm
+          trap 'docker logs "$pg_name"; docker stop "$pg_name"' EXIT
+          for attempt in {1..30}; do
+            if docker exec "$pg_name" pg_isready -h 127.0.0.1 -U lhs_test -d lhs_test; then break; fi
+            sleep 1
+          done
+          port="$(docker port "$pg_name" 5432/tcp | cut -d: -f2)"
+          LHS_TEST_DATABASE_URL="postgresql://lhs_test:lhs_test@127.0.0.1:$port/lhs_test" \
+            node --test backend/tests/postgres-store.integration.mjs
       - run: npm audit --omit=dev
         working-directory: games/lan_house_simulator/backend
       - name: Parse deployment wrapper without running cloud commands
@@ -55,6 +70,10 @@ jobs:
           if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
       - name: Build API-only container
         run: docker build -f backend/Dockerfile -t lhs-backend:test .
+      - name: Build PostgreSQL-only API and verify no Firebase runtime dependency
+        run: |
+          docker build -f backend/Dockerfile --target backend-postgres -t lhs-backend-postgres:test .
+          docker run --rm --entrypoint node lhs-backend-postgres:test --input-type=module -e 'for (const dep of ["firebase-admin","@google-cloud/firestore"]) { try { await import(dep); throw Error(dep+" must not be installed"); } catch (error) { if (error.code!=="ERR_MODULE_NOT_FOUND") throw error; } } await import("better-auth"); await import("pg");'
       - name: Smoke-test container without cloud credentials
         shell: bash
         run: |
