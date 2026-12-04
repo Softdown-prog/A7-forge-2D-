@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22.22.3"
+          node-version: "24"
       - name: Verify backend separation and middleware source contracts
         run: node --test games/lan_house_simulator/tests/nest-middleware-foundation.test.mjs
       - name: Reproducible install from reviewed and committed package-lock.json
@@ -50,12 +50,12 @@ jobs:
       - name: Test real local NestJS middleware HTTP behavior
         working-directory: games/lan_house_simulator/backend/nest-preview
         run: npm run test
-      - name: Configure JDK 21 for official Firestore emulator
+      - name: Configure JDK 21 for pinned official Firestore JAR
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-      - name: Test quota against real local Firestore emulator
+      - name: Test quota against verified official Firestore JAR
         working-directory: games/lan_house_simulator/backend/nest-preview
         env:
           LHS_NEST_EMULATOR_ENABLED: "1"
