@@ -1,0 +1,34 @@
+name: LHS Nest lock regeneration probe (temporary, no deploy)
+
+on:
+  push:
+    branches:
+      - "fix/lhs-firestore-emulator-without-firebase-cli-20261204"
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Regenerate lockfile after removing the unused Firebase CLI
+        working-directory: games/lan_house_simulator/backend/nest-preview
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Encode generated lockfile for reviewed commit
+        working-directory: games/lan_house_simulator/backend/nest-preview
+        run: |
+          node -e '
+            const fs=require("node:fs");
+            const lock=fs.readFileSync("package-lock.json");
+            const base64=lock.toString("base64");
+            console.log("LHS_LOCK_BEGIN:"+lock.length);
+            for(let i=0;i<base64.length;i+=8000)
+              console.log("LHS_LOCK_CHUNK:"+base64.slice(i,i+8000));
+            console.log("LHS_LOCK_END");
+          '
