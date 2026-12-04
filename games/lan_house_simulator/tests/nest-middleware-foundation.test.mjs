@@ -142,8 +142,19 @@ test('Firestore SDK can only connect to local emulator in explicitly isolated CI
  assert.doesNotMatch(main+bootstrap,/emulator-firestore|openLocalFirestoreQuota/);
  assert.doesNotMatch(read('backend/server.mjs'),/openLocalFirestoreQuota|nest-preview/);
  assert.equal(pkg.devDependencies['firebase-admin'],'14.5.0');
- assert.equal(pkg.devDependencies['firebase-tools'],'15.34.1');
- assert.ok(existsSync(new URL('../'+prefix+'firebase.emulator.json',import.meta.url)));
+ assert.equal(pkg.devDependencies['firebase-tools'],undefined,
+  'The isolated preview must not install the vulnerable Firebase CLI dependency graph');
+ assert.equal(pkg.scripts['test:emulator:ci'],'node test/run-official-firestore-emulator.mjs');
+ const launcher=read(prefix+'test/run-official-firestore-emulator.mjs');
+ assert.match(launcher,/cloud-firestore-emulator-v/);
+ assert.match(launcher,/9b6498b7f62714d67f48f59b3818883cd682dbcd46b9f59511de81c97bb5166c/);
+ assert.match(launcher,/SHA-256 verification/);
+ assert.match(launcher,/demo-lhs-nest-quota/);
+ assert.match(launcher,/GOOGLE_APPLICATION_CREDENTIALS/);
+ assert.match(launcher,/NODE_ENV==='production'/);
+ assert.match(launcher,/127\.0\.0\.1/);
+ assert.ok(existsSync(new URL('../'+prefix+'test/run-official-firestore-emulator.mjs',import.meta.url)));
+ assert.doesNotMatch(pkg.scripts['test:emulator:ci'],/firebase\s+emulators:/);
  assert.ok(existsSync(new URL('../'+prefix+'test/firestore-emulator.integration.mjs',import.meta.url)));
  assert.match(ci,/actions\/setup-java@v4/);
  assert.match(ci,/java-version: "21"/);
@@ -167,6 +178,11 @@ test('lockfile is committed and CI never re-resolves dependency versions',()=>{
  }
  const ci=read('../../.github/workflows/lhs-nest-middleware-preview.yml');
  assert.match(ci,/npm ci --ignore-scripts --no-audit --no-fund/);
+ assert.match(ci,/npm audit --audit-level=low/);
+ assert.equal(lock.packages['node_modules/firebase-tools'],undefined);
+ for(const name of Object.keys(lock.packages))
+  assert.doesNotMatch(name,/node_modules\/(?:tar|uuid|minimatch|glob)$/,
+   'Known vulnerable Firebase CLI transitive must not return: '+name);
  assert.doesNotMatch(ci,/npm install|npm update|package-lock-only/);
  assert.ok(!ci.includes('actions/upload-artifact@'));
 });
