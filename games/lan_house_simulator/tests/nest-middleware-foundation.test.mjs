@@ -152,7 +152,7 @@ test('Firestore SDK can only connect to local emulator in explicitly isolated CI
  assert.match(launcher,/demo-lhs-nest-quota/);
  assert.match(launcher,/GOOGLE_APPLICATION_CREDENTIALS/);
  assert.match(launcher,/NODE_ENV==='production'/);
- assert.match(launcher,/127\\.0\\.0\\.1/);
+ assert.match(launcher,/127\.0\.0\.1/);
  assert.ok(existsSync(new URL('../'+prefix+'test/run-official-firestore-emulator.mjs',import.meta.url)));
  assert.doesNotMatch(pkg.scripts['test:emulator:ci'],/firebase\s+emulators:/);
  assert.ok(existsSync(new URL('../'+prefix+'test/firestore-emulator.integration.mjs',import.meta.url)));
@@ -181,7 +181,7 @@ test('lockfile is committed and CI never re-resolves dependency versions',()=>{
  assert.match(ci,/npm audit --audit-level=low/);
  assert.equal(lock.packages['node_modules/firebase-tools'],undefined);
  for(const name of Object.keys(lock.packages))
-  assert.doesNotMatch(name,/node_modules\\/(?:tar|uuid|minimatch|glob)$/,
+  assert.doesNotMatch(name,/node_modules\/(?:tar|uuid|minimatch|glob)$/,
    'Known vulnerable Firebase CLI transitive must not return: '+name);
  assert.doesNotMatch(ci,/npm install|npm update|package-lock-only/);
  assert.ok(!ci.includes('actions/upload-artifact@'));
