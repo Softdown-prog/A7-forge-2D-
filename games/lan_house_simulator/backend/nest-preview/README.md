@@ -82,8 +82,11 @@ but is never referenced by main.ts, bootstrap.ts or the canonical Express backen
   UID separation, and that protected/paid routes remain absent.
 - Firebase Admin remains an isolated test dependency. The Firebase CLI is **not
   installed** in the preview's npm dependency graph: its vulnerable tar and uuid
-  dependencies are absent after lockfile regeneration. Residual transitives are
-  tracked in issue #136. No change to the production Express backend or deploy.
+  dependencies are absent after lockfile regeneration and a compatible npm audit
+  fix. The lockfile passed a complete npm audit with zero reported vulnerabilities;
+  CI now gates this property for both runtime and devDependencies. The upstream
+  history and any future advisories are tracked in issue #136. No change to the
+  production Express backend or deploy.
 - The committed package-lock.json makes CI reproducible but does **not** approve
   any production NestJS service. This rehearsal is not a database migration.
 
