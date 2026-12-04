@@ -153,7 +153,8 @@ test('Firestore SDK can only connect to local emulator in explicitly isolated CI
  assert.match(launcher,/GOOGLE_APPLICATION_CREDENTIALS/);
  assert.match(launcher,/NODE_ENV==='production'/);
  assert.match(launcher,/127\\.0\\.0\\.1/);
- assert.ok(existsSync(new URL('../'+prefix+'firebase.emulator.json',import.meta.url)));
+ assert.ok(existsSync(new URL('../'+prefix+'test/run-official-firestore-emulator.mjs',import.meta.url)));
+ assert.doesNotMatch(pkg.scripts['test:emulator:ci'],/firebase\s+emulators:/);
  assert.ok(existsSync(new URL('../'+prefix+'test/firestore-emulator.integration.mjs',import.meta.url)));
  assert.match(ci,/actions\/setup-java@v4/);
  assert.match(ci,/java-version: "21"/);
