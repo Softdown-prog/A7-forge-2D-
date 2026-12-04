@@ -73,12 +73,28 @@ but is never referenced by main.ts, bootstrap.ts or the canonical Express backen
 - The project ID is always demo-lhs-nest-quota, with a uniquely named SDK app.
   The local emulator receives transactions; no real Firebase project, service
   account, credential, account or payment endpoint is used.
-- The isolated CI starts the official Firestore emulator using firebase-tools
-  15.34.1 and JDK21, then runs HTTP requests through the actual NestJS middleware.
+- The isolated CI runs the **official Firestore 1.22.0 JAR**, the same artifact
+  pinned by firebase-tools 15.34.1, using JDK21 and checked SHA-256
+  (`9b6498b7f62714d67f48f59b3818883cd682dbcd46b9f59511de81c97bb5166c`).
+  It checks size and SHA-256 before launching Java on 127.0.0.1:8088, then runs
+  HTTP requests through the actual NestJS middleware.
   It checks the 30/minute cutoff, HTTP429, expiry timestamp, minute rollover,
   UID separation, and that protected/paid routes remain absent.
-- The emulator SDK and CLI are devDependencies of this preview only; they do
-  not change the canonical Express backend or its build and deployment.
+- Firebase Admin remains an isolated test dependency. The Firebase CLI is **not
+  installed** in the preview's npm dependency graph: its vulnerable tar and uuid
+  dependencies are absent after lockfile regeneration. Residual transitives are
+  tracked in issue #136. No change to the production Express backend or deploy.
 - The committed package-lock.json makes CI reproducible but does **not** approve
   any production NestJS service. This rehearsal is not a database migration.
 
+
+### Official Firestore emulator without installing Firebase CLI
+
+After `npm ci` and `npm run build`, use
+`LHS_NEST_EMULATOR_ENABLED=1 npm run test:emulator:ci` (Node 24 and Java 21).
+`test/run-official-firestore-emulator.mjs` downloads Google's version-pinned
+emulator JAR, checks the exact published file size and SHA-256, refuses production
+mode and application credentials, and starts only on 127.0.0.1:8088 with the
+non-production `demo-lhs-nest-quota` project. It runs the **same actual
+Firestore transaction integration tests** and stops the Java process afterward.
+This path does not start mock Firestore, authenticate to Google Cloud, or deploy.
