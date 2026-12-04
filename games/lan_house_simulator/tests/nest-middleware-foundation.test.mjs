@@ -178,6 +178,11 @@ test('lockfile is committed and CI never re-resolves dependency versions',()=>{
  }
  const ci=read('../../.github/workflows/lhs-nest-middleware-preview.yml');
  assert.match(ci,/npm ci --ignore-scripts --no-audit --no-fund/);
+ assert.match(ci,/npm audit --audit-level=low/);
+ assert.equal(lock.packages['node_modules/firebase-tools'],undefined);
+ for(const name of Object.keys(lock.packages))
+  assert.doesNotMatch(name,/node_modules\\/(?:tar|uuid|minimatch|glob)$/,
+   'Known vulnerable Firebase CLI transitive must not return: '+name);
  assert.doesNotMatch(ci,/npm install|npm update|package-lock-only/);
  assert.ok(!ci.includes('actions/upload-artifact@'));
 });
