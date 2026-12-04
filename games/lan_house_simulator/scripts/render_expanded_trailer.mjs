@@ -45,7 +45,7 @@ function footage(id,file,seconds,header,footer){
  ];
  const filter=filters.slice(0,3).join(';')+';'+filters.slice(3).join(',');
  run('ffmpeg',['-hide_banner','-loglevel','error','-y',
-  '-i',resolve(dir,file),'-t',String(seconds),'-filter_complex',filter,
+  '-sseof',String(-(seconds+0.2)),'-i',resolve(dir,file),'-ss','0.2','-t',String(seconds),'-filter_complex',filter,
   ...enc,dst]);
  outputs.push(dst);
 }
