@@ -1,0 +1,47 @@
+name: LHS trailer expandido 15 segundos
+on:
+  push:
+    branches: [marketing/lhs-trailer-expanded-20261203]
+    paths:
+      - '.github/workflows/lhs-trailer-expanded.yml'
+      - 'games/lan_house_simulator/scripts/record_expanded_trailer.mjs'
+      - 'games/lan_house_simulator/scripts/render_expanded_trailer.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trailer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: games/lan_house_simulator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: games/lan_house_simulator/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - run: npm run build
+      - name: Capturar cenário expandido real e loja oficial
+        run: node scripts/record_expanded_trailer.mjs
+      - name: Editar vídeo vertical de 15 segundos
+        run: node scripts/render_expanded_trailer.mjs
+      - name: Publicar MP4 e evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lhs-trailer-expandido-15s
+          path: |
+            games/lan_house_simulator/out/lhs-trailer-expanded/LHS_Trailer_Expandido_15s.mp4
+            games/lan_house_simulator/out/lhs-trailer-expanded/*.png
+            games/lan_house_simulator/out/lhs-trailer-expanded/*-report.json
+          if-no-files-found: warn
+          retention-days: 14
