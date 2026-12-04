@@ -142,7 +142,17 @@ test('Firestore SDK can only connect to local emulator in explicitly isolated CI
  assert.doesNotMatch(main+bootstrap,/emulator-firestore|openLocalFirestoreQuota/);
  assert.doesNotMatch(read('backend/server.mjs'),/openLocalFirestoreQuota|nest-preview/);
  assert.equal(pkg.devDependencies['firebase-admin'],'14.5.0');
- assert.equal(pkg.devDependencies['firebase-tools'],'15.34.1');
+ assert.equal(pkg.devDependencies['firebase-tools'],undefined,
+  'The isolated preview must not install the vulnerable Firebase CLI dependency graph');
+ assert.equal(pkg.scripts['test:emulator:ci'],'node test/run-official-firestore-emulator.mjs');
+ const launcher=read(prefix+'test/run-official-firestore-emulator.mjs');
+ assert.match(launcher,/cloud-firestore-emulator-v/);
+ assert.match(launcher,/9b6498b7f62714d67f48f59b3818883cd682dbcd46b9f59511de81c97bb5166c/);
+ assert.match(launcher,/SHA-256 verification/);
+ assert.match(launcher,/demo-lhs-nest-quota/);
+ assert.match(launcher,/GOOGLE_APPLICATION_CREDENTIALS/);
+ assert.match(launcher,/NODE_ENV==='production'/);
+ assert.match(launcher,/127\\.0\\.0\\.1/);
  assert.ok(existsSync(new URL('../'+prefix+'firebase.emulator.json',import.meta.url)));
  assert.ok(existsSync(new URL('../'+prefix+'test/firestore-emulator.integration.mjs',import.meta.url)));
  assert.match(ci,/actions\/setup-java@v4/);
