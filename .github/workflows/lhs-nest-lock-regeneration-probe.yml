@@ -20,6 +20,10 @@ jobs:
       - name: Regenerate lockfile after removing the unused Firebase CLI
         working-directory: games/lan_house_simulator/backend/nest-preview
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Try supported transitive patches (diagnostic only)
+        working-directory: games/lan_house_simulator/backend/nest-preview
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || echo "Some advisories need a broader compatible upgrade"
       - name: Audit all preview dependencies (diagnostic only)
         working-directory: games/lan_house_simulator/backend/nest-preview
         run: |
