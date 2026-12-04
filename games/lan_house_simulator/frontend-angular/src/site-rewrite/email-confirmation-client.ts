@@ -4,8 +4,11 @@ import {validateAccountConfig} from './account-client';
 export class ConfirmationError extends Error {
  constructor(message:string,readonly retryable:boolean){super(message);}
 }
-const validCode=(code:unknown):code is string=>typeof code==='string'&&
- code.length>=16&&code.length<=2048&&/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)?$/.test(code);
+const validFirebaseCode=(code:unknown):code is string=>typeof code==='string'&&
+ code.length>=16&&code.length<=1024&&/^[A-Za-z0-9_-]+$/.test(code);
+const validPostgresCode=(code:unknown):code is string=>typeof code==='string'&&
+ code.length>=16&&code.length<=2048&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(code);
+const validCode=(code:unknown):code is string=>validFirebaseCode(code)||validPostgresCode(code);
 
 export function captureConfirmationCode(
  location:Pick<Location,'pathname'|'search'|'hash'>,
@@ -21,7 +24,7 @@ export function captureConfirmationCode(
  if(branded.length===1&&firebase.length===0)code=branded[0]!;
  else if(branded.length===0&&firebase.length===1&&
   query.getAll('mode').length===1&&query.get('mode')==='verifyEmail')code=firebase[0]!;
- return validCode(code)?code:null;
+ return (branded.length===1?validCode(code):validFirebaseCode(code))?code:null;
 }
 
 export async function confirmEmailCode(code:string,rawConfig:unknown,
@@ -35,7 +38,7 @@ export async function confirmEmailCode(code:string,rawConfig:unknown,
  let response:Response;
  try{
   const postgres=config.authProvider==='postgres';
-  if(!postgres&&code.includes('.'))throw new ConfirmationError('Este link é inválido para a conta atual.',false);
+  if(!(postgres?validPostgresCode(code):validFirebaseCode(code)))throw new ConfirmationError('Este link é inválido para a conta atual.',false);
   const target=postgres?config.apiUrl+'/v1/auth/confirm-email':'https://identitytoolkit.googleapis.com/v1/accounts:update?key='+
    encodeURIComponent(config.firebaseApiKey);
   response=await request(target,{

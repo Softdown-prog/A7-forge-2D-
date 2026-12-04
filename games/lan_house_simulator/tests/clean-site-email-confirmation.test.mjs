@@ -56,3 +56,18 @@ test('Angular owns the confirmation route, without legacy DOM owner or token sto
  assert.match(view,/role="status"/);assert.match(view,/\[disabled\]="busy\(\)"/);
  assert.doesNotMatch(owner,/innerHTML|querySelector|sessionStorage|localStorage|website\/|console\./);
 });
+
+
+test('only a branded, structured PostgreSQL code is accepted and sent by POST',async()=>{
+ const token='header.'+'a'.repeat(1025)+'.signature';
+ const pgConfig={enabled:true,apiUrl:'https://api.example.invalid',authProvider:'postgres'};
+ assert.equal(capture('','#codigo='+token).value,token);
+ assert.equal(capture('?mode=verifyEmail&oobCode='+token).value,null);
+ await assert.rejects(confirmEmailCode(token,config,async()=>{assert.fail('must not call Firebase');}));
+ await assert.rejects(confirmEmailCode(code,pgConfig,async()=>{assert.fail('must not call PostgreSQL');}));
+ await confirmEmailCode(token,pgConfig,async(url,init)=>{
+  assert.equal(url,'https://api.example.invalid/v1/auth/confirm-email');
+  assert.deepEqual(JSON.parse(init.body),{token});
+  return new Response('{"verified":true}');
+ });
+});
