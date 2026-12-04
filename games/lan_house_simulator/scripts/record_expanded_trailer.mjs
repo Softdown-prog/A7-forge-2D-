@@ -104,6 +104,8 @@ try {
   await page.locator('#menu-continue').click();
   await page.locator('#game-app').waitFor({state:'visible'});
   await page.locator('#game').scrollIntoViewIfNeeded();
+  // Enquadramento de filmagem APENAS: amplia o Canvas nativo em tela sem tocar no motor.
+  await page.addStyleTag({content:'#game{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;z-index:2147483647!important;object-fit:contain!important;background:#132826!important}'});
   await page.waitForTimeout(1500);
   const image=await page.locator('#game').screenshot({type:'png'});
   if (image.length<15000) throw Error('Canvas de jogo suspeito');
