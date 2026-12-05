@@ -1,0 +1,69 @@
+name: LHS Promotional Trailer
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - promo/lhs-trailer-20261204
+    paths:
+      - '.github/workflows/lhs-promotional-trailer.yml'
+permissions:
+  contents: read
+jobs:
+  trailer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: games/lan_house_simulator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Validate and build
+        run: |
+          npm run typecheck
+          npm test
+          npm run build:site
+          npm run check:site
+      - name: Capture original renderer scenes
+        run: |
+          npm run build
+          node scripts/render_ps1_scene.mjs out/promo
+          node scripts/render_ps1_navigation.mjs out/promo
+          node scripts/render_ps1_crowded.mjs out/promo
+          node scripts/render_ps1_tv_showcase.mjs out/promo
+      - name: Edit vertical trailers
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd out/promo
+          font=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          scene() {
+            local src="$1" title="$2" subtitle="$3" dest="$4"
+            ffmpeg -hide_banner -loglevel error -y -i "$src" -an -vf "scale=1080:960:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x17232b,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=10,drawtext=fontfile=$font:text='$title':fontsize=52:fontcolor=white:x=(w-tw)/2:y=260,drawtext=fontfile=$font:text='$subtitle':fontsize=40:fontcolor=0xffcf76:x=(w-tw)/2:y=1460" -t 10 -c:v libx264 -pix_fmt yuv420p -preset fast -crf 21 "$dest"
+          }
+          scene ps1_cliente_ciclo.webm 'Você lembra das lan houses?' 'Reviva a nostalgia' clip1.mp4
+          scene ps1_cliente_navegacao_real.webm 'Receba seus clientes' 'Administre sua lan house' clip2.mp4
+          scene ps1_dois_clientes.webm 'A era dos consoles' 'Diversão em dose dupla' clip3.mp4
+          scene ps1_cinco_jogos_tv.webm 'Volte aos anos 2000' 'Lan House Simulator' clip4.mp4
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i color=c=0x17232b:s=1080x1920:r=30:d=5 -vf "setsar=1,drawtext=fontfile=$font:text='LAN HOUSE SIMULATOR':fontsize=62:fontcolor=white:x=(w-tw)/2:y=700,drawtext=fontfile=$font:text='Jogue grátis no navegador':fontsize=48:fontcolor=0xffcf76:x=(w-tw)/2:y=880,drawtext=fontfile=$font:text='lhs.analysepro.com':fontsize=52:fontcolor=white:x=(w-tw)/2:y=1010" -an -c:v libx264 -pix_fmt yuv420p -preset fast -crf 21 end.mp4
+          printf "file '%s'\n" clip1.mp4 clip2.mp4 clip3.mp4 clip4.mp4 end.mp4 > long.txt
+          printf "file '%s'\n" clip3.mp4 end.mp4 > short.txt
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i long.txt -c copy -movflags +faststart lhs-trailer-45s.mp4
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i short.txt -c copy -movflags +faststart lhs-trailer-15s.mp4
+          for f in lhs-trailer-45s.mp4 lhs-trailer-15s.mp4; do
+            ffprobe -v error -show_entries stream=width,height,codec_name -show_entries format=duration -of json "$f"
+            test -s "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lhs-promotional-trailers
+          path: games/lan_house_simulator/out/promo/lhs-trailer-*.mp4
+          if-no-files-found: error
+          retention-days: 14
