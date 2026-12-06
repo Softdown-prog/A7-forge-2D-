@@ -1,0 +1,33 @@
+# A7 Volumetric V1 (experimental)
+
+Independent CPU preview for three-dimensional procedural geometry. The existing
+Draw Engine and animation CLI are unchanged. This is not a Blender render.
+
+```bash
+python -m pip install -e tools/visitor_forge_2d
+python -m visitor_forge_2d.volumetric --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json --output out/pirate --size 144
+python -m pytest -q tools/visitor_forge_2d/tests/test_volumetric.py
+```
+
+Four independent transparent PNGs, a manifest, and OBJ/MTL are emitted. Geometry
+is shared between the CPU triangle rasterizer and exported mesh. The orthographic
+camera uses elevation 28 degrees above horizontal, span 5 and target Z 1.9.
+Coordinates are right-handed, Z-up, character facing -Y; the south camera sees
+the front. To import the OBJ into Blender use Z up and -Y forward (no axis
+conversion). The studio camera and output scale must still be compared against
+the pinned CH Blender Terrania preset.
+
+## Contract A7_VOLUMETRIC_V1
+- materials: named RGB triples (0..255, opaque).
+- parts: unique identifier, material, kind (ellipsoid or box), center and
+  positive half-extents/radii in XYZ; optional rotation [0, degrees, 0].
+- camera: elevation in degrees, square orthographic span, XYZ target.
+- assetId: descriptive identifier.
+- No random state. Every view uses the same geometry, not mirrored images.
+
+The pirate is a simplified blockout inspired by CH Blender PR #14, not a
+lossless conversion of its more detailed model. V1 uses flat Lambert shading,
+no shadows, texture maps, rig, animation or antialiasing; OBJ/MTL carries static
+triangles and RGB colors only. The next interoperability gate is a CH Blender
+import test and comparison of bounds, material assignment, camera and 70 px
+gameplay scale. Neither the contract nor the pilot is approved for runtime use.
