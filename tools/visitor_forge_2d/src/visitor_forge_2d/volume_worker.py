@@ -1,0 +1,85 @@
+"""Deterministic, allowlisted volumetric worker operations for agents."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from .volumetric import mesh, run, DIRECTIONS
+
+CONTRACT = "A7_WORKER_REQUEST_V1"
+
+
+def capabilities():
+    return {"contract": "A7_WORKER_CAPABILITIES_V1",
+            "operations": {
+                "inspect": {"output": "geometry and material inventory", "writes": False},
+                "render": {"output": "four CPU previews, mesh, materials and manifest", "writes": True},
+            },
+            "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
+            "pending": ["animation", "component_library", "bounded_repair", "cache", "browser_worker"],
+            "requiresBlender": False, "artApproval": False}
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                    allow_nan=False).encode("utf-8")).hexdigest()
+
+
+def execute(request, output=None):
+    if not isinstance(request, dict) or request.get("contract") != CONTRACT:
+        raise ValueError("Unsupported worker request")
+    if set(request) - {"contract", "operation", "recipe", "size", "supersample"}:
+        raise ValueError("Unknown worker request field")
+    operation = request.get("operation")
+    if operation not in ("inspect", "render"):
+        raise ValueError("Unsupported operation")
+    recipe = request.get("recipe")
+    if not isinstance(recipe, dict):
+        raise ValueError("Expected inline recipe object")
+    size, supersample = request.get("size", 112), request.get("supersample", 1)
+    if type(size) is not int or not 32 <= size <= 256:
+        raise ValueError("Invalid worker render size")
+    if type(supersample) is not int or supersample not in (1, 2):
+        raise ValueError("Invalid worker supersample")
+    fingerprint = digest(request)
+    triangles = mesh(recipe)
+    summary = {"contract": "A7_WORKER_RESULT_V1", "operation": operation,
+               "requestSha256": fingerprint, "triangles": len(triangles),
+               "parts": len({t[0] for t in triangles}),
+               "materials": sorted({t[1] for t in triangles}),
+               "artApproved": False, "runtimePromotion": False}
+    if operation == "render":
+        if output is None:
+            raise ValueError("Render requires an explicit output directory")
+        output = Path(output)
+        if output.exists() and (not output.is_dir() or any(output.iterdir())):
+            raise ValueError("Render requires an empty output directory")
+        manifest = run(recipe, output, size, supersample=supersample)
+        summary["views"] = {d: manifest["directions"][d]["opaqueHeight"] for d in DIRECTIONS}
+        summary["files"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in sorted(output.iterdir()) if p.is_file()}
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("capabilities")
+    job = sub.add_parser("execute")
+    job.add_argument("--request", required=True, type=Path)
+    job.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == "capabilities":
+            result = capabilities()
+        else:
+            result = execute(json.loads(args.request.read_text(encoding="utf-8")), args.output)
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        print(json.dumps({"contract": "A7_WORKER_ERROR_V1", "error": str(error)[:300]}))
+        return 2
+    print(json.dumps(result, sort_keys=True, separators=(",", ":")))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
