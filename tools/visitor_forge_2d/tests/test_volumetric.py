@@ -44,3 +44,29 @@ def test_invalid_recipe():
     recipe["parts"][0]["radii"][0] = 0
     with pytest.raises(ValueError):
         mesh(recipe)
+
+
+def test_tube_is_closed_and_rotation_is_xyz():
+    from collections import Counter
+    from visitor_forge_2d.volume_geometry import tube, rotate_xyz
+    vertices, faces = tube([(0,0,0),(0,0,1),(1,0,2)],[.2,.15,.1],12)
+    edges = Counter(tuple(sorted((a,b))) for face in faces for a,b in zip(face,face[1:]+face[:1]))
+    assert len(vertices)==36
+    assert set(edges.values())=={2}
+    assert rotate_xyz((0,1,0),(90,0,0)) == pytest.approx((0,0,1))
+    assert rotate_xyz((1,0,0),(0,0,90)) == pytest.approx((0,1,0))
+
+
+def test_antialias_and_welded_export(tmp_path):
+    recipe = {"contract":"A7_VOLUMETRIC_V1","materials":{"bone":[200,150,100]},
+              "camera":{"elevation":28,"span":5,"target":[0,0,1]},
+              "parts":[{"id":"tube","kind":"tube","material":"bone","points":[[0,0,0],[0,0,1],[1,0,2]],"radii":[.2,.15,.1]}]}
+    manifest=run(recipe,tmp_path,64,supersample=3)
+    from PIL import Image
+    with Image.open(tmp_path/"south.png") as image:
+        assert image.size==(64,64)
+        assert any(0<a<255 for a in image.getchannel("A").getdata())
+    obj=(tmp_path/"model.obj").read_text().splitlines()
+    assert sum(line.startswith("v ") for line in obj)==36
+    assert manifest["directions"]["south"]["opaqueHeight"]>0
+    assert manifest["supersample"]==3
