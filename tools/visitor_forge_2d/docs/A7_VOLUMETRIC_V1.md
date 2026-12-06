@@ -42,7 +42,7 @@ Optional materialProfiles maps existing material IDs to roughness, metallic and 
 O motor continua Python/Pillow. A página estática é apenas uma superfície de revisão dos PNGs e do manifesto gerados pela CPU. Não replica geometria em JavaScript. O CI separado valida Chromium desktop e emulação Pixel 7, as quatro direções, transparência, dimensões, escala visual de 70 px, fundo e erros de página. Capturas são anexadas como artefatos. Emulação não equivale a teste Android físico; teste funcional não equivale a aprovação artística.
 
 ```bash
-python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.1
+python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.0
 python -m playwright install chromium
 python -m pytest -q tools/visitor_forge_2d/tests_browser
 ```
