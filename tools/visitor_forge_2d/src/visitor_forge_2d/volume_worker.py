@@ -16,7 +16,9 @@ def capabilities():
                 "render": {"output": "four CPU previews, mesh, materials and manifest", "writes": True},
             },
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
-            "pending": ["animation", "component_library", "bounded_repair", "cache", "browser_worker"],
+            "recipeCatalog": {"module": "visitor_forge_2d.volume_recipe_catalog",
+                              "commands": ["save", "search", "history", "show"]},
+            "pending": ["animation", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 
 
