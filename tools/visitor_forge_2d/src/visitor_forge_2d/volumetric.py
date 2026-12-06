@@ -1,0 +1,176 @@
+"""Experimental CPU mesh preview. No dependency on the legacy drawing engine."""
+import argparse
+import json
+import math
+from pathlib import Path
+
+from PIL import Image
+
+CONTRACT = "A7_VOLUMETRIC_V1"
+DIRECTIONS = {"south": 0, "east": 90, "north": 180, "west": 270}
+
+
+def sub(a, b):
+    return tuple(x-y for x,y in zip(a,b))
+
+
+def dot(a, b):
+    return sum(x*y for x,y in zip(a,b))
+
+
+def cross(a,b):
+    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+
+def vector(v, n):
+    if not isinstance(v, list) or len(v)!=n or any(type(x) not in (int,float) or not math.isfinite(x) for x in v):
+        raise ValueError("Invalid numeric vector")
+    return v
+
+
+def mesh(recipe):
+    if recipe.get("contract") != CONTRACT:
+        raise ValueError("Unsupported volume contract")
+    materials = recipe["materials"]
+    for rgb in materials.values():
+        if any(not 0 <= x <= 255 or type(x) is not int for x in vector(rgb,3)):
+            raise ValueError("Invalid RGB")
+    triangles = []
+    ids = set()
+    parts = recipe["parts"]
+    if not 1 <= len(parts) <= 256:
+        raise ValueError("Expected 1..256 parts")
+    for part in parts:
+        name = part["id"]
+        if name in ids or not isinstance(name,str) or not name.isidentifier():
+            raise ValueError("Invalid or duplicate part ID")
+        ids.add(name)
+        mat = part["material"]
+        if not mat.isidentifier() or mat not in materials:
+            raise ValueError("Unknown material")
+        center = vector(part["center"],3)
+        radii = vector(part["radii"],3)
+        if any(r<=0 or r>10 for r in radii) or any(abs(c)>20 for c in center):
+            raise ValueError("Invalid part size or position")
+        angle = math.radians(vector(part.get("rotation",[0,0,0]),3)[1])
+        # V1 supports rotation about Y only; reject unsupported transforms.
+        if part.get("rotation",[0,0,0])[0] or part.get("rotation",[0,0,0])[2]:
+            raise ValueError("Only Y rotation is supported in V1")
+        def transform(v):
+            x,y,z = (v[i]*radii[i] for i in range(3))
+            return (center[0]+x*math.cos(angle)+z*math.sin(angle),center[1]+y,
+                    center[2]-x*math.sin(angle)+z*math.cos(angle))
+        if part["kind"] == "box":
+            vertices=[transform(v) for v in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
+                                            (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
+            faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+            for a,b,c,d in faces:
+                triangles.extend([(name,mat,(vertices[a],vertices[b],vertices[c])),
+                                  (name,mat,(vertices[a],vertices[c],vertices[d]))])
+        elif part["kind"] == "ellipsoid":
+            def point(i,j):
+                t=math.pi*i/12
+                p=math.tau*j/24
+                return transform((math.sin(t)*math.cos(p),math.sin(t)*math.sin(p),math.cos(t)))
+            for i in range(12):
+                for j in range(24):
+                    a,b,c,d=point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)
+                    if i<11: triangles.append((name,mat,(a,b,c)))
+                    if i>0: triangles.append((name,mat,(a,c,d)))
+        else:
+            raise ValueError("Unknown primitive")
+    return triangles
+
+
+def render(recipe, triangles, direction, size=144):
+    if type(size) is not int or not 32<=size<=512:
+        raise ValueError("Size outside 32..512")
+    camera=recipe["camera"]
+    elevation=math.radians(camera["elevation"])
+    span=camera["span"]
+    if not 0 < elevation < math.pi/2 or not 0 < span <= 40:
+        raise ValueError("Invalid orthographic camera")
+    target=vector(camera["target"],3)
+    az=math.radians(DIRECTIONS[direction])
+    right=(math.cos(az),math.sin(az),0)
+    toward=(math.sin(az)*math.cos(elevation),-math.cos(az)*math.cos(elevation),math.sin(elevation))
+    up=cross(toward,right)
+    scale=size/span
+    def project(v):
+        d=sub(v,target)
+        return (size/2+dot(d,right)*scale,size/2-dot(d,up)*scale,dot(d,toward))
+    # Greater depth means closer to camera. Rasterize both sides, opaque meshes only.
+    depth=[-math.inf]*(size*size)
+    pixels=[(0,0,0,0)]*(size*size)
+    light=(-.45,-.55,.70)
+    for _,mat,verts in triangles:
+        n=cross(sub(verts[1],verts[0]),sub(verts[2],verts[0]))
+        length=math.sqrt(dot(n,n))
+        if length<1e-10: continue
+        if dot(n,toward)<0: n=tuple(-v for v in n)
+        illumination=.35+.65*max(0,dot(n,light)/length)
+        color=tuple(round(c*illumination) for c in recipe["materials"][mat])+(255,)
+        a,b,c=map(project,verts)
+        den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
+        if abs(den)<1e-10: continue
+        for y in range(max(0,math.floor(min(a[1],b[1],c[1]))),min(size,math.ceil(max(a[1],b[1],c[1]))+1)):
+            for x in range(max(0,math.floor(min(a[0],b[0],c[0]))),min(size,math.ceil(max(a[0],b[0],c[0]))+1)):
+                u=((b[1]-c[1])*(x+.5-c[0])+(c[0]-b[0])*(y+.5-c[1]))/den
+                v=((c[1]-a[1])*(x+.5-c[0])+(a[0]-c[0])*(y+.5-c[1]))/den
+                w=1-u-v
+                if min(u,v,w)<-1e-8: continue
+                z=u*a[2]+v*b[2]+w*c[2]
+                index=y*size+x
+                if z>depth[index]:
+                    depth[index]=z
+                    pixels[index]=color
+    image=Image.new("RGBA",(size,size))
+    image.putdata(pixels)
+    return image
+
+
+def export_obj(recipe, triangles, output):
+    """Blender OBJ import: Z up, -Y forward; no rig or shader nodes in V1."""
+    obj=["mtllib model.mtl"]
+    mtl=[]
+    for name,rgb in recipe["materials"].items():
+        mtl.extend([f"newmtl {name}","Kd "+" ".join(f"{v/255:.6f}" for v in rgb),""])
+    last=None
+    index=1
+    for name,mat,verts in triangles:
+        if (name,mat)!=last:
+            obj.extend([f"o {name}",f"usemtl {mat}"])
+            last=(name,mat)
+        obj.extend("v "+" ".join(f"{v:.8f}" for v in point) for point in verts)
+        obj.append(f"f {index} {index+1} {index+2}")
+        index+=3
+    (output/"model.obj").write_text("\n".join(obj)+"\n",encoding="utf-8")
+    (output/"model.mtl").write_text("\n".join(mtl)+"\n",encoding="utf-8")
+
+
+def run(recipe, output, size=144):
+    triangles=mesh(recipe)
+    frames={d:render(recipe,triangles,d,size) for d in DIRECTIONS}
+    output=Path(output)
+    output.mkdir(parents=True,exist_ok=True)
+    for name,image in frames.items():
+        image.save(output/f"{name}.png")
+    export_obj(recipe,triangles,output)
+    manifest={"contract":CONTRACT,"triangles":len(triangles),"size":size,
+              "directions":{d:{"file":f"{d}.png","bounds":im.getbbox()} for d,im in frames.items()},
+              "runtimePromotion":False,"artApproved":False}
+    (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+    return manifest
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recipe",required=True,type=Path)
+    parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--size",type=int,default=144)
+    args=parser.parse_args()
+    print(json.dumps(run(json.loads(args.recipe.read_text(encoding="utf-8")),args.output,args.size),indent=2))
+
+
+if __name__=="__main__":
+    main()
