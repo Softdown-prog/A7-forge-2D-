@@ -1,0 +1,50 @@
+# A7 Volumetric V1 (experimental)
+
+Independent CPU preview for three-dimensional procedural geometry. The existing
+Draw Engine and animation CLI are unchanged. This is not a Blender render.
+
+```bash
+python -m pip install -e tools/visitor_forge_2d
+python -m visitor_forge_2d.volumetric --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json --output out/pirate --size 144
+python -m pytest -q tools/visitor_forge_2d/tests/test_volumetric.py
+```
+
+Four independent transparent PNGs, a manifest, and OBJ/MTL are emitted. Default 2x supersampling uses alpha-safe filtering; --supersample 1 or 3 selects other modes. OBJ vertices are welded within each part, and the manifest reports per-view opaque height for scale review. Geometry
+is shared between the CPU triangle rasterizer and exported mesh. The orthographic
+camera uses elevation 28 degrees above horizontal, span 5 and target Z 1.9.
+Coordinates are right-handed, Z-up, character facing -Y; the south camera sees
+the front. To import the OBJ into Blender use Z up and -Y forward (no axis
+conversion). The studio camera and output scale must still be compared against
+the pinned CH Blender Terrania preset.
+
+## Contract A7_VOLUMETRIC_V1
+- materials: named RGB triples (0..255, opaque).
+- parts: unique identifier, material, kind (ellipsoid or box), center and
+  positive half-extents/radii in XYZ; optional Euler rotation [X,Y,Z] in degrees.
+- tube: ordered XYZ points, matching positive ring radii and optional sides (6..32). Points are world coordinates; tube does not take an extra transform.
+- camera: elevation in degrees, square orthographic span, XYZ target.
+- assetId: descriptive identifier.
+- No random state. Every view uses the same geometry, not mirrored images.
+
+The pirate is a simplified blockout inspired by CH Blender PR #14, not a
+lossless conversion of its more detailed model. V1 uses flat Lambert shading,
+no baked texture maps, rig or animation; OBJ/MTL carries static
+triangles and RGB colors only. The next interoperability gate is a CH Blender
+import test and comparison of bounds, material assignment, camera and 70 px
+gameplay scale. Neither the contract nor the pilot is approved for runtime use.
+
+## CPU materials and lighting
+
+Optional materialProfiles maps existing material IDs to roughness, metallic and emission (0..1), texture (plain, grain, weave, marble), frequency (0.1..100) and contrast (0..0.5). Patterns use XYZ coordinates and remain consistent across views of a static mesh. Optional lighting configures a world-space direction, ambient, diffuse, specular and shadows. Shadows use an approximate filtered 192px depth map shared across views. This is a preview, not a physically based path tracer. OBJ/MTL carries approximate base colors and Pr/Pm/Ke; procedural patterns are not baked or transferred as shader nodes. No rig or animation yet.
+
+## Revisão no navegador (Playwright)
+
+O motor continua Python/Pillow. A página estática é apenas uma superfície de revisão dos PNGs e do manifesto gerados pela CPU. Não replica geometria em JavaScript. O CI separado usa Ubuntu 24.04 explicitamente: o runner `ubuntu-latest` passou a usar 26.04, incompatível com a versão fixada do Playwright. O CI valida Chromium desktop e emulação Pixel 7, as quatro direções, transparência, dimensões, escala visual de 70 px, fundo e erros de página. Capturas são anexadas como artefatos. Emulação não equivale a teste Android físico; teste funcional não equivale a aprovação artística.
+
+```bash
+python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.0
+python -m playwright install chromium
+python -m pytest -q tools/visitor_forge_2d/tests_browser
+```
+
+Para revisão manual, gere a saída com o comando volumétrico acima, copie `tools/visitor_forge_2d/review/volumetric.html` como `out/pirate/index.html` e execute `python -m http.server 8000 --bind 127.0.0.1 --directory out/pirate`. Abra http://127.0.0.1:8000 no navegador. Não exige Node nem servidor de produção. O visualizador ainda não edita receitas ou reproduz animações; isso depende das etapas de rig e timeline.

@@ -1,0 +1,25 @@
+name: Validate A7 browser preview
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    # Playwright 1.56 does not support Ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q tools/visitor_forge_2d/tests_browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a7-browser-review
+          path: out/browser-review/
+          if-no-files-found: warn
