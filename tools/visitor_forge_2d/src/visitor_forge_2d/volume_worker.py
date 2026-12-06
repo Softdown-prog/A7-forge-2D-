@@ -18,6 +18,9 @@ def capabilities():
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
             "recipeCatalog": {"module": "visitor_forge_2d.volume_recipe_catalog",
                               "commands": ["save", "search", "history", "show"]},
+            "designForm": {"module": "visitor_forge_2d.volume_design_form",
+                           "contract": "A7_HUMANOID_FORM_V1",
+                           "commands": ["template", "check", "compile"]},
             "pending": ["animation", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 
