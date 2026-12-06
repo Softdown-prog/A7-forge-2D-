@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A7 — caminhada volumétrica</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#18212b;color:#eee;max-width:700px;margin:auto;padding:16px}
+button,select{font:inherit;padding:8px;margin:4px}
+#stage{display:grid;place-items:center;min-height:240px;background:#526454}
+img{max-width:100%;height:auto}
+</style>
+<h1>Caminhada procedural — pirata</h1>
+<p>Prévia CPU, sem Blender. Piloto não aprovado para produção.</p>
+<label>Direção <select id="direction"><option>south</option><option>east</option><option>north</option><option>west</option></select></label>
+<button id="play" disabled>Reproduzir</button><button id="step" disabled>Próximo quadro</button>
+<div id="stage"><img id="sprite" alt="Pirata em movimento" hidden></div>
+<p role="status" id="status">Carregando…</p>
+<script>
+const direction=document.querySelector('#direction'),sprite=document.querySelector('#sprite'),
+status=document.querySelector('#status'),play=document.querySelector('#play'),step=document.querySelector('#step');
+let frames,manifest,index=0,timer=null;
+function show(){
+  sprite.src=frames[direction.value][index].src;
+  status.textContent=direction.value+' · quadro '+(index+1)+'/'+manifest.frameCount;
+}
+function stop(){clearInterval(timer);timer=null;play.textContent='Reproduzir';}
+function advance(){index=(index+1)%manifest.frameCount;show();}
+play.onclick=()=>{if(timer!==null){stop();return;}timer=setInterval(advance,1000/manifest.fps);play.textContent='Pausar';};
+step.onclick=()=>{stop();advance();};
+direction.onchange=()=>{if(frames)show();};
+(async()=>{
+ try{
+   const response=await fetch('walk.json');if(!response.ok)throw Error('Manifesto indisponível');
+   manifest=await response.json();if(manifest.contract!=='A7_WALK_PREVIEW_V1')throw Error('Contrato inválido');
+   const loaded={};
+   for(const [d,paths] of Object.entries(manifest.directions)){
+     loaded[d]=await Promise.all(paths.map(async path=>{
+       const image=new Image();image.src=path;await image.decode();
+       if(image.naturalWidth!==manifest.size||image.naturalHeight!==manifest.size)throw Error('Dimensão inválida');
+       return image;
+     }));
+   }
+   frames=loaded;sprite.width=manifest.size;sprite.hidden=false;show();play.disabled=step.disabled=false;
+ }catch(e){status.textContent='Erro: '+e.message;}
+})();
+</script>
+</html>
