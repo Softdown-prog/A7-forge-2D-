@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A7 Asset Forge — revisão volumétrica</title>
+<style>
+* { box-sizing:border-box }
+body { font:16px system-ui,sans-serif; max-width:800px; margin:auto; padding:16px; color:#e5e7eb; background:#141c25 }
+fieldset { border:1px solid #657184; border-radius:8px; margin:12px 0; display:flex; flex-wrap:wrap; gap:8px }
+button,select { font:inherit; padding:8px }
+button[aria-pressed="true"] { outline:3px solid #6ddac8 }
+#stage { min-height:320px; display:grid; place-items:center; background:#526454; border-radius:8px; overflow:hidden }
+#sprite { max-width:100%; height:auto; display:block }
+#stage[data-bg="dark"] { background:#17212e }
+#stage[data-bg="light"] { background:#e4e0d8 }
+#status { min-height:2em }
+</style>
+</head>
+<body>
+<h1>A7 Asset Forge</h1>
+<p>Prévia CPU — quatro vistas do mesmo modelo. Não é aprovação artística.</p>
+<fieldset id="directions"><legend>Direção</legend>
+<button type="button" data-direction="south" aria-pressed="true">Sul</button>
+<button type="button" data-direction="east" aria-pressed="false">Leste</button>
+<button type="button" data-direction="north" aria-pressed="false">Norte</button>
+<button type="button" data-direction="west" aria-pressed="false">Oeste</button>
+</fieldset>
+<fieldset><legend>Revisão</legend>
+<label>Escala <select id="scale"><option value="1">Original</option><option value="70">70 px visíveis</option><option value="2">2×</option></select></label>
+<label>Fundo <select id="background"><option value="terrain">Terreno</option><option value="dark">Escuro</option><option value="light">Claro</option></select></label>
+</fieldset>
+<div id="stage" data-bg="terrain"><img id="sprite" alt="Prévia volumétrica" hidden></div>
+<p id="status" role="status">Carregando manifesto…</p>
+<script>
+const image=document.querySelector("#sprite"),status=document.querySelector("#status");
+const scale=document.querySelector("#scale"),stage=document.querySelector("#stage");
+const buttons=[...document.querySelectorAll("[data-direction]")];
+let manifest,direction="south",request=0;
+function resize(){
+  if(!manifest)return;
+  const height=manifest.directions[direction].opaqueHeight;
+  const factor=scale.value==="70"?(height>0?70/height:1):Number(scale.value);
+  image.style.width=(manifest.size*factor)+"px";
+}
+async function show(){
+  const id=++request,view=manifest.directions[direction];
+  image.hidden=true;
+  status.textContent="Carregando vista…";
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.direction===direction)));
+  try{
+    const next=new Image();
+    next.src="./"+view.file;
+    await next.decode();
+    if(id!==request)return;
+    if(next.naturalWidth!==manifest.size||next.naturalHeight!==manifest.size)throw Error("Dimensão inválida");
+    image.src=next.src;
+    image.alt="Vista "+direction;
+    resize();
+    image.hidden=false;
+    status.textContent=direction+" · "+view.opaqueHeight+" px opacos · "+manifest.triangles+" triângulos";
+  }catch(e){if(id===request)status.textContent="Erro: "+e.message;}
+}
+buttons.forEach(b=>b.addEventListener("click",()=>{if(manifest){direction=b.dataset.direction;show();}}));
+scale.addEventListener("change",resize);
+document.querySelector("#background").addEventListener("change",e=>stage.dataset.bg=e.target.value);
+(async()=>{
+  try{
+    const r=await fetch("./manifest.json");
+    if(!r.ok)throw Error("Manifesto indisponível");
+    manifest=await r.json();
+    if(manifest.contract!=="A7_VOLUMETRIC_V1")throw Error("Contrato inválido");
+    await show();
+  }catch(e){status.textContent="Erro: "+e.message;}
+})();
+</script>
+</body></html>
