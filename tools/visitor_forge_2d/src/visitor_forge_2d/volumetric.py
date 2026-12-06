@@ -6,6 +6,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from .volume_geometry import rotate_xyz, tube
+
 CONTRACT = "A7_VOLUMETRIC_V1"
 DIRECTIONS = {"south": 0, "east": 90, "north": 180, "west": 270}
 
@@ -32,7 +34,9 @@ def mesh(recipe):
     if recipe.get("contract") != CONTRACT:
         raise ValueError("Unsupported volume contract")
     materials = recipe["materials"]
-    for rgb in materials.values():
+    for name, rgb in materials.items():
+        if not name.isidentifier():
+            raise ValueError("Invalid material identifier")
         if any(not 0 <= x <= 255 or type(x) is not int for x in vector(rgb,3)):
             raise ValueError("Invalid RGB")
     triangles = []
@@ -48,18 +52,21 @@ def mesh(recipe):
         mat = part["material"]
         if not mat.isidentifier() or mat not in materials:
             raise ValueError("Unknown material")
+        if part["kind"] == "tube":
+            points = [vector(p,3) for p in part["points"]]
+            if any(abs(v)>20 for p in points for v in p):
+                raise ValueError("Tube coordinate outside bounds")
+            vertices, faces = tube(points, part["radii"], part.get("sides",12))
+            triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
+            continue
         center = vector(part["center"],3)
         radii = vector(part["radii"],3)
         if any(r<=0 or r>10 for r in radii) or any(abs(c)>20 for c in center):
             raise ValueError("Invalid part size or position")
-        angle = math.radians(vector(part.get("rotation",[0,0,0]),3)[1])
-        # V1 supports rotation about Y only; reject unsupported transforms.
-        if part.get("rotation",[0,0,0])[0] or part.get("rotation",[0,0,0])[2]:
-            raise ValueError("Only Y rotation is supported in V1")
+        angles=vector(part.get("rotation",[0,0,0]),3)
         def transform(v):
-            x,y,z = (v[i]*radii[i] for i in range(3))
-            return (center[0]+x*math.cos(angle)+z*math.sin(angle),center[1]+y,
-                    center[2]-x*math.sin(angle)+z*math.cos(angle))
+            rotated=rotate_xyz(tuple(v[i]*radii[i] for i in range(3)),angles)
+            return tuple(c+t for c,t in zip(center,rotated))
         if part["kind"] == "box":
             vertices=[transform(v) for v in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
                                             (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
@@ -82,9 +89,13 @@ def mesh(recipe):
     return triangles
 
 
-def render(recipe, triangles, direction, size=144):
+def render(recipe, triangles, direction, size=144, *, supersample=1):
+    if type(supersample) is not int or supersample not in (1,2,3):
+        raise ValueError("Supersample must be 1, 2 or 3")
     if type(size) is not int or not 32<=size<=512:
         raise ValueError("Size outside 32..512")
+    output_size=size
+    size *= supersample
     camera=recipe["camera"]
     elevation=math.radians(camera["elevation"])
     span=camera["span"]
@@ -126,6 +137,9 @@ def render(recipe, triangles, direction, size=144):
                     pixels[index]=color
     image=Image.new("RGBA",(size,size))
     image.putdata(pixels)
+    if supersample>1:
+        # Premultiplied alpha avoids colored fringes on transparent edges.
+        image=image.convert("RGBa").resize((output_size,output_size),Image.Resampling.LANCZOS).convert("RGBA")
     return image
 
 
@@ -137,27 +151,39 @@ def export_obj(recipe, triangles, output):
         mtl.extend([f"newmtl {name}","Kd "+" ".join(f"{v/255:.6f}" for v in rgb),""])
     last=None
     index=1
+    lookup={}
     for name,mat,verts in triangles:
         if (name,mat)!=last:
             obj.extend([f"o {name}",f"usemtl {mat}"])
             last=(name,mat)
-        obj.extend("v "+" ".join(f"{v:.8f}" for v in point) for point in verts)
-        obj.append(f"f {index} {index+1} {index+2}")
-        index+=3
+            lookup={}
+        indices=[]
+        for point in verts:
+            key=tuple(round(v,8) for v in point)
+            if key not in lookup:
+                lookup[key]=index
+                obj.append("v "+" ".join(f"{v:.8f}" for v in key))
+                index+=1
+            indices.append(lookup[key])
+        obj.append("f "+" ".join(map(str,indices)))
     (output/"model.obj").write_text("\n".join(obj)+"\n",encoding="utf-8")
     (output/"model.mtl").write_text("\n".join(mtl)+"\n",encoding="utf-8")
 
 
-def run(recipe, output, size=144):
+def run(recipe, output, size=144, *, supersample=2):
     triangles=mesh(recipe)
-    frames={d:render(recipe,triangles,d,size) for d in DIRECTIONS}
+    frames={d:render(recipe,triangles,d,size,supersample=supersample) for d in DIRECTIONS}
     output=Path(output)
     output.mkdir(parents=True,exist_ok=True)
     for name,image in frames.items():
         image.save(output/f"{name}.png")
     export_obj(recipe,triangles,output)
     manifest={"contract":CONTRACT,"triangles":len(triangles),"size":size,
-              "directions":{d:{"file":f"{d}.png","bounds":im.getbbox()} for d,im in frames.items()},
+              "supersample":supersample,
+              "directions":{d:{"file":f"{d}.png","bounds":im.getbbox(),
+                               "opaqueHeight":(lambda box: box[3]-box[1] if box else 0)(
+                                   im.getchannel("A").point(lambda a: 255 if a>=128 else 0).getbbox())}
+                            for d,im in frames.items()},
               "runtimePromotion":False,"artApproved":False}
     (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     return manifest
@@ -168,8 +194,9 @@ def main():
     parser.add_argument("--recipe",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
     parser.add_argument("--size",type=int,default=144)
+    parser.add_argument("--supersample",type=int,choices=(1,2,3),default=2)
     args=parser.parse_args()
-    print(json.dumps(run(json.loads(args.recipe.read_text(encoding="utf-8")),args.output,args.size),indent=2))
+    print(json.dumps(run(json.loads(args.recipe.read_text(encoding="utf-8")),args.output,args.size,supersample=args.supersample),indent=2))
 
 
 if __name__=="__main__":
