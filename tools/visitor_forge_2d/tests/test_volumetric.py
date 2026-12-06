@@ -70,3 +70,22 @@ def test_antialias_and_welded_export(tmp_path):
     assert sum(line.startswith("v ") for line in obj)==36
     assert manifest["directions"]["south"]["opaqueHeight"]>0
     assert manifest["supersample"]==3
+
+
+def test_material_profiles_and_shadows():
+    from visitor_forge_2d.volume_materials import shade, ShadowMap, settings
+    rgb=(100,150,200)
+    n=(0,0,1)
+    light=(0,0,1)
+    args=(n,light,n,.3,.7,.3,1)
+    profile={"texture":"grain","frequency":10,"contrast":.3}
+    assert shade(rgb,profile,(0,0,0),*args) != shade(rgb,profile,(.1,0,0),*args)
+    assert shade(rgb,{"emission":.8},(0,0,0),n,light,n,.1,.1,0,1)[2] > shade(rgb,{},(0,0,0),n,light,n,.1,.1,0,1)[2]
+    tri=[("block","bone",((-1,-1,1),(1,-1,1),(0,1,1)))]
+    shadow=ShadowMap(tri,light,64)
+    assert shadow.visibility((0,0,0),n)<1
+    assert shadow.visibility((0,0,2),n)==1
+    recipe=pilot()
+    recipe["materialProfiles"]["bone"]["roughness"]=2
+    with pytest.raises(ValueError):
+        settings(recipe)
