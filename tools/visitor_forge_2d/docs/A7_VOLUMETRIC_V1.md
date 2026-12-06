@@ -9,7 +9,7 @@ python -m visitor_forge_2d.volumetric --recipe tools/visitor_forge_2d/examples/v
 python -m pytest -q tools/visitor_forge_2d/tests/test_volumetric.py
 ```
 
-Four independent transparent PNGs, a manifest, and OBJ/MTL are emitted. Geometry
+Four independent transparent PNGs, a manifest, and OBJ/MTL are emitted. Default 2x supersampling uses alpha-safe filtering; --supersample 1 or 3 selects other modes. OBJ vertices are welded within each part, and the manifest reports per-view opaque height for scale review. Geometry
 is shared between the CPU triangle rasterizer and exported mesh. The orthographic
 camera uses elevation 28 degrees above horizontal, span 5 and target Z 1.9.
 Coordinates are right-handed, Z-up, character facing -Y; the south camera sees
@@ -20,14 +20,15 @@ the pinned CH Blender Terrania preset.
 ## Contract A7_VOLUMETRIC_V1
 - materials: named RGB triples (0..255, opaque).
 - parts: unique identifier, material, kind (ellipsoid or box), center and
-  positive half-extents/radii in XYZ; optional rotation [0, degrees, 0].
+  positive half-extents/radii in XYZ; optional Euler rotation [X,Y,Z] in degrees.
+- tube: ordered XYZ points, matching positive ring radii and optional sides (6..32). Points are world coordinates; tube does not take an extra transform.
 - camera: elevation in degrees, square orthographic span, XYZ target.
 - assetId: descriptive identifier.
 - No random state. Every view uses the same geometry, not mirrored images.
 
 The pirate is a simplified blockout inspired by CH Blender PR #14, not a
 lossless conversion of its more detailed model. V1 uses flat Lambert shading,
-no shadows, texture maps, rig, animation or antialiasing; OBJ/MTL carries static
+no shadows, texture maps, rig or animation; OBJ/MTL carries static
 triangles and RGB colors only. The next interoperability gate is a CH Blender
 import test and comparison of bounds, material assignment, camera and 70 px
 gameplay scale. Neither the contract nor the pilot is approved for runtime use.
