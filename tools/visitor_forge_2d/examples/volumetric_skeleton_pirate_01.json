@@ -1,0 +1,1017 @@
+{
+  "contract": "A7_VOLUMETRIC_V1",
+  "assetId": "skeleton_pirate",
+  "camera": {
+    "elevation": 28,
+    "span": 5,
+    "target": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "materials": {
+    "bone": [
+      210,
+      184,
+      132
+    ],
+    "dark": [
+      24,
+      20,
+      18
+    ],
+    "navy": [
+      48,
+      66,
+      105
+    ],
+    "red": [
+      170,
+      35,
+      38
+    ],
+    "gold": [
+      196,
+      143,
+      55
+    ],
+    "leather": [
+      89,
+      51,
+      31
+    ],
+    "steel": [
+      137,
+      111,
+      89
+    ],
+    "eye": [
+      45,
+      240,
+      194
+    ]
+  },
+  "parts": [
+    {
+      "id": "skull",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0,
+        0,
+        2.78
+      ],
+      "radii": [
+        0.36,
+        0.31,
+        0.38
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "jaw",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0,
+        -0.14,
+        2.45
+      ],
+      "radii": [
+        0.24,
+        0.19,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nose",
+      "kind": "ellipsoid",
+      "material": "dark",
+      "center": [
+        0,
+        -0.33,
+        2.65
+      ],
+      "radii": [
+        0.05,
+        0.035,
+        0.07
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "spine",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0,
+        0.08,
+        1.8
+      ],
+      "radii": [
+        0.11,
+        0.12,
+        0.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sash",
+      "kind": "ellipsoid",
+      "material": "red",
+      "center": [
+        0,
+        0,
+        1.26
+      ],
+      "radii": [
+        0.39,
+        0.3,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "crown",
+      "kind": "ellipsoid",
+      "material": "navy",
+      "center": [
+        0,
+        0,
+        3.12
+      ],
+      "radii": [
+        0.35,
+        0.32,
+        0.19
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "brim",
+      "kind": "ellipsoid",
+      "material": "navy",
+      "center": [
+        0,
+        0,
+        3.13
+      ],
+      "radii": [
+        0.64,
+        0.4,
+        0.075
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hat_trim",
+      "kind": "ellipsoid",
+      "material": "gold",
+      "center": [
+        0,
+        -0.32,
+        3.19
+      ],
+      "radii": [
+        0.36,
+        0.09,
+        0.035
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bandana",
+      "kind": "ellipsoid",
+      "material": "red",
+      "center": [
+        0,
+        0,
+        3
+      ],
+      "radii": [
+        0.35,
+        0.31,
+        0.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "belt",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        0,
+        0,
+        1.35
+      ],
+      "radii": [
+        0.4,
+        0.31,
+        0.065
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "buckle",
+      "kind": "box",
+      "material": "gold",
+      "center": [
+        0,
+        -0.32,
+        1.35
+      ],
+      "radii": [
+        0.11,
+        0.045,
+        0.07
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "socket_r",
+      "kind": "ellipsoid",
+      "material": "dark",
+      "center": [
+        -0.145,
+        -0.29,
+        2.79
+      ],
+      "radii": [
+        0.12,
+        0.075,
+        0.11
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "eye_r",
+      "kind": "ellipsoid",
+      "material": "eye",
+      "center": [
+        -0.145,
+        -0.35,
+        2.79
+      ],
+      "radii": [
+        0.05,
+        0.026,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "coat_r",
+      "kind": "ellipsoid",
+      "material": "navy",
+      "center": [
+        -0.36,
+        0.04,
+        1.8
+      ],
+      "radii": [
+        0.16,
+        0.28,
+        0.51
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tail_r",
+      "kind": "box",
+      "material": "navy",
+      "center": [
+        -0.26,
+        0.27,
+        1
+      ],
+      "radii": [
+        0.22,
+        0.09,
+        0.44
+      ],
+      "rotation": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "sleeve_r",
+      "kind": "ellipsoid",
+      "material": "navy",
+      "center": [
+        -0.55,
+        0,
+        2.03
+      ],
+      "radii": [
+        0.22,
+        0.23,
+        0.28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "arm_r",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.62,
+        0,
+        1.65
+      ],
+      "radii": [
+        0.08,
+        0.08,
+        0.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hand_r",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.65,
+        -0.03,
+        1.16
+      ],
+      "radii": [
+        0.11,
+        0.09,
+        0.14
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "leg_r",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.23,
+        0,
+        0.78
+      ],
+      "radii": [
+        0.09,
+        0.09,
+        0.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "boot_r",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        -0.23,
+        -0.07,
+        0.23
+      ],
+      "radii": [
+        0.17,
+        0.25,
+        0.23
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hat_wing_r",
+      "kind": "box",
+      "material": "navy",
+      "center": [
+        -0.41,
+        0,
+        3.24
+      ],
+      "radii": [
+        0.24,
+        0.29,
+        0.09
+      ],
+      "rotation": [
+        0,
+        22,
+        0
+      ]
+    },
+    {
+      "id": "rib_r0",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.19,
+        -0.16,
+        2.08
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "rib_r1",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.175,
+        -0.16,
+        1.9300000000000002
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "rib_r2",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.16,
+        -0.16,
+        1.78
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "rib_r3",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        -0.14500000000000002,
+        -0.16,
+        1.6300000000000001
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "socket_l",
+      "kind": "ellipsoid",
+      "material": "dark",
+      "center": [
+        0.145,
+        -0.29,
+        2.79
+      ],
+      "radii": [
+        0.12,
+        0.075,
+        0.11
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "eye_l",
+      "kind": "ellipsoid",
+      "material": "eye",
+      "center": [
+        0.145,
+        -0.35,
+        2.79
+      ],
+      "radii": [
+        0.05,
+        0.026,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "coat_l",
+      "kind": "ellipsoid",
+      "material": "navy",
+      "center": [
+        0.36,
+        0.04,
+        1.8
+      ],
+      "radii": [
+        0.16,
+        0.28,
+        0.51
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tail_l",
+      "kind": "box",
+      "material": "navy",
+      "center": [
+        0.26,
+        0.27,
+        1
+      ],
+      "radii": [
+        0.22,
+        0.09,
+        0.44
+      ],
+      "rotation": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "sleeve_l",
+      "kind": "ellipsoid",
+      "material": "navy",
+      "center": [
+        0.55,
+        0,
+        2.03
+      ],
+      "radii": [
+        0.22,
+        0.23,
+        0.28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "arm_l",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.62,
+        0,
+        1.65
+      ],
+      "radii": [
+        0.08,
+        0.08,
+        0.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hand_l",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.65,
+        -0.03,
+        1.16
+      ],
+      "radii": [
+        0.11,
+        0.09,
+        0.14
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "leg_l",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.23,
+        0,
+        0.78
+      ],
+      "radii": [
+        0.09,
+        0.09,
+        0.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "boot_l",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        0.23,
+        -0.07,
+        0.23
+      ],
+      "radii": [
+        0.17,
+        0.25,
+        0.23
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hat_wing_l",
+      "kind": "box",
+      "material": "navy",
+      "center": [
+        0.41,
+        0,
+        3.24
+      ],
+      "radii": [
+        0.24,
+        0.29,
+        0.09
+      ],
+      "rotation": [
+        0,
+        -22,
+        0
+      ]
+    },
+    {
+      "id": "rib_l0",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.19,
+        -0.16,
+        2.08
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "rib_l1",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.175,
+        -0.16,
+        1.9300000000000002
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "rib_l2",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.16,
+        -0.16,
+        1.78
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "rib_l3",
+      "kind": "ellipsoid",
+      "material": "bone",
+      "center": [
+        0.14500000000000002,
+        -0.16,
+        1.6300000000000001
+      ],
+      "radii": [
+        0.21,
+        0.13,
+        0.047
+      ],
+      "rotation": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "blade",
+      "kind": "box",
+      "material": "steel",
+      "center": [
+        -0.9,
+        -0.06,
+        1.73
+      ],
+      "radii": [
+        0.065,
+        0.035,
+        0.57
+      ],
+      "rotation": [
+        0,
+        -24,
+        0
+      ]
+    },
+    {
+      "id": "guard",
+      "kind": "ellipsoid",
+      "material": "gold",
+      "center": [
+        -0.67,
+        -0.06,
+        1.24
+      ],
+      "radii": [
+        0.17,
+        0.07,
+        0.055
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hilt",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        -0.65,
+        -0.05,
+        1.14
+      ],
+      "radii": [
+        0.045,
+        0.045,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tooth0",
+      "kind": "box",
+      "material": "bone",
+      "center": [
+        -0.15,
+        -0.3,
+        2.52
+      ],
+      "radii": [
+        0.025,
+        0.04,
+        0.045
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tooth1",
+      "kind": "box",
+      "material": "bone",
+      "center": [
+        -0.09,
+        -0.3,
+        2.52
+      ],
+      "radii": [
+        0.025,
+        0.04,
+        0.045
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tooth2",
+      "kind": "box",
+      "material": "bone",
+      "center": [
+        -0.03,
+        -0.3,
+        2.52
+      ],
+      "radii": [
+        0.025,
+        0.04,
+        0.045
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tooth3",
+      "kind": "box",
+      "material": "bone",
+      "center": [
+        0.03,
+        -0.3,
+        2.52
+      ],
+      "radii": [
+        0.025,
+        0.04,
+        0.045
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tooth4",
+      "kind": "box",
+      "material": "bone",
+      "center": [
+        0.09,
+        -0.3,
+        2.52
+      ],
+      "radii": [
+        0.025,
+        0.04,
+        0.045
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tooth5",
+      "kind": "box",
+      "material": "bone",
+      "center": [
+        0.15,
+        -0.3,
+        2.52
+      ],
+      "radii": [
+        0.025,
+        0.04,
+        0.045
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
