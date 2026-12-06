@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from .volume_geometry import rotate_xyz, tube
+from .volume_materials import settings, shade, ShadowMap, samples
 
 CONTRACT = "A7_VOLUMETRIC_V1"
 DIRECTIONS = {"south": 0, "east": 90, "north": 180, "west": 270}
@@ -39,6 +40,7 @@ def mesh(recipe):
             raise ValueError("Invalid material identifier")
         if any(not 0 <= x <= 255 or type(x) is not int for x in vector(rgb,3)):
             raise ValueError("Invalid RGB")
+    settings(recipe)
     triangles = []
     ids = set()
     parts = recipe["parts"]
@@ -89,7 +91,7 @@ def mesh(recipe):
     return triangles
 
 
-def render(recipe, triangles, direction, size=144, *, supersample=1):
+def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=None):
     if type(supersample) is not int or supersample not in (1,2,3):
         raise ValueError("Supersample must be 1, 2 or 3")
     if type(size) is not int or not 32<=size<=512:
@@ -113,28 +115,31 @@ def render(recipe, triangles, direction, size=144, *, supersample=1):
     # Greater depth means closer to camera. Rasterize both sides, opaque meshes only.
     depth=[-math.inf]*(size*size)
     pixels=[(0,0,0,0)]*(size*size)
-    light=(-.45,-.55,.70)
+    profiles,light,ambient,diffuse,specular,shadows=settings(recipe)
+    if shadows and shadow_map is None:
+        shadow_map=ShadowMap(triangles,light)
     for _,mat,verts in triangles:
         n=cross(sub(verts[1],verts[0]),sub(verts[2],verts[0]))
         length=math.sqrt(dot(n,n))
         if length<1e-10: continue
         if dot(n,toward)<0: n=tuple(-v for v in n)
-        illumination=.35+.65*max(0,dot(n,light)/length)
-        color=tuple(round(c*illumination) for c in recipe["materials"][mat])+(255,)
+        n=tuple(v/length for v in n)
+        rgb=recipe["materials"][mat]
+        profile=profiles.get(mat,{})
         a,b,c=map(project,verts)
-        den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
-        if abs(den)<1e-10: continue
-        for y in range(max(0,math.floor(min(a[1],b[1],c[1]))),min(size,math.ceil(max(a[1],b[1],c[1]))+1)):
-            for x in range(max(0,math.floor(min(a[0],b[0],c[0]))),min(size,math.ceil(max(a[0],b[0],c[0]))+1)):
-                u=((b[1]-c[1])*(x+.5-c[0])+(c[0]-b[0])*(y+.5-c[1]))/den
-                v=((c[1]-a[1])*(x+.5-c[0])+(a[0]-c[0])*(y+.5-c[1]))/den
-                w=1-u-v
-                if min(u,v,w)<-1e-8: continue
-                z=u*a[2]+v*b[2]+w*c[2]
-                index=y*size+x
-                if z>depth[index]:
-                    depth[index]=z
-                    pixels[index]=color
+        textured=profile.get("texture","plain")!="plain" and profile.get("contrast",0)>0
+        constant=shade(rgb,profile,(0,0,0),n,light,toward,ambient,diffuse,specular,1)
+        for x,y,u,v,w in samples(a,b,c,size):
+            z=u*a[2]+v*b[2]+w*c[2]
+            index=y*size+x
+            if z>depth[index]:
+                depth[index]=z
+                if textured or shadows:
+                    point=tuple(u*i+v*j+w*k for i,j,k in zip(*verts))
+                    visibility=shadow_map.visibility(point,n) if shadows else 1
+                    pixels[index]=shade(rgb,profile,point,n,light,toward,ambient,diffuse,specular,visibility)
+                else:
+                    pixels[index]=constant
     image=Image.new("RGBA",(size,size))
     image.putdata(pixels)
     if supersample>1:
@@ -148,7 +153,13 @@ def export_obj(recipe, triangles, output):
     obj=["mtllib model.mtl"]
     mtl=[]
     for name,rgb in recipe["materials"].items():
-        mtl.extend([f"newmtl {name}","Kd "+" ".join(f"{v/255:.6f}" for v in rgb),""])
+        profile=recipe.get("materialProfiles",{}).get(name,{})
+        rough=profile.get("roughness",.8)
+        metal=profile.get("metallic",0)
+        emission=profile.get("emission",0)
+        mtl.extend([f"newmtl {name}","Kd "+" ".join(f"{v/255:.6f}" for v in rgb),
+                    f"Pr {rough:.6f}",f"Pm {metal:.6f}",
+                    "Ke "+" ".join(f"{v/255*emission:.6f}" for v in rgb),""])
     last=None
     index=1
     lookup={}
@@ -172,14 +183,17 @@ def export_obj(recipe, triangles, output):
 
 def run(recipe, output, size=144, *, supersample=2):
     triangles=mesh(recipe)
-    frames={d:render(recipe,triangles,d,size,supersample=supersample) for d in DIRECTIONS}
+    profiles,light,_,_,_,shadows=settings(recipe)
+    shadow_map=ShadowMap(triangles,light) if shadows else None
+    frames={d:render(recipe,triangles,d,size,supersample=supersample,shadow_map=shadow_map) for d in DIRECTIONS}
     output=Path(output)
     output.mkdir(parents=True,exist_ok=True)
     for name,image in frames.items():
         image.save(output/f"{name}.png")
     export_obj(recipe,triangles,output)
     manifest={"contract":CONTRACT,"triangles":len(triangles),"size":size,
-              "supersample":supersample,
+              "supersample":supersample,"shadows":shadows,
+              "materialProfiles":profiles,
               "directions":{d:{"file":f"{d}.png","bounds":im.getbbox(),
                                "opaqueHeight":(lambda box: box[3]-box[1] if box else 0)(
                                    im.getchannel("A").point(lambda a: 255 if a>=128 else 0).getbbox())}
