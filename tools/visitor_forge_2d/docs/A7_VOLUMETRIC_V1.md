@@ -36,3 +36,15 @@ gameplay scale. Neither the contract nor the pilot is approved for runtime use.
 ## CPU materials and lighting
 
 Optional materialProfiles maps existing material IDs to roughness, metallic and emission (0..1), texture (plain, grain, weave, marble), frequency (0.1..100) and contrast (0..0.5). Patterns use XYZ coordinates and remain consistent across views of a static mesh. Optional lighting configures a world-space direction, ambient, diffuse, specular and shadows. Shadows use an approximate filtered 192px depth map shared across views. This is a preview, not a physically based path tracer. OBJ/MTL carries approximate base colors and Pr/Pm/Ke; procedural patterns are not baked or transferred as shader nodes. No rig or animation yet.
+
+## Revisão no navegador (Playwright)
+
+O motor continua Python/Pillow. A página estática é apenas uma superfície de revisão dos PNGs e do manifesto gerados pela CPU. Não replica geometria em JavaScript. O CI separado valida Chromium desktop e emulação Pixel 7, as quatro direções, transparência, dimensões, escala visual de 70 px, fundo e erros de página. Capturas são anexadas como artefatos. Emulação não equivale a teste Android físico; teste funcional não equivale a aprovação artística.
+
+```bash
+python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.1
+python -m playwright install chromium
+python -m pytest -q tools/visitor_forge_2d/tests_browser
+```
+
+Para revisão manual, gere a saída com o comando volumétrico acima, copie `tools/visitor_forge_2d/review/volumetric.html` como `out/pirate/index.html` e execute `python -m http.server 8000 --bind 127.0.0.1 --directory out/pirate`. Abra http://127.0.0.1:8000 no navegador. Não exige Node nem servidor de produção. O visualizador ainda não edita receitas ou reproduz animações; isso depende das etapas de rig e timeline.
