@@ -1179,5 +1179,60 @@
         0.012
       ]
     }
-  ]
+  ],
+  "materialProfiles": {
+    "bone": {
+      "roughness": 0.85,
+      "texture": "grain",
+      "frequency": 26,
+      "contrast": 0.14
+    },
+    "navy": {
+      "roughness": 0.92,
+      "texture": "weave",
+      "frequency": 55,
+      "contrast": 0.12
+    },
+    "red": {
+      "roughness": 0.85,
+      "texture": "weave",
+      "frequency": 42,
+      "contrast": 0.1
+    },
+    "leather": {
+      "roughness": 0.8,
+      "texture": "grain",
+      "frequency": 36,
+      "contrast": 0.22
+    },
+    "steel": {
+      "roughness": 0.55,
+      "metallic": 0.75,
+      "texture": "grain",
+      "frequency": 28,
+      "contrast": 0.25
+    },
+    "gold": {
+      "roughness": 0.38,
+      "metallic": 0.8
+    },
+    "eye": {
+      "emission": 0.85,
+      "roughness": 0.2
+    },
+    "dark": {
+      "roughness": 1
+    }
+  },
+  "lighting": {
+    "direction": [
+      -0.45,
+      -0.55,
+      0.7
+    ],
+    "ambient": 0.39,
+    "diffuse": 0.72,
+    "specular": 0.38,
+    "shadows": true
+  }
 }
