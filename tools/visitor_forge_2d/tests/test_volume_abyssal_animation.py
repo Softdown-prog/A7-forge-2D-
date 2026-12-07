@@ -29,7 +29,15 @@ def test_v4_clips_and_bindings():
         validate_clip(clip, rig)
         frames = list(clip_frames(triangles, rig, clip))
         assert len(frames) == clip["frameCount"]
-        assert frames[0] != frames[len(frames)//2]
+        # A periodic clip can revisit its neutral pose halfway through.
+        assert any(frame != frames[0] for frame in frames[1:]), clip["id"]
+        if clip["id"] == "walk":
+            # Two opposite strides separated by the neutral passing pose.
+            quarter, middle, third_quarter = len(frames)//4, len(frames)//2, 3*len(frames)//4
+            assert frames[0] == frames[middle]
+            assert frames[quarter] != frames[0]
+            assert frames[third_quarter] != frames[0]
+            assert frames[quarter] != frames[third_quarter]
         for frame in frames:
             assert [(p, m) for p, m, _ in frame] == identity
             assert min(v[2] for p, _, vs in frame if p in clip["groundParts"]
