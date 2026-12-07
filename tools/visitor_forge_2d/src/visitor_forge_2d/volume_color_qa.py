@@ -33,9 +33,16 @@ def metrics(reference, candidate):
     return {"visibleColors": len(colors), "meanAbsoluteRgbError": error/(3*count) if count else 0}
 
 
-def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
+def run(recipe, clips, spec, output, size=112, *, formats=FORMATS,
+        directions=tuple(DIRECTIONS), strict_bounds=False):
     if type(size) is not int or not 32 <= size <= 256:
         raise ValueError("Expected size 32..256")
+    if not isinstance(directions,(tuple,list)) or not directions or any(
+            not isinstance(d,str) or d not in DIRECTIONS for d in directions
+            ) or len(set(directions))!=len(directions):
+        raise ValueError("Expected unique supported directions")
+    if type(strict_bounds) is not bool:
+        raise ValueError("Expected boolean strict_bounds")
     grouped = groups(recipe, spec)
     triangles = mesh(recipe)
     rig = rig_for_recipe(recipe, triangles)
@@ -61,7 +68,7 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
         if recipe.get("assetId") == "volumetric_abyssal_pirate_04":
             raise ValueError("V4 requires an explicit walk clip")
         actions.append(("walk",8,125,True,walk_frames(recipe,8)))
-    result = {"contract":"A7_COLOR_QA_V1","size":size,"rowOrder":list(DIRECTIONS),
+    result = {"contract":"A7_COLOR_QA_V1","size":size,"rowOrder":list(directions),
               "budgetBytes":BUDGET,"formats":list(formats),"actions":{},
               "assetId":recipe.get("assetId"),"groups":grouped,
               "objects":[{"code":i+1,"part":p["id"],"material":p["material"]} for i,p in enumerate(recipe["parts"])],
@@ -74,7 +81,7 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
     for name,count,duration,loop,frames in actions:
         folder = output/name
         folder.mkdir()
-        shape = (size*count,size*4)
+        shape = (size*count,size*len(directions))
         sheet = Image.new("RGBA",shape)
         id_sheet = Image.new("RGB",shape)
         masks = {family:{name:Image.new("L",shape) for name in entries}
@@ -83,10 +90,13 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
         for col,posed in enumerate(frames):
             actual_count += 1
             shadow = ShadowMap(posed,light) if shadows else None
-            for row,direction in enumerate(DIRECTIONS):
+            for row,direction in enumerate(directions):
                 beauty,ids,by_family = view_masks(recipe,posed,spec,direction,size,shadow_map=shadow)
-                if not beauty.getbbox():
+                bounds = beauty.getbbox()
+                if not bounds:
                     raise ValueError("Empty animation frame")
+                if strict_bounds and min(bounds[0],bounds[1],size-bounds[2],size-bounds[3])<1:
+                    raise ValueError("Clipped animation frame")
                 for family in by_family.values():
                     if list(map(sum,zip(*(m.getdata() for m in family.values())))) != list(beauty.getchannel("A").getdata()):
                         raise ValueError("Mask coverage mismatch")

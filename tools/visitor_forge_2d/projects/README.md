@@ -33,9 +33,9 @@ de remover. Não armazenar credenciais. Os perfis não são uma barreira
 de segurança contra edição direta dos arquivos por quem tem acesso.
 
 O comando render usa obrigatoriamente um perfil e seu hash para prévias
-estáticas. Os comandos legados continuam independentes. Ainda falta
-integrar a exportação animada, máscaras e lotes; não mover receitas
-existentes até integrar esses consumidores.
+estáticas e o comando animate vincula animações e máscaras ao mesmo
+perfil. Os comandos legados continuam independentes. Ainda falta integrar
+lotes e migrar receitas; não mover consumidores sem verificar compatibilidade.
 Câmera fixa a elevação; span e target continuam específicos da geometria
 e do enquadramento de cada asset. As direções e formatos declarados são
 políticas, não uma promessa de que todos os exportadores já os suportam.
@@ -67,3 +67,24 @@ RGB565 é simulado em PNG RGBA8 e não reduz por si só a memória decodificada.
 A prévia usa geometria estática, sem rig/poses animadas, e suporta o limite
 de quadro de 512 px do rasterizador atual. Render não altera checkpoint.
 Não versionar PNGs de diagnóstico por padrão; referenciar artefatos de CI.
+
+## Animações vinculadas ao projeto
+
+    python -m visitor_forge_2d.project_workspace --root projects animate terrania --request job.json
+
+O JSON A7_PROJECT_ANIMATION_V1 usa os mesmos campos do render estático
+e acrescenta clips (1..8), maskSpec e referenceClip (ID de um clip).
+Exige rig declarativo e contratos de animação, rig, máscara e escala
+compatíveis com o perfil. A referência é o quadro zero do clip informado:
+escolher repouso apoiado no solo. O plano de escala inclui todas as poses;
+nenhum quadro é redimensionado separadamente. As linhas seguem exatamente
+a ordem do perfil. O exportador atual de animação/máscaras aceita até
+256 px por quadro; quando não couber, falha explicitamente, sem reduzir
+altura. Ampliar essa capacidade como melhoria genérica futura.
+
+project-animation.json vincula a revisão do perfil ao color-qa.json.
+O orçamento padrão conta a soma de todos os spritesheets da variante
+selecionada. Máscaras auxiliares e IDs têm total separado, além do total
+completo; caso sejam distribuídos em runtime, contabilizar esse custo.
+Não confundir a estimativa de memória RGBA com medição do navegador.
+Nenhuma aprovação artística ou promoção automática ocorre.
