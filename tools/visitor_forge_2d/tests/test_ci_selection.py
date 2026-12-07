@@ -1,0 +1,81 @@
+"""Selection policy regression tests, including fail-closed behavior."""
+from pathlib import Path
+import runpy
+
+import pytest
+
+P = "tools/visitor_forge_2d/"
+selector = runpy.run_path(str(Path(__file__).resolve().parents[1] / "ci/select_tests.py"))
+select = selector["select"]
+groups = selector["GROUPS"]
+
+
+def touch(root, path):
+    p = root / (P + path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.touch()
+
+
+@pytest.fixture
+def repo(tmp_path):
+    for group, paths in groups.items():
+        if group != "canvas":
+            for path in paths:
+                touch(tmp_path, path)
+    for path in (selector["SELECTOR_TEST"], "src/visitor_forge_2d/effects/projectiles.py",
+                 "src/visitor_forge_2d/effects/area_spells.py",
+                 "src/visitor_forge_2d/effects/sword_trails.py",
+                 "examples/projectile_arrow.json"):
+        touch(tmp_path, path)
+    return tmp_path
+
+
+def test_projectile_only(repo):
+    result = select([P+"examples/projectile_arrow.json"], repo)
+    assert result["mode"] == "focused"
+    assert result["browser"] == P+groups["projectiles"][1]
+    assert result["unit"].split() == [P+selector["SELECTOR_TEST"], P+groups["projectiles"][0]]
+
+
+def test_union(repo):
+    result = select([P+"src/visitor_forge_2d/effects/area_spells.py",
+                     P+"src/visitor_forge_2d/effects/sword_trails.py"], repo)
+    assert result["mode"] == "focused"
+    assert set(result["browser"].split()) == {P+groups[g][1] for g in ("area", "sword")}
+
+
+def test_canvas_upstream_and_incomplete_tests(repo):
+    touch(repo, "src/visitor_forge_2d/effects/canvas_detail.py")
+    path = P+"src/visitor_forge_2d/effects/projectiles.py"
+    assert select([path], repo)["mode"] == "full"
+    for file in groups["canvas"]:
+        touch(repo, file)
+    result = select([path], repo)
+    assert result["mode"] == "focused"
+    assert set(result["browser"].split()) == {P+groups[g][1] for g in ("canvas", "projectiles")}
+    assert select([P+"src/visitor_forge_2d/effects/canvas_detail.py"], repo)["browser"] == P+groups["canvas"][1]
+
+
+@pytest.mark.parametrize("path", [
+    "src/visitor_forge_2d/effects/export.py",
+    "src/visitor_forge_2d/volume_color_depth.py",
+    "src/visitor_forge_2d/volumetric.py",
+    "src/visitor_forge_2d/effects/future.py",
+    "pyproject.toml",
+    "ci/select_tests.py",
+    "tests/conftest.py",
+])
+def test_unknown_and_shared_full(repo, path):
+    assert select([P+path], repo)["mode"] == "full"
+    assert select([P+"examples/projectile_arrow.json", P+path], repo)["mode"] == "full"
+
+
+def test_deleted_missing_empty_and_external(repo):
+    assert select([], repo)["mode"] == "full"
+    assert select(None, repo)["mode"] == "full"
+    assert select([".github/workflows/draw_engine_v1.yml"], repo)["mode"] == "full"
+    assert select([P+"examples/projectile_shot.json"], repo)["mode"] == "full"
+    (repo/(P+groups["projectiles"][1])).unlink()
+    assert select([P+"examples/projectile_arrow.json"], repo)["mode"] == "full"
+    assert selector["changed_paths"](repo, "0"*40) is None
+    assert selector["changed_paths"](repo, "a"*40) is None
