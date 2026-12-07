@@ -96,3 +96,12 @@ class HumanoidForm(TypedDict):
     regions: dict[str, Region]
     partOrder: NotRequired[list[str]]
     reviewGoals: NotRequired[list[str]]
+
+
+class GenericRegionForm(TypedDict):
+    contract: Literal["A7_REGION_FORM_V1"]
+    regionSchema: list[str]
+    recipe: RecipeMetadata
+    regions: dict[str, Region]
+    partOrder: NotRequired[list[str]]
+    reviewGoals: NotRequired[list[str]]
