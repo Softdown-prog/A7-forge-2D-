@@ -1,0 +1,49 @@
+name: A7 Terrania South diagnostic batch
+on:
+  push:
+    branches: [test/terrania-south-batch]
+    paths:
+      - 'tools/visitor_forge_2d/diagnostics/**'
+      - '.github/workflows/a7-terrania-south-batch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: a7-terrania-south-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: github.ref == 'refs/heads/test/terrania-south-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Softdown-prog/Terrania
+          ref: e203f2700075f1686ee5f3e3a37659b94cccb364
+          path: terrania-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci --no-audit --no-fund
+        working-directory: terrania-source
+      - run: npx playwright install --with-deps chromium
+        working-directory: terrania-source
+      - run: python -m pip install -e tools/visitor_forge_2d
+      - name: Capture original procedural art
+        run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-capture
+      - name: Run isolated Forge diagnostics
+        run: python tools/visitor_forge_2d/diagnostics/south_batch.py out/south-capture out/south-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terrania-south-diagnostics
+          path: |
+            out/south-capture/
+            out/south-report/
+          if-no-files-found: warn
