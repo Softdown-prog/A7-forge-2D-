@@ -43,3 +43,22 @@ Erros identificam o caminho, por exemplo `regions.head.parts[0].radii[2]`.
 A inspeção do motor e a geração da malha continuam responsáveis por topologia e
 geometria; a tipagem não aprova arte. As anotações são uma base estática, não há
 checador estático global obrigatório nesta etapa. A autoria volumétrica independe da compatibilidade 2D do LHS.
+
+
+## Fichas de regiões genéricas — A7_REGION_FORM_V1
+
+A autoria de criaturas não humanoides, veículos e outros assets não precisa
+simular braços, roupas ou equipamento. Declare as regiões semânticas antes de
+preencher a ficha:
+
+```sh
+python -m visitor_forge_2d.volume_design_form template --regions body head_left head_center head_right tail > ficha.json
+```
+
+O novo contrato registra os nomes em `regionSchema` (lista ordenada, de 1 a
+256 identificadores únicos). `regions` precisa conter exatamente esses nomes.
+O mesmo check/compile, validação de geometria, ordem de peças, rig e requisitos
+de descrição são aplicados. A receita produzida continua A7_VOLUMETRIC_V1.
+O contrato humanoide e o template sem argumentos permanecem inalterados.
+A ficha genérica verifica as regiões declaradas, não garante que a anatomia
+escolhida seja completa ou visualmente correta.

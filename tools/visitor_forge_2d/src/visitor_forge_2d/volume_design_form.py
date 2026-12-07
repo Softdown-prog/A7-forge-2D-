@@ -1,13 +1,14 @@
-"""Structured humanoid authoring: fill semantic regions, compile native volume JSON."""
+"""Structured asset authoring: fill semantic regions, compile native volume JSON."""
 import argparse
 import json
 from pathlib import Path
 
 from .volume_worker import CONTRACT, execute, digest
 from .volume_types import VolumeRecipe
-from .volume_validation import validate_metadata, validate_part
+from .volume_validation import identifier, validate_metadata, validate_part
 
 FORM = "A7_HUMANOID_FORM_V1"
+GENERIC_FORM = "A7_REGION_FORM_V1"
 REGIONS = {
     "head": "Crânio, mandíbula, formato e proporções",
     "face": "Olhos, nariz, boca, dentes e expressão",
@@ -25,34 +26,58 @@ REGIONS = {
 STATES = ("pending", "present", "absent")
 
 
-def template():
-    return {
+def _declared_regions(names):
+    if not isinstance(names, list) or not 1 <= len(names) <= 256:
+        raise ValueError("regionSchema: expected 1..256 region names")
+    for index, name in enumerate(names):
+        identifier(name, f"regionSchema[{index}]")
+    if len(set(names)) != len(names):
+        raise ValueError("regionSchema: duplicate region names")
+    return names
+
+
+def _region_names(form):
+    if form["contract"] == FORM:
+        if "regionSchema" in form:
+            raise ValueError("Humanoid form uses fixed regions")
+        return list(REGIONS)
+    return _declared_regions(form.get("regionSchema"))
+
+
+def template(region_names=None):
+    names = list(REGIONS) if region_names is None else _declared_regions(region_names)
+    result = {
         "contract": FORM,
         "recipe": {"contract": "A7_VOLUMETRIC_V1", "assetId": "",
                    "camera": None, "materials": {}},
         "regions": {key: {"state": "pending", "description": "", "parts": []}
-                    for key in REGIONS},
+                    for key in names},
         "reviewGoals": [],
     }
+    if region_names is not None:
+        result["contract"] = GENERIC_FORM
+        result["regionSchema"] = list(names)
+    return result
 
 
 def assess(form):
     """Return explicit omissions; text is intent, not executable geometry."""
-    if not isinstance(form, dict) or form.get("contract") != FORM:
+    if not isinstance(form, dict) or form.get("contract") not in (FORM, GENERIC_FORM):
         raise ValueError("Unsupported form contract")
-    if set(form) - {"contract", "recipe", "regions", "partOrder", "reviewGoals"}:
+    if set(form) - {"contract", "recipe", "regions", "partOrder", "reviewGoals", "regionSchema"}:
         raise ValueError("Unknown form field")
     metadata = form.get("recipe")
     if not isinstance(metadata, dict) or "parts" in metadata:
         raise ValueError("Recipe metadata must not duplicate region parts")
     if metadata.get("contract") != "A7_VOLUMETRIC_V1":
         raise ValueError("Unsupported recipe contract")
+    names = _region_names(form)
     regions = form.get("regions")
-    if not isinstance(regions, dict) or set(regions) != set(REGIONS):
+    if not isinstance(regions, dict) or set(regions) != set(names):
         raise ValueError("Every named region is required, even when absent")
     pending, issues, parts = [], [], {}
     materials = validate_metadata(metadata, draft=True)
-    for name in REGIONS:
+    for name in names:
         region = regions[name]
         if not isinstance(region, dict) or set(region) != {"state", "description", "parts"}:
             raise ValueError("Invalid region: " + name)
@@ -108,7 +133,7 @@ def compile_recipe(form: dict) -> VolumeRecipe:
     report = assess(form)
     if not report["readyToCompile"]:
         raise ValueError("Incomplete form: " + "; ".join(report["pending"] + report["issues"]))
-    parts = {p["id"]: p for key in REGIONS for p in form["regions"][key]["parts"]}
+    parts = {p["id"]: p for key in _region_names(form) for p in form["regions"][key]["parts"]}
     order = form.get("partOrder", list(parts))
     # Retain the renderer's actual recipe schema and native ordering.
     recipe = json.loads(json.dumps({**form["recipe"], "parts": [parts[i] for i in order]},
@@ -120,14 +145,15 @@ def compile_recipe(form: dict) -> VolumeRecipe:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("template")
+    template_parser = sub.add_parser("template")
+    template_parser.add_argument("--regions", nargs="+", help="Explicit semantic region names for a generic asset")
     for name in ("check", "compile"):
         command = sub.add_parser(name)
         command.add_argument("--form", required=True, type=Path)
     args = parser.parse_args()
     try:
         if args.command == "template":
-            result = template()
+            result = template(args.regions)
         else:
             form = json.loads(args.form.read_text(encoding="utf-8"))
             if args.command == "compile":

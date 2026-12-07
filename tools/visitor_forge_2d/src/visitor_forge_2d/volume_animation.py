@@ -9,7 +9,7 @@ ZERO = (0, 0, 0)
 
 def validate_clip(clip, rig):
     data = fields(clip, "clip", {"contract", "id", "loop", "frameCount",
-                  "frameDurationMs", "groundParts", "keyframes"}, {"footContacts", "airPhases"})
+                  "frameDurationMs", "groundParts", "keyframes"}, {"footContacts", "airPhases", "groundMode"})
     if data["contract"] != CONTRACT:
         fail("clip.contract", "Unsupported animation contract")
     name = data["id"]
@@ -26,6 +26,8 @@ def validate_clip(clip, rig):
         fail("clip.groundParts", "Unknown mesh part")
     if len(set(ground)) != len(ground):
         fail("clip.groundParts", "Duplicate mesh part")
+    if data.get("groundMode", "parts") not in ("parts", "mesh"):
+        fail("clip.groundMode", "Expected parts or mesh")
     if "footContacts" in data:
         validate_contacts(data["footContacts"], ground, rig)
     if "airPhases" in data:
@@ -75,7 +77,7 @@ def clip_frames(triangles, rig, clip):
     clip = validate_clip(clip, rig)
     count = clip["frameCount"]
     denominator = count if clip["loop"] else count-1
-    support = set(clip["groundParts"])
+    support = set(rig.bindings) if clip.get("groundMode") == "mesh" else set(clip["groundParts"])
     triangles = list(triangles)
     contacts = clip.get("footContacts", [])
     anchors = [center_xy(rig.pose(triangles, sample_pose(clip["keyframes"], c["anchor"])),
