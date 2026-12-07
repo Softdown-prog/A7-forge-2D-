@@ -1,29 +1,4 @@
-from .composer import LayerComposer
-from .exporter import alpha_safe_resize, export_frame
-from .io import load_character_definition, load_pose
-from .model import (
-    CanvasSpec,
-    CharacterDefinition,
-    JointSpec,
-    JointTransform,
-    LayerSpec,
-    PartSpec,
-    PoseSpec,
-    Vec2,
-)
+"""Minimal LHS-compatible shape rendering and image post-processing."""
+from .exporter import alpha_safe_resize
 
-__all__ = [
-    "CanvasSpec",
-    "CharacterDefinition",
-    "JointSpec",
-    "JointTransform",
-    "LayerComposer",
-    "LayerSpec",
-    "PartSpec",
-    "PoseSpec",
-    "Vec2",
-    "alpha_safe_resize",
-    "export_frame",
-    "load_character_definition",
-    "load_pose",
-]
+__all__ = ["alpha_safe_resize"]

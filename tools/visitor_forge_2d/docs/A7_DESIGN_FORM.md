@@ -42,4 +42,4 @@ vetores, cores RGB, faixas, materiais e formas incompatíveis são rejeitados.
 Erros identificam o caminho, por exemplo `regions.head.parts[0].radii[2]`.
 A inspeção do motor e a geração da malha continuam responsáveis por topologia e
 geometria; a tipagem não aprova arte. As anotações são uma base estática, não há
-checador estático global obrigatório nesta etapa. O legado vetorial não muda.
+checador estático global obrigatório nesta etapa. A autoria volumétrica independe da compatibilidade 2D do LHS.

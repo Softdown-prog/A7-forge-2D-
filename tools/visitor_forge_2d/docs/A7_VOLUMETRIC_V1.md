@@ -1,7 +1,6 @@
 # A7 Volumetric V1 (experimental)
 
-Independent CPU preview for three-dimensional procedural geometry. The existing
-Draw Engine and animation CLI are unchanged. This is not a Blender render.
+Independent CPU preview for three-dimensional procedural geometry. Only the LHS shape compatibility command and generic animation packaging remain from the previous 2D CLI. This is not a Blender render.
 
 ```bash
 python -m pip install -e tools/visitor_forge_2d

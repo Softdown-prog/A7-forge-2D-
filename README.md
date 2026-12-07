@@ -42,9 +42,10 @@ python -m pytest -q tools/visitor_forge_2d/tests_browser
 
 [Lan House Simulator](games/lan_house_simulator/README.md) permanece intacto.
 Seu worker de arte ainda executa `draw-recipe` com a receita da máquina de
-refrigerantes. A compatibilidade vetorial, seus testes, o pacote, avisos de
-licença e receitas históricas permanecem enquanto houver dependências não
-migradas. Não adicionar novos pilotos de autoria vetorial.
+refrigerantes. Somente o renderizador de formas necessário a esse fluxo e o empacotador
+independente de frames permanecem no pacote. A autoria vetorial ampla foi
+retirada da main; fontes antigas podem ser recuperadas no Git. Não adicionar
+novos pilotos de autoria vetorial.
 
 ## Documentação
 
@@ -52,4 +53,4 @@ migradas. Não adicionar novos pilotos de autoria vetorial.
 - [Ficha de autoria e tipagem](tools/visitor_forge_2d/docs/A7_DESIGN_FORM.md)
 - [Workers e catálogo](docs/A7_WORKERS.md)
 - [Migração e limpeza](docs/A7_VOLUMETRIC_MIGRATION.md)
-- [Compatibilidade histórica 2D](tools/visitor_forge_2d/README.md)
+- [Compatibilidade restrita ao LHS](tools/visitor_forge_2d/README.md)

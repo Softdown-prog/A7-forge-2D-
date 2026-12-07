@@ -129,3 +129,18 @@ o Lan House Simulator. A main anterior é `437a585ad08cf86fb92838d69a714429d9972
   retornou referências externas conclusivas: não equivale a provar ausência
   de consumidores. A retirada física do restante requer inventário transitivo
   e migração do consumidor efetivo. Não apagar histórico Git.
+
+
+## Segunda limpeza — retirada de autoria vetorial do pacote ativo
+
+Base verde: `770d692498606cfeae6c708d6248893ec2505e3b`. O pacote mantém o núcleo volumétrico, o
+empacotador genérico de frames e a cadeia mínima de `draw-recipe`
+(shape_recipe, alpha_safe_resize) para o worker de arte do LHS. O jogo e seus
+workflows não são modificados. A suíte de testes dos recursos retirados fica
+na revisão anterior, sem exclusão de histórico; os testes dos contratos
+mantidos continuam ativos. O smoke do wheel agora usa a receita volumétrica
+real do pirata e a receita real do LHS, de fora do checkout. Não se trata
+de migração visual da máquina de refrigerantes. Masters e receitas antigas
+de referência permanecem por enquanto, sem executar os geradores retirados.
+A busca externa não provou ausência de outros consumidores: comandos
+descontinuados podem ser recuperados fixando a revisão histórica.
