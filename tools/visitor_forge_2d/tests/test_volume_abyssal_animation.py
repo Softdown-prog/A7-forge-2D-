@@ -21,7 +21,7 @@ def test_v4_clips_and_bindings():
     clips = load("volumetric_abyssal_pirate_04.clips")
     triangles = mesh(recipe)
     rig = rig_for_recipe(recipe, triangles)
-    assert {c["id"] for c in clips} == {"idle", "walk", "attack", "defend", "death"}
+    assert {c["id"] for c in clips} == {"idle", "walk", "attack", "defend", "death", "run", "interact", "get_hit"}
     assert rig.bindings["blade"] == rig.bindings["blade_patina"] == "wrist_r"
     assert rig.bindings["tentacle_0"] == "tentacle_0"
     identity = [(p, m) for p, m, _ in triangles]
@@ -42,7 +42,7 @@ def test_v4_clips_and_bindings():
             assert [(p, m) for p, m, _ in frame] == identity
             assert min(v[2] for p, _, vs in frame if p in clip["groundParts"]
                        for v in vs) == pytest.approx(0)
-        if clip["id"] in ("attack", "defend"):
+        if clip["id"] in ("attack", "defend", "interact", "get_hit"):
             assert frames[0] == frames[-1]
         if clip["id"] == "death":
             assert frames[0] != frames[-1]
@@ -52,3 +52,16 @@ def test_v3_rig_unchanged():
     recipe = load("volumetric_skeleton_pirate_03")
     triangles = mesh(recipe)
     assert rig_for_recipe(recipe, triangles).bindings == pirate_rig(triangles).bindings
+
+
+def test_new_action_intent():
+    clips = {c["id"]: c for c in load("volumetric_abyssal_pirate_04.clips")}
+    walk, run = clips["walk"], clips["run"]
+    assert run["loop"] and run["frameDurationMs"] < walk["frameDurationMs"]
+    assert max(abs(k["rotations"]["hip_r"][0]) for k in run["keyframes"]) > max(
+        abs(k["rotations"]["hip_r"][0]) for k in walk["keyframes"])
+    assert run["keyframes"][0]["rotations"] == run["keyframes"][-1]["rotations"]
+    for name in ("interact", "get_hit"):
+        assert not clips[name]["loop"]
+    assert clips["interact"]["keyframes"][2]["rotations"]["shoulder_l"][0] == -58
+    assert clips["get_hit"]["keyframes"][1]["rotations"]["torso"][0] == -16
