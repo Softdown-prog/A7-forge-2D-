@@ -1,5 +1,6 @@
 """Reusable, strictly validated joint-keyframe animation, independent of the renderer."""
 from .volume_validation import fields, array, number, obj, vector, fail
+from .volume_foot_contact import validate_contacts, center_xy, contact_offset
 
 CONTRACT = "A7_VOLUME_CLIP_V1"
 ZERO = (0, 0, 0)
@@ -7,7 +8,7 @@ ZERO = (0, 0, 0)
 
 def validate_clip(clip, rig):
     data = fields(clip, "clip", {"contract", "id", "loop", "frameCount",
-                  "frameDurationMs", "groundParts", "keyframes"}, set())
+                  "frameDurationMs", "groundParts", "keyframes"}, {"footContacts"})
     if data["contract"] != CONTRACT:
         fail("clip.contract", "Unsupported animation contract")
     name = data["id"]
@@ -24,6 +25,8 @@ def validate_clip(clip, rig):
         fail("clip.groundParts", "Unknown mesh part")
     if len(set(ground)) != len(ground):
         fail("clip.groundParts", "Duplicate mesh part")
+    if "footContacts" in data:
+        validate_contacts(data["footContacts"], ground, rig)
     keys = array(data["keyframes"], "clip.keyframes", 2, 32)
     previous = -1
     for i, key in enumerate(keys):
@@ -69,8 +72,18 @@ def clip_frames(triangles, rig, clip):
     count = clip["frameCount"]
     denominator = count if clip["loop"] else count-1
     support = set(clip["groundParts"])
+    triangles = list(triangles)
+    contacts = clip.get("footContacts", [])
+    anchors = [center_xy(rig.pose(triangles, sample_pose(clip["keyframes"], c["anchor"])),
+                         c["part"]) for c in contacts]
     for index in range(count):
-        posed = rig.pose(triangles, sample_pose(clip["keyframes"], index/denominator))
+        time = index/denominator
+        posed = rig.pose(triangles, sample_pose(clip["keyframes"], time))
         ground = min(p[2] for name, _, vertices in posed if name in support for p in vertices)
-        yield [(name, mat, tuple((x,y,z-ground) for x,y,z in vertices))
-               for name, mat, vertices in posed]
+        dx, dy = contact_offset(posed, time, contacts, anchors)
+        if dx or dy:
+            yield [(name, mat, tuple((x+dx,y+dy,z-ground) for x,y,z in vertices))
+                   for name, mat, vertices in posed]
+        else:
+            yield [(name, mat, tuple((x,y,z-ground) for x,y,z in vertices))
+                   for name, mat, vertices in posed]
