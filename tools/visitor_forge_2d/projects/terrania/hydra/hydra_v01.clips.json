@@ -1,0 +1,380 @@
+[
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "idle",
+    "loop": true,
+    "frameCount": 6,
+    "frameDurationMs": 140,
+    "groundParts": [
+      "leg_front_left_foot",
+      "leg_front_right_foot",
+      "leg_back_left_foot",
+      "leg_back_right_foot"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.5,
+        "rotations": {
+          "neck_left_1": [
+            4,
+            0,
+            -5
+          ],
+          "neck_center_1": [
+            -3,
+            0,
+            3
+          ],
+          "neck_right_1": [
+            2,
+            0,
+            6
+          ],
+          "tail_2": [
+            0,
+            0,
+            9
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "walk",
+    "loop": true,
+    "frameCount": 8,
+    "frameDurationMs": 100,
+    "groundParts": [
+      "leg_front_left_foot",
+      "leg_front_right_foot",
+      "leg_back_left_foot",
+      "leg_back_right_foot"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {
+          "leg_front_left": [
+            14,
+            0,
+            0
+          ],
+          "leg_back_right": [
+            14,
+            0,
+            0
+          ],
+          "leg_front_right": [
+            -14,
+            0,
+            0
+          ],
+          "leg_back_left": [
+            -14,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 0.25,
+        "rotations": {
+          "leg_front_left_knee": [
+            -15,
+            0,
+            0
+          ],
+          "leg_back_right_knee": [
+            -15,
+            0,
+            0
+          ],
+          "tail_2": [
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      {
+        "time": 0.5,
+        "rotations": {
+          "leg_front_left": [
+            -14,
+            0,
+            0
+          ],
+          "leg_back_right": [
+            -14,
+            0,
+            0
+          ],
+          "leg_front_right": [
+            14,
+            0,
+            0
+          ],
+          "leg_back_left": [
+            14,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 0.75,
+        "rotations": {
+          "leg_front_right_knee": [
+            -15,
+            0,
+            0
+          ],
+          "leg_back_left_knee": [
+            -15,
+            0,
+            0
+          ],
+          "tail_2": [
+            0,
+            0,
+            -8
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {
+          "leg_front_left": [
+            14,
+            0,
+            0
+          ],
+          "leg_back_right": [
+            14,
+            0,
+            0
+          ],
+          "leg_front_right": [
+            -14,
+            0,
+            0
+          ],
+          "leg_back_left": [
+            -14,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "attack",
+    "loop": false,
+    "frameCount": 8,
+    "frameDurationMs": 90,
+    "groundParts": [
+      "leg_front_left_foot",
+      "leg_front_right_foot",
+      "leg_back_left_foot",
+      "leg_back_right_foot"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.25,
+        "rotations": {
+          "neck_left_0": [
+            -12,
+            0,
+            -8
+          ],
+          "neck_center_0": [
+            -15,
+            0,
+            0
+          ],
+          "neck_right_0": [
+            -12,
+            0,
+            8
+          ]
+        }
+      },
+      {
+        "time": 0.55,
+        "rotations": {
+          "neck_left_0": [
+            25,
+            0,
+            6
+          ],
+          "neck_center_0": [
+            32,
+            0,
+            0
+          ],
+          "neck_right_0": [
+            20,
+            0,
+            -6
+          ],
+          "jaw_left": [
+            35,
+            0,
+            0
+          ],
+          "jaw_center": [
+            40,
+            0,
+            0
+          ],
+          "jaw_right": [
+            30,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "hit",
+    "loop": false,
+    "frameCount": 4,
+    "frameDurationMs": 100,
+    "groundParts": [
+      "leg_front_left_foot",
+      "leg_front_right_foot",
+      "leg_back_left_foot",
+      "leg_back_right_foot"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.4,
+        "rotations": {
+          "root": [
+            -6,
+            0,
+            0
+          ],
+          "neck_left_1": [
+            -12,
+            0,
+            0
+          ],
+          "neck_center_1": [
+            -14,
+            0,
+            0
+          ],
+          "neck_right_1": [
+            -10,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "death",
+    "loop": false,
+    "frameCount": 6,
+    "frameDurationMs": 140,
+    "groundParts": [
+      "leg_front_left_foot",
+      "leg_front_right_foot",
+      "leg_back_left_foot",
+      "leg_back_right_foot"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.5,
+        "rotations": {
+          "root": [
+            0,
+            40,
+            0
+          ],
+          "neck_left_1": [
+            25,
+            0,
+            0
+          ],
+          "neck_center_1": [
+            30,
+            0,
+            0
+          ],
+          "neck_right_1": [
+            25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {
+          "root": [
+            0,
+            78,
+            0
+          ],
+          "neck_left_1": [
+            38,
+            0,
+            0
+          ],
+          "neck_center_1": [
+            44,
+            0,
+            0
+          ],
+          "neck_right_1": [
+            40,
+            0,
+            0
+          ],
+          "tail_2": [
+            0,
+            0,
+            18
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2032 @@
+{
+  "contract": "A7_REGION_FORM_V1",
+  "recipe": {
+    "contract": "A7_VOLUMETRIC_V1",
+    "assetId": "terrania_hydra_v01",
+    "camera": {
+      "elevation": 28,
+      "span": 10,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "materials": {
+      "hide": [
+        52,
+        107,
+        53
+      ],
+      "belly": [
+        133,
+        149,
+        67
+      ],
+      "dark": [
+        24,
+        59,
+        33
+      ],
+      "crest": [
+        76,
+        128,
+        57
+      ],
+      "horn": [
+        173,
+        155,
+        104
+      ],
+      "eye": [
+        224,
+        177,
+        55
+      ],
+      "mouth": [
+        65,
+        25,
+        29
+      ]
+    },
+    "materialProfiles": {
+      "hide": {
+        "roughness": 0.85,
+        "texture": "grain",
+        "frequency": 31,
+        "contrast": 0.16
+      },
+      "belly": {
+        "roughness": 0.9,
+        "texture": "grain",
+        "frequency": 26,
+        "contrast": 0.08
+      },
+      "eye": {
+        "emission": 0.3,
+        "roughness": 0.3
+      },
+      "horn": {
+        "roughness": 0.75
+      }
+    },
+    "lighting": {
+      "direction": [
+        -0.45,
+        -0.55,
+        0.7
+      ],
+      "ambient": 0.39,
+      "diffuse": 0.72,
+      "specular": 0.38,
+      "shadows": true
+    },
+    "rig": {
+      "contract": "A7_VOLUME_RIG_V1",
+      "joints": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            1.25
+          ],
+          "parent": null
+        },
+        {
+          "name": "neck_left_0",
+          "pivot": [
+            -0.38,
+            -0.88,
+            1.55
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "neck_left_1",
+          "pivot": [
+            -0.694,
+            -1.332,
+            2.14
+          ],
+          "parent": "neck_left_0"
+        },
+        {
+          "name": "neck_left_2",
+          "pivot": [
+            -0.902,
+            -1.7,
+            2.57
+          ],
+          "parent": "neck_left_1"
+        },
+        {
+          "name": "neck_left_3",
+          "pivot": [
+            -0.95,
+            -1.85,
+            3.03
+          ],
+          "parent": "neck_left_2"
+        },
+        {
+          "name": "head_left",
+          "pivot": [
+            -0.95,
+            -1.85,
+            3.03
+          ],
+          "parent": "neck_left_3"
+        },
+        {
+          "name": "jaw_left",
+          "pivot": [
+            -0.95,
+            -1.97,
+            2.91
+          ],
+          "parent": "head_left"
+        },
+        {
+          "name": "neck_center_0",
+          "pivot": [
+            0,
+            -0.88,
+            1.55
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "neck_center_1",
+          "pivot": [
+            0,
+            -1.476,
+            2.14
+          ],
+          "parent": "neck_center_0"
+        },
+        {
+          "name": "neck_center_2",
+          "pivot": [
+            0,
+            -1.9,
+            3.18
+          ],
+          "parent": "neck_center_1"
+        },
+        {
+          "name": "neck_center_3",
+          "pivot": [
+            0,
+            -2.05,
+            3.64
+          ],
+          "parent": "neck_center_2"
+        },
+        {
+          "name": "head_center",
+          "pivot": [
+            0,
+            -2.05,
+            3.64
+          ],
+          "parent": "neck_center_3"
+        },
+        {
+          "name": "jaw_center",
+          "pivot": [
+            0,
+            -2.17,
+            3.52
+          ],
+          "parent": "head_center"
+        },
+        {
+          "name": "neck_right_0",
+          "pivot": [
+            0.38,
+            -0.88,
+            1.55
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "neck_right_1",
+          "pivot": [
+            0.694,
+            -1.116,
+            2.14
+          ],
+          "parent": "neck_right_0"
+        },
+        {
+          "name": "neck_right_2",
+          "pivot": [
+            0.902,
+            -1.4,
+            2.66
+          ],
+          "parent": "neck_right_1"
+        },
+        {
+          "name": "neck_right_3",
+          "pivot": [
+            0.95,
+            -1.55,
+            3.12
+          ],
+          "parent": "neck_right_2"
+        },
+        {
+          "name": "head_right",
+          "pivot": [
+            0.95,
+            -1.55,
+            3.12
+          ],
+          "parent": "neck_right_3"
+        },
+        {
+          "name": "jaw_right",
+          "pivot": [
+            0.95,
+            -1.67,
+            3
+          ],
+          "parent": "head_right"
+        },
+        {
+          "name": "leg_front_left",
+          "pivot": [
+            -0.7,
+            -0.83,
+            1.27
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "leg_front_left_knee",
+          "pivot": [
+            -0.92,
+            -0.71,
+            0.68
+          ],
+          "parent": "leg_front_left"
+        },
+        {
+          "name": "leg_front_left_ankle",
+          "pivot": [
+            -0.86,
+            -0.97,
+            0.19
+          ],
+          "parent": "leg_front_left_knee"
+        },
+        {
+          "name": "leg_front_right",
+          "pivot": [
+            0.7,
+            -0.83,
+            1.27
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "leg_front_right_knee",
+          "pivot": [
+            0.92,
+            -0.71,
+            0.68
+          ],
+          "parent": "leg_front_right"
+        },
+        {
+          "name": "leg_front_right_ankle",
+          "pivot": [
+            0.86,
+            -0.97,
+            0.19
+          ],
+          "parent": "leg_front_right_knee"
+        },
+        {
+          "name": "leg_back_left",
+          "pivot": [
+            -0.68,
+            0.85,
+            1.27
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "leg_back_left_knee",
+          "pivot": [
+            -0.9,
+            0.97,
+            0.68
+          ],
+          "parent": "leg_back_left"
+        },
+        {
+          "name": "leg_back_left_ankle",
+          "pivot": [
+            -0.84,
+            0.71,
+            0.19
+          ],
+          "parent": "leg_back_left_knee"
+        },
+        {
+          "name": "leg_back_right",
+          "pivot": [
+            0.68,
+            0.85,
+            1.27
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "leg_back_right_knee",
+          "pivot": [
+            0.9,
+            0.97,
+            0.68
+          ],
+          "parent": "leg_back_right"
+        },
+        {
+          "name": "leg_back_right_ankle",
+          "pivot": [
+            0.84,
+            0.71,
+            0.19
+          ],
+          "parent": "leg_back_right_knee"
+        },
+        {
+          "name": "tail_0",
+          "pivot": [
+            0,
+            1.12,
+            1.35
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "tail_1",
+          "pivot": [
+            0,
+            1.85,
+            1.06
+          ],
+          "parent": "tail_0"
+        },
+        {
+          "name": "tail_2",
+          "pivot": [
+            0.14,
+            2.55,
+            0.76
+          ],
+          "parent": "tail_1"
+        },
+        {
+          "name": "tail_3",
+          "pivot": [
+            0.45,
+            3.22,
+            0.48
+          ],
+          "parent": "tail_2"
+        },
+        {
+          "name": "tail_4",
+          "pivot": [
+            0.66,
+            3.75,
+            0.43
+          ],
+          "parent": "tail_3"
+        },
+        {
+          "name": "tail_5",
+          "pivot": [
+            0.83,
+            4.05,
+            0.5
+          ],
+          "parent": "tail_4"
+        }
+      ],
+      "bindings": {
+        "torso": "root",
+        "chest": "root",
+        "haunch": "root",
+        "belly_plate": "root",
+        "spine_0": "root",
+        "spine_1": "root",
+        "spine_2": "root",
+        "spine_3": "root",
+        "spine_4": "root",
+        "spine_5": "root",
+        "neck_left_skin": "neck_left_0",
+        "head_left_skull": "head_left",
+        "head_left_snout": "head_left",
+        "head_left_mouth": "head_left",
+        "head_left_lower": "jaw_left",
+        "head_left_eye_l": "head_left",
+        "head_left_pupil_l": "head_left",
+        "head_left_horn_l": "head_left",
+        "head_left_eye_r": "head_left",
+        "head_left_pupil_r": "head_left",
+        "head_left_horn_r": "head_left",
+        "neck_center_skin": "neck_center_0",
+        "head_center_skull": "head_center",
+        "head_center_snout": "head_center",
+        "head_center_mouth": "head_center",
+        "head_center_lower": "jaw_center",
+        "head_center_eye_l": "head_center",
+        "head_center_pupil_l": "head_center",
+        "head_center_horn_l": "head_center",
+        "head_center_eye_r": "head_center",
+        "head_center_pupil_r": "head_center",
+        "head_center_horn_r": "head_center",
+        "neck_right_skin": "neck_right_0",
+        "head_right_skull": "head_right",
+        "head_right_snout": "head_right",
+        "head_right_mouth": "head_right",
+        "head_right_lower": "jaw_right",
+        "head_right_eye_l": "head_right",
+        "head_right_pupil_l": "head_right",
+        "head_right_horn_l": "head_right",
+        "head_right_eye_r": "head_right",
+        "head_right_pupil_r": "head_right",
+        "head_right_horn_r": "head_right",
+        "leg_front_left_upper": "leg_front_left",
+        "leg_front_left_lower": "leg_front_left_knee",
+        "leg_front_left_foot": "leg_front_left_ankle",
+        "leg_front_left_claw_0": "leg_front_left_ankle",
+        "leg_front_left_claw_1": "leg_front_left_ankle",
+        "leg_front_left_claw_2": "leg_front_left_ankle",
+        "leg_front_right_upper": "leg_front_right",
+        "leg_front_right_lower": "leg_front_right_knee",
+        "leg_front_right_foot": "leg_front_right_ankle",
+        "leg_front_right_claw_0": "leg_front_right_ankle",
+        "leg_front_right_claw_1": "leg_front_right_ankle",
+        "leg_front_right_claw_2": "leg_front_right_ankle",
+        "leg_back_left_upper": "leg_back_left",
+        "leg_back_left_lower": "leg_back_left_knee",
+        "leg_back_left_foot": "leg_back_left_ankle",
+        "leg_back_left_claw_0": "leg_back_left_ankle",
+        "leg_back_left_claw_1": "leg_back_left_ankle",
+        "leg_back_left_claw_2": "leg_back_left_ankle",
+        "leg_back_right_upper": "leg_back_right",
+        "leg_back_right_lower": "leg_back_right_knee",
+        "leg_back_right_foot": "leg_back_right_ankle",
+        "leg_back_right_claw_0": "leg_back_right_ankle",
+        "leg_back_right_claw_1": "leg_back_right_ankle",
+        "leg_back_right_claw_2": "leg_back_right_ankle",
+        "tail_skin": "tail_0"
+      },
+      "skinChains": {
+        "neck_left_skin": [
+          "neck_left_0",
+          "neck_left_1",
+          "neck_left_2",
+          "neck_left_3"
+        ],
+        "neck_center_skin": [
+          "neck_center_0",
+          "neck_center_1",
+          "neck_center_2",
+          "neck_center_3"
+        ],
+        "neck_right_skin": [
+          "neck_right_0",
+          "neck_right_1",
+          "neck_right_2",
+          "neck_right_3"
+        ],
+        "tail_skin": [
+          "tail_0",
+          "tail_1",
+          "tail_2",
+          "tail_3",
+          "tail_4",
+          "tail_5"
+        ]
+      }
+    }
+  },
+  "regionSchema": [
+    "body",
+    "belly",
+    "dorsal",
+    "neck_left",
+    "neck_center",
+    "neck_right",
+    "head_left",
+    "head_center",
+    "head_right",
+    "leg_front_left",
+    "leg_front_right",
+    "leg_back_left",
+    "leg_back_right",
+    "tail"
+  ],
+  "regions": {
+    "body": {
+      "state": "present",
+      "description": "Torso quadrúpede baixo e robusto, peito largo e quadril musculoso.",
+      "parts": [
+        {
+          "id": "torso",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0,
+            0.05,
+            1.3
+          ],
+          "radii": [
+            0.92,
+            1.45,
+            0.65
+          ]
+        },
+        {
+          "id": "chest",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0,
+            -0.84,
+            1.36
+          ],
+          "radii": [
+            0.98,
+            0.68,
+            0.72
+          ]
+        },
+        {
+          "id": "haunch",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0,
+            0.9,
+            1.27
+          ],
+          "radii": [
+            0.88,
+            0.67,
+            0.62
+          ]
+        }
+      ]
+    },
+    "belly": {
+      "state": "present",
+      "description": "Placas ventrais em verde amarelado contrastando com o dorso.",
+      "parts": [
+        {
+          "id": "belly_plate",
+          "kind": "ellipsoid",
+          "material": "belly",
+          "center": [
+            0,
+            -0.2,
+            1.02
+          ],
+          "radii": [
+            0.73,
+            1.12,
+            0.41
+          ]
+        }
+      ]
+    },
+    "dorsal": {
+      "state": "present",
+      "description": "Crista dorsal baixa e espinhos afilados ao longo da coluna.",
+      "parts": [
+        {
+          "id": "spine_0",
+          "kind": "tube",
+          "material": "crest",
+          "points": [
+            [
+              0,
+              -0.8,
+              1.84
+            ],
+            [
+              0,
+              -0.72,
+              2.12
+            ],
+            [
+              0,
+              -0.64,
+              2.24
+            ]
+          ],
+          "radii": [
+            0.13,
+            0.065,
+            0.018
+          ],
+          "sides": 12
+        },
+        {
+          "id": "spine_1",
+          "kind": "tube",
+          "material": "crest",
+          "points": [
+            [
+              0,
+              -0.51,
+              1.84
+            ],
+            [
+              0,
+              -0.43,
+              2.12
+            ],
+            [
+              0,
+              -0.35,
+              2.24
+            ]
+          ],
+          "radii": [
+            0.13,
+            0.065,
+            0.018
+          ],
+          "sides": 12
+        },
+        {
+          "id": "spine_2",
+          "kind": "tube",
+          "material": "crest",
+          "points": [
+            [
+              0,
+              -0.22,
+              1.84
+            ],
+            [
+              0,
+              -0.14,
+              2.12
+            ],
+            [
+              0,
+              -0.06,
+              2.24
+            ]
+          ],
+          "radii": [
+            0.13,
+            0.065,
+            0.018
+          ],
+          "sides": 12
+        },
+        {
+          "id": "spine_3",
+          "kind": "tube",
+          "material": "crest",
+          "points": [
+            [
+              0,
+              0.07,
+              1.84
+            ],
+            [
+              0,
+              0.15,
+              2.12
+            ],
+            [
+              0,
+              0.23,
+              2.24
+            ]
+          ],
+          "radii": [
+            0.13,
+            0.065,
+            0.018
+          ],
+          "sides": 12
+        },
+        {
+          "id": "spine_4",
+          "kind": "tube",
+          "material": "crest",
+          "points": [
+            [
+              0,
+              0.36,
+              1.84
+            ],
+            [
+              0,
+              0.44,
+              2.12
+            ],
+            [
+              0,
+              0.52,
+              2.24
+            ]
+          ],
+          "radii": [
+            0.13,
+            0.065,
+            0.018
+          ],
+          "sides": 12
+        },
+        {
+          "id": "spine_5",
+          "kind": "tube",
+          "material": "crest",
+          "points": [
+            [
+              0,
+              0.65,
+              1.84
+            ],
+            [
+              0,
+              0.73,
+              2.12
+            ],
+            [
+              0,
+              0.81,
+              2.24
+            ]
+          ],
+          "radii": [
+            0.13,
+            0.065,
+            0.018
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "neck_left": {
+      "state": "present",
+      "description": "Pescoço flexível independente com quatro juntas em cadeia, afilado em direção à cabeça.",
+      "parts": [
+        {
+          "id": "neck_left_skin",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              -0.38,
+              -0.88,
+              1.55
+            ],
+            [
+              -0.694,
+              -1.332,
+              2.14
+            ],
+            [
+              -0.902,
+              -1.7,
+              2.57
+            ],
+            [
+              -0.95,
+              -1.85,
+              3.03
+            ]
+          ],
+          "radii": [
+            0.37,
+            0.31,
+            0.24,
+            0.24
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "neck_center": {
+      "state": "present",
+      "description": "Pescoço flexível independente com quatro juntas em cadeia, afilado em direção à cabeça.",
+      "parts": [
+        {
+          "id": "neck_center_skin",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0,
+              -0.88,
+              1.55
+            ],
+            [
+              0,
+              -1.476,
+              2.14
+            ],
+            [
+              0,
+              -1.9,
+              3.18
+            ],
+            [
+              0,
+              -2.05,
+              3.64
+            ]
+          ],
+          "radii": [
+            0.37,
+            0.31,
+            0.24,
+            0.24
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "neck_right": {
+      "state": "present",
+      "description": "Pescoço flexível independente com quatro juntas em cadeia, afilado em direção à cabeça.",
+      "parts": [
+        {
+          "id": "neck_right_skin",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0.38,
+              -0.88,
+              1.55
+            ],
+            [
+              0.694,
+              -1.116,
+              2.14
+            ],
+            [
+              0.902,
+              -1.4,
+              2.66
+            ],
+            [
+              0.95,
+              -1.55,
+              3.12
+            ]
+          ],
+          "radii": [
+            0.37,
+            0.31,
+            0.24,
+            0.24
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "head_left": {
+      "state": "present",
+      "description": "Cabeça reptiliana com focinho, mandíbula móvel, olhos âmbar e pequenas cristas.",
+      "parts": [
+        {
+          "id": "head_left_skull",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            -0.95,
+            -1.96,
+            3.06
+          ],
+          "radii": [
+            0.31,
+            0.4,
+            0.26
+          ]
+        },
+        {
+          "id": "head_left_snout",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            -0.95,
+            -2.3,
+            2.99
+          ],
+          "radii": [
+            0.25,
+            0.34,
+            0.17
+          ]
+        },
+        {
+          "id": "head_left_mouth",
+          "kind": "ellipsoid",
+          "material": "mouth",
+          "center": [
+            -0.95,
+            -2.28,
+            2.88
+          ],
+          "radii": [
+            0.22,
+            0.28,
+            0.045
+          ]
+        },
+        {
+          "id": "head_left_lower",
+          "kind": "ellipsoid",
+          "material": "belly",
+          "center": [
+            -0.95,
+            -2.25,
+            2.825
+          ],
+          "radii": [
+            0.24,
+            0.32,
+            0.09
+          ]
+        },
+        {
+          "id": "head_left_eye_l",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            -1.205,
+            -2.06,
+            3.12
+          ],
+          "radii": [
+            0.072,
+            0.085,
+            0.065
+          ]
+        },
+        {
+          "id": "head_left_pupil_l",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            -1.263,
+            -2.08,
+            3.12
+          ],
+          "radii": [
+            0.018,
+            0.035,
+            0.04
+          ]
+        },
+        {
+          "id": "head_left_horn_l",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -1.11,
+              -1.74,
+              3.19
+            ],
+            [
+              -1.19,
+              -1.61,
+              3.35
+            ],
+            [
+              -1.24,
+              -1.55,
+              3.44
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.045,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "head_left_eye_r",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            -0.695,
+            -2.06,
+            3.12
+          ],
+          "radii": [
+            0.072,
+            0.085,
+            0.065
+          ]
+        },
+        {
+          "id": "head_left_pupil_r",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            -0.637,
+            -2.08,
+            3.12
+          ],
+          "radii": [
+            0.018,
+            0.035,
+            0.04
+          ]
+        },
+        {
+          "id": "head_left_horn_r",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.79,
+              -1.74,
+              3.19
+            ],
+            [
+              -0.71,
+              -1.61,
+              3.35
+            ],
+            [
+              -0.66,
+              -1.55,
+              3.44
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.045,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "head_center": {
+      "state": "present",
+      "description": "Cabeça reptiliana com focinho, mandíbula móvel, olhos âmbar e pequenas cristas.",
+      "parts": [
+        {
+          "id": "head_center_skull",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0,
+            -2.16,
+            3.67
+          ],
+          "radii": [
+            0.31,
+            0.4,
+            0.26
+          ]
+        },
+        {
+          "id": "head_center_snout",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0,
+            -2.5,
+            3.6
+          ],
+          "radii": [
+            0.25,
+            0.34,
+            0.17
+          ]
+        },
+        {
+          "id": "head_center_mouth",
+          "kind": "ellipsoid",
+          "material": "mouth",
+          "center": [
+            0,
+            -2.48,
+            3.49
+          ],
+          "radii": [
+            0.22,
+            0.28,
+            0.045
+          ]
+        },
+        {
+          "id": "head_center_lower",
+          "kind": "ellipsoid",
+          "material": "belly",
+          "center": [
+            0,
+            -2.45,
+            3.435
+          ],
+          "radii": [
+            0.24,
+            0.32,
+            0.09
+          ]
+        },
+        {
+          "id": "head_center_eye_l",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            -0.255,
+            -2.26,
+            3.73
+          ],
+          "radii": [
+            0.072,
+            0.085,
+            0.065
+          ]
+        },
+        {
+          "id": "head_center_pupil_l",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            -0.313,
+            -2.28,
+            3.73
+          ],
+          "radii": [
+            0.018,
+            0.035,
+            0.04
+          ]
+        },
+        {
+          "id": "head_center_horn_l",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.16,
+              -1.94,
+              3.8
+            ],
+            [
+              -0.24,
+              -1.81,
+              3.96
+            ],
+            [
+              -0.29,
+              -1.75,
+              4.05
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.045,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "head_center_eye_r",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            0.255,
+            -2.26,
+            3.73
+          ],
+          "radii": [
+            0.072,
+            0.085,
+            0.065
+          ]
+        },
+        {
+          "id": "head_center_pupil_r",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            0.313,
+            -2.28,
+            3.73
+          ],
+          "radii": [
+            0.018,
+            0.035,
+            0.04
+          ]
+        },
+        {
+          "id": "head_center_horn_r",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.16,
+              -1.94,
+              3.8
+            ],
+            [
+              0.24,
+              -1.81,
+              3.96
+            ],
+            [
+              0.29,
+              -1.75,
+              4.05
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.045,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "head_right": {
+      "state": "present",
+      "description": "Cabeça reptiliana com focinho, mandíbula móvel, olhos âmbar e pequenas cristas.",
+      "parts": [
+        {
+          "id": "head_right_skull",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0.95,
+            -1.66,
+            3.15
+          ],
+          "radii": [
+            0.31,
+            0.4,
+            0.26
+          ]
+        },
+        {
+          "id": "head_right_snout",
+          "kind": "ellipsoid",
+          "material": "hide",
+          "center": [
+            0.95,
+            -2,
+            3.08
+          ],
+          "radii": [
+            0.25,
+            0.34,
+            0.17
+          ]
+        },
+        {
+          "id": "head_right_mouth",
+          "kind": "ellipsoid",
+          "material": "mouth",
+          "center": [
+            0.95,
+            -1.98,
+            2.97
+          ],
+          "radii": [
+            0.22,
+            0.28,
+            0.045
+          ]
+        },
+        {
+          "id": "head_right_lower",
+          "kind": "ellipsoid",
+          "material": "belly",
+          "center": [
+            0.95,
+            -1.95,
+            2.915
+          ],
+          "radii": [
+            0.24,
+            0.32,
+            0.09
+          ]
+        },
+        {
+          "id": "head_right_eye_l",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            0.695,
+            -1.76,
+            3.21
+          ],
+          "radii": [
+            0.072,
+            0.085,
+            0.065
+          ]
+        },
+        {
+          "id": "head_right_pupil_l",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            0.637,
+            -1.78,
+            3.21
+          ],
+          "radii": [
+            0.018,
+            0.035,
+            0.04
+          ]
+        },
+        {
+          "id": "head_right_horn_l",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.79,
+              -1.44,
+              3.28
+            ],
+            [
+              0.71,
+              -1.31,
+              3.44
+            ],
+            [
+              0.66,
+              -1.25,
+              3.53
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.045,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "head_right_eye_r",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            1.205,
+            -1.76,
+            3.21
+          ],
+          "radii": [
+            0.072,
+            0.085,
+            0.065
+          ]
+        },
+        {
+          "id": "head_right_pupil_r",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            1.263,
+            -1.78,
+            3.21
+          ],
+          "radii": [
+            0.018,
+            0.035,
+            0.04
+          ]
+        },
+        {
+          "id": "head_right_horn_r",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              1.11,
+              -1.44,
+              3.28
+            ],
+            [
+              1.19,
+              -1.31,
+              3.44
+            ],
+            [
+              1.24,
+              -1.25,
+              3.53
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.045,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "leg_front_left": {
+      "state": "present",
+      "description": "Pata articulada com quadril, joelho, tornozelo e garras; contato no solo pela peça foot.",
+      "parts": [
+        {
+          "id": "leg_front_left_upper",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              -0.7,
+              -0.83,
+              1.27
+            ],
+            [
+              -0.92,
+              -0.71,
+              0.68
+            ]
+          ],
+          "radii": [
+            0.32,
+            0.22
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_left_lower",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              -0.92,
+              -0.71,
+              0.68
+            ],
+            [
+              -0.86,
+              -0.97,
+              0.19
+            ]
+          ],
+          "radii": [
+            0.22,
+            0.14
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_left_foot",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            -0.86,
+            -1.07,
+            0.14
+          ],
+          "radii": [
+            0.24,
+            0.29,
+            0.14
+          ]
+        },
+        {
+          "id": "leg_front_left_claw_0",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.98,
+              -1.26,
+              0.12
+            ],
+            [
+              -0.98,
+              -1.4,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_left_claw_1",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.86,
+              -1.26,
+              0.12
+            ],
+            [
+              -0.86,
+              -1.4,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_left_claw_2",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.74,
+              -1.26,
+              0.12
+            ],
+            [
+              -0.74,
+              -1.4,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "leg_front_right": {
+      "state": "present",
+      "description": "Pata articulada com quadril, joelho, tornozelo e garras; contato no solo pela peça foot.",
+      "parts": [
+        {
+          "id": "leg_front_right_upper",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0.7,
+              -0.83,
+              1.27
+            ],
+            [
+              0.92,
+              -0.71,
+              0.68
+            ]
+          ],
+          "radii": [
+            0.32,
+            0.22
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_right_lower",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0.92,
+              -0.71,
+              0.68
+            ],
+            [
+              0.86,
+              -0.97,
+              0.19
+            ]
+          ],
+          "radii": [
+            0.22,
+            0.14
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_right_foot",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            0.86,
+            -1.07,
+            0.14
+          ],
+          "radii": [
+            0.24,
+            0.29,
+            0.14
+          ]
+        },
+        {
+          "id": "leg_front_right_claw_0",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.74,
+              -1.26,
+              0.12
+            ],
+            [
+              0.74,
+              -1.4,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_right_claw_1",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.86,
+              -1.26,
+              0.12
+            ],
+            [
+              0.86,
+              -1.4,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_front_right_claw_2",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.98,
+              -1.26,
+              0.12
+            ],
+            [
+              0.98,
+              -1.4,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "leg_back_left": {
+      "state": "present",
+      "description": "Pata articulada com quadril, joelho, tornozelo e garras; contato no solo pela peça foot.",
+      "parts": [
+        {
+          "id": "leg_back_left_upper",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              -0.68,
+              0.85,
+              1.27
+            ],
+            [
+              -0.9,
+              0.97,
+              0.68
+            ]
+          ],
+          "radii": [
+            0.32,
+            0.22
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_left_lower",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              -0.9,
+              0.97,
+              0.68
+            ],
+            [
+              -0.84,
+              0.71,
+              0.19
+            ]
+          ],
+          "radii": [
+            0.22,
+            0.14
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_left_foot",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            -0.84,
+            0.61,
+            0.14
+          ],
+          "radii": [
+            0.24,
+            0.29,
+            0.14
+          ]
+        },
+        {
+          "id": "leg_back_left_claw_0",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.96,
+              0.42,
+              0.12
+            ],
+            [
+              -0.96,
+              0.28,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_left_claw_1",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.84,
+              0.42,
+              0.12
+            ],
+            [
+              -0.84,
+              0.28,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_left_claw_2",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              -0.72,
+              0.42,
+              0.12
+            ],
+            [
+              -0.72,
+              0.28,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "leg_back_right": {
+      "state": "present",
+      "description": "Pata articulada com quadril, joelho, tornozelo e garras; contato no solo pela peça foot.",
+      "parts": [
+        {
+          "id": "leg_back_right_upper",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0.68,
+              0.85,
+              1.27
+            ],
+            [
+              0.9,
+              0.97,
+              0.68
+            ]
+          ],
+          "radii": [
+            0.32,
+            0.22
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_right_lower",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0.9,
+              0.97,
+              0.68
+            ],
+            [
+              0.84,
+              0.71,
+              0.19
+            ]
+          ],
+          "radii": [
+            0.22,
+            0.14
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_right_foot",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            0.84,
+            0.61,
+            0.14
+          ],
+          "radii": [
+            0.24,
+            0.29,
+            0.14
+          ]
+        },
+        {
+          "id": "leg_back_right_claw_0",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.72,
+              0.42,
+              0.12
+            ],
+            [
+              0.72,
+              0.28,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_right_claw_1",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.84,
+              0.42,
+              0.12
+            ],
+            [
+              0.84,
+              0.28,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        },
+        {
+          "id": "leg_back_right_claw_2",
+          "kind": "tube",
+          "material": "horn",
+          "points": [
+            [
+              0.96,
+              0.42,
+              0.12
+            ],
+            [
+              0.96,
+              0.28,
+              0.07
+            ]
+          ],
+          "radii": [
+            0.05,
+            0.012
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "tail": {
+      "state": "present",
+      "description": "Cauda longa cônica com cadeia flexível contínua.",
+      "parts": [
+        {
+          "id": "tail_skin",
+          "kind": "tube",
+          "material": "hide",
+          "points": [
+            [
+              0,
+              1.12,
+              1.35
+            ],
+            [
+              0,
+              1.85,
+              1.06
+            ],
+            [
+              0.14,
+              2.55,
+              0.76
+            ],
+            [
+              0.45,
+              3.22,
+              0.48
+            ],
+            [
+              0.66,
+              3.75,
+              0.43
+            ],
+            [
+              0.83,
+              4.05,
+              0.5
+            ]
+          ],
+          "radii": [
+            0.41,
+            0.33,
+            0.24,
+            0.16,
+            0.09,
+            0.025
+          ],
+          "sides": 12
+        }
+      ]
+    }
+  },
+  "reviewGoals": [
+    "Rascunho anatômico com três cabeças, quatro patas, cauda e paleta verde; comparar com referência original antes de aprovação.",
+    "Verificar separação das cabeças nas quatro vistas e contato das patas em escala de jogo.",
+    "Fixar altura de referência e orçamento após medir prévias; não promover para Terrania."
+  ]
+}

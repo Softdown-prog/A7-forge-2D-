@@ -49,3 +49,12 @@ def test_cli_discovery(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["volume_worker", "capabilities"])
     assert main() == 0
     assert json.loads(capsys.readouterr().out) == capabilities()
+
+
+def test_discover_generic_authoring_and_declarative_rig():
+    caps = capabilities()
+    assert set(caps["designForm"]["contracts"]) == {
+        "A7_HUMANOID_FORM_V1", "A7_REGION_FORM_V1"}
+    assert caps["designForm"]["genericTemplateOption"] == "--regions"
+    assert "declarative" in caps["animationPreview"]["rigAdapters"]
+    assert "declarative" in caps["animatedMaskExport"]["rigAdapters"]
