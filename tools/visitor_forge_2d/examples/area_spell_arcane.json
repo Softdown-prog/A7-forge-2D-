@@ -1,0 +1,20 @@
+{
+  "contract": "A7_AREA_SPELL_V1",
+  "assetId": "area_spell_arcane",
+  "kind": "arcane",
+  "size": 96,
+  "frameCount": 12,
+  "frameDurationMs": 75,
+  "radius": 0.82,
+  "groundAspect": 0.68,
+  "baseColor": [
+    143,
+    48,
+    221
+  ],
+  "accentColor": [
+    247,
+    203,
+    255
+  ]
+}

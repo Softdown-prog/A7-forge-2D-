@@ -1,0 +1,20 @@
+{
+  "contract": "A7_AREA_SPELL_V1",
+  "assetId": "area_spell_fire",
+  "kind": "fire",
+  "size": 96,
+  "frameCount": 12,
+  "frameDurationMs": 75,
+  "radius": 0.82,
+  "groundAspect": 0.68,
+  "baseColor": [
+    239,
+    65,
+    12
+  ],
+  "accentColor": [
+    255,
+    229,
+    117
+  ]
+}

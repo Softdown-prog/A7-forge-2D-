@@ -1,0 +1,20 @@
+{
+  "contract": "A7_AREA_SPELL_V1",
+  "assetId": "area_spell_frost",
+  "kind": "frost",
+  "size": 96,
+  "frameCount": 12,
+  "frameDurationMs": 75,
+  "radius": 0.82,
+  "groundAspect": 0.68,
+  "baseColor": [
+    49,
+    143,
+    227
+  ],
+  "accentColor": [
+    219,
+    251,
+    255
+  ]
+}
