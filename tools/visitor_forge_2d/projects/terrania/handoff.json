@@ -6,14 +6,16 @@
   "completed": [
     "Pirata Abissal V4: oito ações implementadas; corrida aérea validada em 075c72d.",
     "Planejador de escala nominal 96 px aprovado em f362c21.",
-    "Workspace multiprojeto e perfil inicial aprovados em 18fda7e."
+    "Workspace multiprojeto e perfil inicial aprovados em 18fda7e.",
+    "Render estático e animado vinculado ao perfil, com máscaras e orçamento agregado: PR #156; motor e Playwright aprovados em 1a760c0."
   ],
-  "next": "Verificar CI do worker de render estático vinculado ao perfil (#152). Depois integrar exportação animada, máscaras e orçamento agregado. Retomar pirata #150: exportar oito animações em escala 96 px, avaliar visualmente e só depois comparar Blender. Não integrar automaticamente ao Terrania.",
+  "next": "Verificar CI da ampliação genérica até 512 px e limite de buffers (#152). Depois testar exportação real do pirata #150 com todas as oito ações, orçamento agregado e aprovação visual; preservar hidra do PR #153 e o trabalho de CI independente #154. Não integrar automaticamente ao Terrania.",
   "references": [
     "issue #150",
     "issue #144",
     "issue #151",
     "issue #152",
-    "commit 18fda7e47f2ebf109b4928ba773270bbe9d9be6b"
+    "commit 18fda7e47f2ebf109b4928ba773270bbe9d9be6b",
+    "commit 1a760c00cb49e151713175a0c91645a30ced912b"
   ]
 }

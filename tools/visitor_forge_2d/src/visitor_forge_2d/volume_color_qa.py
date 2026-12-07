@@ -15,6 +15,26 @@ from .volumetric import DIRECTIONS, mesh
 
 BUDGET = 1_000_000  # decimal bytes per animation sheet; also report sum per variant
 FORMATS = ("indexed256", "rgb565", "rgba8888")
+MAX_FRAME_SIZE = 512
+# Conservative atlas-buffer estimate, not a process RSS guarantee.
+MAX_BUFFER_BYTES = 256 * 1024 * 1024
+
+
+def validate_sheet_capacity(size, count, directions, grouped):
+    """Bound per-action image allocations before creating any output.
+
+    Include RGBA/ID sheets, conversions/decoding, mask planes and a
+    per-frame scratch allowance for rasterization and mask coverage.
+    """
+    if type(size) is not int or not 32 <= size <= MAX_FRAME_SIZE:
+        raise ValueError(f"Expected size 32..{MAX_FRAME_SIZE}")
+    groups_count = sum(len(entries) for entries in grouped.values())
+    estimate = size**2 * (count*len(directions)*(24+groups_count)
+                          + 128 + 2*groups_count)
+    if estimate > MAX_BUFFER_BYTES:
+        raise ValueError(f"Estimated atlas buffers {estimate} exceed {MAX_BUFFER_BYTES}; "
+                         "preserve scale; split export or reduce auxiliary mask groups")
+    return estimate
 
 
 def metrics(reference, candidate):
@@ -35,8 +55,8 @@ def metrics(reference, candidate):
 
 def run(recipe, clips, spec, output, size=112, *, formats=FORMATS,
         directions=tuple(DIRECTIONS), strict_bounds=False):
-    if type(size) is not int or not 32 <= size <= 256:
-        raise ValueError("Expected size 32..256")
+    if type(size) is not int or not 32 <= size <= MAX_FRAME_SIZE:
+        raise ValueError(f"Expected size 32..{MAX_FRAME_SIZE}")
     if not isinstance(directions,(tuple,list)) or not directions or any(
             not isinstance(d,str) or d not in DIRECTIONS for d in directions
             ) or len(set(directions))!=len(directions):
@@ -58,7 +78,6 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS,
     output = Path(output)
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Expected empty output directory")
-    output.mkdir(parents=True, exist_ok=True)
     _, light, _, _, _, shadows = settings(recipe)
     actions = [(c["id"], c["frameCount"], c["frameDurationMs"], c["loop"],
                 clip_frames(triangles,rig,c)) for c in clips]
@@ -68,8 +87,13 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS,
         if recipe.get("assetId") == "volumetric_abyssal_pirate_04":
             raise ValueError("V4 requires an explicit walk clip")
         actions.append(("walk",8,125,True,walk_frames(recipe,8)))
+    estimates = {name:validate_sheet_capacity(size,count,directions,grouped)
+                 for name,count,_,_,_ in actions}
+    output.mkdir(parents=True, exist_ok=True)
     result = {"contract":"A7_COLOR_QA_V1","size":size,"rowOrder":list(directions),
               "budgetBytes":BUDGET,"formats":list(formats),"actions":{},
+              "maxEstimatedBufferBytes":max(estimates.values()),
+              "bufferLimitBytes":MAX_BUFFER_BYTES,
               "assetId":recipe.get("assetId"),"groups":grouped,
               "objects":[{"code":i+1,"part":p["id"],"material":p["material"]} for i,p in enumerate(recipe["parts"])],
               "idEncoding":"R+256*G; B=0; 0=background",

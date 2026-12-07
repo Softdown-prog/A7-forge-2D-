@@ -7,9 +7,9 @@ from .project_render import prepare
 from .project_contract import fingerprint
 from .project_store import project_path
 from .volume_animation import clip_frames, validate_clip
-from .volume_color_qa import run
+from .volume_color_qa import run, MAX_FRAME_SIZE, validate_sheet_capacity
 from .volume_game_scale import plan_scale
-from .volume_masks import validate_spec
+from .volume_masks import validate_spec, groups
 from .volume_rig_catalog import rig_for_recipe
 from .volumetric import mesh
 
@@ -48,14 +48,16 @@ def execute(root,pid,request):
         raise ValueError("Mask contract does not match project")
     directions = policy["directions"]
     ref_direction = "south" if "south" in directions else directions[0]
-    # The current animated color/mask exporter supports frames through 256 px.
-    # Fail explicitly for larger frames; never shrink an asset to fit.
+    # Preserve native silhouette scale; reject unsupported frame/buffer sizes.
     plan = plan_scale(recipe["camera"],reference,
                       chain.from_iterable(clip_frames(triangles,rig,c) for c in clips),
-                      height,reference_direction=ref_direction,max_size=256)
+                      height,reference_direction=ref_direction,max_size=MAX_FRAME_SIZE)
     if plan["contract"]!=contracts.get("scale"):
         raise ValueError("Scale contract does not match project")
     recipe["camera"] = plan["camera"]
+    grouped = groups(recipe,spec)
+    for clip in clips:
+        validate_sheet_capacity(plan["size"],clip["frameCount"],directions,grouped)
     folder = project_path(root,pid)/"renders"
     if folder.is_symlink():
         raise ValueError("Symlink is not a workspace path")
@@ -78,6 +80,8 @@ def execute(root,pid,request):
                     "referenceClip":reference_id,"referenceFrame":0,"scale":plan,
                     "colorQa":"color-qa.json","actions":list(by_id),
                     "totalBytes":beauty,"maskBytes":masks,"totalWithMasksBytes":beauty+masks,
+                    "maxEstimatedBufferBytes":qa["maxEstimatedBufferBytes"],
+                    "bufferLimitBytes":qa["bufferLimitBytes"],
                     "budgetBytes":budget,"withinBudget":within,"budgetException":reason,
                     "budgetAccepted":within or reason is not None,
                     "decodedRgbaBytesEstimate":plan["size"]**2*4*len(directions)*
