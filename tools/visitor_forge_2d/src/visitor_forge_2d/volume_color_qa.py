@@ -9,7 +9,8 @@ from .volume_animation import clip_frames, validate_clip
 from .volume_color_depth import indexed256, rgb565
 from .volume_masks import groups, view_masks
 from .volume_materials import settings, ShadowMap
-from .volume_pirate_walk import pirate_rig, walk_frames
+from .volume_pirate_walk import walk_frames
+from .volume_rig_catalog import rig_for_recipe
 from .volumetric import DIRECTIONS, mesh
 
 BUDGET = 1_000_000  # decimal bytes per animation sheet; also report sum per variant
@@ -37,14 +38,14 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
         raise ValueError("Expected size 32..256")
     grouped = groups(recipe, spec)
     triangles = mesh(recipe)
-    rig = pirate_rig(triangles)
+    rig = rig_for_recipe(recipe, triangles)
     if not isinstance(clips, list) or not 1 <= len(clips) <= 8:
         raise ValueError("Expected 1..8 clips")
     for clip in clips:
         validate_clip(clip, rig)
     names = [clip["id"] for clip in clips]
-    if len(set(names)) != len(names) or "walk" in names:
-        raise ValueError("Duplicate or reserved clip ID")
+    if len(set(names)) != len(names):
+        raise ValueError("Duplicate clip ID")
     if not isinstance(formats, (tuple, list)) or not formats or len(set(formats)) != len(formats) or not set(formats) <= set(FORMATS):
         raise ValueError("Unsupported color formats")
     output = Path(output)
@@ -54,7 +55,10 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
     _, light, _, _, _, shadows = settings(recipe)
     actions = [(c["id"], c["frameCount"], c["frameDurationMs"], c["loop"],
                 clip_frames(triangles,rig,c)) for c in clips]
-    actions.append(("walk",8,125,True,walk_frames(recipe,8)))
+    if "walk" not in names:
+        if recipe.get("assetId") == "volumetric_abyssal_pirate_04":
+            raise ValueError("V4 requires an explicit walk clip")
+        actions.append(("walk",8,125,True,walk_frames(recipe,8)))
     result = {"contract":"A7_COLOR_QA_V1","size":size,"rowOrder":list(DIRECTIONS),
               "budgetBytes":BUDGET,"formats":list(formats),"actions":{},
               "assetId":recipe.get("assetId"),"groups":grouped,

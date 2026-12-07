@@ -7,7 +7,7 @@ from PIL import Image
 
 from .volume_animation import clip_frames, validate_clip
 from .volume_materials import ShadowMap, settings
-from .volume_pirate_walk import pirate_rig
+from .volume_rig_catalog import rig_for_recipe
 from .volumetric import DIRECTIONS, mesh, render
 
 
@@ -53,7 +53,7 @@ def export_clip(recipe, triangles, rig, clip, output, size=112):
 
 def run(recipe, clips, output, size=112):
     triangles = mesh(recipe)
-    rig = pirate_rig(triangles)
+    rig = rig_for_recipe(recipe, triangles)
     if not isinstance(clips, list) or not 1 <= len(clips) <= 8:
         raise ValueError("Expected 1..8 animation clips")
     for clip in clips:
