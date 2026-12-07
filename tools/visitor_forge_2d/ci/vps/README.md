@@ -1,69 +1,115 @@
-# CI A7 independente — VPS (#154)
+# CI independente do A7 Forge na VPS (#154)
 
-Este serviço não é um GitHub Actions runner. Não precisa de job de
-roteamento, workflow_dispatch, token de registro, franquia ou fila de
-Actions. Consulta o Git da main a cada 120 segundos e valida o SHA mais
-recente. GitHub Git ainda é necessário para obter código novo; a opção
-offline permite repetir o último commit já materializado no clone local.
-Actions permanece como verificação complementar, não como iniciador.
+O timer local consulta diretamente o Git da branch `main` e executa o A7 em um
+contêiner descartável. Não usa runner, fila, despacho, token nem API do GitHub
+Actions. Para obter commits novos, o GitHub Git precisa estar acessível. A opção
+offline repete o SHA já no cache completo da máquina, sem fazer fetch. O
+workflow do GitHub permanece complementar e este CI não altera suas proteções.
 
-## Instalação pelo painel da VPS
+## Fronteira e recursos
 
-Criar um serviço Docker Compose **a7-independent-ci** separado, a partir
-deste diretório (na revisão da infraestrutura aprovada). Não substituir
-lhs-ci-runner, CH Blender, SoftVideo nem serviços de produção.
+- O coordenador **instalado de uma revisão aprovada** roda no host. Só ele
+  atualiza Git, trava, evidências e último SHA verde. Não executa scripts
+  baixados do repositório nem instala dependências do checkout no host.
+- O Docker Compose sobe um único worker temporário por tentativa. Este tem
+  rede desativada, raiz/toolchain e cache Git somente leitura, usuário 10001,
+  capabilities removidas, sem portas, socket Docker, credenciais, volumes de
+  produção ou diretório de resultados do host. O clone e a saída ficam em
+  tmpfs limitada. Git lê um cache completo, permite diff com o último verde e
+  recusa retrocesso inesperado da main. Não recebe branches ou forks pelo timer.
+- Inicialmente: 2 CPUs, 2 GiB RAM sem swap, 256 MiB shm, 384 PIDs, três horas
+  por tentativa. Uma trava global impede que teste manual e timer disputem o
+  mesmo worker. Se faltarem 2,1 GiB de RAM disponível ou 6 GiB de disco livre,
+  ou se a imagem/daemon estiver indisponível, registra `deferred` e o timer
+  pode tentar o mesmo SHA de novo. Não parar, recriar ou ajustar serviços de
+  produção para liberar recursos.
+- Testes: primeira execução/alteração não mapeada roda tudo. A seleção por
+  arquivo usa o último SHA que passou na VPS; roda unitários, compatibilidade
+  de wheel (no modo completo), navegador desktop e Pixel 7, inclusive a
+  fixture histórica do LHS até remoção planejada em outro trabalho.
 
-Comandos equivalentes no diretório deste arquivo:
+## Instalação a partir da revisão aprovada
 
-    docker compose up -d --build
-    docker compose logs -f ci
-    docker compose exec -T ci cat /state/status.json
+Requer Docker Compose v2+, systemd, Git, Python 3 e utilitários GNU. A lista de
+arquivos a seguir deve vir da revisão revisada deste PR, não de um checkout
+mutável usado para rodar os testes. O build inicial usa registry e PyPI
+somente ao preparar a imagem; não precisa do GitHub Actions.
 
-O build inicial precisa de acesso ao registro da imagem e ao PyPI.
-O container baixa o repositório público em volume próprio; sem tokens,
-socket Docker, diretório de produção ou portas publicadas. Executa como
-UID 10001, sem capabilities, com limites iniciais de 2 CPUs / 2 GiB.
-Ajustar limites pelo painel se a medição real indicar necessidade.
-Não abrir a execução automática para PRs/forks. Confiança no código
-revisado que chega à main; o isolamento não substitui essa revisão.
+```bash
+sudo install -d -m 0755 /opt/a7-independent-ci
+sudo install -d -m 0750 /var/lib/a7-independent-ci
+sudo install -m 0644 Dockerfile compose.yaml /opt/a7-independent-ci/
+sudo install -m 0755 a7-check.sh a7-worker.sh a7-run-worker.sh \
+  a7-vps-ci.sh a7-verify-candidate.sh /opt/a7-independent-ci/
+sudo docker build --tag a7-independent-ci:local /opt/a7-independent-ci
+```
 
-## Verificação e operação
+Antes de habilitar o timer ou aprovar o merge, executar o SHA exato revisado de
+`refs/pull/<PR>/merge` (preferível, se GitHub o oferece) ou `head`:
 
-A primeira execução usa a suíte integral. Depois, o seletor existente
-compara o SHA atual com o último SHA aprovado pela VPS. Mudanças
-desconhecidas/estruturais executam tudo; mudanças isoladas usam os testes
-impactados. Unidade, wheel/compatibilidade (quando integral), Chromium
-desktop/mobile em sequência. Sem dependência da instalação do runner LHS.
+```bash
+sudo /opt/a7-independent-ci/a7-verify-candidate.sh <PR> merge <SHA_COMPLETO>
+```
 
-Cada tentativa guarda test.log, status.json e out/ (quando produzido)
-em /state/runs/<sha>.<id>/. O status global é o último resultado concluído,
-não um indicador de execução em andamento. Conferir sempre o SHA.
-A falha mantém last-green intacto, e a execução não repete automaticamente
-o mesmo SHA: não desperdiçar a VPS em um teste determinístico falho.
+Se o ref mudar, o comando recusa antes de rodar os testes. O teste sempre tem
+estado independente em `/var/lib/a7-independent-ci-candidate/pr-…/`, usa
+a suíte completa e nunca promove o candidato para cache ou último verde de
+produção. Não habilitar o timer até verificar o recibo e o SHA reais, logs de
+testes, browser e wheel, uso de recursos e a integridade dos serviços vizinhos.
+A homologação retém as quatro tentativas manuais mais recentes, incluindo a
+atual, e descarta um clone cuja busca ou identificação do SHA tenha falhado
+antes de rodar. Guarde o recibo importante antes de novas tentativas. A trava
+compartilhada protege o nome de worker reservado.
 
-    docker compose exec -T ci /usr/local/bin/a7-vps-ci --retry
-    docker compose exec -T ci /usr/local/bin/a7-vps-ci --offline
+Depois do teste de promoção, a instalação pode rodar a main atual uma vez e
+posteriormente instalar o timer; só habilitar se autorizado:
 
-Se outra execução estiver ativa, a trava impede concorrência (exit 75).
-O serviço é sequencial, timeout de três horas por tentativa. Resultados
-de mais de sete dias são removidos após uma nova tentativa. Acompanhar
-disco, RAM e duração no primeiro teste real. Se Git falhar, nenhum novo
-resultado é marcado verde; o último status continua com seu SHA antigo.
-Uma reescrita não fast-forward da main exige intervenção explícita.
-Para parar apenas esse CI: docker compose stop ci. Preservar o volume.
+```bash
+sudo /opt/a7-independent-ci/a7-vps-ci.sh --once
+sudo install -m 0644 a7-independent-ci.service a7-independent-ci.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now a7-independent-ci.timer
+```
 
-## Aceite
+O timer consulta main a cada dois minutos após a última execução. Não repete
+uma falha determinística no mesmo commit; `--retry` força nova tentativa do
+SHA consultado e `--offline` roda novamente o SHA já cacheado, sem Git remoto.
 
-- Teste isolado de infraestrutura: bash smoke-poller.sh (usa um repositório
-  descartável e checker simulado, não equivale aos testes do A7).
-- Construir a imagem na VPS, iniciar o serviço e verificar o status SHA
-  real da main. Conferir logs de unidade, browser e wheel quando aplicável.
-- Demonstrar uma execução real sem depender do GitHub Actions e guardar
-  evidência por SHA; somente então marcar a instalação homologada.
-- Não alterar jogos nem publicar assets neste serviço.
+## Logs, recursos e rollback
 
-Limites conhecidos: build/imagem e suítes reais ainda não foram homologados
-na VPS. O smoke local exercita apenas a orquestração. Esta infraestrutura
-não publica checks no GitHub e não contorna proteções de branch; a evidência
-fica no volume próprio. Após migração do LHS, adaptar a compatibilidade
-legada junto com o workflow original, sem remover testes silenciosamente.
+```bash
+sudo systemctl status a7-independent-ci.timer
+sudo journalctl -u a7-independent-ci.service -n 60 --no-pager
+sudo cat /var/lib/a7-independent-ci/status.json
+sudo cat /var/lib/a7-independent-ci/last-green
+sudo ls -lt /var/lib/a7-independent-ci/runs | head
+sudo /opt/a7-independent-ci/a7-vps-ci.sh --offline
+```
+
+O painel pode mostrar os mesmos comandos de leitura. O recibo do último
+resultado informa SHA, base, código, duração, log e nomes opcionais no
+diretório do run. `running.json` marca a tentativa em andamento; se o host
+for interrompido, é um recibo que pode ficar antigo, não prova de execução
+ativa. Conferir a unidade e a data. `metrics.json` informa a última amostra do
+cgroup v2: pico de RAM e CPU acumulada naquele instante; se o worker terminar
+antes da primeira amostra, o campo fica nulo. Ausência de amostra não implica
+zero consumo. A falha ou mudança não fast-forward não sobrescreve o último
+verde. Se a conexão de Git falhar, o último status concluído mantém seu SHA.
+
+Cada tentativa guarda até 8 MiB de log e até 24 MiB de artefatos. O tar cru vem
+do stdout do worker; o host verifica formato, caminhos e tipos, mas não
+extrai nem executa o conteúdo. Se for inválido ou passar o limite, só o log
+fica. Guarda 30 tentativas recentes e preserva a última evidência verde,
+mesmo que ela fique mais antiga. O cache Git é distinto desses logs.
+
+Para parar somente esse CI: `sudo systemctl disable --now a7-independent-ci.timer`,
+deixar a tentativa atual finalizar ou parar só a respectiva unit se necessário.
+Conservar os recibos e a revisão anterior da infraestrutura. Não executar
+`docker system prune`, apagar serviços vizinhos ou restaurar dados de jogos.
+Confirmar ausência do worker temporário antes de uma nova homologação.
+
+Para regressões locais: `bash smoke-poller.sh && bash smoke-wrapper.sh`.
+O primeiro usa Git descartável e um runner local simulado (via
+`A7_CI_STATE`, `A7_CI_REPO`, `A7_CI_RUNNER`); o segundo simula o transporte
+Docker, verificando limite, artefato e estado sem criar contêiner algum.
+Nenhum smoke substitui a execução real na VPS.

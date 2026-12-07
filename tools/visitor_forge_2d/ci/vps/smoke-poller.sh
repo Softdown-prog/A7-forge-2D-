@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Offline infrastructure smoke; the stub checker is not the A7 test suite.
+# Infrastructure-only: real Git fixture, fake worker (never performs browser builds).
 set -euo pipefail
 poll=$(realpath "$(dirname "$0")/a7-vps-ci.sh")
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+trap 'rm -rf -- "$tmp"' EXIT
 mkdir "$tmp/source"
 git -C "$tmp/source" init -q -b main
 commit() { git -C "$tmp/source" -c user.name=CI -c user.email=ci@example.invalid commit -q "$@"; }
@@ -11,26 +11,66 @@ commit --allow-empty -m initial
 cat > "$tmp/check" <<'CHECK'
 #!/bin/bash
 set -eu
-mkdir out
-printf '%s\n' "$1" > out/base.txt
-if [[ -f fail ]]; then exit 9; fi
+case ${CHECK_MODE:-} in
+  noisy) head -c 9437184 /dev/zero; printf 'after-cap\n';;
+  deferred) exit 75 ;;
+  timed_out) exit 124 ;;
+esac
+[[ -d "$1/objects" && $2 =~ ^[0-9a-f]{40}$ && -d $5 ]]
+[[ $(git --git-dir="$1" rev-parse refs/heads/main) == "$2" ]]
+printf 'base=%s\n' "$3"
+if git --git-dir="$1" cat-file -e "$2:fail" 2>/dev/null; then exit 9; fi
 CHECK
-export A7_CI_STATE="$tmp/state" A7_CI_REPO="$tmp/source" A7_CI_CHECKER="$tmp/check"
+chmod +x "$tmp/check"
+export A7_CI_STATE="$tmp/state" A7_CI_REPO="$tmp/source" A7_CI_RUNNER="$tmp/check"
 bash "$poll" --once
 bash "$poll" --once
 [[ $(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d | wc -l) == 1 ]]
 first=$(git -C "$tmp/source" rev-parse HEAD)
+status() { python3 - "$tmp/state/status.json" "$1" "$2" <<'PY'
+import json,sys
+with open(sys.argv[1]) as file:
+    data=json.load(file)
+assert data["status"]==sys.argv[2] and data["exitCode"]==int(sys.argv[3]), data
+assert data["durationSeconds"]>=0 and data["artifacts"] is None
+PY
+}
+rc=0
+( exec 9>"$tmp/state/lock"; flock -x 9; result=0; bash "$poll" --once || result=$?; exit "$result" ) || rc=$?
+[[ $rc == 75 && ! -e $tmp/state/running.json ]]
 touch "$tmp/source/fail"
 git -C "$tmp/source" add fail
 commit -m fail
+rc=0; CHECK_MODE=deferred bash "$poll" --once || rc=$?
+[[ $rc == 75 && $(cat "$tmp/state/last-attempt") == "$first" ]]
+status deferred 75
 rc=0; bash "$poll" --once || rc=$?
 [[ $rc == 9 && $(cat "$tmp/state/last-green") == "$first" ]]
+status failed 9
+rc=0; CHECK_MODE=timed_out bash "$poll" --retry || rc=$?
+[[ $rc == 124 && $(cat "$tmp/state/last-green") == "$first" ]]
+status timed_out 124
 git -C "$tmp/source" rm -q fail
 commit -m fix
-bash "$poll" --once
+CHECK_MODE=noisy bash "$poll" --once
+status passed 0
+log=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["log"])' "$tmp/state/status.json")
+[[ $(wc -c < "$tmp/state/$log") -lt 8388700 ]]
+grep -aq 'output truncated' "$tmp/state/$log"
 bash "$poll" --offline
 last=$(cat "$tmp/state/last-green")
 git -C "$tmp/source" reset --hard "$first" >/dev/null
 rc=0; bash "$poll" --once || rc=$?
 [[ $rc == 2 && $(cat "$tmp/state/last-green") == "$last" ]]
-echo 'SMOKE OK: startup, dedup, failure, recovery, offline, refusal of rewritten main'
+bash "$poll" --offline
+[[ $(cat "$tmp/state/last-green") == "$last" ]]
+# A later pruning run keeps an old last green receipt.
+old=$(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d -name "$last.*" | head -n 1)
+[[ -d $old ]]
+for i in $(seq -w 0 32); do mkdir "$tmp/state/runs/$first.ffff$i"; done
+for d in "$tmp/state/runs/$last."*; do touch -t 200101010000 "$d"; done
+rc=0; CHECK_MODE=timed_out bash "$poll" --offline || rc=$?
+[[ $rc == 124 && $(cat "$tmp/state/last-green") == "$last" ]]
+[[ $(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d | wc -l) -le 31 ]]
+compgen -G "$tmp/state/runs/$last.*/status.json" >/dev/null
+echo 'SMOKE OK: real Git, lock, dedup, deference, failure, timeout, bounded logs/retention, offline and rewind refusal'

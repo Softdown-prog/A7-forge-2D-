@@ -12,7 +12,6 @@ read -r -a unit <<< "$(sed -n 's/^unit=//p' "$scope")"
 read -r -a browser <<< "$(sed -n 's/^browser=//p' "$scope")"
 [[ $mode == full || $mode == focused ]]
 [[ ${#unit[@]} -gt 0 && ${#browser[@]} -gt 0 ]]
-python -m pip install --no-deps --no-build-isolation -e tools/visitor_forge_2d
 export PYTHONPATH="$root/tools/visitor_forge_2d/src"
 python -m pytest -q "${unit[@]}"
 if [[ $mode == full ]]; then

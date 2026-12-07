@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll checked-in A7 Forge main independently
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+AccuracySec=10s
+Unit=a7-independent-ci.service
+
+[Install]
+WantedBy=timers.target

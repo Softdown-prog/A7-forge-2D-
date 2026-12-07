@@ -1,77 +1,136 @@
 #!/usr/bin/env bash
+# Trusted host coordinator. Never run anything from the fetched checkout here.
 set -euo pipefail
-state=${A7_CI_STATE:-/state}
+umask 027
+export LC_ALL=C
+export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+state=${A7_CI_STATE:-/var/lib/a7-independent-ci}
 repo=${A7_CI_REPO:-https://github.com/Softdown-prog/A7-forge-2D-.git}
-interval=${A7_CI_INTERVAL:-120}
-checker=${A7_CI_CHECKER:-/usr/local/bin/a7-check}
-mkdir -p "$state/runs"
-state=$(realpath "$state")
-checkout="$state/checkout"
-export GIT_TERMINAL_PROMPT=0
-case ${1:---loop} in
-  --loop)
-    [[ $interval =~ ^[1-9][0-9]*$ ]]
-    while true; do
-      "$0" --once || echo "A7 CI cycle exited $?: see status/logs" >&2
-      sleep "$interval"
-    done ;;
+runner=${A7_CI_RUNNER:-/opt/a7-independent-ci/a7-run-worker.sh}
+timeout_s=${A7_CI_TIMEOUT_SECONDS:-10800}
+[[ $timeout_s =~ ^[1-9][0-9]{0,5}$ ]] || exit 2
+mode=${1:---once}
+case $mode in
   --once|--retry|--offline) ;;
-  *) echo 'Usage: a7-vps-ci [--loop|--once|--retry|--offline]' >&2; exit 2 ;;
+  *) echo 'Usage: a7-vps-ci [--once|--retry|--offline]' >&2; exit 2 ;;
 esac
-mode=${1:---loop}
+# Only the coordinator can write this directory; no run can mount it.
+mkdir -p -- "$state/runs"
+state=$(realpath -- "$state")
+checkout="$state/source.git"
 exec 9>"$state/lock"
 flock -n 9 || { echo 'A7 CI already running' >&2; exit 75; }
-if [[ ! -d $checkout/.git ]]; then
-  [[ $mode != --offline ]]
-  # Clone is confined to the dedicated CI volume.
-  git clone --no-checkout --single-branch --branch main --filter=blob:none "$repo" "$checkout"
+git_safe() { git -c core.hooksPath=/dev/null "$@"; }
+if [[ ! -d $checkout ]]; then
+  [[ $mode != --offline ]] || { echo 'Offline mode has no cached checkout' >&2; exit 2; }
+  pending=$(mktemp -d "$state/source.XXXXXX")
+  trap 'rm -rf -- "$pending"' EXIT
+  timeout --kill-after=10 300 git -c core.hooksPath=/dev/null clone --bare --no-tags --single-branch \
+    --branch main -- "$repo" "$pending/repo"
+  mv -- "$pending/repo" "$checkout"
+  rmdir -- "$pending"
+  trap - EXIT
+  # Git data is public. Allow only traversal/read of this nested bind source,
+  # while keeping its parent and trusted state inaccessible to the worker.
+  chmod -R a+rX -- "$checkout"
 fi
-[[ $(git -C "$checkout" remote get-url origin) == "$repo" ]]
+[[ $(git_safe --git-dir="$checkout" remote get-url origin) == "$repo" ]]
+sha=$(git_safe --git-dir="$checkout" rev-parse --verify refs/heads/main)
 if [[ $mode != --offline ]]; then
-  # No forced update: unexpected main rewrites require operator review.
-  old=$(git -C "$checkout" rev-parse refs/remotes/origin/main)
-  git -C "$checkout" fetch --no-tags --refmap= origin refs/heads/main
-  new=$(git -C "$checkout" rev-parse FETCH_HEAD)
-  git -C "$checkout" merge-base --is-ancestor "$old" "$new" || { echo "Main rewrite refused" >&2; exit 2; }
-  git -C "$checkout" update-ref refs/remotes/origin/main "$new" "$old"
-else
-  export GIT_NO_LAZY_FETCH=1
+  # Avoid a configured refmap and never move main before checking ancestry.
+  timeout --kill-after=10 300 git -c core.hooksPath=/dev/null --git-dir="$checkout" \
+    -c gc.auto=0 fetch --no-tags --refmap= origin refs/heads/main
+  next=$(git_safe --git-dir="$checkout" rev-parse --verify FETCH_HEAD)
+  git_safe --git-dir="$checkout" merge-base --is-ancestor "$sha" "$next" || {
+    echo 'Main rewrite refused; cached main retained' >&2; exit 2;
+  }
+  git_safe --git-dir="$checkout" update-ref refs/heads/main "$next" "$sha"
+  sha=$next
+  # umask also applies to newly fetched git objects.
+  chmod -R a+rX -- "$checkout"
 fi
-sha=$(git -C "$checkout" rev-parse refs/remotes/origin/main)
 [[ $sha =~ ^[0-9a-f]{40}$ ]]
-if [[ $mode == --once && -f $state/last-attempt && $(cat "$state/last-attempt") == "$sha" ]]; then
-  exit 0
-fi
-git -C "$checkout" checkout --detach --force "$sha"
-git -C "$checkout" clean -ffdx
 base=''
 if [[ -f $state/last-green ]]; then
   candidate=$(cat "$state/last-green")
   if [[ $candidate =~ ^[0-9a-f]{40}$ && $candidate != "$sha" ]] &&
-     git -C "$checkout" merge-base --is-ancestor "$candidate" "$sha"; then
+     git_safe --git-dir="$checkout" merge-base --is-ancestor "$candidate" "$sha"; then
     base=$candidate
   fi
 fi
+if [[ $mode == --once && -f $state/last-attempt && $(cat "$state/last-attempt") == "$sha" ]]; then
+  exit 0
+fi
+
+# Rotate before a run so abrupt interruption also preserves the storage limit.
+# Keep 29 recent prior runs, the last-green evidence if older, plus this run.
+# find does not follow symlinks; the directory and its contents are host-owned.
+last_green=''
+if [[ -r $state/last-green ]]; then last_green=$(cat "$state/last-green"); fi
+# Keep the evidence for the most recent successful SHA, even after many failures.
+protected=''
+if [[ $last_green =~ ^[0-9a-f]{40}$ ]]; then
+  protected=$(find "$state/runs" -mindepth 1 -maxdepth 1 -type d     -name "$last_green.*" -printf '%T@ %f\n' | sort -nr | {
+      selected=''
+      while read -r _ name; do
+        if [[ -z $selected ]] && grep -q '"status":"passed"' "$state/runs/$name/status.json" 2>/dev/null; then
+          selected=$name
+        fi
+      done
+      printf '%s' "$selected"
+    })
+fi
+mapfile -t old_runs < <(find "$state/runs" -mindepth 1 -maxdepth 1 -type d \
+  -name '[0-9a-f]*.*' -printf '%T@ %f\n' | sort -n | head -n -29 | cut -d ' ' -f 2-)
+for run in "${old_runs[@]}"; do
+  [[ $run =~ ^[0-9a-f]{40}\.[[:alnum:]]{6}$ ]] || continue
+  [[ $run == "$protected" ]] || rm -rf -- "$state/runs/$run"
+done
 attempt=$(mktemp -d "$state/runs/$sha.XXXXXX")
 started=$(date -u +%FT%TZ)
-echo "A7 CI $sha; base=$base; log=$attempt/test.log"
-# Child shell owns errexit; capture its real exit status. No Actions API involved.
-rc=0
-(cd "$checkout"; timeout --kill-after=30s 3h bash "$checker" "$base") >"$attempt/test.log" 2>&1 || rc=$?
-if [[ -d $checkout/out ]]; then mv "$checkout/out" "$attempt/out"; fi
+elapsed_start=$SECONDS
+echo "A7 CI $sha mode=$mode; base=$base; log=$attempt/test.log"
+write_atomic() {
+  local file=$1 tmp
+  tmp=$(mktemp "$state/.publish.XXXXXX")
+  cat > "$tmp"
+  chmod 640 "$tmp"
+  mv -f -- "$tmp" "$state/$file"
+}
+printf '{"sha":"%s","base":"%s","status":"running","startedAt":"%s","log":"runs/%s/test.log"}\n' \
+  "$sha" "$base" "$started" "$(basename "$attempt")" | write_atomic running.json
+# Capture exit status before inspecting/trimming log. Drain excess without SIGPIPE
+# so unusually noisy tests cannot abort early or hide their real exit status.
+set +e
+"$runner" "$checkout" "$sha" "$base" "$timeout_s" "$attempt" 2>&1 | {
+  head -c 8388608
+  cat >/dev/null
+} >"$attempt/test.log"
+results=("${PIPESTATUS[@]}")
+set -e
+rc=${results[0]}
+[[ ${results[1]} == 0 ]] || rc=74
+if [[ $(wc -c < "$attempt/test.log") == 8388608 ]]; then
+  printf '\n[A7 CI: output truncated at 8 MiB]\n' >>"$attempt/test.log"
+fi
 status=failed
 if [[ $rc == 0 ]]; then
   status=passed
-  printf '%s\n' "$sha" > "$state/last-green.tmp"
-  mv "$state/last-green.tmp" "$state/last-green"
+  printf '%s\n' "$sha" | write_atomic last-green
+elif [[ $rc == 124 ]]; then
+  status=timed_out
+elif [[ $rc == 75 ]]; then
+  status=deferred
 fi
-printf '{"sha":"%s","base":"%s","status":"%s","exitCode":%d,"startedAt":"%s","finishedAt":"%s","log":"runs/%s/test.log"}\n' \
-  "$sha" "$base" "$status" "$rc" "$started" "$(date -u +%FT%TZ)" "$(basename "$attempt")" > "$attempt/status.json"
-cp "$attempt/status.json" "$state/status.tmp"
-mv "$state/status.tmp" "$state/status.json"
-printf '%s\n' "$sha" > "$state/last-attempt.tmp"
-mv "$state/last-attempt.tmp" "$state/last-attempt"
-# Remove only old CI attempts, never production data or the checkout.
-find "$state/runs" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf -- {} +
+artifacts=null
+metrics=null
+[[ ! -f $attempt/artifacts.tar ]] || artifacts='"artifacts.tar"'
+[[ ! -f $attempt/metrics.json ]] || metrics='"metrics.json"'
+elapsed=$((SECONDS - elapsed_start))
+printf '{"sha":"%s","base":"%s","status":"%s","exitCode":%d,"startedAt":"%s","finishedAt":"%s","durationSeconds":%d,"log":"runs/%s/test.log","artifacts":%s,"metrics":%s}\n' \
+  "$sha" "$base" "$status" "$rc" "$started" "$(date -u +%FT%TZ)" "$elapsed" "$(basename "$attempt")" "$artifacts" "$metrics" > "$attempt/status.json"
+write_atomic status.json <"$attempt/status.json"
+if [[ $status != deferred ]]; then printf '%s\n' "$sha" | write_atomic last-attempt; fi
+rm -f -- "$state/running.json"
 cat "$state/status.json"
 exit "$rc"
