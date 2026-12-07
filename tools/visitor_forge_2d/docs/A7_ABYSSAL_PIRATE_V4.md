@@ -34,3 +34,7 @@ A regressão compara geometria e alfa nas quatro direções e valida
 os limites dos parâmetros. Aprovação visual e orçamento completo de
 animações ficam para etapas posteriores. RGB565 permanece no exportador
 existente, com alfa8 independente.
+
+## Iteração 2 — anatomia e silhueta
+
+Receita independente `volumetric_abyssal_pirate_04.json` (83 peças; estudo anterior 76) e formulário humanoide correspondente. Tórax fechado, calças, seis tentáculos tubulares, braço direito abissal, tricórnio de abas e dobra traseira, lapelas e casaco longo. Preserva câmera e solas. O sabre permanece provisório. O CI gera comparação V3 / estudo de materiais / anatomia V4 em quatro direções, RGB565, no artefato `abyssal-v4`. Escamas, rig e máscaras V4 ainda não implementados; revisão artística pendente. Nenhuma alteração no motor nesta iteração.
