@@ -24,6 +24,10 @@ GROUPS = {
         "tests/test_effect_canvas_detail_contract.py",
         "tests_browser/test_canvas_effect_detail_review.py",
     ),
+    "game_scale": (
+        "tests/test_volume_game_scale.py",
+        "tests_browser/test_volume_game_scale_review.py",
+    ),
     # All direct consumers of the V4 clip JSON (including rig parity).
     "abyssal_clips": (
         "tests/test_volume_abyssal_animation.py",
@@ -46,6 +50,7 @@ LEAVES = {
     "docs/A7_SWORD_TRAILS.md": "sword",
     "docs/A7_CANVAS_DETAIL.md": "canvas",
     "examples/volumetric_abyssal_pirate_04.clips.json": "abyssal_clips",
+    "src/visitor_forge_2d/volume_game_scale.py": "game_scale",
 }
 for group, paths in GROUPS.items():
     for path in paths:
@@ -89,6 +94,9 @@ def select(paths, root):
     if "canvas" in selected and (not canvas_module.is_file() or
                                  not all(p.is_file() for p in canvas_tests)):
         return full("Canvas dependency or tests incomplete")
+    # Native-scale review consumes every V4 clip.
+    if "abyssal_clips" in selected:
+        selected.add("game_scale")
     unit = [PREFIX + SELECTOR_TEST]
     browser = []
     for group in sorted(selected):

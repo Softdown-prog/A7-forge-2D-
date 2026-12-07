@@ -26,7 +26,8 @@ def repo(tmp_path):
                  "src/visitor_forge_2d/effects/area_spells.py",
                  "src/visitor_forge_2d/effects/sword_trails.py",
                  "examples/projectile_arrow.json",
-                 "examples/volumetric_abyssal_pirate_04.clips.json"):
+                 "examples/volumetric_abyssal_pirate_04.clips.json",
+                 "src/visitor_forge_2d/volume_game_scale.py"):
         touch(tmp_path, path)
     return tmp_path
 
@@ -86,7 +87,7 @@ def test_v4_clip_recipe_and_regressions(repo):
     recipe = P+"examples/volumetric_abyssal_pirate_04.clips.json"
     result = select([recipe], repo)
     assert result["mode"] == "focused"
-    assert result["reason"] == "abyssal_clips"
+    assert result["reason"] == "abyssal_clips,game_scale"
     # Explicit expectations: changing the group cannot silently drop a consumer.
     assert set(result["unit"].split()) == {P+path for path in (
         "tests/test_ci_selection.py",
@@ -94,11 +95,13 @@ def test_v4_clip_recipe_and_regressions(repo):
         "tests/test_volume_abyssal_skin.py",
         "tests/test_volume_foot_contact.py",
         "tests/test_volume_rig_spec.py",
+        "tests/test_volume_game_scale.py",
     )}
     assert set(result["browser"].split()) == {P+path for path in (
         "tests_browser/test_volume_abyssal_actions_review.py",
         "tests_browser/test_volume_abyssal_skin_review.py",
         "tests_browser/test_volume_abyssal_walk_review.py",
+        "tests_browser/test_volume_game_scale_review.py",
     )}
     for path in groups["abyssal_clips"]:
         assert select([recipe, P+path], repo) == result
@@ -108,7 +111,7 @@ def test_v4_clip_union_and_missing_consumer(repo):
     recipe = P+"examples/volumetric_abyssal_pirate_04.clips.json"
     result = select([recipe, P+"examples/projectile_arrow.json"], repo)
     assert result["mode"] == "focused"
-    assert set(result["reason"].split(",")) == {"abyssal_clips", "projectiles"}
+    assert set(result["reason"].split(",")) == {"abyssal_clips", "game_scale", "projectiles"}
     assert P+groups["projectiles"][1] in result["browser"].split()
     assert P+"tests_browser/test_volume_abyssal_actions_review.py" in result["browser"].split()
     for path in groups["abyssal_clips"]:
@@ -120,3 +123,14 @@ def test_v4_clip_union_and_missing_consumer(repo):
                  "examples/volumetric_abyssal_pirate_04.json"):
         touch(repo, path)
         assert select([recipe, P+path], repo)["mode"] == "full"
+
+
+def test_game_scale_only_and_clip_dependency(repo):
+    source=P+"src/visitor_forge_2d/volume_game_scale.py"
+    result=select([source],repo)
+    assert result["mode"]=="focused"
+    assert result["unit"].split()==[P+selector["SELECTOR_TEST"],P+groups["game_scale"][0]]
+    assert result["browser"]==P+groups["game_scale"][1]
+    (repo/(P+groups["game_scale"][1])).unlink()
+    assert select([source],repo)["mode"]=="full"
+    assert select([P+"examples/volumetric_abyssal_pirate_04.clips.json"],repo)["mode"]=="full"
