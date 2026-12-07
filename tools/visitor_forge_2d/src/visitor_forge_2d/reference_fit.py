@@ -3,12 +3,13 @@ import argparse
 from copy import deepcopy
 import json
 import math
+import zlib
 from pathlib import Path
 
 from PIL import Image
 from .project_contract import fingerprint
 from .reference_shape import decode
-from .reference_detail import keys
+from .reference_detail import keys, unpack, SIZE as DETAIL_SIZE
 from .volume_game_scale import plan_scale, projected_bounds
 from .volumetric import DIRECTIONS, mesh, render
 
@@ -18,7 +19,7 @@ MAX_GROUPS = 4
 FACTORS = (.9, 1.1)
 
 
-def reference_mask(report, action, index):
+def reference_mask(report, action, index, *, detail=None):
     if report.get("contract") not in ("A7_REFERENCE_REPORT_V1", "A7_REFERENCE_SUMMARY_V1"):
         raise ValueError("Unsupported reference report")
     ids = keys(report["frames"])
