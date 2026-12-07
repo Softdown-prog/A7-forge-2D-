@@ -93,11 +93,13 @@ def mesh(recipe):
     return triangles
 
 
-def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=None):
+def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=None, return_part_ids=False):
     if type(supersample) is not int or supersample not in (1,2,3):
         raise ValueError("Supersample must be 1, 2 or 3")
     if type(size) is not int or not 32<=size<=512:
         raise ValueError("Size outside 32..512")
+    if return_part_ids and supersample != 1:
+        raise ValueError("Part ID maps require native resolution (supersample=1)")
     output_size=size
     size *= supersample
     camera=recipe["camera"]
@@ -117,12 +119,14 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
     # Greater depth means closer to camera. Rasterize both sides, opaque meshes only.
     depth=[-math.inf]*(size*size)
     pixels=[(0,0,0,0)]*(size*size)
+    part_codes = {p['id']: i+1 for i,p in enumerate(recipe['parts'])} if return_part_ids else None
+    owners = [0]*(size*size) if return_part_ids else None
     profiles,light,ambient,diffuse,specular,shadows=settings(recipe)
     if shadows and shadow_map is None:
         shadow_map=ShadowMap(triangles,light)
     colors = {name: base_color(rgb, profiles.get(name, {}).get("saturation", 1))
               for name, rgb in recipe["materials"].items()}
-    for _,mat,verts in triangles:
+    for part,mat,verts in triangles:
         n=cross(sub(verts[1],verts[0]),sub(verts[2],verts[0]))
         length=math.sqrt(dot(n,n))
         if length<1e-10: continue
@@ -138,6 +142,8 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
             index=y*size+x
             if z>depth[index]:
                 depth[index]=z
+                if owners is not None:
+                    owners[index] = part_codes[part]
                 if textured or shadows:
                     point=tuple(u*i+v*j+w*k for i,j,k in zip(*verts))
                     visibility=shadow_map.visibility(point,n) if shadows else 1
@@ -149,6 +155,10 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
     if supersample>1:
         # Premultiplied alpha avoids colored fringes on transparent edges.
         image=image.convert("RGBa").resize((output_size,output_size),Image.Resampling.LANCZOS).convert("RGBA")
+    if owners is not None:
+        id_image = Image.new('RGB', (size,size))
+        id_image.putdata([(code & 255, code >> 8, 0) for code in owners])
+        return image, id_image
     return image
 
 
