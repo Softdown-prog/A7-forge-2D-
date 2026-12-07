@@ -14,7 +14,13 @@ cat > "$tmp/bin/docker" <<'DOCKER'
 #!/usr/bin/env bash
 set -eu
 case "$1" in
- info|image) exit 0;;
+ info) exit 0;;
+ image)
+  if [[ $* == *panel-dev-toolbox:browser ]]; then
+   printf 'sha256:%064d\n' 1
+  else
+   printf 'sha256:%064d\n' "${FAKE_WORKER_BASE:-1}"
+  fi;;
  inspect) exit 1;;
  compose)
   printf 'local simulated test output\n' >&2
@@ -51,4 +57,6 @@ rc=0; FAKE_ARTIFACT="$tmp/safe.tar" FAKE_CODE=9 bash "$runner" "$tmp/cache" "$sh
 [[ $rc == 9 ]] && cmp "$tmp/safe.tar" "$tmp/run/artifacts.tar"
 rc=0; FAKE_MEMORY=1000 bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run" || rc=$?
 [[ $rc == 75 ]]
-echo 'SMOKE OK: safe, unsafe and oversized artifacts; exits and host resource deferral'
+rc=0; FAKE_WORKER_BASE=2 bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run" || rc=$?
+[[ $rc == 75 ]]
+echo 'SMOKE OK: artifacts, exits, resources and refusal of a different browser base'

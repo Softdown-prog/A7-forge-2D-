@@ -32,16 +32,25 @@ workflow do GitHub permanece complementar e este CI não altera suas proteções
 
 Requer Docker Compose v2+, systemd, Git, Python 3 e utilitários GNU. A lista de
 arquivos a seguir deve vir da revisão revisada deste PR, não de um checkout
-mutável usado para rodar os testes. O build inicial usa registry e PyPI
-somente ao preparar a imagem; não precisa do GitHub Actions.
+mutável usado para rodar os testes. O worker reaproveita as camadas de
+`panel-dev-toolbox:browser` já presentes no Docker da VPS. Não baixa, instala,
+copia nem cria outra imagem-base do Chromium. Cada teste abre um processo
+isolado próprio usando os mesmos binários em disco, nunca uma sessão já
+aberta por outro serviço. O build com `--pull=false` usa uma referência local ao ID aprovado; instala só dependências Python do A7 pelo
+PyPI. Se a base não existir, seu ID mudar, faltarem Git/CA/venv, ou o driver
+não encontrar Chromium 141.0.7390.37/r1194, o build ou o worker recusa; não
+há fallback para outro navegador.
 
 ```bash
 sudo install -d -m 0755 /opt/a7-independent-ci
 sudo install -d -m 0750 /var/lib/a7-independent-ci
-sudo install -m 0644 Dockerfile compose.yaml /opt/a7-independent-ci/
-sudo install -m 0755 a7-check.sh a7-worker.sh a7-run-worker.sh \
+sudo install -m 0644 Dockerfile compose.yaml a7-browser-check.py /opt/a7-independent-ci/
+sudo install -m 0755 a7-build-worker.sh a7-check.sh a7-worker.sh a7-run-worker.sh \
   a7-vps-ci.sh a7-verify-candidate.sh /opt/a7-independent-ci/
-sudo docker build --tag a7-independent-ci:local /opt/a7-independent-ci
+sudo docker image inspect --format '{{.Id}}' panel-dev-toolbox:browser
+# Conferir com o ID previamente aprovado para esta máquina, não aprovar
+# automaticamente qualquer imagem que esteja com a tag.
+sudo /opt/a7-independent-ci/a7-build-worker.sh sha256:<ID_LOCAL_APROVADO>
 ```
 
 Antes de habilitar o timer ou aprovar o merge, executar o SHA exato revisado de
@@ -108,8 +117,9 @@ Conservar os recibos e a revisão anterior da infraestrutura. Não executar
 `docker system prune`, apagar serviços vizinhos ou restaurar dados de jogos.
 Confirmar ausência do worker temporário antes de uma nova homologação.
 
-Para regressões locais: `bash smoke-poller.sh && bash smoke-wrapper.sh`.
+Para regressões locais: `bash smoke-poller.sh && bash smoke-wrapper.sh && bash smoke-builder.sh`.
 O primeiro usa Git descartável e um runner local simulado (via
 `A7_CI_STATE`, `A7_CI_REPO`, `A7_CI_RUNNER`); o segundo simula o transporte
 Docker, verificando limite, artefato e estado sem criar contêiner algum.
+O terceiro simula o build com recusa para imagem ausente, trocada ou com volumes.
 Nenhum smoke substitui a execução real na VPS.

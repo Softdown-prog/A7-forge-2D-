@@ -17,9 +17,15 @@ if (( available < 2202010 || free < 6291456 )); then
   printf 'A7 CI deferred: available RAM=%s KiB, free disk=%s KiB; need 2202010/6291456 KiB\n' "$available" "$free" >&2
   exit 75
 fi
-if ! command -v python3 >/dev/null || ! timeout 10 docker info --format '{{.ServerVersion}}' >/dev/null ||
-   ! timeout 10 docker image inspect a7-independent-ci:local >/dev/null; then
-  echo 'A7 CI deferred: Python/Docker or the locally approved worker image unavailable' >&2
+if ! command -v python3 >/dev/null || ! timeout 10 docker info --format '{{.ServerVersion}}' >/dev/null; then
+  echo 'A7 CI deferred: host Python or Docker unavailable' >&2
+  exit 75
+fi
+base_id=$(timeout 10 docker image inspect --format '{{.Id}}' panel-dev-toolbox:browser 2>/dev/null || true)
+worker_base=$(timeout 10 docker image inspect --format '{{index .Config.Labels "io.softdown.a7-ci.chromium-base-id"}}' \
+  a7-independent-ci:local 2>/dev/null || true)
+if [[ ! $base_id =~ ^sha256:[0-9a-f]{64}$ || $base_id != "$worker_base" ]]; then
+  echo 'A7 CI deferred: worker not built from the current locally approved browser base; will not pull' >&2
   exit 75
 fi
 # Production and candidate smoke share one actual Docker worker.
