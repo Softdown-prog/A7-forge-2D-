@@ -25,7 +25,8 @@ def repo(tmp_path):
     for path in (selector["SELECTOR_TEST"], "src/visitor_forge_2d/effects/projectiles.py",
                  "src/visitor_forge_2d/effects/area_spells.py",
                  "src/visitor_forge_2d/effects/sword_trails.py",
-                 "examples/projectile_arrow.json"):
+                 "examples/projectile_arrow.json",
+                 "examples/volumetric_abyssal_pirate_04.clips.json"):
         touch(tmp_path, path)
     return tmp_path
 
@@ -79,3 +80,43 @@ def test_deleted_missing_empty_and_external(repo):
     assert select([P+"examples/projectile_arrow.json"], repo)["mode"] == "full"
     assert selector["changed_paths"](repo, "0"*40) is None
     assert selector["changed_paths"](repo, "a"*40) is None
+
+
+def test_v4_clip_recipe_and_regressions(repo):
+    recipe = P+"examples/volumetric_abyssal_pirate_04.clips.json"
+    result = select([recipe], repo)
+    assert result["mode"] == "focused"
+    assert result["reason"] == "abyssal_clips"
+    # Explicit expectations: changing the group cannot silently drop a consumer.
+    assert set(result["unit"].split()) == {P+path for path in (
+        "tests/test_ci_selection.py",
+        "tests/test_volume_abyssal_animation.py",
+        "tests/test_volume_abyssal_skin.py",
+        "tests/test_volume_foot_contact.py",
+        "tests/test_volume_rig_spec.py",
+    )}
+    assert set(result["browser"].split()) == {P+path for path in (
+        "tests_browser/test_volume_abyssal_actions_review.py",
+        "tests_browser/test_volume_abyssal_skin_review.py",
+        "tests_browser/test_volume_abyssal_walk_review.py",
+    )}
+    for path in groups["abyssal_clips"]:
+        assert select([recipe, P+path], repo) == result
+
+
+def test_v4_clip_union_and_missing_consumer(repo):
+    recipe = P+"examples/volumetric_abyssal_pirate_04.clips.json"
+    result = select([recipe, P+"examples/projectile_arrow.json"], repo)
+    assert result["mode"] == "focused"
+    assert set(result["reason"].split(",")) == {"abyssal_clips", "projectiles"}
+    assert P+groups["projectiles"][1] in result["browser"].split()
+    assert P+"tests_browser/test_volume_abyssal_actions_review.py" in result["browser"].split()
+    for path in groups["abyssal_clips"]:
+        (repo/(P+path)).unlink()
+        assert select([recipe], repo)["mode"] == "full"
+        touch(repo, path)
+    for path in ("src/visitor_forge_2d/volume_animation.py",
+                 "src/visitor_forge_2d/volume_air_phase.py",
+                 "examples/volumetric_abyssal_pirate_04.json"):
+        touch(repo, path)
+        assert select([recipe, P+path], repo)["mode"] == "full"

@@ -24,6 +24,16 @@ GROUPS = {
         "tests/test_effect_canvas_detail_contract.py",
         "tests_browser/test_canvas_effect_detail_review.py",
     ),
+    # All direct consumers of the V4 clip JSON (including rig parity).
+    "abyssal_clips": (
+        "tests/test_volume_abyssal_animation.py",
+        "tests/test_volume_abyssal_skin.py",
+        "tests/test_volume_foot_contact.py",
+        "tests/test_volume_rig_spec.py",
+        "tests_browser/test_volume_abyssal_actions_review.py",
+        "tests_browser/test_volume_abyssal_skin_review.py",
+        "tests_browser/test_volume_abyssal_walk_review.py",
+    ),
 }
 SELECTOR_TEST = "tests/test_ci_selection.py"
 
@@ -35,6 +45,7 @@ LEAVES = {
     "docs/A7_AREA_SPELLS.md": "area",
     "docs/A7_SWORD_TRAILS.md": "sword",
     "docs/A7_CANVAS_DETAIL.md": "canvas",
+    "examples/volumetric_abyssal_pirate_04.clips.json": "abyssal_clips",
 }
 for group, paths in GROUPS.items():
     for path in paths:
@@ -81,10 +92,14 @@ def select(paths, root):
     unit = [PREFIX + SELECTOR_TEST]
     browser = []
     for group in sorted(selected):
-        u, b = GROUPS[group]
-        unit.append(PREFIX + u)
-        browser.append(PREFIX + b)
-    if not all((root / p).is_file() for p in unit + browser):
+        for path in GROUPS[group]:
+            if path.startswith("tests_browser/"):
+                browser.append(PREFIX + path)
+            elif path.startswith("tests/"):
+                unit.append(PREFIX + path)
+            else:
+                return full("invalid test group")
+    if not browser or not all((root / p).is_file() for p in unit + browser):
         return full("selected test missing")
     return {"mode": "focused", "unit": " ".join(unit),
             "browser": " ".join(browser), "reason": ",".join(sorted(selected))}
