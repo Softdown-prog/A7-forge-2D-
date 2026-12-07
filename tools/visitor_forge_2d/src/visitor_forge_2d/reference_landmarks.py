@@ -1,6 +1,7 @@
-"""Explicit 2D landmarks and conservative mask-only temporal correspondence."""
+"""Explicit 2D landmarks and conservative temporal correspondence."""
 import argparse
 import json
+import zlib
 from pathlib import Path
 
 from .reference_detail import SIZE, unpack
@@ -47,10 +48,15 @@ def match(before, after, center, radius=4, search=5):
     return {'status':'matched','point':[xx,yy],**evidence}
 
 
-def track(detail, annotations):
+def track(detail, annotations, appearance=None):
     if annotations.get('contract')!=CONTRACT or annotations.get('sourceSha256')!=detail.get('sourceSha256') or annotations.get('grid')!=[SIZE,SIZE]:
         raise ValueError('Annotation reference mismatch')
     masks=unpack(detail)
+    colors=None
+    if appearance is not None:
+        from .reference_appearance import unpack_appearance
+        from .reference_match import match_appearance
+        colors=unpack_appearance(appearance, detail)
     seeds=annotations['seeds']
     if not isinstance(seeds,list) or not 1<=len(seeds)<=256:
         raise ValueError('Expected 1..256 seeds')
@@ -63,31 +69,36 @@ def track(detail, annotations):
         if center not in masks[action,index]:
             raise ValueError('Seed outside foreground: '+name)
         observations=[{'index':index,'point':list(center),'status':'manual'}]
+        sequence=[index]+sorted(i for a,i in masks if a==action and i>index)
+        if colors is not None and any((action,i) not in colors for i in sequence):
+            raise ValueError("Missing appearance frame for "+action)
         previous=masks[action,index]
         for i in sorted(i for a,i in masks if a==action and i>index):
             if i!=observations[-1]['index']+1 or observations[-1]['status'] not in ('manual','matched'):
                 observations.append({'index':i,'status':'untracked'}); continue
             current=masks[action,i]
-            result=match(previous,current,center)
+            result=(match(previous,current,center) if colors is None else
+                    match_appearance(colors[action,i-1],colors[action,i],center))
             observations.append({'index':i,**result})
             if result['status']=='matched':
                 center=tuple(result['point']); previous=current
         tracks.append({'name':name,'action':action,'observations':observations})
     return {'contract':'A7_REFERENCE_TRACKS_V1','sourceSha256':detail['sourceSha256'],
-            'grid':[SIZE,SIZE],'tracks':tracks,'rigInferred':False,'artApproved':False}
+            'grid':[SIZE,SIZE],'method':'mask' if colors is None else 'appearance', 'tracks':tracks,'rigInferred':False,'artApproved':False}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ('detail','annotations','output'):
         parser.add_argument('--'+arg,required=True,type=Path)
+    parser.add_argument('--appearance',type=Path)
     args=parser.parse_args()
     try:
         read=lambda path:json.loads(path.read_text(encoding='utf-8'))
-        result=track(read(args.detail),read(args.annotations))
+        result=track(read(args.detail),read(args.annotations),read(args.appearance) if args.appearance else None)
         with args.output.open('x',encoding='utf-8') as stream:
             json.dump(result,stream,indent=2); stream.write('\n')
-    except (ValueError,KeyError,TypeError,OSError) as exc:
+    except (ValueError,KeyError,TypeError,OSError,zlib.error) as exc:
         parser.exit(2,str(exc)+'\n')
 
 
