@@ -2970,6 +2970,22 @@
           ]
         }
       }
+    ],
+    "footContacts": [
+      {
+        "part": "sole_r",
+        "start": 0,
+        "end": 0.5,
+        "anchor": 0.25,
+        "blend": 0.0625
+      },
+      {
+        "part": "sole_l",
+        "start": 0.5,
+        "end": 1,
+        "anchor": 0.75,
+        "blend": 0.0625
+      }
     ]
   }
 ]

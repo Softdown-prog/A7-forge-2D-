@@ -86,22 +86,25 @@ def test_overlaps_and_empty():
         validate_clip(clip,rig)
 
 
-def test_v4_opt_in_contact_preserves_other_clips():
+def test_v4_production_contact_and_legacy_walk():
     stem="volumetric_abyssal_pirate_04"
     recipe=json.loads((ROOT/(stem+".json")).read_text())
     clips=json.loads((ROOT/(stem+".clips.json")).read_text())
     triangles=mesh(recipe)
     rig=rig_for_recipe(recipe,triangles)
     walk=next(c for c in clips if c["id"]=="walk")
-    raw=list(clip_frames(triangles,rig,walk))
-    pilot={**walk,"footContacts":[
+    assert walk["footContacts"]==[
         {"part":"sole_r","start":0,"end":.5,"anchor":.25,"blend":.0625},
-        {"part":"sole_l","start":.5,"end":1,"anchor":.75,"blend":.0625}]}
-    corrected=list(clip_frames(triangles,rig,pilot))
+        {"part":"sole_l","start":.5,"end":1,"anchor":.75,"blend":.0625}]
+    assert all("footContacts" not in c for c in clips if c["id"]!="walk")
+    legacy={k:v for k,v in walk.items() if k!="footContacts"}
+    raw=list(clip_frames(triangles,rig,legacy))
+    corrected=list(clip_frames(triangles,rig,walk))
     assert corrected[0]==raw[0] and corrected[4]==raw[4]
     for indices, part, anchor in [((1,2,3),"sole_r",2),((5,6,7),"sole_l",6)]:
         xy=center_xy(raw[anchor],part)
         for index in indices:
             assert center_xy(corrected[index],part)==pytest.approx(xy)
     assert any(a!=b for a,b in zip(raw,corrected))
-    assert list(clip_frames(triangles,rig,walk))==raw
+    assert list(clip_frames(triangles,rig,legacy))==raw
+    assert list(clip_frames(triangles,rig,walk))==corrected
