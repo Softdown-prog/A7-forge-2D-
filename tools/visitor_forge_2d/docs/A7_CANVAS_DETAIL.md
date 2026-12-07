@@ -18,7 +18,12 @@ trilhas orbitais curvas e intensidade por profundidade. O teste compara
 as diferenças de alfa entre quadros e na transição final/inicial do loop.
 A geometria e as partículas são determinísticas
 por quadro, sem relógio ou aleatoriedade. Desenho em resolução linear 4x
-e redução pelo Canvas com suavização de alta qualidade.
+e redução ao tamanho final. Iteração 4 (#147): tiros e orbes usam média
+4x4 em luz linear ponderada pela cobertura alfa, evitando que cores de
+pixels transparentes contaminem as bordas e preservando realces luminosos.
+Flecha e gelo mantêm o filtro Canvas de alta qualidade anterior. O teste
+Chromium cobre mistura de cores, transparência e limite de erro RGB565;
+a qualidade artística ainda depende de aprovação humana.
 
 Reutiliza as receitas originais A7_PROJECTILE_V1 (arrow, shot, orb) e
 A7_AREA_SPELL_V1 (frost). Mantém tamanho, duração, quantidade de quadros,

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 from visitor_forge_2d.effects import canvas_detail, projectiles, area_spells
@@ -48,6 +48,9 @@ def pilots():
             assert len(set(full.getchannel("A").getdata()))>2
             if name in ("projectile_shot", "projectile_orb"):
                 assert full.crop((0,0,s,s)).tobytes()!=full.crop((s*(n//2),0,s*(n//2+1),s)).tobytes()
+                # RGB565 quantization must preserve alpha and bound channel error.
+                errors=ImageChops.difference(full.convert("RGB"),reduced.convert("RGB")).getextrema()
+                assert all(high<=limit for (_,high),limit in zip(errors,(5,3,5)))
         assert all(v["bytes"]<=1_000_000 for v in after["formats"].values())
         paths=[folder/"baseline"/"rgb565.png",folder/"canvas"/"rgb565.png",folder/"canvas"/"rgba8888.png"]
         urls=["data:image/png;base64,"+base64.b64encode(p.read_bytes()).decode() for p in paths]
@@ -76,6 +79,21 @@ def test_comparison(pilots,device):
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#2b383f;color:white;font:16px sans-serif}canvas{width:100%;max-width:720px;image-rendering:pixelated}</style><h2 id="title"></h2><canvas id="preview"></canvas>')
         canvas_detail.install_renderer(page)
+        # Synthetic 4x4 samples distinguish coverage, linear light and transparent color.
+        samples=page.evaluate("""()=>{
+            const source=new Uint8ClampedArray(64);
+            const reduce=fn=>{
+                for(let i=0;i<16;i++)source.set(fn(i),i*4);
+                return Array.from(A7CanvasDetail.reduce4x(source,1));
+            };
+            return [
+                reduce(i=>i<8?[255,0,0,255]:[0,255,0,0]),
+                reduce(i=>i<8?[255,0,0,255]:[0,0,255,255]),
+                reduce(i=>[255,100,42,0]),
+                reduce(i=>[33,128,220,127])
+            ];
+        }""")
+        assert samples==[[255,0,0,128],[188,0,188,255],[0,0,0,0],[33,128,220,127]]
         for name,m,urls,recipe in pilots:
             # Same recipe/direction/frame must yield the same pixels in one browser.
             d=m["rowOrder"][0]; i=m["frameCount"]//2

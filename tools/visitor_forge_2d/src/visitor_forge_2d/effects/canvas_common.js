@@ -23,6 +23,33 @@
     g.addColorStop(1,api.rgb(color,1,0));
     ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
   };
+  // Average the sixteen supersampled pixels in linear light, weighted by alpha.
+  // Transparent samples contribute no color, avoiding dark or colored fringes.
+  const linear=Array.from({length:256},(_,v)=>{
+    const c=v/255;
+    return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+  });
+  const srgb=v=>Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));
+  api.reduce4x = (source, size) => {
+    const stride=size*4, target=new Uint8ClampedArray(size*size*4);
+    if(source.length!==stride*stride*4)throw Error("invalid supersample size");
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      let a=0,r=0,g=0,b=0;
+      for(let dy=0;dy<4;dy++)for(let dx=0;dx<4;dx++){
+        const i=((y*4+dy)*stride+x*4+dx)*4, weight=source[i+3];
+        a+=weight;
+        r+=linear[source[i]]*weight;
+        g+=linear[source[i+1]]*weight;
+        b+=linear[source[i+2]]*weight;
+      }
+      const j=(y*size+x)*4, alpha=Math.round(a/16);
+      if(alpha){
+        target[j]=srgb(r/a);target[j+1]=srgb(g/a);target[j+2]=srgb(b/a);
+        target[j+3]=alpha;
+      }
+    }
+    return target;
+  };
   // Normalized coordinates [-1,1], 4x linear supersampling, no randomness or clock.
   api.frame = (recipe,direction,index) => {
     const size=recipe.size, high=document.createElement("canvas");
@@ -42,8 +69,13 @@
     const output=document.createElement("canvas");
     output.width=output.height=size;
     const out=output.getContext("2d");
-    out.imageSmoothingEnabled=true;out.imageSmoothingQuality="high";
-    out.drawImage(high,0,0,size,size);
+    if(recipe.kind==="shot"||recipe.kind==="orb"){
+      const source=ctx.getImageData(0,0,high.width,high.height).data;
+      out.putImageData(new ImageData(api.reduce4x(source,size),size,size),0,0);
+    }else{
+      out.imageSmoothingEnabled=true;out.imageSmoothingQuality="high";
+      out.drawImage(high,0,0,size,size);
+    }
     return output.toDataURL("image/png");
   };
   window.A7CanvasDetail=api;
