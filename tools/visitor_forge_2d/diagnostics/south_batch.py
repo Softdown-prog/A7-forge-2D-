@@ -50,7 +50,7 @@ def one(source, output, kind):
         write(output/'regions.json', regions)
         stage = 'temporal'
         temporal = temporal_analyze(output, report, baseline_actions=('idle','walk'),
-                                    target_action='attack', aligned=True)
+                                    target_action='attack', aligned=True, source=image)
         write(output/'temporal.json', temporal)
         stage = 'appearance'
         appearance = appearance_pack(image, report, detail)
@@ -71,7 +71,10 @@ def one(source, output, kind):
                   'detachedComponents':[len(f['components'])-1 for f in regions['frames']],
                   'temporalAttackFrames':len(temporal['frames']),
                   'temporalNovelRegions':sum(len(f['regions']) for f in temporal['frames']),
-                  'temporalDetachedNovelRegions':sum(r['kind']=='detached-novel' for f in temporal['frames'] for r in f['regions'])}
+                  'temporalDetachedNovelRegions':sum(r['kind']=='detached-novel' for f in temporal['frames'] for r in f['regions']),
+                  'effectReviewPriority':sum(r['colorEvidence']['reviewHint']=='priority-effect-review' for f in temporal['frames'] for r in f['regions']),
+                  'colorNovelReview':sum(r['colorEvidence']['reviewHint']=='color-novel-review' for f in temporal['frames'] for r in f['regions']),
+                  'ambiguousNovelRegions':sum(r['colorEvidence']['reviewHint']=='ambiguous' for f in temporal['frames'] for r in f['regions'])}
     except Exception as error:
         result = {'status':'failed','stage':stage,'error':f'{type(error).__name__}: {error}'[:1000]}
     usage = resource.getrusage(resource.RUSAGE_SELF)

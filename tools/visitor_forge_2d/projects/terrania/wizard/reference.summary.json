@@ -1,0 +1,595 @@
+{
+  "contract": "A7_REFERENCE_SUMMARY_V1",
+  "sourceSha256": "79ada491a521e993e2c54123954423d16bfedd1dd317fb3ce20896aa54a03c09",
+  "size": [
+    1536,
+    864
+  ],
+  "segmentation": {
+    "threshold": 22,
+    "minArea": 8,
+    "inset": 3
+  },
+  "extractorCommit": "6f63c93478bfef044c03896ad4f804049c00129a",
+  "extractorBlob": "45da9553ab4626740cd8c5a7f321deb12afe6751",
+  "rigInferred": false,
+  "artApproved": false,
+  "frames": [
+    {
+      "action": "idle",
+      "index": 0,
+      "box": [
+        192,
+        57,
+        352,
+        213
+      ],
+      "bounds": [
+        41,
+        9,
+        141,
+        150
+      ],
+      "pixels": 7959,
+      "mask24Hex": "00000000400000f07801f8f8007cf800fff800fe7801fc6000fc6000fc6001fe6001ffe003ffe003ffc003ffc003ffc003fec003fec001fe8001ff8001ff8001ff8001f700000000"
+    },
+    {
+      "action": "idle",
+      "index": 1,
+      "box": [
+        352,
+        57,
+        512,
+        213
+      ],
+      "bounds": [
+        40,
+        9,
+        139,
+        151
+      ],
+      "pixels": 7697,
+      "mask24Hex": "00000000400000f07001f8f800f8f8007ff801fef801fc7001fc6001fc6001fe4001ffe003ffe003ffc003ffc003ffc003fec003fec001fe8003fe8001ff8001ff8001c600000000"
+    },
+    {
+      "action": "idle",
+      "index": 2,
+      "box": [
+        512,
+        57,
+        672,
+        213
+      ],
+      "bounds": [
+        39,
+        11,
+        140,
+        150
+      ],
+      "pixels": 7756,
+      "mask24Hex": "00000000400000f07001f0f800f8f800fff801fcf801fc7000fc6001fc6003fe4003ffe003ffc003ffc003ffc003ffc003fec003fec001fe8001ff8003ff8001ff8003cf80000000"
+    },
+    {
+      "action": "idle",
+      "index": 3,
+      "box": [
+        672,
+        57,
+        832,
+        213
+      ],
+      "bounds": [
+        41,
+        11,
+        140,
+        150
+      ],
+      "pixels": 7734,
+      "mask24Hex": "00000000400000f07001f8f800f8f800fff801fc7801fe6000fc6000fc6001fe4001ffe003ffe003ffc003ffc003ffc003fec003fec001fe8003ff8001ff8001ff8001cf00000000"
+    },
+    {
+      "action": "idle",
+      "index": 4,
+      "box": [
+        832,
+        57,
+        992,
+        213
+      ],
+      "bounds": [
+        40,
+        9,
+        140,
+        151
+      ],
+      "pixels": 7851,
+      "mask24Hex": "00000000400000f07001f0f800f8f800fff801fcf801f87000fc6001fc6001fe4001ffe003ffe003ffc003ffc003ffc003fec003fec001fe8003fe8003ff8001ff8001ff80000000"
+    },
+    {
+      "action": "idle",
+      "index": 5,
+      "box": [
+        992,
+        57,
+        1152,
+        213
+      ],
+      "bounds": [
+        40,
+        11,
+        141,
+        150
+      ],
+      "pixels": 7881,
+      "mask24Hex": "00000000400000f07801f8f8007cf800fff800fef801fc7000fc6001fc6001fe4001ffe003ffe003ffc003ffc003ffc003fec003fec001fe8001ff8001ff8001ff8001cf00000000"
+    },
+    {
+      "action": "walk",
+      "index": 0,
+      "box": [
+        192,
+        214,
+        352,
+        370
+      ],
+      "bounds": [
+        19,
+        9,
+        141,
+        150
+      ],
+      "pixels": 8211,
+      "mask24Hex": "00000000400000f07801f8f8007cf8007ff801ff7801fc6000fc6001fc6001fe6003ffe003ffe003ffc007ffc007ffc00ffec01ffec01ffe801bff8001ff8001ff8001fe00000000"
+    },
+    {
+      "action": "walk",
+      "index": 1,
+      "box": [
+        352,
+        214,
+        512,
+        370
+      ],
+      "bounds": [
+        20,
+        9,
+        141,
+        149
+      ],
+      "pixels": 7877,
+      "mask24Hex": "00000000400000f07001f0f80078f800fff800fd7801fc7000fc6001fc6001fe4001ffe001ffe003ffc007ffc00fffc01ffec019fe8019ff801bff8001ff8001e78001e300000000"
+    },
+    {
+      "action": "walk",
+      "index": 2,
+      "box": [
+        512,
+        214,
+        672,
+        370
+      ],
+      "bounds": [
+        19,
+        9,
+        141,
+        150
+      ],
+      "pixels": 8340,
+      "mask24Hex": "00000000600000f07801f8f80078f8007ff800ff7801fe7000fc6000fe6001fe4001ffc003ffc003ffc007ffc00fffc01ffe801ffe801bff8013ff8001ff8003ff80039f00000000"
+    },
+    {
+      "action": "walk",
+      "index": 3,
+      "box": [
+        672,
+        214,
+        832,
+        370
+      ],
+      "bounds": [
+        20,
+        10,
+        141,
+        149
+      ],
+      "pixels": 8085,
+      "mask24Hex": "00000000400000f07801f8f8007cf8007ff800fd7801fc7000fc6000fe6001fe6003ffe001ffc003ffc007ffc00fffc01ffe801dfe801fff8013ff8001ff8003ff8003d300000000"
+    },
+    {
+      "action": "walk",
+      "index": 4,
+      "box": [
+        832,
+        214,
+        992,
+        370
+      ],
+      "bounds": [
+        20,
+        9,
+        141,
+        148
+      ],
+      "pixels": 7820,
+      "mask24Hex": "00000000600000f07001f8f80078f8007ff800fef801fc7000fc6000fc4001fe4001ffc003ffc003ffc007ffc007ff801dfe801fff801fff8013ff8001ff0001df80019f00000000"
+    },
+    {
+      "action": "walk",
+      "index": 5,
+      "box": [
+        992,
+        214,
+        1152,
+        370
+      ],
+      "bounds": [
+        20,
+        9,
+        142,
+        149
+      ],
+      "pixels": 7903,
+      "mask24Hex": "00000000600000f07001f8f80078fc007ff800ff7801fe7000fc6000fc6001fe4001ffe003ffc003ffc007ffc007ff800dfe801fff801bff801bff8003ff0003ff00019e00000000"
+    },
+    {
+      "action": "walk",
+      "index": 6,
+      "box": [
+        1152,
+        214,
+        1312,
+        370
+      ],
+      "bounds": [
+        21,
+        9,
+        143,
+        150
+      ],
+      "pixels": 8166,
+      "mask24Hex": "00000000200000f03001f878007cfc007ffc00fe7801fc6000fc6000fe6000fe6001ffe003ffe003ffc003ffc007fec00ffec01dfec01fff8019ff8001ff8001ff8003ff00000000"
+    },
+    {
+      "action": "walk",
+      "index": 7,
+      "box": [
+        1312,
+        214,
+        1472,
+        370
+      ],
+      "bounds": [
+        21,
+        9,
+        142,
+        149
+      ],
+      "pixels": 8124,
+      "mask24Hex": "00000000600000f07001f8f8007cf8007ffc00ff7801fc7000fc6000fc6001fe6001ffe001ffe003ffc007ffc007ffc00dfec01dfec01dff801bff8001ff8001ff8001ef00000000"
+    },
+    {
+      "action": "attack",
+      "index": 0,
+      "box": [
+        192,
+        371,
+        352,
+        527
+      ],
+      "bounds": [
+        20,
+        11,
+        142,
+        151
+      ],
+      "pixels": 8545,
+      "mask24Hex": "00000000002000e0f801f0f80078fc007ff800fef801fc701cfc601dfce00fffe00fffe00ffdc00ffcc004fcc005fec00dfec01ffec019fe8013ff8011ff8001ff8001ff00000000"
+    },
+    {
+      "action": "attack",
+      "index": 1,
+      "box": [
+        352,
+        371,
+        512,
+        527
+      ],
+      "bounds": [
+        17,
+        6,
+        146,
+        150
+      ],
+      "pixels": 8926,
+      "mask24Hex": "00000000007000e1fc01f1fc0179fc00fffc00fffc01f8f81cf8601ffee00fffe00fffc00ffdc00efcc004fcc00dfec00dfec01dfe801dfe8033ff8013ff8001ff00018600000000"
+    },
+    {
+      "action": "attack",
+      "index": 2,
+      "box": [
+        512,
+        371,
+        672,
+        527
+      ],
+      "bounds": [
+        14,
+        9,
+        144,
+        151
+      ],
+      "pixels": 9205,
+      "mask24Hex": "00000000007000c1fc01e1fc00f1fc00fffc00fffc03f9f81ff8f81dfde01fffc00fffc00ffbc00ff8c00ffc800dfc801ffd801ffd803bfd8037ff8013ff0003fe0007ff00000000"
+    },
+    {
+      "action": "attack",
+      "index": 3,
+      "box": [
+        672,
+        371,
+        832,
+        527
+      ],
+      "bounds": [
+        8,
+        16,
+        157,
+        150
+      ],
+      "pixels": 8542,
+      "mask24Hex": "00000000000000800001e00003f03c00f87e01fc7f03fc7f03f8ff03f9fe03fffe07ff9c0fff800fff000ff9001ffc003ffc0077fe007ffe0067fe0007ee0007ef00078f00000000"
+    },
+    {
+      "action": "attack",
+      "index": 4,
+      "box": [
+        832,
+        371,
+        992,
+        527
+      ],
+      "bounds": [
+        7,
+        17,
+        157,
+        150
+      ],
+      "pixels": 8007,
+      "mask24Hex": "00000000000000000001c00007e00001f00001fc3801fc7f03f07f03f83f07ffff0fffbf0fff1e0fff003ffb000bf8003bfc0073fc007ffe0067fe0007fe000ffe000e0e00000000"
+    },
+    {
+      "action": "attack",
+      "index": 5,
+      "box": [
+        992,
+        371,
+        1152,
+        527
+      ],
+      "bounds": [
+        8,
+        18,
+        157,
+        150
+      ],
+      "pixels": 7907,
+      "mask24Hex": "00000000000000000001c00007e00001f00001fe0001f80003f8fc01f8fe03fdff07ffff07ffff07fc7e0df8003ffc007ffc0077fc0067fe0007fe0007fe0007fe000f8f00000000"
+    },
+    {
+      "action": "attack",
+      "index": 6,
+      "box": [
+        1152,
+        371,
+        1312,
+        527
+      ],
+      "bounds": [
+        20,
+        10,
+        141,
+        150
+      ],
+      "pixels": 8227,
+      "mask24Hex": "00000000400000f07001f0f80078f800fff800fcf803fc7001fc6000fe6001fe6001ffe001ffe003ffc007ffc007ffc00ffec01ffec01dfe801bff8013ff8001ff8001df00000000"
+    },
+    {
+      "action": "attack",
+      "index": 7,
+      "box": [
+        1312,
+        371,
+        1472,
+        527
+      ],
+      "bounds": [
+        20,
+        10,
+        140,
+        150
+      ],
+      "pixels": 8154,
+      "mask24Hex": "00000000400000e07001f0f80078f800fff800fe7801fe7000fc6000fc6001fe4001ffe003ffe003ffc007ffc007ffc00ffec01ffec019fe801bff8011ff8001ff8001c700000000"
+    },
+    {
+      "action": "get_hit",
+      "index": 0,
+      "box": [
+        192,
+        528,
+        352,
+        683
+      ],
+      "bounds": [
+        27,
+        11,
+        134,
+        149
+      ],
+      "pixels": 8129,
+      "mask24Hex": "0000000000000003c00787e00fffe003f7e003e3c003f68007fec007fdc003ffc007ff8003ff8007ff8003ffc003ff7003ffb003ff5006ff800cff8008ff8000ffc001ffc0000000"
+    },
+    {
+      "action": "get_hit",
+      "index": 1,
+      "box": [
+        352,
+        528,
+        512,
+        683
+      ],
+      "bounds": [
+        26,
+        14,
+        133,
+        148
+      ],
+      "pixels": 7768,
+      "mask24Hex": "0000000000000001c00783e007fbe00febe003e3c003f78007fe000bfe0003ff0003ff8007fb8007fd8003fe6003fe3003fff002ffd006ff800cff8009ff8001ffc001f980000000"
+    },
+    {
+      "action": "get_hit",
+      "index": 2,
+      "box": [
+        512,
+        528,
+        672,
+        683
+      ],
+      "bounds": [
+        23,
+        18,
+        139,
+        148
+      ],
+      "pixels": 8048,
+      "mask24Hex": "0000000000000000000780e00ff9f00ff3f003f1f003f3e007ff0007fec003ffc003ff8007ff0007ffe003ff3803fed803ff6807ffc00cff8018ff8000fb8000ffc001ffc0000000"
+    },
+    {
+      "action": "get_hit",
+      "index": 3,
+      "box": [
+        672,
+        528,
+        832,
+        683
+      ],
+      "bounds": [
+        20,
+        16,
+        137,
+        149
+      ],
+      "pixels": 8060,
+      "mask24Hex": "00000000000001000003c00007e07000fef801f5f803f0f803f9f001ff2003ffc003ffe007ffc007ff8003ffc003ff7003fff806ffd81cff8010ff8000ff8000ffc001ffc0000000"
+    },
+    {
+      "action": "death",
+      "index": 0,
+      "box": [
+        192,
+        684,
+        352,
+        841
+      ],
+      "bounds": [
+        16,
+        36,
+        145,
+        139
+      ],
+      "pixels": 6131,
+      "mask24Hex": "00000000000000000000000000000001000003c00007c00007e0c007f3c007ffc007ff8007fff00fff980fffe01f7ff01ffe7c1cff7c00fff8007fc0004f80000000000000000000"
+    },
+    {
+      "action": "death",
+      "index": 1,
+      "box": [
+        352,
+        684,
+        512,
+        841
+      ],
+      "bounds": [
+        10,
+        39,
+        147,
+        154
+      ],
+      "pixels": 6982,
+      "mask24Hex": "00000000000000000000000000000000000003800007c00007e0c007f3c00fff800fff8007fff00ffff80fffe00f7ff01ffe7c1efffc20fff83fff8007f800007fc00007c00001c0"
+    },
+    {
+      "action": "death",
+      "index": 2,
+      "box": [
+        512,
+        684,
+        672,
+        841
+      ],
+      "bounds": [
+        9,
+        28,
+        150,
+        154
+      ],
+      "pixels": 7890,
+      "mask24Hex": "00000000000000000000000000001c0001fc0003fe0700f80f80f80fc0780fe3880fff801fff000fffe00ffff01fffe01ffefc3ffffc3cfff87fffc00ff900007fc00007c00003c0"
+    },
+    {
+      "action": "death",
+      "index": 3,
+      "box": [
+        672,
+        684,
+        832,
+        841
+      ],
+      "bounds": [
+        8,
+        37,
+        150,
+        154
+      ],
+      "pixels": 7216,
+      "mask24Hex": "0000000000000000000000000000000000000000c00001e40001fe0601fe0f01fc1fe0f01ffff81fff381fff801fffe01efef43fff7c1ffffc7cffc01ff180007fc00007c00003c0"
+    },
+    {
+      "action": "death",
+      "index": 4,
+      "box": [
+        832,
+        684,
+        992,
+        841
+      ],
+      "bounds": [
+        11,
+        48,
+        151,
+        154
+      ],
+      "pixels": 5013,
+      "mask24Hex": "0000000000000000000000000000000000000000000000000000000000400000000780000fe0000fff001fff003fffe00ffff01f3f7e0fffac36f7e007c7c0003fc00007c00007c0"
+    },
+    {
+      "action": "death",
+      "index": 5,
+      "box": [
+        992,
+        684,
+        1152,
+        841
+      ],
+      "bounds": [
+        17,
+        37,
+        147,
+        140
+      ],
+      "pixels": 3878,
+      "mask24Hex": "0000000000000000000000000000000000000000000000000000000000000001000200000203c000639003ffc007ffc01ffff00ffffc1ffffc0fe7e0050760000000000000000000"
+    }
+  ]
+}

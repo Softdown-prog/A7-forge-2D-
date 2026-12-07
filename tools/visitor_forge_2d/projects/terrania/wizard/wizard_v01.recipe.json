@@ -1,0 +1,428 @@
+{
+  "contract": "A7_VOLUMETRIC_V1",
+  "assetId": "terrania_wizard_v01",
+  "camera": {
+    "elevation": 28,
+    "span": 5,
+    "target": [
+      0,
+      0,
+      1.65
+    ]
+  },
+  "materials": {
+    "robe": [
+      76,
+      59,
+      112
+    ],
+    "hat": [
+      76,
+      59,
+      112
+    ],
+    "skin": [
+      193,
+      147,
+      113
+    ],
+    "hair": [
+      209,
+      209,
+      191
+    ],
+    "leather": [
+      79,
+      52,
+      37
+    ],
+    "gold": [
+      169,
+      132,
+      76
+    ],
+    "wood": [
+      103,
+      67,
+      43
+    ],
+    "crystal": [
+      79,
+      211,
+      232
+    ]
+  },
+  "parts": [
+    {
+      "id": "head",
+      "kind": "ellipsoid",
+      "material": "skin",
+      "center": [
+        0,
+        0,
+        2.56
+      ],
+      "radii": [
+        0.24,
+        0.22,
+        0.31
+      ]
+    },
+    {
+      "id": "nose",
+      "kind": "ellipsoid",
+      "material": "skin",
+      "center": [
+        0,
+        -0.23,
+        2.55
+      ],
+      "radii": [
+        0.065,
+        0.075,
+        0.09
+      ]
+    },
+    {
+      "id": "beard",
+      "kind": "ellipsoid",
+      "material": "hair",
+      "center": [
+        0,
+        -0.19,
+        2.24
+      ],
+      "radii": [
+        0.22,
+        0.14,
+        0.34
+      ]
+    },
+    {
+      "id": "hair_back",
+      "kind": "ellipsoid",
+      "material": "hair",
+      "center": [
+        0,
+        0.14,
+        2.53
+      ],
+      "radii": [
+        0.26,
+        0.18,
+        0.31
+      ]
+    },
+    {
+      "id": "robe_skirt",
+      "kind": "tube",
+      "material": "robe",
+      "points": [
+        [
+          0,
+          0,
+          0.27
+        ],
+        [
+          0,
+          0,
+          0.75
+        ],
+        [
+          0,
+          0,
+          1.38
+        ]
+      ],
+      "radii": [
+        0.51,
+        0.43,
+        0.31
+      ],
+      "sides": 16
+    },
+    {
+      "id": "robe_torso",
+      "kind": "ellipsoid",
+      "material": "robe",
+      "center": [
+        0,
+        0,
+        1.65
+      ],
+      "radii": [
+        0.34,
+        0.24,
+        0.48
+      ]
+    },
+    {
+      "id": "cape",
+      "kind": "ellipsoid",
+      "material": "robe",
+      "center": [
+        0,
+        0.24,
+        1.3
+      ],
+      "radii": [
+        0.4,
+        0.12,
+        0.83
+      ]
+    },
+    {
+      "id": "sleeve_l",
+      "kind": "tube",
+      "material": "robe",
+      "points": [
+        [
+          -0.28,
+          0,
+          1.91
+        ],
+        [
+          -0.48,
+          -0.05,
+          1.57
+        ],
+        [
+          -0.44,
+          -0.25,
+          1.53
+        ]
+      ],
+      "radii": [
+        0.18,
+        0.15,
+        0.12
+      ],
+      "sides": 16
+    },
+    {
+      "id": "sleeve_r",
+      "kind": "tube",
+      "material": "robe",
+      "points": [
+        [
+          0.28,
+          0,
+          1.91
+        ],
+        [
+          0.48,
+          -0.03,
+          1.68
+        ],
+        [
+          0.55,
+          -0.21,
+          1.85
+        ]
+      ],
+      "radii": [
+        0.18,
+        0.15,
+        0.12
+      ],
+      "sides": 16
+    },
+    {
+      "id": "hat_brim",
+      "kind": "ellipsoid",
+      "material": "hat",
+      "center": [
+        0,
+        0,
+        2.83
+      ],
+      "radii": [
+        0.48,
+        0.39,
+        0.065
+      ]
+    },
+    {
+      "id": "hat_crown",
+      "kind": "tube",
+      "material": "hat",
+      "points": [
+        [
+          0,
+          0,
+          2.84
+        ],
+        [
+          0,
+          0.015,
+          3.06
+        ],
+        [
+          -0.1,
+          0.04,
+          3.26
+        ],
+        [
+          -0.27,
+          0.03,
+          3.33
+        ]
+      ],
+      "radii": [
+        0.29,
+        0.22,
+        0.115,
+        0.025
+      ],
+      "sides": 16
+    },
+    {
+      "id": "belt",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        0,
+        0,
+        1.42
+      ],
+      "radii": [
+        0.35,
+        0.26,
+        0.07
+      ]
+    },
+    {
+      "id": "buckle",
+      "kind": "ellipsoid",
+      "material": "gold",
+      "center": [
+        0,
+        -0.26,
+        1.42
+      ],
+      "radii": [
+        0.085,
+        0.035,
+        0.065
+      ]
+    },
+    {
+      "id": "hat_band",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        0,
+        0,
+        2.91
+      ],
+      "radii": [
+        0.3,
+        0.29,
+        0.065
+      ]
+    },
+    {
+      "id": "hand_l",
+      "kind": "ellipsoid",
+      "material": "skin",
+      "center": [
+        -0.44,
+        -0.27,
+        1.53
+      ],
+      "radii": [
+        0.1,
+        0.09,
+        0.12
+      ]
+    },
+    {
+      "id": "hand_r",
+      "kind": "ellipsoid",
+      "material": "skin",
+      "center": [
+        0.55,
+        -0.23,
+        1.85
+      ],
+      "radii": [
+        0.1,
+        0.09,
+        0.12
+      ]
+    },
+    {
+      "id": "boot_l",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        -0.2,
+        -0.05,
+        0.15
+      ],
+      "radii": [
+        0.15,
+        0.25,
+        0.15
+      ]
+    },
+    {
+      "id": "boot_r",
+      "kind": "ellipsoid",
+      "material": "leather",
+      "center": [
+        0.2,
+        -0.05,
+        0.15
+      ],
+      "radii": [
+        0.15,
+        0.25,
+        0.15
+      ]
+    },
+    {
+      "id": "staff_wood",
+      "kind": "tube",
+      "material": "wood",
+      "points": [
+        [
+          0.61,
+          -0.21,
+          0.03
+        ],
+        [
+          0.56,
+          -0.21,
+          1.85
+        ],
+        [
+          0.63,
+          -0.2,
+          2.84
+        ]
+      ],
+      "radii": [
+        0.045,
+        0.055,
+        0.045
+      ],
+      "sides": 16
+    },
+    {
+      "id": "staff_crystal",
+      "kind": "ellipsoid",
+      "material": "crystal",
+      "center": [
+        0.63,
+        -0.2,
+        2.99
+      ],
+      "radii": [
+        0.1,
+        0.09,
+        0.19
+      ]
+    }
+  ]
+}

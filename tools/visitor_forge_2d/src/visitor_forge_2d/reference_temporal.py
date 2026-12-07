@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 from .reference_detail import keys
+from .reference_effect_evidence import ColorEvidence
 from .reference_regions import components
 
 
@@ -12,7 +13,7 @@ def foreground(mask):
     return {(i%w,i//w) for i,v in enumerate(mask.tobytes()) if v >= 128}
 
 
-def analyze(directory, report, *, baseline_actions, target_action, aligned=False, tolerance=3, min_area=8):
+def analyze(directory, report, *, baseline_actions, target_action, aligned=False, tolerance=3, min_area=8, source=None):
     if aligned is not True:
         raise ValueError('Explicit shared cell alignment required')
     if (not isinstance(baseline_actions,(list,tuple)) or not baseline_actions or
@@ -46,6 +47,7 @@ def analyze(directory, report, *, baseline_actions, target_action, aligned=False
     targets = {k:v for k,v in masks.items() if k[0]==target_action}
     if len(targets)<2:
         raise ValueError('At least two target frames required')
+    color = ColorEvidence(source, report, masks, baseline_actions) if source is not None else None
     base = set().union(*(v for k,v in masks.items() if k[0] in baseline_actions))
     envelope = Image.new('L',size)
     for p in base:
@@ -66,15 +68,24 @@ def analyze(directory, report, *, baseline_actions, target_action, aligned=False
                 xs,ys = zip(*region)
                 kind = ('unanchored-unknown' if not overlap else
                         'attached-novel' if group & support else 'detached-novel')
-                records.append({'kind':kind,'pixels':len(region),
+                record = {'kind':kind,'pixels':len(region),
                                 'bounds':[min(xs),min(ys),max(xs)+1,max(ys)+1],
-                                'otherTargetOverlap':round(len(region & other)/len(region),4)})
+                                'otherTargetOverlap':round(len(region & other)/len(region),4)}
+                if color is not None:
+                    record['colorEvidence'] = color.describe((action,index),region,record)
+                records.append(record)
         results.append({'action':action,'index':index,'foregroundPixels':len(points),
                         'baselineSupportedPixels':len(overlap),'novelPixels':len(novel),
                         'smallNovelPixels':ignored,'regions':records})
-    return {'contract':'A7_REFERENCE_TEMPORAL_V1','sourceSha256':report['sourceSha256'],
+    result = {'contract':'A7_REFERENCE_TEMPORAL_V1','sourceSha256':report['sourceSha256'],
             'grid':list(size),'coordinateSpace':'cell-relative-pixels','baselineActions':list(baseline_actions),
             'targetAction':target_action,'tolerancePixels':tolerance,'minRegionPixels':min_area,
             'baselineFrames':len(masks)-len(targets),'baselineEnvelopePixels':len(support),
             'frames':results,'effectsConfirmed':False,'masksModified':False,
             'rigInferred':False,'artApproved':False}
+    if color is not None:
+        result['colorPolicy'] = {'contract':'A7_REFERENCE_EFFECT_EVIDENCE_V1','rgbQuantization':16,
+                                 'rgbDistanceThreshold':40,'baselinePaletteSize':color.palette_size,
+                                 'priorityMinUnusualFraction':.75,'priorityMaxOtherOverlap':.15,
+                                 'semanticEffectsConfirmed':False}
+    return result

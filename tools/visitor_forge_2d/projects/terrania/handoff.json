@@ -9,7 +9,7 @@
     "Workspace multiprojeto e perfil inicial aprovados em 18fda7e.",
     "Render estático e animado vinculado ao perfil, com máscaras e orçamento agregado: PR #156; motor e Playwright aprovados em 1a760c0."
   ],
-  "next": "Verificar CI da ampliação genérica até 512 px e limite de buffers (#152). Depois testar exportação real do pirata #150 com todas as oito ações, orçamento agregado e aprovação visual; preservar hidra do PR #153 e o trabalho de CI independente #154. Não integrar automaticamente ao Terrania.",
+  "next": "Validar o lote de ampliação a 1024 px nativos e 2 GiB estimados por ação, após CI de 813650e. Depois exportar as oito ações do pirata #150 com o perfil Terrania, medir orçamento e avaliar visualmente; preservar hidra e CI independente #154. Não integrar automaticamente ao jogo.",
   "references": [
     "issue #150",
     "issue #144",

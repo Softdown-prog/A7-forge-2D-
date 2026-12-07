@@ -4,12 +4,13 @@ import hashlib
 import json
 from pathlib import Path
 
-from .volumetric import mesh, run, DIRECTIONS
+from .volumetric import mesh, run, DIRECTIONS, MAX_FRAME_SIZE, MAX_RASTER_EDGE
 
 CONTRACT = "A7_WORKER_REQUEST_V1"
 
 
 def capabilities():
+    from .volume_color_qa import MAX_BUFFER_BYTES
     return {"contract": "A7_WORKER_CAPABILITIES_V1",
             "operations": {
                 "inspect": {"output": "geometry and material inventory", "writes": False},
@@ -21,8 +22,14 @@ def capabilities():
                                  "commands":["list","create","resume","revise","checkpoint","render","animate"],
                                  "staticRenderContract":"A7_PROJECT_RENDER_V1",
                                  "animationContract":"A7_PROJECT_ANIMATION_V1",
-                                 "animationFrameLimit":512,
-                                 "animationAtlasBufferLimitBytes":256*1024*1024},
+                                 "deliveryContract":"A7_ASSET_DELIVERY_V1",
+                                 "deliveryOption":"--delivery",
+                                 "deliveryFormOption":"--form",
+                                 "deliveryContextOptions":["--context-background","--context-origin","--context-source"],
+                                 "staticFrameLimit":MAX_FRAME_SIZE,
+                                 "animationFrameLimit":MAX_FRAME_SIZE,
+                                 "maxRasterEdge":MAX_RASTER_EDGE,
+                                 "animationAtlasBufferLimitBytes":MAX_BUFFER_BYTES},
             "recipeCatalog": {"module": "visitor_forge_2d.volume_recipe_catalog",
                               "commands": ["save", "search", "history", "show"]},
             "referenceExtract": {"module": "visitor_forge_2d.reference_extract",

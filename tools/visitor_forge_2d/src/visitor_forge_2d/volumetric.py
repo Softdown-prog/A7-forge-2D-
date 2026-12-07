@@ -11,6 +11,10 @@ from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
 CONTRACT = "A7_VOLUMETRIC_V1"
+MAX_FRAME_SIZE = 1024
+# Preserve the previous maximum working raster (512 * 3). Large native
+# frames are supported without silently allocating a 3072px supersampled raster.
+MAX_RASTER_EDGE = 1536
 DIRECTIONS = {"south": 0, "east": 90, "north": 180, "west": 270}
 
 
@@ -96,8 +100,10 @@ def mesh(recipe):
 def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=None, return_part_ids=False):
     if type(supersample) is not int or supersample not in (1,2,3):
         raise ValueError("Supersample must be 1, 2 or 3")
-    if type(size) is not int or not 32<=size<=512:
-        raise ValueError("Size outside 32..512")
+    if type(size) is not int or not 32<=size<=MAX_FRAME_SIZE:
+        raise ValueError(f"Size outside 32..{MAX_FRAME_SIZE}")
+    if size*supersample > MAX_RASTER_EDGE:
+        raise ValueError(f"Supersampled raster exceeds {MAX_RASTER_EDGE}; reduce supersampling, not native frame size")
     if return_part_ids and supersample != 1:
         raise ValueError("Part ID maps require native resolution (supersample=1)")
     output_size=size

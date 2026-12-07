@@ -96,3 +96,18 @@ def test_render_cli(tmp_path,capsys):
     path.write_text(json.dumps(job(ctx)))
     assert main(["--root",str(tmp_path),"render","alpha","--request",str(path)])==0
     assert json.loads(capsys.readouterr().out)["projectId"]=="alpha"
+
+
+def test_large_static_asset_at_native_height(tmp_path):
+    p=profile()
+    p["export"]["directions"]=["south"]
+    ctx=create(tmp_path,p)
+    req=job(ctx)
+    req.pop("scaleClass")
+    req["heightPx"]=1000
+    req["recipe"]["parts"][0]["radii"]=[.1,.1,1]
+    result=execute(tmp_path,"alpha",req)
+    assert 1000<=result["scale"]["size"]<=1024
+    assert result["scale"]["targetHeightPx"]==1000
+    assert abs(result["views"]["south"]["visibleHeightPx"]-1000)<=2
+    assert not result["runtimePromotion"]
