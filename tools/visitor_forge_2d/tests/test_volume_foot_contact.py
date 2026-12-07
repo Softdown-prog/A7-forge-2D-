@@ -118,10 +118,20 @@ def test_v4_run_contacts():
     rig=rig_for_recipe(recipe,triangles)
     run=next(c for c in clips if c["id"]=="run")
     frames=list(clip_frames(triangles,rig,run))
-    for indices,part,anchor in [((1,2,3),"sole_r",2),((5,6,7),"sole_l",6)]:
+    for indices,part,anchor in [((1,2),"sole_r",2),((5,6),"sole_l",6)]:
         xy=center_xy(frames[anchor],part)
         for index in indices:
             assert center_xy(frames[index],part)==pytest.approx(xy)
+    grounded = list(clip_frames(triangles, rig,
+                                {k:v for k,v in run.items() if k!="airPhases"}))
+    for index, (before, after) in enumerate(zip(grounded, frames, strict=True)):
+        if index not in (3, 7):
+            assert before == after
+        else:
+            for (p,m,vs),(q,n,ws) in zip(before,after,strict=True):
+                assert (p,m)==(q,n)
+                for (x,y,z),w in zip(vs,ws,strict=True):
+                    assert w==pytest.approx((x,y,z+.18))
 
 
 def test_generic_air_phase_preserves_grounded_poses_and_mesh_identity():

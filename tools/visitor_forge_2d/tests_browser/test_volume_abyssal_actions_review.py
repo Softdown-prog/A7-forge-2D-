@@ -1,15 +1,18 @@
 """Render and decode the three new V4 actions in four directions."""
 import base64
 import json
+import math
 from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from visitor_forge_2d.volume_animation import clip_frames
 from visitor_forge_2d.volume_animation_preview import export_clip
+from visitor_forge_2d.volume_materials import ShadowMap, settings
 from visitor_forge_2d.volume_color_depth import rgb565
 from visitor_forge_2d.volume_rig_catalog import rig_for_recipe
-from visitor_forge_2d.volumetric import mesh
+from visitor_forge_2d.volumetric import DIRECTIONS, mesh, render
 
 ROOT=Path(__file__).resolve().parents[1]/"examples"
 OUT=Path("out/browser-review/abyssal-v4-new-actions")
@@ -48,6 +51,26 @@ def test_new_actions_review():
         metrics[name]={"rgb565Bytes":path.stat().st_size,
                        "rgbaBytes":(folder/"spritesheet.png").stat().st_size}
         assert metrics[name]["rgb565Bytes"]<=1_000_000
+        if name=="run":
+            # Compare identical poses with and without lift; no per-frame crop
+            # or recentering may erase the vertical motion in the final atlas.
+            grounded=list(clip_frames(triangles,rig,
+                                      {k:v for k,v in clip.items() if k!="airPhases"}))
+            _,light,_,_,_,shadows=settings(recipe)
+            expected=.18*size/recipe["camera"]["span"]*math.cos(math.radians(recipe["camera"]["elevation"]))
+            measured={}
+            for col in (3,7):
+                posed=grounded[col]
+                shadow=ShadowMap(posed,light) if shadows else None
+                measured[str(col)]={}
+                for row,direction in enumerate(DIRECTIONS):
+                    baseline=render(recipe,posed,direction,size,shadow_map=shadow).getbbox()
+                    tile=reduced.crop((col*size,row*size,(col+1)*size,(row+1)*size))
+                    airborne=tile.getbbox()
+                    shift=[baseline[1]-airborne[1],baseline[3]-airborne[3]]
+                    assert all(abs(v-expected)<=1.5 for v in shift), (direction,col,shift)
+                    measured[str(col)][direction]=shift
+            metrics[name]["airborneShiftPx"]=measured
         entries.append({"name":name,"count":count,"url":"data:image/png;base64,"+
                         base64.b64encode(path.read_bytes()).decode()})
     (OUT/"metrics.json").write_text(json.dumps(metrics,indent=2)+"\n")
@@ -71,7 +94,7 @@ def test_new_actions_review():
                         for(let d=0;d<4;d++)ctx.drawImage(im,i*size,d*size,size,size,d*size,row*size,size,size);
                     };
                     for(let i=0;i<e.count;i++){draw(i);seen.add(canvas.toDataURL());}
-                    draw(Math.floor(e.count/2));
+                    draw(e.name==='run'?3:Math.floor(e.count/2));
                     output.push({width:im.naturalWidth,height:im.naturalHeight,distinct:seen.size});
                 }
                 return output;

@@ -3831,16 +3831,28 @@
       {
         "part": "sole_r",
         "start": 0.0625,
-        "end": 0.4375,
+        "end": 0.3125,
         "anchor": 0.25,
         "blend": 0.0625
       },
       {
         "part": "sole_l",
         "start": 0.5625,
-        "end": 0.9375,
+        "end": 0.8125,
         "anchor": 0.75,
         "blend": 0.0625
+      }
+    ],
+    "airPhases": [
+      {
+        "start": 0.3125,
+        "end": 0.4375,
+        "height": 0.18
+      },
+      {
+        "start": 0.8125,
+        "end": 0.9375,
+        "height": 0.18
       }
     ]
   },

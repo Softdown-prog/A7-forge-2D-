@@ -38,10 +38,11 @@ def test_v4_clips_and_bindings():
             assert frames[quarter] != frames[0]
             assert frames[third_quarter] != frames[0]
             assert frames[quarter] != frames[third_quarter]
-        for frame in frames:
+        for index, frame in enumerate(frames):
             assert [(p, m) for p, m, _ in frame] == identity
+            expected = .18 if clip["id"] == "run" and index in (3, 7) else 0
             assert min(v[2] for p, _, vs in frame if p in clip["groundParts"]
-                       for v in vs) == pytest.approx(0)
+                       for v in vs) == pytest.approx(expected)
         if clip["id"] in ("attack", "defend", "interact", "get_hit"):
             assert frames[0] == frames[-1]
         if clip["id"] == "death":
@@ -65,3 +66,8 @@ def test_new_action_intent():
         assert not clips[name]["loop"]
     assert clips["interact"]["keyframes"][2]["rotations"]["shoulder_l"][0] == -58
     assert clips["get_hit"]["keyframes"][1]["rotations"]["torso"][0] == -16
+
+
+def test_only_run_has_air_phases():
+    clips = load("volumetric_abyssal_pirate_04.clips")
+    assert [c["id"] for c in clips if "airPhases" in c] == ["run"]
