@@ -1,0 +1,34 @@
+name: a7-independent-ci
+services:
+  worker:
+    image: a7-independent-ci:local
+    pull_policy: never
+    network_mode: none
+    restart: "no"
+    read_only: true
+    init: true
+    user: "10001:10001"
+    cpus: 2.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 384
+    shm_size: 256m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    labels:
+      io.softdown.a7-independent-ci.worker: "1"
+    volumes:
+      - type: bind
+        source: ${A7_CI_REPOSITORY:?set path to trusted bare A7 checkout}
+        target: /source.git
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:size=256m,mode=1777,nosuid,nodev
+      - /work:size=768m,mode=0700,uid=10001,gid=10001,nosuid,nodev
+    # Host coordinator captures a capped log; avoid duplicate unbounded daemon logs.
+    logging:
+      driver: local
+      options: {max-size: 2m, max-file: '2'}
+    stop_grace_period: 20s
