@@ -45,3 +45,15 @@ def test_walk():
     b = render(recipe, frames[2], "east", 96)
     assert a.getbbox() and b.getbbox()
     assert a.tobytes() != b.tobytes()
+
+
+def test_explicit_zero_rotation_is_exact_identity():
+    # 0.46 - 0.34 + 0.34 is not necessarily 0.46 in floating point.
+    rig = Rig([Joint("root", (0, 0, 1.26)),
+               Joint("ankle", (-.23, 0, .34), "root")], {"boot": "ankle"})
+    triangles = [("boot", "leather", ((-.23, -.07, .46), (-.18, -.07, .45),
+                                       (-.18, -.05, .45)))]
+    assert rig.pose(triangles, {"root": (0, 0, 0), "ankle": (0, 0, 0)}) == triangles
+    assert rig.pose(triangles, {"root": (10, 0, 0), "ankle": (0, 0, 0)}) == rig.pose(triangles, {"root": (10, 0, 0)})
+    with pytest.raises(ValueError):
+        rig.pose(triangles, {"ankle": (False, 0, 0)})

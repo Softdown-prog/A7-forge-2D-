@@ -52,6 +52,9 @@ class Rig:
         if rotations.keys() - self.joints.keys():
             raise ValueError("Unknown animated joint")
         rotations = {name: vec(v) for name, v in rotations.items()}
+        # An explicit zero rotation must be exactly the same as omission.
+        # Avoid subtracting and re-adding a pivot, which introduces roundoff.
+        rotations = {name: v for name, v in rotations.items() if any(v)}
         offset = vec(translation)
         triangles = list(triangles)
         if {name for name, _, _ in triangles} != self.bindings.keys():

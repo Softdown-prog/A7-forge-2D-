@@ -52,8 +52,14 @@ def sample_pose(keys, time):
         if time <= b["time"]:
             t = (time-a["time"])/(b["time"]-a["time"])
             t = t*t*(3-2*t)
+            # Exact endpoint values avoid cancellation on return to bind pose.
+            joints = a["rotations"].keys() | b["rotations"].keys()
+            if time == a["time"]:
+                return {j: tuple(a["rotations"].get(j, ZERO)) for j in joints}
+            if time == b["time"]:
+                return {j: tuple(b["rotations"].get(j, ZERO)) for j in joints}
             return {j: tuple(x+(y-x)*t for x,y in zip(a["rotations"].get(j, ZERO),
-                        b["rotations"].get(j, ZERO))) for j in a["rotations"].keys() | b["rotations"].keys()}
+                        b["rotations"].get(j, ZERO))) for j in joints}
     raise ValueError("Time outside timeline")
 
 

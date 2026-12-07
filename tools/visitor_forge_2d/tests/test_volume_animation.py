@@ -24,6 +24,8 @@ def test_timeline_interpolates():
     assert sample_pose(keys,.5)["root"] == (45,0,0)
     assert sample_pose(keys,0)["root"] == (0,0,0)
     assert sample_pose(keys,1)["root"] == (90,0,0)
+    returning = [{"time":0,"rotations":{"root":[23.7,0,0]}}, {"time":1,"rotations":{}}]
+    assert sample_pose(returning,1)["root"] == (0,0,0)
 
 
 def test_real_clips(pilot):
@@ -38,7 +40,7 @@ def test_real_clips(pilot):
             assert [(p,m) for p,m,_ in frame] == identity
             assert min(v[2] for p,_,vs in frame if p in clip["groundParts"] for v in vs) == pytest.approx(0)
         if clip["id"] in ("attack","defend"):
-            assert frames[0] == frames[-1]
+            assert all(a == b for a, b in zip(frames[0], frames[-1], strict=True)), "Return pose must match exactly"
         if clip["id"] == "death":
             assert frames[0] != frames[-1]
     assert rig.bindings["blade"] == rig.bindings["hand_r"]
