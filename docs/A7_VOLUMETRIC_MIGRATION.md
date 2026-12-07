@@ -106,3 +106,26 @@ handoff. O exportador do CH Blender deve consumir os mesmos dados e não criar
 movimentos ou peças ausentes. Colisão, regras de combate, geração autoritativa
 do mundo, inventário e demais regras de gameplay permanecem nos jogos.
 As famílias acima são metas de implementação e validação, não recursos já prontos.
+
+
+## Limpeza incremental autorizada — 06/12/2026
+
+O responsável autorizou remover ferramentas vetoriais sem utilidade, mantendo
+o Lan House Simulator. A main anterior é `437a585ad08cf86fb92838d69a714429d997204c`.
+
+- Removidos os workflows isolados de árvore V5 e vídeo do mago 2D, o gatilho
+  de render V5, o montador de vídeo específico do mago, o gerador de prancha
+  da galeria vetorial e um PNG de pinheiro duplicado na raiz. A prancha e seu
+  relatório de demonstração ficam disponíveis na revisão histórica.
+- O CI legado mantém a suíte completa e o smoke do wheel, mas deixa de executar
+  os antigos renders de demonstração redundantes. Adiciona a receita real do
+  Lan House como smoke de compatibilidade. O workflow volumétrico agora roda
+  testes de contrato e navegador também nos pushes para main.
+- O jogo, seus workflows, receitas e assets não são alterados. O worker
+  `forge-art` em `.github/workflows/lan-house-simulator.yml` ainda utiliza
+  `draw-recipe` e `authoring/recipes/vending_machine_study.json`.
+- Os módulos 2D ainda ligados ao CLI, os testes de compatibilidade, o wheel,
+  licenças, receitas e masters de referência permanecem. Busca de código não
+  retornou referências externas conclusivas: não equivale a provar ausência
+  de consumidores. A retirada física do restante requer inventário transitivo
+  e migração do consumidor efetivo. Não apagar histórico Git.

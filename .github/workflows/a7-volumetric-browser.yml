@@ -1,5 +1,10 @@
 name: Validate A7 browser preview
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/visitor_forge_2d/**'
+      - '.github/workflows/a7-volumetric-browser.yml'
   pull_request:
   workflow_dispatch:
 permissions:
@@ -15,6 +20,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.0
+      - name: Validate volumetric contracts and workers
+        run: python -m pytest -q tools/visitor_forge_2d/tests/test_volume*.py
       - run: python -m playwright install --with-deps chromium
       - run: python -m pytest -q tools/visitor_forge_2d/tests_browser
       - uses: actions/upload-artifact@v4

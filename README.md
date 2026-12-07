@@ -1,102 +1,55 @@
-# A7 Forge 2D
+# A7 Asset Forge
 
-Ferramenta determinística para desenhar assets 2D por receitas, grafos, pincéis,
-camadas e materiais. O núcleo atual é o Draw Engine V2; o Art Planner transforma
-uma intenção de planta em uma estrutura compartilhada e quatro vistas coerentes.
-Também existem módulos de personagens, cercas, objetos, acabamento e um empacotador
-de animação 2D que gera spritesheet, manifesto e GIF de revisão sem depender do Blender.
+Ferramenta de autoria procedural volumétrica para assets estáticos e animados
+de jogos. A geometria, os materiais e as animações são definidos em receitas;
+a prévia CPU produz quatro vistas, sem depender do Blender. O CH Blender é
+uma etapa posterior à validação procedural, não uma segunda autoria.
 
-## Instalação e uso
+## Instalação e fluxo ativo
 
 Python 3.11 ou posterior:
 
-```bash
+```sh
 python -m pip install -e tools/visitor_forge_2d
-python -m visitor_forge_2d --help
+python -m visitor_forge_2d.volume_worker capabilities
+python -m visitor_forge_2d.volume_design_form template > ficha.json
+python -m visitor_forge_2d.volume_design_form check --form ficha.json
+python -m visitor_forge_2d.volume_design_form compile --form ficha.json > receita.json
 ```
 
-O comando `a7-forge-2d` aponta para o mesmo CLI. Os nomes antigos
-`ch-visitor-forge-2d` e `ch-fence-2d` continuam disponíveis.
+O exemplo real do pirata pode ser renderizado sem preencher uma ficha nova:
 
-Desenhar e auditar um grafo reutilizável:
-
-```bash
-python -m visitor_forge_2d draw-graph \
-  --recipe tools/visitor_forge_2d/examples/draw_engine_field_tree_pilot_01.json \
-  --output out/graph
+```sh
+python -m visitor_forge_2d.volumetric --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json --output out/pirate --size 112
+python -m visitor_forge_2d.volume_walk_preview --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json --output out/walk
 ```
 
-Gerar um piloto de personagem pixel art em quatro direções:
+Guarde receitas reais e suas revisões no catálogo. Não crie uma biblioteca
+paralela de componentes. O formulário humanoide, a tipagem, a validação,
+o catálogo e os workers não certificam aprovação artística; revise as
+quatro vistas e as animações antes de promover qualquer asset.
 
-```bash
-python -m visitor_forge_2d render-pixel-character \
-  --recipe tools/visitor_forge_2d/examples/pixel_character_adventurer_01.json \
-  --output out/pixel_character
+## Testes
+
+```sh
+python -m pip install pytest playwright==1.56.0
+python -m pytest -q tools/visitor_forge_2d/tests/test_volume*.py
+python -m playwright install chromium
+python -m pytest -q tools/visitor_forge_2d/tests_browser
 ```
 
-O render trabalha na grade final, sem anti-aliasing, e entrega `idle` + quatro
-frames de caminhada por direção já conectados ao empacotador de animação.
+## Projeto preservado
 
-Empacotar uma sequência de frames 2D já gerados pelo Forge:
-
-```bash
-python -m visitor_forge_2d pack-animation \
-  --recipe caminho/animation.json \
-  --output out/animation
-```
-
-O contrato `A7_FORGE_2D_ANIMATION_V1` preserva os pixels originais no
-spritesheet; `pixelArt: true` não aplica suavização ou redimensionamento.
-
-Planejar, renderizar e comparar uma planta nas quatro vistas:
-
-```bash
-python -m visitor_forge_2d plan-plant \
-  --intent tools/visitor_forge_2d/examples/plant_intent_ipe_planner_pilot_01.json \
-  --output out/planner
-```
-
-`draw-graph` aceita grafos V1 e V2, incluindo formas vetoriais sem distribuição
-por campos. `plan-plant` mantém seed e identidade dos galhos entre as vistas e
-registra baseline, tentativa de reparo e decisão por vista. Nenhum comando
-aprova arte ou promove assets automaticamente ao runtime.
-
-O wheel inclui o código, os dez pincéis PNG e o aviso de licença do libmypaint.
-O Draw Engine pode ser instalado e executado fora do checkout com uma receita
-fornecida pelo usuário. Receitas de exemplo, catálogos de componentes, definições
-e masters de autoria continuam no repositório; os comandos que usam essas
-bibliotecas devem ser executados a partir deste checkout.
-
-## Verificação
-
-```bash
-python -m pip install pytest
-python -m pytest -q tools/visitor_forge_2d/tests
-```
-
-O CI executa a suíte completa, instala o wheel em um diretório temporário fora
-do checkout e renderiza um grafo real usando os pincéis instalados. Também
-exporta pilotos de compatibilidade, campos, clusters e planejamento em quatro
-vistas para revisão.
+[Lan House Simulator](games/lan_house_simulator/README.md) permanece intacto.
+Seu worker de arte ainda executa `draw-recipe` com a receita da máquina de
+refrigerantes. A compatibilidade vetorial, seus testes, o pacote, avisos de
+licença e receitas históricas permanecem enquanto houver dependências não
+migradas. Não adicionar novos pilotos de autoria vetorial.
 
 ## Documentação
 
-- [Draw Engine V2](tools/visitor_forge_2d/docs/A7_DRAW_ENGINE_V2.md)
-- [Acabamento localizado guiado por máscara](tools/visitor_forge_2d/docs/A7_LOCALIZED_FINISH.md)
-- [A7 Pixel Polish](tools/visitor_forge_2d/docs/A7_PIXEL_POLISH.md)
-- [Art Planner](tools/visitor_forge_2d/docs/A7_ART_PLANNER_V1.md)
-- [Correções verificadas](docs/A7_QUALITY_IMPROVEMENTS.md)
-- [Módulos legados e autoria](tools/visitor_forge_2d/README.md)
-
-O README legado contém histórico de integrações no City Horizon, que não são
-executáveis neste repositório isolado. Aqui existem masters de personagem SOUTH,
-EAST e NORTH; o master WEST não está incluído. O comando de revisão das quatro
-direções exige todas as fontes e informa a ausência antes de escrever saídas.
-O teste diagnóstico do rig WEST verifica o algoritmo, sem inventar ou aprovar
-uma imagem artística para essa direção.
-
-Veja a [comparação do ipê amarelo e os controles de copa florida](docs/A7_FLOWERING_REFERENCE.md), com imagens reais antes/depois e receita reproduzível.
-
-Veja também o [refinamento de casca, raízes e estabilidade dos reparos](docs/A7_WOOD_AND_REPAIR.md).
-
-- [Melhorias gerais do desenho: 704 variantes, 44 famílias e comparação real](tools/visitor_forge_2d/docs/A7_GENERAL_DRAWING.md)
+- [Motor volumétrico](tools/visitor_forge_2d/docs/A7_VOLUMETRIC_V1.md)
+- [Ficha de autoria e tipagem](tools/visitor_forge_2d/docs/A7_DESIGN_FORM.md)
+- [Workers e catálogo](docs/A7_WORKERS.md)
+- [Migração e limpeza](docs/A7_VOLUMETRIC_MIGRATION.md)
+- [Compatibilidade histórica 2D](tools/visitor_forge_2d/README.md)

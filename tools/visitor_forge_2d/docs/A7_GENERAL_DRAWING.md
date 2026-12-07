@@ -2,9 +2,9 @@
 
 A galeria tem **704 variantes de componentes**, organizadas em **44 famílias**, dois estilos, quatro tamanhos e duas orientações. Isso não significa 704 assets completos: são peças para compor objetos e cenas. Todas as famílias agora têm construções semânticas; nenhuma é resolvida como um retângulo genérico apenas por ser `group`.
 
-![Comparação do renderizador](quality/general_drawing_comparison.png)
+**Histórico:** as pranchas geradas e o executável de demonstração foram retirados do fluxo ativo; consulte a [revisão anterior](https://github.com/Softdown-prog/A7-forge-2D-/tree/437a585ad08cf86fb92838d69a714429d997204c/tools/visitor_forge_2d/docs/quality) para as evidências.
 
-Comparação real com o commit `216de5e`, usando os mesmos IDs `md_000`, seed 43, escala 1.6, canvas 100×76, posição [50,38] e materiais padrão. Acabamento global desativado para inspecionar a construção. A prancha mostra oito famílias; a [galeria completa](quality/general_gallery_88_styles.png) e o [relatório](quality/general_gallery_report.json) cobrem os 88 estilos.
+Comparação real com o commit `216de5e`, usando os mesmos IDs `md_000`, seed 43, escala 1.6, canvas 100×76, posição [50,38] e materiais padrão. Acabamento global desativado para inspecionar a construção. A prancha mostra oito famílias; a galeria completa e o relatório históricos cobrem os 88 estilos.
 
 ## O que mudou
 
@@ -20,11 +20,7 @@ Comparação real com o commit `216de5e`, usando os mesmos IDs `md_000`, seed 43
 
 ## Inspecionar e usar
 
-```bash
-python -m visitor_forge_2d.gallery_preview --output out/gallery
-```
-
-O comando produz a prancha, 88 PNGs transparentes individuais e um relatório com limites e proveniência. As imagens são geradas pelo compositor V4, sem substituição por imagens de IA.
+O comando histórico de demonstração está na revisão anterior. A composição V4 continua disponível em compatibilidade.
 
 Um nó em uma receita `CH_2D_SCENE_RECIPE_V4`:
 
@@ -51,6 +47,6 @@ Um vazado em uma forma:
 
 ## Verificação e limites
 
-Testes percorrem a geometria de todas as 704 variantes, verificam limites e diferenças de construção dos estilos, além de rotação, escala, recortes, alfa e deslocamento de efeitos nos três compositores de base. A CI renderiza os 88 estilos com materiais reais e disponibiliza o resultado como artefato. O teste de instalação isolada renderiza uma âncora usando a galeria empacotada.
+Testes percorrem a geometria de todas as 704 variantes, verificam limites e diferenças de construção dos estilos, além de rotação, escala, recortes, alfa e deslocamento de efeitos nos três compositores de base. O CI antigo renderizava os 88 estilos; essa demonstração não é mais executada automaticamente. O teste de instalação isolada renderiza uma âncora usando a galeria empacotada.
 
 Os componentes são peças pequenas e determinísticas, ainda sujeitas a revisão artística. Composição, escala de gameplay, perspectiva, paleta e iluminação continuam sendo decisões da receita. Essas melhorias não convertem automaticamente qualquer comando livre em ilustração final, não substituem os renderizadores de personagem ou plantas e não aprovam assets para runtime (`artApproved: false`, `runtimePromotion: false`).
