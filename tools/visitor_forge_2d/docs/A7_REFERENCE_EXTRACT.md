@@ -28,7 +28,15 @@ com as receitas; nunca inventar um rig como se tivesse sido medido.
 ## Piloto Hydra
 
 reference.layout.json e reference.summary.json preservam o layout e as medições dos
-32 quadros reais da imagem de 1536x864, com 6 assinaturas representativas.
+32 quadros reais da imagem de 1536x864, com as 32 assinaturas de ocupação, uma por quadro.
 O arquivo original e as máscaras completas foram extraídos localmente; não foram
 publicados no Git nesta operação. O resumo não substitui a imagem original.
 Não confundir as dimensões da referência com a escala final do jogo. Nenhuma renderização 3D.
+
+## Contorno e esqueleto 2D
+
+```sh
+python -m visitor_forge_2d.reference_shape --report projects/terrania/hydra/reference.summary.json --output /tmp/hydra_shape.json
+```
+
+A análise aceita o relatório completo ou o resumo versionado, exige todas as assinaturas e gera A7_REFERENCE_SHAPE_V1 sem depender da imagem. Calcula contorno por vizinhança de quatro pixels, centroide, esqueleto por afinamento Zhang-Suen, terminais e candidatos a junção por vizinhança de oito pixels. Coordenadas na grade relativa da célula (24x24, X para direita, Y para baixo), não são pixels do jogo. Junções podem aparecer em grupos e ramos falsos podem surgir de buracos e da quantização; não são juntas anatômicas e não devem ser usados diretamente como rig. Próximo passo: pontos anatômicos explícitos, máscara em maior resolução e correspondência temporal.

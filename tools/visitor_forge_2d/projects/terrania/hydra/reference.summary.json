@@ -84,7 +84,8 @@
         160,
         143
       ],
-      "pixels": 7062
+      "pixels": 7062,
+      "mask24Hex": "0000000000000000000001c00003e0001fe0003ff0003f60003f3c003f7c001ffe381ffe087fe408ffc018ffc031ffc027ffc03fff803fff401f9c40031c60038e70000e00000000"
     },
     {
       "action": "idle",
@@ -101,7 +102,8 @@
         160,
         143
       ],
-      "pixels": 7047
+      "pixels": 7047,
+      "mask24Hex": "0000000000000000000001c00001e0001fe0003ff0003f30003f3c003ffc001ffe380fee083fe408ffe018ffc031ffc023ffc03fff803fff401f9c40030c60038e70000600000000"
     },
     {
       "action": "idle",
@@ -118,7 +120,8 @@
         159,
         142
       ],
-      "pixels": 7100
+      "pixels": 7100,
+      "mask24Hex": "0000000000000000000001c00003e0001fe0003ff0003f70003f3c003bfc001ffe181ffe083fe408ffc018ffc031ffc027ffc03fff803fff401f9cc0030c60038e70000600000000"
     },
     {
       "action": "idle",
@@ -135,7 +138,8 @@
         160,
         143
       ],
-      "pixels": 7026
+      "pixels": 7026,
+      "mask24Hex": "0000000000000000400001c00003e0001fe0003ff0003f70003f3c003ffc001ffe181fee083fe408ffe018ffc031ffc023ffc03fffc03fff401f9c40033c60038e70000e00000000"
     },
     {
       "action": "idle",
@@ -152,7 +156,8 @@
         159,
         143
       ],
-      "pixels": 7091
+      "pixels": 7091,
+      "mask24Hex": "0000000000000000000001c00003e0001fe0003fe0003f78003f3c003f7c001ffe381fee083fe008ffe019ffc033ffc023ffc07fffc03fff401f9cc0030c60038e70000600000000"
     },
     {
       "action": "walk",
@@ -187,7 +192,8 @@
         160,
         142
       ],
-      "pixels": 7105
+      "pixels": 7105,
+      "mask24Hex": "0000000000000001400001c00003e0001fe0003ff0003f34003f3c003ffe001ffe301fe6183fe008ffe019ffc033ffc023ffc07fffc03fff601f9c60030c20038600000600000000"
     },
     {
       "action": "walk",
@@ -204,7 +210,8 @@
         160,
         142
       ],
-      "pixels": 7106
+      "pixels": 7106,
+      "mask24Hex": "0000000000000001000001c00001e0001fe0003ff0003f30003f3c003ffe001ffe301fee083fe008ffe019ffc033ffc067ffc07fff803fff401fb860033860031c30000c00000000"
     },
     {
       "action": "walk",
@@ -221,7 +228,8 @@
         162,
         142
       ],
-      "pixels": 7105
+      "pixels": 7105,
+      "mask24Hex": "0000000000000001400000c00001e0001ff0001ff0003fb4003fbc001ffe001ffe300fee183fe208ffe018ffe031ffc063ffc07fffc03fff801f8f800317800383c0000180000000"
     },
     {
       "action": "walk",
@@ -238,7 +246,8 @@
         161,
         142
       ],
-      "pixels": 7135
+      "pixels": 7135,
+      "mask24Hex": "0000000000000001400001e00001e0001ff0003ff0003fb0003f9c003ffe001dfe300ffe183fe208ffe019ffc031ffc063ffc07fffc03fff801f9f80031700039180000180000000"
     },
     {
       "action": "walk",
@@ -255,7 +264,8 @@
         161,
         142
       ],
-      "pixels": 7125
+      "pixels": 7125,
+      "mask24Hex": "0000000000000001400001e00001e0001ff0003ff0001fb0003f9c001bbe001dfe300ffe183fe608ffe011ffc031ffc067ffc07fffc03fff801f8f80033780031700000300000000"
     },
     {
       "action": "walk",
@@ -272,7 +282,8 @@
         160,
         140
       ],
-      "pixels": 7053
+      "pixels": 7053,
+      "mask24Hex": "0000000000000001400001c00003e0001fe0003ff0003f30003f1c003ffc001ffe300ffe183fe608ffe011ffc033ffc067ffc07fff803fff801d9c8001bf8000f7c0000000000000"
     },
     {
       "action": "walk",
@@ -289,7 +300,8 @@
         160,
         142
       ],
-      "pixels": 7046
+      "pixels": 7046,
+      "mask24Hex": "0000000000000001000001c00001e0001fe0003ff0003f30003f1c003ffc001ffe301ffe083fe608ffe010ffc033ffc067ffc07fffc03fff401f9c60031c60038e00000600000000"
     },
     {
       "action": "attack",
@@ -324,7 +336,8 @@
         162,
         143
       ],
-      "pixels": 7382
+      "pixels": 7382,
+      "mask24Hex": "0000000000000002000003800003c0003fc0007fe0007e60007e3c007ffe003ffe181ffe085fcc08ffce11ff8031ff8067ff807fff803fff801fbcc0033860030e70000e00000000"
     },
     {
       "action": "attack",
@@ -341,7 +354,8 @@
         161,
         143
       ],
-      "pixels": 7309
+      "pixels": 7309,
+      "mask24Hex": "0000000000000000000002800007c00007c0007fc0007fc0007ef8007efc007ffe183ffe085fdc08ffcc11ff8433ff8467ff807fff003fff801fbcc0033860031c70000c00000000"
     },
     {
       "action": "attack",
@@ -358,7 +372,8 @@
         160,
         143
       ],
-      "pixels": 7252
+      "pixels": 7252,
+      "mask24Hex": "0000000000000000000002800007800007c0005fc0007fc0007e8000fe68007ffc387ffe087ffe08ff9e31ff8c33ff8c77ff847fff803fff801f3dc00238c0031c60000c00000000"
     },
     {
       "action": "attack",
@@ -375,7 +390,8 @@
         161,
         143
       ],
-      "pixels": 7153
+      "pixels": 7153,
+      "mask24Hex": "0000000000000000000002800003800007c00007c0007fc0007e80007e80007ef0187ffc087ffe08fffe11ff9e31ff8c67ff8c7fff843fff801f3cc00218e0031c70000c00000000"
     },
     {
       "action": "attack",
@@ -392,7 +408,8 @@
         161,
         143
       ],
-      "pixels": 7348
+      "pixels": 7348,
+      "mask24Hex": "0000000000000000000002800007c00057c0007fc0007fc000fe80007e00007ffc383ffc085ffe08ffde31ff8c23ff8c67ff847fff843fff801f3cc00238e0071c60000c00000000"
     },
     {
       "action": "attack",
@@ -409,7 +426,8 @@
         162,
         143
       ],
-      "pixels": 7191
+      "pixels": 7191,
+      "mask24Hex": "0000000000000000000002800007c00007c0007fc0007ec0007e00007e78007ffc183ffe087ffe08ff9c31ff8c21ff8467ff847fff803ffe801f3cc00218c0031c70000c00000000"
     },
     {
       "action": "attack",
@@ -426,7 +444,8 @@
         160,
         143
       ],
-      "pixels": 7278
+      "pixels": 7278,
+      "mask24Hex": "0000000000000000000002800007c00077c0007fe0007ec0007e00007ef8007ffc183ffe087ffe08ff8c31ff8c23ff8467ff847fff803ffe801b3cc00238e0071c60000c00000000"
     },
     {
       "action": "hit",
@@ -461,7 +480,8 @@
         156,
         143
       ],
-      "pixels": 6844
+      "pixels": 6844,
+      "mask24Hex": "000000000000000600000f80001f8000ff0003ff3001fcf801fdfc01fffe00ff98007f88181f80087f80087f8018ffc031ff7033ff383fff083fe2001fc000018600018000000000"
     },
     {
       "action": "hit",
@@ -478,7 +498,8 @@
         160,
         143
       ],
-      "pixels": 6801
+      "pixels": 6801,
+      "mask24Hex": "000000000000000000000780000fc0002f8001efa003ec7801fefe01fffe01ffcc007fc0300f80087f8008ffc018fff031ff3831ff883fff803fe0001fc00001860001c000000000"
     },
     {
       "action": "hit",
@@ -495,7 +516,8 @@
         160,
         143
       ],
-      "pixels": 6807
+      "pixels": 6807,
+      "mask24Hex": "0000000000000007000007c000efc003ef8001fcb001fcfc01effc00fffe007f8c101f84181f80087f80087fc018fff030ff2831ff003ffe003fe0001f8000018600018000000000"
     },
     {
       "action": "death",
@@ -530,7 +552,8 @@
         155,
         137
       ],
-      "pixels": 5499
+      "pixels": 5499,
+      "mask24Hex": "0000000000000000000000000000000000000000000000000000000000000001c0005ff000fff801ff3803ffbc07ffbc1ffffc3ffffc3bffec733cec3f0e600e0420000000000000"
     },
     {
       "action": "death",
@@ -547,7 +570,8 @@
         156,
         137
       ],
-      "pixels": 5167
+      "pixels": 5167,
+      "mask24Hex": "000000000000000000000000000000000000000000000000000000000000000000001bc000ffe001ffe003fff00ffffc1ffffc3ffffc7ffffc673cec3f0ee01e0040000000000000"
     },
     {
       "action": "death",
@@ -564,7 +588,8 @@
         160,
         137
       ],
-      "pixels": 4732
+      "pixels": 4732,
+      "mask24Hex": "000000000000000000000000000000000000000000000000000000000000000000001800007e0001ff8001ffc00fffe01ffffc3fffdc7bfffe67befe3e1f780f0018000000000000"
     },
     {
       "action": "death",
@@ -581,7 +606,8 @@
         161,
         136
       ],
-      "pixels": 4754
+      "pixels": 4754,
+      "mask24Hex": "000000000000000000000000000000000000000000000000000000000000000000001000007e0001ff0001ff800fffc01ffff83ffffc7bfffe63bffe3f8778090018000000000000"
     },
     {
       "action": "death",
