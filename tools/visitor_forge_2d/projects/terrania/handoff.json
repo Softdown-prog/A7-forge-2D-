@@ -1,0 +1,19 @@
+{
+  "contract": "A7_PROJECT_HANDOFF_V1",
+  "projectId": "terrania",
+  "profileSha256": "6a1b206d46ebe86d49820b42e0d2661e35868b3c47447912512dedb58399bd9e",
+  "agent": "ChatGPT",
+  "completed": [
+    "Pirata Abissal V4: oito ações implementadas; corrida aérea validada em 075c72d.",
+    "Planejador de escala nominal 96 px aprovado em f362c21.",
+    "Workspace multiprojeto e perfil inicial aprovados em 18fda7e."
+  ],
+  "next": "Verificar CI do worker de render estático vinculado ao perfil (#152). Depois integrar exportação animada, máscaras e orçamento agregado. Retomar pirata #150: exportar oito animações em escala 96 px, avaliar visualmente e só depois comparar Blender. Não integrar automaticamente ao Terrania.",
+  "references": [
+    "issue #150",
+    "issue #144",
+    "issue #151",
+    "issue #152",
+    "commit 18fda7e47f2ebf109b4928ba773270bbe9d9be6b"
+  ]
+}

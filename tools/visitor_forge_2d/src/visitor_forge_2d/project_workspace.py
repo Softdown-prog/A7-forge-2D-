@@ -25,6 +25,9 @@ def main(argv=None):
     expected = save.add_mutually_exclusive_group(required=True)
     expected.add_argument("--expect")
     expected.add_argument("--first",action="store_true")
+    job = sub.add_parser("render")
+    job.add_argument("id")
+    job.add_argument("--request",type=Path,required=True)
     args = parser.parse_args(argv)
     def read(path):
         return json.loads(path.read_text(encoding="utf-8"))
@@ -37,6 +40,9 @@ def main(argv=None):
             result = resume(args.root,args.id)
         elif args.command=="revise":
             result = revise(args.root,args.id,read(args.profile),args.expect)
+        elif args.command=="render":
+            from .project_render import execute
+            result = execute(args.root,args.id,read(args.request))
         else:
             result = checkpoint(args.root,args.id,read(args.handoff),
                                 None if args.first else args.expect)

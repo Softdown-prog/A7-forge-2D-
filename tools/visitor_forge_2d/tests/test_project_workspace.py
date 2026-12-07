@@ -92,3 +92,5 @@ def test_cli_and_terrania_profile(tmp_path,capsys):
     terrania=resume(ROOT,"terrania")
     assert terrania["profile"]["export"]["referenceHeightsPx"]["humanoid"]==96
     assert terrania["profile"]["export"]["allowBudgetExceptions"]
+    assert terrania["handoffCurrent"]
+    assert terrania["handoff"]["projectId"]=="terrania"

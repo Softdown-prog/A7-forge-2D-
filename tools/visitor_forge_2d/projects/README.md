@@ -32,9 +32,10 @@ uma trava deixada por processo interrompido deve ser investigada antes
 de remover. Não armazenar credenciais. Os perfis não são uma barreira
 de segurança contra edição direta dos arquivos por quem tem acesso.
 
-No primeiro lote, os perfis e checkpoints podem ser lidos e alterados
-pela CLI. Ainda não são consumidos obrigatoriamente pelos renderizadores
-ou workers. Não mover receitas existentes até integrar esses consumidores.
+O comando render usa obrigatoriamente um perfil e seu hash para prévias
+estáticas. Os comandos legados continuam independentes. Ainda falta
+integrar a exportação animada, máscaras e lotes; não mover receitas
+existentes até integrar esses consumidores.
 Câmera fixa a elevação; span e target continuam específicos da geometria
 e do enquadramento de cada asset. As direções e formatos declarados são
 políticas, não uma promessa de que todos os exportadores já os suportam.
@@ -43,3 +44,26 @@ Terrania é o piloto inicial, não uma alteração no repositório do jogo.
 Estado inicial do piloto: issue #150, commit f362c21 (CI verde),
 planejamento de escala 96 px validado; falta exportação e avaliação das
 oito animações nessa escala, orçamento agregado e aprovação visual.
+
+## Render estático vinculado ao projeto
+
+```sh
+python -m visitor_forge_2d.project_workspace --root projects render terrania --request job.json
+```
+
+O JSON A7_PROJECT_RENDER_V1 exige contract, projectId, profileSha256,
+jobId, recipe (objeto inline), format e exatamente um de scaleClass
+(classe existente no perfil) ou heightPx (altura específica da criatura).
+budgetException é opcional e exige justificativa e permissão no perfil.
+Elevação e iluminação omitidas na receita são preenchidas pelo perfil;
+valores conflitantes são rejeitados, não corrigidos silenciosamente.
+Span e target permanecem dados da receita; o planejador ajusta span.
+As vistas saem em projects/<id>/renders/<jobId>/ sem sobrescrita.
+project-render.json registra revisão, hashes, escala, bytes por vista,
+estimativa de memória RGBA e orçamento total da variante. Orçamento
+excedido sem exceção é sinalizado como budgetAccepted=false; a saída
+continua disponível para diagnóstico, nunca é promovida ao jogo.
+RGB565 é simulado em PNG RGBA8 e não reduz por si só a memória decodificada.
+A prévia usa geometria estática, sem rig/poses animadas, e suporta o limite
+de quadro de 512 px do rasterizador atual. Render não altera checkpoint.
+Não versionar PNGs de diagnóstico por padrão; referenciar artefatos de CI.
