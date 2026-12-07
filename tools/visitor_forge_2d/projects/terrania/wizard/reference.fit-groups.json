@@ -1,0 +1,36 @@
+[
+  {
+    "name": "hat",
+    "parts": [
+      "hat_brim",
+      "hat_crown"
+    ],
+    "pivot": [
+      0,
+      0,
+      2.83
+    ]
+  },
+  {
+    "name": "beard",
+    "parts": [
+      "beard"
+    ],
+    "pivot": [
+      0,
+      -0.19,
+      2.55
+    ]
+  },
+  {
+    "name": "robe_skirt",
+    "parts": [
+      "robe_skirt"
+    ],
+    "pivot": [
+      0,
+      0,
+      1.38
+    ]
+  }
+]
