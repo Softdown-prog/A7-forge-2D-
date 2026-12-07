@@ -93,7 +93,7 @@ def validate_part(value: object, path: str, materials: dict) -> None:
 
 def validate_metadata(value: object, path: str = "recipe", *, draft: bool = False) -> dict:
     data = fields(value, path, {"contract", "materials", "camera"},
-                  {"assetId", "materialProfiles", "lighting"})
+                  {"assetId", "materialProfiles", "lighting", "rig"})
     if data["contract"] != "A7_VOLUMETRIC_V1":
         fail(path + ".contract", "Unsupported volume contract")
     if "assetId" in data and (not isinstance(data["assetId"], str)
@@ -141,6 +141,9 @@ def validate_metadata(value: object, path: str = "recipe", *, draft: bool = Fals
             number(light[key], p + "." + key, 0, 1)
     if "shadows" in light and type(light["shadows"]) is not bool:
         fail(p + ".shadows", "Expected boolean")
+    if "rig" in data:
+        from .volume_rig_spec import compile_rig
+        compile_rig(data["rig"])
     return materials
 
 
@@ -155,4 +158,7 @@ def validate_recipe(value: object) -> VolumeRecipe:
         if part["id"] in ids:
             fail(p + ".id", "Duplicate part ID")
         ids.add(part["id"])
+    if "rig" in data:
+        from .volume_rig_spec import compile_rig
+        compile_rig(data["rig"], ids)
     return cast(VolumeRecipe, data)

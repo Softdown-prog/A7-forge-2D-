@@ -406,6 +406,327 @@
       "diffuse": 0.72,
       "specular": 0.38,
       "shadows": true
+    },
+    "rig": {
+      "contract": "A7_VOLUME_RIG_V1",
+      "joints": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            1.26
+          ],
+          "parent": null
+        },
+        {
+          "name": "torso",
+          "pivot": [
+            0,
+            0,
+            1.26
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            0,
+            2.35
+          ],
+          "parent": "torso"
+        },
+        {
+          "name": "shoulder_r",
+          "pivot": [
+            -0.49,
+            0,
+            2.24
+          ],
+          "parent": "torso"
+        },
+        {
+          "name": "elbow_r",
+          "pivot": [
+            -0.6,
+            0,
+            1.8
+          ],
+          "parent": "shoulder_r"
+        },
+        {
+          "name": "wrist_r",
+          "pivot": [
+            -0.65,
+            -0.03,
+            1.3
+          ],
+          "parent": "elbow_r"
+        },
+        {
+          "name": "hip_r",
+          "pivot": [
+            -0.23,
+            0,
+            1.23
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "ankle_r",
+          "pivot": [
+            -0.23,
+            0,
+            0.34
+          ],
+          "parent": "knee_r"
+        },
+        {
+          "name": "tail_r",
+          "pivot": [
+            -0.26,
+            0.27,
+            1.4
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "knee_r",
+          "pivot": [
+            -0.23,
+            0,
+            0.79
+          ],
+          "parent": "hip_r"
+        },
+        {
+          "name": "shoulder_l",
+          "pivot": [
+            0.49,
+            0,
+            2.24
+          ],
+          "parent": "torso"
+        },
+        {
+          "name": "elbow_l",
+          "pivot": [
+            0.6,
+            0,
+            1.8
+          ],
+          "parent": "shoulder_l"
+        },
+        {
+          "name": "wrist_l",
+          "pivot": [
+            0.65,
+            -0.03,
+            1.3
+          ],
+          "parent": "elbow_l"
+        },
+        {
+          "name": "hip_l",
+          "pivot": [
+            0.23,
+            0,
+            1.23
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "ankle_l",
+          "pivot": [
+            0.23,
+            0,
+            0.34
+          ],
+          "parent": "knee_l"
+        },
+        {
+          "name": "tail_l",
+          "pivot": [
+            0.26,
+            0.27,
+            1.4
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "knee_l",
+          "pivot": [
+            0.23,
+            0,
+            0.79
+          ],
+          "parent": "hip_l"
+        },
+        {
+          "name": "tentacle_0",
+          "pivot": [
+            -0.2475,
+            -0.32,
+            2.55
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "tentacle_1",
+          "pivot": [
+            -0.14850000000000002,
+            -0.32,
+            2.55
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "tentacle_2",
+          "pivot": [
+            -0.0495,
+            -0.32,
+            2.55
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "tentacle_3",
+          "pivot": [
+            0.0495,
+            -0.32,
+            2.55
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "tentacle_4",
+          "pivot": [
+            0.14850000000000002,
+            -0.32,
+            2.55
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "tentacle_5",
+          "pivot": [
+            0.2475,
+            -0.32,
+            2.55
+          ],
+          "parent": "head"
+        }
+      ],
+      "bindings": {
+        "skull": "head",
+        "jaw": "head",
+        "nose": "head",
+        "spine": "torso",
+        "sash": "root",
+        "crown": "head",
+        "brim": "head",
+        "hat_trim": "head",
+        "bandana": "head",
+        "belt": "root",
+        "buckle": "root",
+        "socket_r": "head",
+        "eye_r": "head",
+        "coat_r": "torso",
+        "tail_r": "tail_r",
+        "sleeve_r": "shoulder_r",
+        "arm_r": "elbow_r",
+        "hand_r": "wrist_r",
+        "leg_r": "hip_r",
+        "boot_r": "ankle_r",
+        "hat_wing_r": "head",
+        "socket_l": "head",
+        "eye_l": "head",
+        "coat_l": "torso",
+        "tail_l": "tail_l",
+        "sleeve_l": "shoulder_l",
+        "arm_l": "elbow_l",
+        "hand_l": "wrist_l",
+        "leg_l": "hip_l",
+        "boot_l": "ankle_l",
+        "hat_wing_l": "head",
+        "blade": "wrist_r",
+        "guard": "wrist_r",
+        "hilt": "wrist_r",
+        "sabre_edge": "wrist_r",
+        "neck_column": "torso",
+        "pelvis": "root",
+        "knee_r": "knee_r",
+        "shin_r": "knee_r",
+        "sole_r": "ankle_r",
+        "boot_cuff_r": "ankle_r",
+        "boot_buckle_r": "ankle_r",
+        "elbow_r": "elbow_r",
+        "wrist_cuff_r": "wrist_r",
+        "finger_r_0": "wrist_r",
+        "finger_r_1": "wrist_r",
+        "finger_r_2": "wrist_r",
+        "coat_seam_r": "torso",
+        "hat_edge_r": "head",
+        "knee_l": "knee_l",
+        "shin_l": "knee_l",
+        "sole_l": "ankle_l",
+        "boot_cuff_l": "ankle_l",
+        "boot_buckle_l": "ankle_l",
+        "elbow_l": "elbow_l",
+        "wrist_cuff_l": "wrist_l",
+        "finger_l_0": "wrist_l",
+        "finger_l_1": "wrist_l",
+        "finger_l_2": "wrist_l",
+        "coat_seam_l": "torso",
+        "hat_edge_l": "head",
+        "vest_front": "torso",
+        "coat_back": "torso",
+        "brow_r": "head",
+        "cheek_r": "head",
+        "lapel_r": "torso",
+        "front_tail_r": "tail_r",
+        "brow_l": "head",
+        "cheek_l": "head",
+        "lapel_l": "torso",
+        "front_tail_l": "tail_l",
+        "tentacle_0": "tentacle_0",
+        "tentacle_1": "tentacle_1",
+        "tentacle_2": "tentacle_2",
+        "tentacle_3": "tentacle_3",
+        "tentacle_4": "tentacle_4",
+        "tentacle_5": "tentacle_5",
+        "hat_back_fold": "head",
+        "hat_back_edge": "head",
+        "hat_badge": "head",
+        "vest_button_0": "torso",
+        "vest_button_1": "torso",
+        "vest_button_2": "torso",
+        "scale_r_0_0": "elbow_r",
+        "scale_r_0_1": "elbow_r",
+        "scale_r_0_2": "elbow_r",
+        "scale_r_0_3": "elbow_r",
+        "scale_r_1_0": "elbow_r",
+        "scale_r_1_1": "elbow_r",
+        "scale_r_1_2": "elbow_r",
+        "scale_r_1_3": "elbow_r",
+        "scale_r_2_0": "elbow_r",
+        "scale_r_2_1": "elbow_r",
+        "scale_r_2_2": "elbow_r",
+        "scale_r_2_3": "elbow_r",
+        "scale_r_3_0": "elbow_r",
+        "scale_r_3_1": "elbow_r",
+        "scale_r_3_2": "elbow_r",
+        "scale_r_3_3": "elbow_r",
+        "abyss_spot_0": "elbow_r",
+        "abyss_spot_1": "elbow_r",
+        "abyss_spot_2": "elbow_r",
+        "coat_wear_r": "tail_r",
+        "hem_wear_r": "tail_r",
+        "coat_wear_l": "tail_l",
+        "hem_wear_l": "tail_l",
+        "blade_patina": "wrist_r"
+      }
     }
   },
   "regions": {

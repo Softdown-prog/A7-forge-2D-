@@ -57,6 +57,18 @@ class TubePart(TypedDict):
 Part: TypeAlias = SolidPart | TubePart
 
 
+class RigJoint(TypedDict):
+    name: str
+    pivot: Vec3
+    parent: str | None
+
+
+class RigSpec(TypedDict):
+    contract: Literal["A7_VOLUME_RIG_V1"]
+    joints: list[RigJoint]
+    bindings: dict[str, str]
+
+
 class RecipeMetadata(TypedDict):
     contract: Literal["A7_VOLUMETRIC_V1"]
     materials: dict[str, RGB]
@@ -64,6 +76,7 @@ class RecipeMetadata(TypedDict):
     assetId: NotRequired[str]
     materialProfiles: NotRequired[dict[str, MaterialProfile]]
     lighting: NotRequired[Lighting]
+    rig: NotRequired[RigSpec]
 
 
 class VolumeRecipe(RecipeMetadata):

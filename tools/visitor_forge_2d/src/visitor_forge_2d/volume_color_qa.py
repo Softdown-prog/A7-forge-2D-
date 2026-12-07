@@ -55,7 +55,9 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
     _, light, _, _, _, shadows = settings(recipe)
     actions = [(c["id"], c["frameCount"], c["frameDurationMs"], c["loop"],
                 clip_frames(triangles,rig,c)) for c in clips]
-    if "walk" not in names:
+    # Explicit rigs export only the supplied clips. The implicit pirate
+    # walk belongs to the legacy path and must not animate unrelated rigs.
+    if "walk" not in names and "rig" not in recipe:
         if recipe.get("assetId") == "volumetric_abyssal_pirate_04":
             raise ValueError("V4 requires an explicit walk clip")
         actions.append(("walk",8,125,True,walk_frames(recipe,8)))

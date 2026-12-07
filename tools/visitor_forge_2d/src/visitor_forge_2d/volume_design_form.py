@@ -93,6 +93,12 @@ def assess(form):
         issues.append("partOrder: must contain every part exactly once")
     if not parts:
         issues.append("No procedural geometry")
+    if "rig" in metadata and not pending:
+        from .volume_rig_spec import compile_rig
+        try:
+            compile_rig(metadata["rig"], parts)
+        except ValueError as error:
+            issues.append(str(error))
     return {"contract": "A7_FORM_REPORT_V1", "pending": pending, "issues": issues,
             "partCount": len(parts), "readyToCompile": not pending and not issues,
             "artApproved": False, "runtimePromotion": False}
