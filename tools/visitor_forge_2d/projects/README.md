@@ -65,7 +65,7 @@ excedido sem exceção é sinalizado como budgetAccepted=false; a saída
 continua disponível para diagnóstico, nunca é promovida ao jogo.
 RGB565 é simulado em PNG RGBA8 e não reduz por si só a memória decodificada.
 A prévia usa geometria estática, sem rig/poses animadas, e suporta o limite
-de quadro de 512 px do rasterizador atual. Render não altera checkpoint.
+de quadro nativo de 1024 px do rasterizador atual. Render não altera checkpoint.
 Não versionar PNGs de diagnóstico por padrão; referenciar artefatos de CI.
 
 ## Animações vinculadas ao projeto
@@ -78,10 +78,17 @@ Exige rig declarativo e contratos de animação, rig, máscara e escala
 compatíveis com o perfil. A referência é o quadro zero do clip informado:
 escolher repouso apoiado no solo. O plano de escala inclui todas as poses;
 nenhum quadro é redimensionado separadamente. As linhas seguem exatamente
-a ordem do perfil. O exportador de animação/máscaras aceita até 512 px
+a ordem do perfil. O exportador de animação/máscaras aceita até 1024 px
 por quadro, limitado também por estimativa conservadora de buffers de
-256 MiB por ação. O manifesto registra a estimativa e o limite; não são
-medição de RAM total. Quando não couber, falha antes de escrever, sem
+2 GiB por ação (2147483648 bytes), sem reservar essa memória antecipadamente.
+O manifesto registra a estimativa e o limite; não são medição de RAM total.
+O quadro máximo é capacidade, não tamanho padrão; casas e construções
+podem solicitar altura específica por asset. A rasterização nativa
+suporta 1024 px; supersampling continua limitado a 1536 px de resolução
+interna, preservando o teto anterior de trabalho. Para quadros grandes,
+usar resolução nativa. Jobs que se aproximem de 2 GiB de buffers exigem
+RAM adicional para o processo, SO e demais containers; ajustar o limite
+do container somente depois de medir o consumo real. Quando não couber, falha antes de escrever, sem
 reduzir altura. Dividir exportações mantendo o mesmo plano global
 requer suporte adicional; não recalcular escala separadamente como
 atalho. Os exportadores legados de GIF e lote ainda limitam 256 px.

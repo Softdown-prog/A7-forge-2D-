@@ -60,3 +60,15 @@ def test_reject_unsupported_size_instead_of_shrinking():
         plan_scale(recipe["camera"],[],[],96)
     with pytest.raises(ValueError,match="positive integer"):
         plan_scale(recipe["camera"],triangles,[],True)
+
+
+def test_native_frame_ceiling_and_supersampling_guard():
+    from visitor_forge_2d.volumetric import MAX_FRAME_SIZE
+    recipe, triangles = fixture()
+    assert MAX_FRAME_SIZE == 1024
+    with pytest.raises(ValueError,match="Size outside"):
+        render(recipe,triangles,"south",1025)
+    with pytest.raises(ValueError,match="Supersampled raster"):
+        render(recipe,triangles,"south",1024,supersample=2)
+    with pytest.raises(ValueError,match="frame size limit"):
+        plan_scale(recipe["camera"],triangles,[],96,max_size=1025)
