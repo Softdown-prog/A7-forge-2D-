@@ -40,3 +40,16 @@ python -m visitor_forge_2d.reference_shape --report projects/terrania/hydra/refe
 ```
 
 A análise aceita o relatório completo ou o resumo versionado, exige todas as assinaturas e gera A7_REFERENCE_SHAPE_V1 sem depender da imagem. Calcula contorno por vizinhança de quatro pixels, centroide, esqueleto por afinamento Zhang-Suen, terminais e candidatos a junção por vizinhança de oito pixels. Coordenadas na grade relativa da célula (24x24, X para direita, Y para baixo), não são pixels do jogo. Junções podem aparecer em grupos e ramos falsos podem surgir de buracos e da quantização; não são juntas anatômicas e não devem ser usados diretamente como rig. Próximo passo: pontos anatômicos explícitos, máscara em maior resolução e correspondência temporal.
+
+## Máscaras detalhadas e marcos anatômicos
+
+```sh
+python -m visitor_forge_2d.reference_detail --directory /caminho/extracao --output /tmp/reference.detail.json
+python -m visitor_forge_2d.reference_landmarks --detail projects/terrania/hydra/reference.detail.json --annotations projects/terrania/hydra/reference.landmarks.json --output /tmp/reference.tracks.json
+```
+
+A7_REFERENCE_DETAIL_V1 conserva máscaras binárias de 64x64 (32 quadros no piloto), reamostradas das máscaras originais por BOX com ocupação mínima de 25%. Formato: bits por linha, MSB primeiro, zlib e base64, com SHA-256 da sequência descompactada e identidade dos quadros. A resolução não é a do jogo; a célula é normalizada em ambos os eixos. O pacote JSON da Hydra ocupa 8593 bytes; não contém o JPEG original nem cor por pixel. A validação limita a descompactação e confere o hash.
+
+A7_REFERENCE_LANDMARKS_V1 registra sementes explícitas de autoria. As 11 posições iniciais da Hydra são estimativas visuais no primeiro idle, não juntas inferidas; a pata traseira oculta não foi marcada. Os rótulos left/right descrevem as posições visíveis na imagem. O rastreador genérico compara janelas locais por IoU, busca deslocamentos de até 5 células e exige escore >=0,65 e margem >=0,08 perante alternativas separadas. Estes limiares são heurísticos, não probabilidades. Perdas ou ambiguidades interrompem o seguimento; não há recuperação automática ou correspondência entre ações. O piloto idle gerou 11 observações manuais, 16 correspondências candidatas, 7 ambiguidades, 1 perda e 31 observações não rastreadas. Cabeças e pescoços ainda não são rastreados de modo confiável. Três patas visíveis mantiveram correspondências nos cinco passos, ainda sem validação visual independente.
+
+Próxima etapa: pontos de ancoragem mais discriminativos (contornos, cor e textura local), revisão de correspondências, e comparação de proporções com o rig volumétrico. Não promover nem renderizar o modelo com base apenas nesses resultados.
