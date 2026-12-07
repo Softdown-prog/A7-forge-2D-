@@ -48,11 +48,17 @@
     A.line(ctx,[[x,-.09],[x+.10,-.073]],rgb([255,255,235],1,.4+.5*pulse),.032);
     // Fine hot center in the wake; wider colored layer remains visible.
     A.line(ctx,[[-.68,0],[-.33,-.008],[-.09,0]],rgb(accent,1.18,.38+.22*pulse),.024);
-    // Small deterministic glowing motes behind the capsule.
-    for(let i=0;i<5;i++){
-      const a=phase+i*1.71, x=-.23-i*.125+.036*Math.sin(a);
-      const y=(i%2?1:-1)*(.045+.018*i+.025*Math.cos(a));
-      A.glow(ctx,x,y,.036+.009*(i%2),accent,.40+.30*Math.sin(a)**2);
+    // Staggered lifetimes: motes travel backward, stretch, cool and fade.
+    // The zero-opacity endpoints hide the periodic reset without a random clock.
+    for(let i=0;i<7;i++){
+      const age=(phase/(2*Math.PI)+i/7)%1;
+      const fade=Math.sin(Math.PI*age)**2;
+      const side=i%2?1:-1;
+      const x=-.12-.70*age;
+      const y=side*(.035+.105*age)*(.82+.18*Math.sin(phase+i*1.7));
+      const c=A.mix(accent,base,age*.78);
+      A.glow(ctx,x,y,.045-.018*age,c,.70*fade);
+      A.line(ctx,[[x-.045*(1-age),y],[x+.023,y]],rgb(c,1.25,.84*fade),.022*(1-.45*age));
     }
   };
 })();

@@ -89,6 +89,15 @@ def test_comparison(pilots,device):
                 recolored=canvas_detail.frame(page,variant,d,i)
                 assert recolored.getchannel("A").tobytes()==first.getchannel("A").tobytes()
                 assert recolored.tobytes()!=first.tobytes()
+                # The final-to-first transition must not be an outsized jump.
+                # Compare opacity changes, independent of the chosen palette.
+                frames=[canvas_detail.frame(page,recipe,d,j).getchannel("A").tobytes()
+                        for j in range(m["frameCount"])]
+                changes=[sum(abs(a-b) for a,b in zip(frames[j-1],frames[j]))
+                         for j in range(1,len(frames))]
+                seam=sum(abs(a-b) for a,b in zip(frames[-1],frames[0]))
+                assert max(changes)>0
+                assert seam <= 2*max(changes)
                 # Confirm readable opaque material and translucent energy coexist.
                 alpha=first.getchannel("A")
                 assert alpha.getextrema()==(0,255)

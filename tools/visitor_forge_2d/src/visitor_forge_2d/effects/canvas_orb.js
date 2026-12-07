@@ -52,10 +52,26 @@
       ctx.strokeStyle=rgb(accent,1,.66);ctx.lineWidth=.018;ctx.stroke();
     }
     A.glow(ctx,cx-.065,-.07,.115,[255,255,255],.64);
-    for(let i=0;i<8;i++){
-      const a=phase+i*tau/8, distance=.30+.048*Math.sin(2*a+i);
-      const x=cx+Math.cos(a)*distance,y=Math.sin(a)*distance;
-      A.glow(ctx,x,y,.034,accent,.42+.33*Math.cos(a)**2);
+    // Orbital motes trace short curved paths, with depth-dependent intensity.
+    for(let i=0;i<6;i++){
+      const a=phase+i*tau/6, distance=.30+.035*Math.sin(2*a+i);
+      const depth=.5+.5*Math.sin(a);
+      const x=cx+Math.cos(a)*distance,y=Math.sin(a)*distance*.82;
+      ctx.beginPath();
+      ctx.ellipse(cx,0,distance,distance*.82,0,a-.34,a);
+      ctx.strokeStyle=rgb(base,1.25,.16+.24*depth);
+      ctx.lineWidth=.018;ctx.stroke();
+      A.glow(ctx,x,y,.028+.012*depth,accent,.34+.42*depth);
+    }
+    // Energy sheds into the wake, fading at both ends of each lifetime.
+    for(let i=0;i<5;i++){
+      const age=(phase/tau+i/5)%1, fade=Math.sin(Math.PI*age)**2;
+      const x=cx-.12-.91*age;
+      const y=(i%2?1:-1)*(.07+.055*age)*Math.sin(Math.PI*age)
+        +.035*Math.sin(phase+i)*Math.sin(Math.PI*age);
+      const c=A.mix(accent,base,age);
+      A.glow(ctx,x,y,.042-.015*age,c,.60*fade);
+      A.line(ctx,[[x-.045*(1-age),y],[x+.015,y]],rgb(c,1.16,.65*fade),.018);
     }
   };
 })();

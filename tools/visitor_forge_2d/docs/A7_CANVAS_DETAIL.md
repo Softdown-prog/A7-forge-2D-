@@ -13,6 +13,9 @@ filamentos orbitais e partículas periódicas. Iteração 2 (#147): contraste
 metálico, brilho localizado, profundidade do núcleo e filamentos internos
 recortados no orbe, sem alterar o tamanho, pivô ou direção. O teste no
 Chromium compara também uma variante de cor e preservação do alfa.
+Iteração 3 (#147): partículas com vidas escalonadas, dissipação progressiva,
+trilhas orbitais curvas e intensidade por profundidade. O teste compara
+as diferenças de alfa entre quadros e na transição final/inicial do loop.
 A geometria e as partículas são determinísticas
 por quadro, sem relógio ou aleatoriedade. Desenho em resolução linear 4x
 e redução pelo Canvas com suavização de alta qualidade.
