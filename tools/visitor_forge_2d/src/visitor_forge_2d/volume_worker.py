@@ -27,7 +27,10 @@ def capabilities():
             "materialColor": {"format": "RGB8", "saturation": [0, 2],
                               "defaultSaturation": 1, "scope": "per material",
                               "export": "effective RGB in MTL"},
-            "pending": ["animation", "bounded_repair", "cache", "browser_worker"],
+            "animationPreview": {"contract": "A7_VOLUME_CLIP_V1",
+                                 "module": "visitor_forge_2d.volume_animation_preview",
+                                 "rigAdapter": "pirate", "frames": [4, 32]},
+            "pending": ["generic_animation_worker", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 
 

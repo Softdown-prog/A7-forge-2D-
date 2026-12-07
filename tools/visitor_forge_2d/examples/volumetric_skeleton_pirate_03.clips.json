@@ -1,0 +1,567 @@
+[
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "idle",
+    "loop": true,
+    "frameCount": 8,
+    "frameDurationMs": 150,
+    "groundParts": [
+      "sole_r",
+      "sole_l",
+      "boot_r",
+      "boot_l"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.5,
+        "rotations": {
+          "torso": [
+            -2,
+            0,
+            1.5
+          ],
+          "head": [
+            2,
+            0,
+            -1.5
+          ],
+          "shoulder_r": [
+            -3,
+            0,
+            0
+          ],
+          "shoulder_l": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "attack",
+    "loop": false,
+    "frameCount": 10,
+    "frameDurationMs": 90,
+    "groundParts": [
+      "sole_r",
+      "sole_l",
+      "boot_r",
+      "boot_l"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.25,
+        "rotations": {
+          "torso": [
+            0,
+            0,
+            -20
+          ],
+          "shoulder_r": [
+            18,
+            -35,
+            -18
+          ],
+          "elbow_r": [
+            -35,
+            0,
+            0
+          ],
+          "wrist_r": [
+            0,
+            -20,
+            0
+          ],
+          "shoulder_l": [
+            -10,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            10
+          ]
+        }
+      },
+      {
+        "time": 0.44,
+        "rotations": {
+          "torso": [
+            -9,
+            0,
+            24
+          ],
+          "shoulder_r": [
+            -60,
+            28,
+            15
+          ],
+          "elbow_r": [
+            -8,
+            0,
+            0
+          ],
+          "wrist_r": [
+            0,
+            18,
+            -12
+          ],
+          "shoulder_l": [
+            20,
+            -8,
+            0
+          ],
+          "hip_r": [
+            -12,
+            0,
+            0
+          ],
+          "knee_r": [
+            16,
+            0,
+            0
+          ],
+          "ankle_r": [
+            -4,
+            0,
+            0
+          ],
+          "head": [
+            7,
+            0,
+            -12
+          ]
+        }
+      },
+      {
+        "time": 0.65,
+        "rotations": {
+          "torso": [
+            -5,
+            0,
+            15
+          ],
+          "shoulder_r": [
+            -35,
+            18,
+            15
+          ],
+          "elbow_r": [
+            -15,
+            0,
+            0
+          ],
+          "hip_r": [
+            -7,
+            0,
+            0
+          ],
+          "knee_r": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "defend",
+    "loop": false,
+    "frameCount": 10,
+    "frameDurationMs": 110,
+    "groundParts": [
+      "sole_r",
+      "sole_l",
+      "boot_r",
+      "boot_l"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.25,
+        "rotations": {
+          "torso": [
+            -6,
+            0,
+            5
+          ],
+          "shoulder_r": [
+            -35,
+            20,
+            0
+          ],
+          "elbow_r": [
+            -35,
+            0,
+            0
+          ],
+          "wrist_r": [
+            0,
+            35,
+            0
+          ],
+          "shoulder_l": [
+            -22,
+            -15,
+            0
+          ],
+          "elbow_l": [
+            -40,
+            0,
+            0
+          ],
+          "hip_r": [
+            -10,
+            0,
+            0
+          ],
+          "hip_l": [
+            10,
+            0,
+            0
+          ],
+          "knee_r": [
+            15,
+            0,
+            0
+          ],
+          "ankle_r": [
+            -5,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 0.65,
+        "rotations": {
+          "torso": [
+            -6,
+            0,
+            5
+          ],
+          "shoulder_r": [
+            -35,
+            20,
+            0
+          ],
+          "elbow_r": [
+            -35,
+            0,
+            0
+          ],
+          "wrist_r": [
+            0,
+            35,
+            0
+          ],
+          "shoulder_l": [
+            -22,
+            -15,
+            0
+          ],
+          "elbow_l": [
+            -40,
+            0,
+            0
+          ],
+          "hip_r": [
+            -10,
+            0,
+            0
+          ],
+          "hip_l": [
+            10,
+            0,
+            0
+          ],
+          "knee_r": [
+            15,
+            0,
+            0
+          ],
+          "ankle_r": [
+            -5,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ]
+  },
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "death",
+    "loop": false,
+    "frameCount": 10,
+    "frameDurationMs": 120,
+    "groundParts": [
+      "skull",
+      "jaw",
+      "nose",
+      "spine",
+      "sash",
+      "crown",
+      "brim",
+      "hat_trim",
+      "bandana",
+      "belt",
+      "buckle",
+      "socket_r",
+      "eye_r",
+      "coat_r",
+      "tail_r",
+      "sleeve_r",
+      "arm_r",
+      "hand_r",
+      "leg_r",
+      "boot_r",
+      "hat_wing_r",
+      "rib_r0",
+      "rib_r1",
+      "rib_r2",
+      "rib_r3",
+      "socket_l",
+      "eye_l",
+      "coat_l",
+      "tail_l",
+      "sleeve_l",
+      "arm_l",
+      "hand_l",
+      "leg_l",
+      "boot_l",
+      "hat_wing_l",
+      "rib_l0",
+      "rib_l1",
+      "rib_l2",
+      "rib_l3",
+      "blade",
+      "guard",
+      "hilt",
+      "tooth0",
+      "tooth1",
+      "tooth2",
+      "tooth3",
+      "tooth4",
+      "tooth5",
+      "sternum",
+      "sabre_edge",
+      "neck_column",
+      "pelvis",
+      "knee_r",
+      "shin_r",
+      "sole_r",
+      "boot_cuff_r",
+      "boot_buckle_r",
+      "elbow_r",
+      "wrist_cuff_r",
+      "finger_r_0",
+      "finger_r_1",
+      "finger_r_2",
+      "coat_seam_r",
+      "hat_edge_r",
+      "knee_l",
+      "shin_l",
+      "sole_l",
+      "boot_cuff_l",
+      "boot_buckle_l",
+      "elbow_l",
+      "wrist_cuff_l",
+      "finger_l_0",
+      "finger_l_1",
+      "finger_l_2",
+      "coat_seam_l",
+      "hat_edge_l"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.22,
+        "rotations": {
+          "root": [
+            -12,
+            0,
+            0
+          ],
+          "head": [
+            10,
+            0,
+            5
+          ],
+          "shoulder_r": [
+            8,
+            -15,
+            0
+          ],
+          "shoulder_l": [
+            -15,
+            15,
+            0
+          ],
+          "knee_r": [
+            20,
+            0,
+            0
+          ],
+          "knee_l": [
+            10,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 0.55,
+        "rotations": {
+          "root": [
+            -58,
+            0,
+            0
+          ],
+          "head": [
+            12,
+            0,
+            8
+          ],
+          "shoulder_r": [
+            20,
+            -20,
+            0
+          ],
+          "shoulder_l": [
+            -8,
+            30,
+            0
+          ],
+          "elbow_r": [
+            -15,
+            0,
+            0
+          ],
+          "knee_r": [
+            30,
+            0,
+            0
+          ],
+          "knee_l": [
+            12,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 0.85,
+        "rotations": {
+          "root": [
+            -90,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            8
+          ],
+          "shoulder_r": [
+            10,
+            -25,
+            0
+          ],
+          "shoulder_l": [
+            -6,
+            25,
+            0
+          ],
+          "elbow_r": [
+            -8,
+            0,
+            0
+          ],
+          "knee_r": [
+            8,
+            0,
+            0
+          ],
+          "knee_l": [
+            4,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {
+          "root": [
+            -90,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            8
+          ],
+          "shoulder_r": [
+            10,
+            -25,
+            0
+          ],
+          "shoulder_l": [
+            -6,
+            25,
+            0
+          ],
+          "elbow_r": [
+            -8,
+            0,
+            0
+          ],
+          "knee_r": [
+            8,
+            0,
+            0
+          ],
+          "knee_l": [
+            4,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  }
+]
