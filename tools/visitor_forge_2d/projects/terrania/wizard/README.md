@@ -1,0 +1,16 @@
+# Mago Terrania — piloto de referência e recoloração
+
+Estado: extração real local de 32 quadros com extrator A7 (blob 45da9553), máscaras heurísticas e blockout manual, sem render ou aprovação artística. A imagem de 1536×864 é uma prancha, não um atlas runtime. A referência mostra apenas um ângulo frontal oblíquo; não inferir geometria traseira ou rig. SHA256 original 79ada491a521e993e2c54123954423d16bfedd1dd317fb3ce20896aa54a03c09. O arquivo original e PNGs completos ficaram no pacote local entregue ao proprietário; Git preserva medições, máscaras compactas e receita editável, não o original integral. Reanexar o original ao repositório em lote posterior por caminho binário autorizado.
+
+## Política de aparência (proposta V1)
+- Túnica, mangas e capa recoloríveis juntas; chapéu independentemente. Preservar pele, barba, cabelo, couro, dourados, cajado e cristal. Equipamento continua alterando stats e ícones do inventário, não a geometria do mago. Não alterar classes existentes ou Terrania nesta fase.
+- Uma textura RGBA de máscara empacotada por ação (R roupa, G chapéu, B reservado, A cobertura), derivada de IDs de partes após o depth pass. Não tintar sprite inteiro. Preservar luminosidade e transparência. Máscaras materiais/IDs completas são evidência offline; runtime recebe só atlas beauty + máscara compacta.
+- Escala humanoide do perfil 96 px como referência de silhueta, 4 direções reais south/east/north/west, sem espelhar. 32 poses de referência: idle 6, walk 8, attack 8, get_hit 4, death 6. Produção inicial 128 quadros nas quatro direções se mantida a contagem. Duração de frames não é inferível da imagem. Morte: chapéu/cajado podem se desprender, último quadro pode ser dissipação; VFX separado do corpo. Magia em projétil separado, não recortar no limite da célula. 
+- Arquivos wizard_v01.form.json e wizard_v01.recipe.json são blockout manual, não resultado de reconstrução 3D automática. Máscara nativa proposta é uma partição completa: robe_and_cape, hat, fixed. Sem rig, sem render, sem promoção. 
+
+## Limitações observadas e upgrades genéricos
+1. Fundo JPEG/WEBP escuro confunde tecido escuro; máscara tem buracos, halo ciano e sombras perdidas. Melhorar segmentação por fundo local, borda conectada, preservação de contorno e componentes fracos; comparar contra baseline e anotações manuais.
+2. Ataque quadros 4–6 encostam na borda direita (x=157); morte quadros 2–5 na margem inferior. Criar diagnóstico de contato com borda, suporte a área de efeito separada e a componentes destacáveis. Não inventar pixels ausentes.
+3. Máscaras de cor atuais por heurística de RGB + corte espacial de chapéu (ver contagens): não equivalem à segmentação semântica perfeita. Permitir sementes por região, propagação temporal com revisão de oclusão e máscara não classificada; manter cor dos acabamentos.
+4. Empacotar dois canais de recoloração com alfa, testar exclusividade, cobertura, sombra, pixels fixos e alinhamento com atlas; não exigir 1 textura por peça. Testar carregamento, mobile e orçamento agregado beauty+mask. 
+5. Guardar referência original, layout, anotações e hash ao lado da receita; compare de contorno e aparência por frame, sem transformar assinatura 24×24 em rig. Primeiro aprovar uma vista idle em 96 px; só depois rig e animações. Não promover ao jogo sem aprovação visual.

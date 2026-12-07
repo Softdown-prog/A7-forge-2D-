@@ -1,0 +1,32 @@
+{
+  "contract": "A7_VOLUME_MASK_SPEC_V1",
+  "assetId": "terrania_wizard_v01",
+  "slots": {
+    "robe_and_cape": [
+      "robe_skirt",
+      "robe_torso",
+      "cape",
+      "sleeve_l",
+      "sleeve_r"
+    ],
+    "hat": [
+      "hat_brim",
+      "hat_crown"
+    ],
+    "fixed": [
+      "head",
+      "nose",
+      "beard",
+      "hair_back",
+      "belt",
+      "buckle",
+      "hat_band",
+      "hand_l",
+      "hand_r",
+      "boot_l",
+      "boot_r",
+      "staff_wood",
+      "staff_crystal"
+    ]
+  }
+}
