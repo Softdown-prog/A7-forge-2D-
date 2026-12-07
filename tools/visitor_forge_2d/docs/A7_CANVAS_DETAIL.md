@@ -24,6 +24,16 @@ pixels transparentes contaminem as bordas e preservando realces luminosos.
 Flecha e gelo mantêm o filtro Canvas de alta qualidade anterior. O teste
 Chromium cobre mistura de cores, transparência e limite de erro RGB565;
 a qualidade artística ainda depende de aprovação humana.
+Iteração 5 (#147): a redução de tiros e orbes ignora amostras com alfa
+zero e calcula o deslocamento por linha. Testes com amostras opacas,
+transparentes e semitransparentes comparam byte a byte com a versão 4.
+O artefato de cada tiro/orbe inclui performance.json (tempo de geração,
+bytes PNG, contagem alfa, estimativa dos buffers RGBA) e relatórios
+performance-desktop.json e performance-mobile.json (decodificação,
+submissão de desenho, quadros exibidos). Os tempos são informativos,
+sem limiar instável de CI; não representam RAM real ou tempo de GPU.
+O Pixel 7 é emulado. Mantidos o orçamento e a resolução, sem alterar
+materiais, geometria, conversor RGB565 ou filtros da flecha e do gelo.
 
 Reutiliza as receitas originais A7_PROJECTILE_V1 (arrow, shot, orb) e
 A7_AREA_SPELL_V1 (frost). Mantém tamanho, duração, quantidade de quadros,

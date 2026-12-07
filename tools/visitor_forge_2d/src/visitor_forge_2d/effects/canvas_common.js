@@ -33,14 +33,21 @@
   api.reduce4x = (source, size) => {
     const stride=size*4, target=new Uint8ClampedArray(size*size*4);
     if(source.length!==stride*stride*4)throw Error("invalid supersample size");
+    const rowBytes=stride*4;
     for(let y=0;y<size;y++)for(let x=0;x<size;x++){
       let a=0,r=0,g=0,b=0;
-      for(let dy=0;dy<4;dy++)for(let dx=0;dx<4;dx++){
-        const i=((y*4+dy)*stride+x*4+dx)*4, weight=source[i+3];
-        a+=weight;
-        r+=linear[source[i]]*weight;
-        g+=linear[source[i+1]]*weight;
-        b+=linear[source[i+2]]*weight;
+      const start=y*4*rowBytes+x*16;
+      for(let dy=0;dy<4;dy++){
+        const row=start+dy*rowBytes;
+        for(let i=row;i<row+16;i+=4){
+          const weight=source[i+3];
+          // Transparent samples have zero contribution in the reference reducer.
+          if(weight===0)continue;
+          a+=weight;
+          r+=linear[source[i]]*weight;
+          g+=linear[source[i+1]]*weight;
+          b+=linear[source[i+2]]*weight;
+        }
       }
       const j=(y*size+x)*4, alpha=Math.round(a/16);
       if(alpha){

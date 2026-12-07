@@ -3,6 +3,7 @@ import base64
 import copy
 import json
 from pathlib import Path
+from time import perf_counter
 
 import pytest
 from PIL import Image, ImageChops
@@ -22,8 +23,12 @@ def pilots():
         recipe=json.loads((ROOT/"examples"/(name+".json")).read_text())
         original=copy.deepcopy(recipe)
         folder=OUT/name
+        started=perf_counter()
         before=old.run(recipe,folder/"baseline")
+        baseline_ms=(perf_counter()-started)*1000
+        started=perf_counter()
         after=canvas_detail.run(recipe,folder/"canvas")
+        canvas_ms=(perf_counter()-started)*1000
         assert recipe==original
         for key in ("size","frameCount","frameDurationMs","rowOrder","pivot"):
             assert before[key]==after[key]
@@ -45,13 +50,30 @@ def pilots():
                     else:
                         assert bbox is not None
                         assert 0<bbox[0]<bbox[2]<s and 0<bbox[1]<bbox[3]<s
-            assert len(set(full.getchannel("A").getdata()))>2
+            histogram=full.getchannel("A").histogram()
+            assert sum(v>0 for v in histogram)>2
             if name in ("projectile_shot", "projectile_orb"):
                 assert full.crop((0,0,s,s)).tobytes()!=full.crop((s*(n//2),0,s*(n//2+1),s)).tobytes()
                 # RGB565 quantization must preserve alpha and bound channel error.
                 errors=ImageChops.difference(full.convert("RGB"),reduced.convert("RGB")).getextrema()
                 assert all(high<=limit for (_,high),limit in zip(errors,(5,3,5)))
         assert all(v["bytes"]<=1_000_000 for v in after["formats"].values())
+        if name in ("projectile_shot","projectile_orb"):
+            report={
+                "assetId":after["assetId"], "frameCountTotal":n*rows,
+                "generationMs":{"baseline":baseline_ms,"canvas":canvas_ms},
+                "fileBytes":{label:{fmt:v["bytes"] for fmt,v in manifest["formats"].items()}
+                             for label,manifest in (("baseline",before),("canvas",after))},
+                "decodedSheetRGBABytes":s*s*n*rows*4,
+                "sourceAndTargetArrayBytesPerFrame":s*s*(16+1)*4,
+                "transparentPixels":histogram[0],
+                "partialAlphaPixels":sum(histogram[1:255]),
+                "opaquePixels":histogram[255],
+                "notes":"Byte estimates exclude browser surfaces, allocator and GPU overhead. "
+                        "Generation includes browser startup for Canvas; timings are informational."
+            }
+            assert sum(report[k] for k in ("transparentPixels","partialAlphaPixels","opaquePixels"))==s*s*n*rows
+            (folder/"performance.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
         paths=[folder/"baseline"/"rgb565.png",folder/"canvas"/"rgb565.png",folder/"canvas"/"rgba8888.png"]
         urls=["data:image/png;base64,"+base64.b64encode(p.read_bytes()).decode() for p in paths]
         # Portable animated side-by-side RGB565 review at 2x display size.
@@ -94,6 +116,44 @@ def test_comparison(pilots,device):
             ];
         }""")
         assert samples==[[255,0,0,128],[188,0,188,255],[0,0,0,0],[33,128,220,127]]
+        # Compare every output byte against the iteration-4 algorithm.
+        # Include sparse, dense and low-alpha samples at multiple sizes.
+        assert page.evaluate("""()=>{
+            const linear=Array.from({length:256},(_,v)=>{
+                const c=v/255;
+                return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+            });
+            const srgb=v=>Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));
+            function reference(source,size){
+                const stride=size*4, target=new Uint8ClampedArray(size*size*4);
+                for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+                    let a=0,r=0,g=0,b=0;
+                    for(let dy=0;dy<4;dy++)for(let dx=0;dx<4;dx++){
+                        const i=((y*4+dy)*stride+x*4+dx)*4, weight=source[i+3];
+                        a+=weight;r+=linear[source[i]]*weight;
+                        g+=linear[source[i+1]]*weight;b+=linear[source[i+2]]*weight;
+                    }
+                    const j=(y*size+x)*4, alpha=Math.round(a/16);
+                    if(alpha){target[j]=srgb(r/a);target[j+1]=srgb(g/a);
+                        target[j+2]=srgb(b/a);target[j+3]=alpha;}
+                }
+                return target;
+            }
+            let seed=147;
+            const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>24;};
+            for(const size of [1,7,64,128])for(const mode of [0,1,2,3]){
+                const source=new Uint8ClampedArray(size*size*64);
+                for(let i=0;i<source.length;i+=4){
+                    source[i]=next();source[i+1]=next();source[i+2]=next();
+                    const a=next();
+                    source[i+3]=mode===0?0:mode===1?(a<220?0:a):
+                        mode===2?a%8:255;
+                }
+                const expected=reference(source,size),actual=A7CanvasDetail.reduce4x(source,size);
+                if(!expected.every((v,i)=>v===actual[i]))return false;
+            }
+            return true;
+        }""")
         for name,m,urls,recipe in pilots:
             # Same recipe/direction/frame must yield the same pixels in one browser.
             d=m["rowOrder"][0]; i=m["frameCount"]//2
@@ -122,8 +182,12 @@ def test_comparison(pilots,device):
                 visible=[max(pixel[:3])-min(pixel[:3]) for pixel in first.getdata() if pixel[3]>=240]
                 assert len(visible)>12 and max(visible)>24
             result=page.evaluate("""async ({name,m,urls})=>{
-                const imgs=[];
-                for(const url of urls){const im=new Image();im.src=url;await im.decode();imgs.push(im);}
+                const imgs=[],decodeMs=[];
+                for(const url of urls){
+                    const start=performance.now(),im=new Image();
+                    im.src=url;await im.decode();imgs.push(im);
+                    decodeMs.push(performance.now()-start);
+                }
                 const s=m.size,n=m.frameCount,rows=m.rowOrder.length;
                 const sheet=document.createElement('canvas');sheet.width=s*n;sheet.height=s*rows;
                 const read=sheet.getContext('2d',{willReadFrequently:true}),alphas=[];
@@ -136,7 +200,9 @@ def test_comparison(pilots,device):
                 const canvas=document.querySelector('#preview');
                 canvas.width=s*2;canvas.height=(s+16)*rows;
                 const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+                const drawSubmissionMs=[];
                 function show(i){
+                    const started=performance.now();
                     ctx.clearRect(0,0,canvas.width,canvas.height);
                     for(let d=0;d<rows;d++){
                         const y=d*(s+16);
@@ -144,6 +210,7 @@ def test_comparison(pilots,device):
                         ctx.fillText('Original',2,y+12);ctx.fillText('Canvas 2D',s+2,y+12);
                         for(let j=0;j<2;j++)ctx.drawImage(imgs[j],i*s,d*s,s,s,j*s,y+16,s,s);
                     }
+                    drawSubmissionMs.push(performance.now()-started);
                 }
                 let start,seen=new Set();
                 await new Promise(resolve=>{
@@ -156,9 +223,21 @@ def test_comparison(pilots,device):
                 });
                 show(Math.floor(n/2));
                 document.querySelector('#title').textContent=name+' — RGB565';
-                return seen.size;
+                return {seen:seen.size,decodeMs,drawSubmissionMs};
             }""",{"name":name,"m":m,"urls":urls})
-            assert result>=3
+            assert result["seen"]>=3
+            if name in ("projectile_shot","projectile_orb"):
+                report={"device":device,"browser":browser.version,
+                        "decodeOrder":["baselineRgb565","canvasRgb565","canvasRgba8888"],
+                        "decodeMs":result["decodeMs"],
+                        "drawSubmissionMs":result["drawSubmissionMs"],
+                        "distinctFrames":result["seen"],
+                        "notes":"Emulated mobile, not physical hardware. Decode includes data URL; "
+                                "draw submission is not GPU completion or measured RAM."}
+                assert len(report["decodeMs"])==3 and all(v>=0 for v in report["decodeMs"])
+                assert report["drawSubmissionMs"] and all(v>=0 for v in report["drawSubmissionMs"])
+                (OUT/name/f"performance-{device}.json").write_text(
+                    json.dumps(report,indent=2)+"\n",encoding="utf-8")
             page.screenshot(path=str(OUT/name/f"{device}.png"),full_page=True)
         assert not errors
         context.close()
