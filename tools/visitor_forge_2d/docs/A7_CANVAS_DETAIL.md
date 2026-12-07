@@ -7,11 +7,13 @@ Os módulos Python existentes e suas receitas permanecem intactos.
 
 Pilotos: flecha com madeira, penas, amarrações, aço facetado e reflexo
 animado; gelo com cristais facetados, crescimento escalonado, fragmentos
-e onda de choque elíptica. A geometria e as partículas são determinísticas
+e onda de choque elíptica. Iteração inicial #147: tiro estilizado com
+corpo sombreado, brilho e rastro; orbe mágico com núcleo luminoso,
+filamentos orbitais e partículas periódicas. A geometria e as partículas são determinísticas
 por quadro, sem relógio ou aleatoriedade. Desenho em resolução linear 4x
 e redução pelo Canvas com suavização de alta qualidade.
 
-Reutiliza as receitas originais A7_PROJECTILE_V1 (arrow) e
+Reutiliza as receitas originais A7_PROJECTILE_V1 (arrow, shot, orb) e
 A7_AREA_SPELL_V1 (frost). Mantém tamanho, duração, quantidade de quadros,
 pivô e ordem de direções. A cobertura alfa pode mudar em relação à versão
 Python (é uma nova arte), mas é idêntica entre RGBA e RGB565 da mesma versão.
@@ -29,10 +31,10 @@ python -m visitor_forge_2d.effects.canvas_detail --recipe tools/visitor_forge_2d
 python -m visitor_forge_2d.effects.canvas_detail --recipe tools/visitor_forge_2d/examples/area_spell_frost.json --output out/frost-canvas
 ```
 
-CI: testes sem browser verificam o contrato; Playwright gera os dois
+CI: testes sem browser verificam o contrato; Playwright gera os quatro
 pilotos, compara dimensões e transparência, valida o teto, decodifica e
 reproduz os sprites em desktop e Pixel 7 emulado. Artefato
 a7-browser-review/canvas-detail contém original, Canvas, PNG de comparação
 e WebP animado (original à esquerda, Canvas à direita; primeira direção).
-A aprovação artística é manual. Somente após revisão dos pilotos avaliar
-os outros sete efeitos; não integrar com CH Blender nesta etapa.
+A aprovação artística é manual. A revisão visual detalhada e os refinamentos iterativos da issue #147
+continuam pendentes. Não integrar com CH Blender nesta etapa.

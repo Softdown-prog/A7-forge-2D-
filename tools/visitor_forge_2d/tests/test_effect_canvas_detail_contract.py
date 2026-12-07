@@ -15,10 +15,11 @@ def load(name):
 
 
 def test_pilot_allowlist_and_packaged_scripts():
-    assert validate(load("projectile_arrow")) == DIRECTIONS
+    for name in ("projectile_arrow", "projectile_shot", "projectile_orb"):
+        assert validate(load(name)) == DIRECTIONS
     assert validate(load("area_spell_frost")) == ("center",)
-    for name in ("projectile_orb","area_spell_fire","sword_trail_steel"):
-        with pytest.raises(ValueError,match="arrow and frost"):
+    for name in ("area_spell_fire","area_spell_arcane","sword_trail_steel"):
+        with pytest.raises(ValueError,match="projectiles and frost"):
             validate(load(name))
     for script in SCRIPTS:
         assert files("visitor_forge_2d.effects").joinpath(script).is_file()
