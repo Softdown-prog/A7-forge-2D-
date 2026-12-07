@@ -616,6 +616,114 @@
             2.55
           ],
           "parent": "head"
+        },
+        {
+          "name": "tentacle_0_mid",
+          "pivot": [
+            -0.3267,
+            -0.49,
+            2.27
+          ],
+          "parent": "tentacle_0"
+        },
+        {
+          "name": "tentacle_0_tip",
+          "pivot": [
+            -0.44145,
+            -0.39,
+            2.16
+          ],
+          "parent": "tentacle_0_mid"
+        },
+        {
+          "name": "tentacle_1_mid",
+          "pivot": [
+            -0.19602000000000003,
+            -0.49,
+            2.27
+          ],
+          "parent": "tentacle_1"
+        },
+        {
+          "name": "tentacle_1_tip",
+          "pivot": [
+            -0.30087,
+            -0.39,
+            2.096
+          ],
+          "parent": "tentacle_1_mid"
+        },
+        {
+          "name": "tentacle_2_mid",
+          "pivot": [
+            -0.06534000000000001,
+            -0.49,
+            2.27
+          ],
+          "parent": "tentacle_2"
+        },
+        {
+          "name": "tentacle_2_tip",
+          "pivot": [
+            -0.16029,
+            -0.39,
+            2.032
+          ],
+          "parent": "tentacle_2_mid"
+        },
+        {
+          "name": "tentacle_3_mid",
+          "pivot": [
+            0.06534000000000001,
+            -0.49,
+            2.27
+          ],
+          "parent": "tentacle_3"
+        },
+        {
+          "name": "tentacle_3_tip",
+          "pivot": [
+            0.16029,
+            -0.39,
+            2.032
+          ],
+          "parent": "tentacle_3_mid"
+        },
+        {
+          "name": "tentacle_4_mid",
+          "pivot": [
+            0.19602000000000003,
+            -0.49,
+            2.27
+          ],
+          "parent": "tentacle_4"
+        },
+        {
+          "name": "tentacle_4_tip",
+          "pivot": [
+            0.30087,
+            -0.39,
+            2.096
+          ],
+          "parent": "tentacle_4_mid"
+        },
+        {
+          "name": "tentacle_5_mid",
+          "pivot": [
+            0.3267,
+            -0.49,
+            2.27
+          ],
+          "parent": "tentacle_5"
+        },
+        {
+          "name": "tentacle_5_tip",
+          "pivot": [
+            0.44145,
+            -0.39,
+            2.16
+          ],
+          "parent": "tentacle_5_mid"
         }
       ],
       "bindings": {
@@ -726,6 +834,38 @@
         "coat_wear_l": "tail_l",
         "hem_wear_l": "tail_l",
         "blade_patina": "wrist_r"
+      },
+      "skinChains": {
+        "tentacle_0": [
+          "tentacle_0",
+          "tentacle_0_mid",
+          "tentacle_0_tip"
+        ],
+        "tentacle_1": [
+          "tentacle_1",
+          "tentacle_1_mid",
+          "tentacle_1_tip"
+        ],
+        "tentacle_2": [
+          "tentacle_2",
+          "tentacle_2_mid",
+          "tentacle_2_tip"
+        ],
+        "tentacle_3": [
+          "tentacle_3",
+          "tentacle_3_mid",
+          "tentacle_3_tip"
+        ],
+        "tentacle_4": [
+          "tentacle_4",
+          "tentacle_4_mid",
+          "tentacle_4_tip"
+        ],
+        "tentacle_5": [
+          "tentacle_5",
+          "tentacle_5_mid",
+          "tentacle_5_tip"
+        ]
       }
     }
   },
@@ -778,7 +918,7 @@
     },
     "face": {
       "state": "present",
-      "description": "Órbitas, olhos ciano, sobrancelhas, bochechas e seis tentáculos tridimensionais.",
+      "description": "Órbitas, olhos ciano, sobrancelhas, bochechas e seis tentáculos tridimensionais. Cada tentáculo tem cadeia de três articulações e deformação contínua por pesos.",
       "parts": [
         {
           "id": "nose",

@@ -69,6 +69,16 @@ def test_reject_invalid_rigs(defect):
 def test_v4_declarative_parity():
     recipe = json.loads((ROOT/"volumetric_abyssal_pirate_04.json").read_text())
     clips = json.loads((ROOT/"volumetric_abyssal_pirate_04.clips.json").read_text())
+    # Isolate the original rigid subset. The opt-in flexible extension has
+    # its own animation tests; the legacy path must still produce exact poses.
+    extension = {name for chain in recipe["rig"].pop("skinChains").values()
+                 for name in chain[1:]}
+    recipe["rig"]["joints"] = [joint for joint in recipe["rig"]["joints"]
+                              if joint["name"] not in extension]
+    for clip in clips:
+        for key in clip["keyframes"]:
+            key["rotations"] = {name: value for name, value in key["rotations"].items()
+                                if name not in extension}
     triangles = mesh(recipe)
     declared = rig_for_recipe(recipe, triangles)
     legacy = abyssal_rig(recipe, triangles)
