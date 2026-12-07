@@ -1,0 +1,244 @@
+{
+  "contract": "A7_REFERENCE_COLOR_DRAFT_V1",
+  "sourceSha256": "79ada491a521e993e2c54123954423d16bfedd1dd317fb3ce20896aa54a03c09",
+  "status": "heuristic-unapproved",
+  "channels": {
+    "R": "robe_and_cape",
+    "G": "hat",
+    "B": "unused"
+  },
+  "grid": [
+    24,
+    24
+  ],
+  "encoding": "zlib/base64, packed row-major MSB-first; per frame R then G; threshold 128 after BOX reduction",
+  "rawSha256": "df71484926f68e2b5891d676c4c5388a0cb5cca55637c0dd59d80028c390b70d",
+  "rawBytes": 4608,
+  "encoded": "eNrllr9v00AUx7/nc2MPUetuKbRQ1EowMERMDFVlAQIG/oCOBjowMMDewSoRYogQI0MHhBCs/AmWG4mMFVMHhrSqOjFUDMy89+4uDcRuB85i4Okpiqxc8sn3+34cUB8FkEMdQh1xTj5XlF+BjakjzyRTYJ1fVQ6fYX6XkI45g8nnJSfeTB3JHM/NRng43jOMHvOEwB2nz9sqnkzeEM8AnsP4tW31+e250acjWanPdeFpwq9S9Pk48Tx1PKRPUsOzLse9+1Wc6hP8wUN+7dfUDyyPd33wzsIYnhbQBpZKXC4xX06ZNeZZlo9mDdQP5SG3vKnnUHgWSnRKJEXVkbE+ayKjd31GXEIEownJ6BOyPgsF5vfP47nVTD1vy0g8tr1O+iyKWepsfdqiTwN+qZGdP9rwhFgs2DI1rOeh+llsxq+J+tFOnwsFLpbcYvy7dTyXxC80UD/E8wP6g62fWUJ6hLh007tyf8Hp450ntTzqp6tn6vdD9gt79TzLzdQzfdsusAIcSTq/lqR+EjN/4im/Ttya2/TPw/31AsptScszkH6vHL85W8xOxfLGd6ge1EtoGkHDU54O8Qww3+PpXREjN5lPfMOAF6LOEfWYxEaM1T6u9qB7/IGKU4XbXFvAK89IBDOTIw6tF7Hs8xt9rPQZUmU1U3QkPB3P+93qM4LO0MrYKWqatRj3+rht9OlW66NN5Ww1ed/YtPuU5o+Zz7zfN+rvq7Ny1vf8UQN3H5vY7/GYJ6m/j9H98K5/vzQ1VwDdRmBvY8vQCa4AD+Wnn1aVnCRR0fHAd39p6S/6/iA0f76LlYRhKL8DT+p5JIIG5o/eFn24mLpobUCneJ5zki/Xqnki93f8z8Ocecgs1oeroct+HaQ4yHnurVYfUdLs/utZrlUkTlSk0eMkygsVZ6otNX2/2qzGI2QePUC0m8yBedAHHvwjGBMdtBLMDLK5L3tznZTFIaShSHSW0ztAT5bZ9FD460iYKizIuCKYhSKeb+fxnI7UI5kL1JufvYPpT3n0etSO8P/EL+wc3t8=",
+  "frames": [
+    {
+      "action": "idle",
+      "index": 0,
+      "robePixels": 1519,
+      "hatPixels": 621,
+      "fixedPixels": 5819
+    },
+    {
+      "action": "idle",
+      "index": 1,
+      "robePixels": 1549,
+      "hatPixels": 544,
+      "fixedPixels": 5604
+    },
+    {
+      "action": "idle",
+      "index": 2,
+      "robePixels": 1472,
+      "hatPixels": 442,
+      "fixedPixels": 5842
+    },
+    {
+      "action": "idle",
+      "index": 3,
+      "robePixels": 1531,
+      "hatPixels": 534,
+      "fixedPixels": 5669
+    },
+    {
+      "action": "idle",
+      "index": 4,
+      "robePixels": 1505,
+      "hatPixels": 613,
+      "fixedPixels": 5733
+    },
+    {
+      "action": "idle",
+      "index": 5,
+      "robePixels": 1475,
+      "hatPixels": 619,
+      "fixedPixels": 5787
+    },
+    {
+      "action": "walk",
+      "index": 0,
+      "robePixels": 2136,
+      "hatPixels": 570,
+      "fixedPixels": 5505
+    },
+    {
+      "action": "walk",
+      "index": 1,
+      "robePixels": 1776,
+      "hatPixels": 526,
+      "fixedPixels": 5575
+    },
+    {
+      "action": "walk",
+      "index": 2,
+      "robePixels": 1976,
+      "hatPixels": 542,
+      "fixedPixels": 5822
+    },
+    {
+      "action": "walk",
+      "index": 3,
+      "robePixels": 1834,
+      "hatPixels": 530,
+      "fixedPixels": 5721
+    },
+    {
+      "action": "walk",
+      "index": 4,
+      "robePixels": 1921,
+      "hatPixels": 565,
+      "fixedPixels": 5334
+    },
+    {
+      "action": "walk",
+      "index": 5,
+      "robePixels": 1838,
+      "hatPixels": 532,
+      "fixedPixels": 5533
+    },
+    {
+      "action": "walk",
+      "index": 6,
+      "robePixels": 1841,
+      "hatPixels": 527,
+      "fixedPixels": 5798
+    },
+    {
+      "action": "walk",
+      "index": 7,
+      "robePixels": 1910,
+      "hatPixels": 538,
+      "fixedPixels": 5676
+    },
+    {
+      "action": "attack",
+      "index": 0,
+      "robePixels": 1863,
+      "hatPixels": 524,
+      "fixedPixels": 6158
+    },
+    {
+      "action": "attack",
+      "index": 1,
+      "robePixels": 1869,
+      "hatPixels": 485,
+      "fixedPixels": 6572
+    },
+    {
+      "action": "attack",
+      "index": 2,
+      "robePixels": 1786,
+      "hatPixels": 494,
+      "fixedPixels": 6925
+    },
+    {
+      "action": "attack",
+      "index": 3,
+      "robePixels": 1551,
+      "hatPixels": 582,
+      "fixedPixels": 6409
+    },
+    {
+      "action": "attack",
+      "index": 4,
+      "robePixels": 1508,
+      "hatPixels": 513,
+      "fixedPixels": 5986
+    },
+    {
+      "action": "attack",
+      "index": 5,
+      "robePixels": 2087,
+      "hatPixels": 607,
+      "fixedPixels": 5213
+    },
+    {
+      "action": "attack",
+      "index": 6,
+      "robePixels": 1973,
+      "hatPixels": 547,
+      "fixedPixels": 5707
+    },
+    {
+      "action": "attack",
+      "index": 7,
+      "robePixels": 1986,
+      "hatPixels": 627,
+      "fixedPixels": 5541
+    },
+    {
+      "action": "get_hit",
+      "index": 0,
+      "robePixels": 1637,
+      "hatPixels": 498,
+      "fixedPixels": 5994
+    },
+    {
+      "action": "get_hit",
+      "index": 1,
+      "robePixels": 1621,
+      "hatPixels": 366,
+      "fixedPixels": 5781
+    },
+    {
+      "action": "get_hit",
+      "index": 2,
+      "robePixels": 1745,
+      "hatPixels": 477,
+      "fixedPixels": 5826
+    },
+    {
+      "action": "get_hit",
+      "index": 3,
+      "robePixels": 1682,
+      "hatPixels": 541,
+      "fixedPixels": 5837
+    },
+    {
+      "action": "death",
+      "index": 0,
+      "robePixels": 2121,
+      "hatPixels": 0,
+      "fixedPixels": 4010
+    },
+    {
+      "action": "death",
+      "index": 1,
+      "robePixels": 1940,
+      "hatPixels": 0,
+      "fixedPixels": 5042
+    },
+    {
+      "action": "death",
+      "index": 2,
+      "robePixels": 1827,
+      "hatPixels": 610,
+      "fixedPixels": 5453
+    },
+    {
+      "action": "death",
+      "index": 3,
+      "robePixels": 1450,
+      "hatPixels": 881,
+      "fixedPixels": 4885
+    },
+    {
+      "action": "death",
+      "index": 4,
+      "robePixels": 1244,
+      "hatPixels": 0,
+      "fixedPixels": 3769
+    },
+    {
+      "action": "death",
+      "index": 5,
+      "robePixels": 0,
+      "hatPixels": 0,
+      "fixedPixels": 3878
+    }
+  ]
+}
