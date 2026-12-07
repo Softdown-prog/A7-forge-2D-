@@ -38,3 +38,7 @@ existente, com alfa8 independente.
 ## Iteração 2 — anatomia e silhueta
 
 Receita independente `volumetric_abyssal_pirate_04.json` (83 peças; estudo anterior 76) e formulário humanoide correspondente. Tórax fechado, calças, seis tentáculos tubulares, braço direito abissal, tricórnio de abas e dobra traseira, lapelas e casaco longo. Preserva câmera e solas. O sabre permanece provisório. O CI gera comparação V3 / estudo de materiais / anatomia V4 em quatro direções, RGB565, no artefato `abyssal-v4`. Escamas, rig e máscaras V4 ainda não implementados; revisão artística pendente. Nenhuma alteração no motor nesta iteração.
+
+## Iteração 3 — detalhamento e preparação de animação
+
+V4 agora contém 107 peças, incluindo 16 escamas em relevo, três pontos de luz, desgaste de casaco e pátina no sabre. Emissão é localizada, não iluminação de outros objetos. Máscaras `volumetric_abyssal_pirate_04.masks.json`: part IDs e quatro famílias, incluindo slot bioluminescence. Rig exclusivo `volume_abyssal_rig.abyssal_rig(recipe, triangles)`: seis tentáculos com pivôs próprios, escamas e luzes ligadas ao cotovelo direito, pátina à mão armada e abas ao casaco. Os tentáculos são rígidos por peça, ainda sem deformação segmentada. O exportador genérico de animações continua usando o rig anterior; integração V4 e clips próprios são a próxima iteração. Testes verificam pose neutra, vínculos e cobertura de máscaras em poses. Sem alterações no V3 ou no motor.

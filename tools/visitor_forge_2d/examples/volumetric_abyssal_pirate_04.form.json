@@ -132,6 +132,31 @@
         133,
         111,
         74
+      ],
+      "scale_dark": [
+        39,
+        108,
+        115
+      ],
+      "scale_turquoise": [
+        74,
+        168,
+        166
+      ],
+      "scale_glow": [
+        87,
+        231,
+        222
+      ],
+      "coat_worn": [
+        100,
+        88,
+        77
+      ],
+      "patina": [
+        90,
+        121,
+        110
       ]
     },
     "materialProfiles": {
@@ -171,11 +196,11 @@
         "shadowAmbient": 0.22
       },
       "steel": {
-        "roughness": 0.55,
-        "metallic": 0.75,
-        "texture": "grain",
-        "frequency": 28,
-        "contrast": 0.25,
+        "roughness": 0.68,
+        "metallic": 0.66,
+        "texture": "marble",
+        "frequency": 36,
+        "contrast": 0.32,
         "saturation": 1,
         "shadowAmbient": 0.22,
         "rimStrength": 0.15,
@@ -334,6 +359,41 @@
         "texture": "grain",
         "frequency": 32,
         "contrast": 0.13
+      },
+      "scale_dark": {
+        "roughness": 0.68,
+        "metallic": 0.12,
+        "rimStrength": 0.22,
+        "toneSteps": 5,
+        "shadowAmbient": 0.15
+      },
+      "scale_turquoise": {
+        "roughness": 0.48,
+        "metallic": 0.18,
+        "rimStrength": 0.25,
+        "toneSteps": 6,
+        "shadowAmbient": 0.12
+      },
+      "scale_glow": {
+        "roughness": 0.45,
+        "emission": 0.45,
+        "rimStrength": 0.19,
+        "toneSteps": 6
+      },
+      "coat_worn": {
+        "roughness": 0.95,
+        "texture": "grain",
+        "frequency": 40,
+        "contrast": 0.22,
+        "shadowAmbient": 0.24
+      },
+      "patina": {
+        "roughness": 0.81,
+        "metallic": 0.32,
+        "texture": "marble",
+        "frequency": 31,
+        "contrast": 0.3,
+        "shadowAmbient": 0.18
       }
     },
     "lighting": {
@@ -943,7 +1003,7 @@
     },
     "arms": {
       "state": "present",
-      "description": "Braços assimétricos; braço direito de matéria abissal, esquerdo orgânico.",
+      "description": "Braços assimétricos; braço direito de matéria abissal, esquerdo orgânico. Escamas geométricas e pontos ciano emissivos localizados no braço direito.",
       "parts": [
         {
           "id": "arm_r",
@@ -1018,6 +1078,386 @@
             0.135,
             0.13,
             0.125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "scale_r_0_0",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.51,
+            0,
+            1.43
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "id": "scale_r_0_1",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.62,
+            0.11,
+            1.43
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            4.898587196589413e-16,
+            90
+          ]
+        },
+        {
+          "id": "scale_r_0_2",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.73,
+            0,
+            1.43
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -8,
+            180
+          ]
+        },
+        {
+          "id": "scale_r_0_3",
+          "kind": "ellipsoid",
+          "material": "scale_dark",
+          "center": [
+            -0.62,
+            -0.11,
+            1.43
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -1.4695761589768238e-15,
+            270
+          ]
+        },
+        {
+          "id": "scale_r_1_0",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.5224,
+            0.0976,
+            1.535
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            5.656854249492381,
+            45
+          ]
+        },
+        {
+          "id": "scale_r_1_1",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.7176,
+            0.0976,
+            1.535
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -5.65685424949238,
+            135
+          ]
+        },
+        {
+          "id": "scale_r_1_2",
+          "kind": "ellipsoid",
+          "material": "scale_dark",
+          "center": [
+            -0.7176,
+            -0.0976,
+            1.535
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -5.6568542494923815,
+            225
+          ]
+        },
+        {
+          "id": "scale_r_1_3",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.5224,
+            -0.0976,
+            1.535
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            5.656854249492379,
+            315
+          ]
+        },
+        {
+          "id": "scale_r_2_0",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.4731,
+            0,
+            1.64
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "id": "scale_r_2_1",
+          "kind": "ellipsoid",
+          "material": "scale_dark",
+          "center": [
+            -0.62,
+            0.1469,
+            1.64
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            4.898587196589413e-16,
+            90
+          ]
+        },
+        {
+          "id": "scale_r_2_2",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.7669,
+            0,
+            1.64
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -8,
+            180
+          ]
+        },
+        {
+          "id": "scale_r_2_3",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.62,
+            -0.1469,
+            1.64
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -1.4695761589768238e-15,
+            270
+          ]
+        },
+        {
+          "id": "scale_r_3_0",
+          "kind": "ellipsoid",
+          "material": "scale_dark",
+          "center": [
+            -0.5204,
+            0.0996,
+            1.745
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            5.656854249492381,
+            45
+          ]
+        },
+        {
+          "id": "scale_r_3_1",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.7196,
+            0.0996,
+            1.745
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -5.65685424949238,
+            135
+          ]
+        },
+        {
+          "id": "scale_r_3_2",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.7196,
+            -0.0996,
+            1.745
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            -5.6568542494923815,
+            225
+          ]
+        },
+        {
+          "id": "scale_r_3_3",
+          "kind": "ellipsoid",
+          "material": "scale_turquoise",
+          "center": [
+            -0.5204,
+            -0.0996,
+            1.745
+          ],
+          "radii": [
+            0.024,
+            0.058,
+            0.064
+          ],
+          "rotation": [
+            0,
+            5.656854249492379,
+            315
+          ]
+        },
+        {
+          "id": "abyss_spot_0",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.62,
+            -0.1346,
+            1.46
+          ],
+          "radii": [
+            0.026,
+            0.019,
+            0.031
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "abyss_spot_1",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.62,
+            -0.1593,
+            1.6
+          ],
+          "radii": [
+            0.026,
+            0.019,
+            0.031
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "abyss_spot_2",
+          "kind": "ellipsoid",
+          "material": "scale_glow",
+          "center": [
+            -0.62,
+            -0.1556,
+            1.74
+          ],
+          "radii": [
+            0.026,
+            0.019,
+            0.031
           ],
           "rotation": [
             0,
@@ -1673,7 +2113,7 @@
     },
     "clothing": {
       "state": "present",
-      "description": "Casaco longo de abas dianteiras e traseiras, lapelas, colete com botões e botas.",
+      "description": "Casaco longo de abas dianteiras e traseiras, lapelas, colete com botões e botas. Desgaste geométrico nas bordas do casaco.",
       "parts": [
         {
           "id": "sash",
@@ -2214,6 +2654,118 @@
             0,
             0
           ]
+        },
+        {
+          "id": "coat_wear_r",
+          "kind": "tube",
+          "material": "coat_worn",
+          "points": [
+            [
+              -0.36,
+              -0.2,
+              1.34
+            ],
+            [
+              -0.42,
+              -0.2,
+              1.11
+            ],
+            [
+              -0.44,
+              -0.12,
+              0.82
+            ]
+          ],
+          "radii": [
+            0.019,
+            0.018,
+            0.011
+          ],
+          "sides": 8
+        },
+        {
+          "id": "hem_wear_r",
+          "kind": "tube",
+          "material": "coat_worn",
+          "points": [
+            [
+              -0.17,
+              0.24,
+              0.46
+            ],
+            [
+              -0.29,
+              0.25,
+              0.4
+            ],
+            [
+              -0.42,
+              0.26,
+              0.52
+            ]
+          ],
+          "radii": [
+            0.016,
+            0.019,
+            0.013
+          ],
+          "sides": 8
+        },
+        {
+          "id": "coat_wear_l",
+          "kind": "tube",
+          "material": "coat_worn",
+          "points": [
+            [
+              0.36,
+              -0.2,
+              1.34
+            ],
+            [
+              0.42,
+              -0.2,
+              1.11
+            ],
+            [
+              0.44,
+              -0.12,
+              0.82
+            ]
+          ],
+          "radii": [
+            0.019,
+            0.018,
+            0.011
+          ],
+          "sides": 8
+        },
+        {
+          "id": "hem_wear_l",
+          "kind": "tube",
+          "material": "coat_worn",
+          "points": [
+            [
+              0.17,
+              0.24,
+              0.46
+            ],
+            [
+              0.29,
+              0.25,
+              0.4
+            ],
+            [
+              0.42,
+              0.26,
+              0.52
+            ]
+          ],
+          "radii": [
+            0.016,
+            0.019,
+            0.013
+          ],
+          "sides": 8
         }
       ]
     },
@@ -2285,7 +2837,7 @@
     },
     "equipment": {
       "state": "present",
-      "description": "Sabre do estudo V3 mantido provisoriamente; acabamento posterior.",
+      "description": "Sabre com pátina e aço envelhecido; empunhadura independente.",
       "parts": [
         {
           "id": "blade",
@@ -2373,6 +2925,40 @@
             0.018,
             0.012
           ]
+        },
+        {
+          "id": "blade_patina",
+          "kind": "tube",
+          "material": "patina",
+          "points": [
+            [
+              -0.78,
+              -0.101,
+              1.47
+            ],
+            [
+              -0.88,
+              -0.101,
+              1.7
+            ],
+            [
+              -0.98,
+              -0.101,
+              1.94
+            ],
+            [
+              -1.09,
+              -0.101,
+              2.12
+            ]
+          ],
+          "radii": [
+            0.024,
+            0.029,
+            0.021,
+            0.012
+          ],
+          "sides": 8
         }
       ]
     }
@@ -2460,11 +3046,35 @@
     "hat_badge",
     "vest_button_0",
     "vest_button_1",
-    "vest_button_2"
+    "vest_button_2",
+    "scale_r_0_0",
+    "scale_r_0_1",
+    "scale_r_0_2",
+    "scale_r_0_3",
+    "scale_r_1_0",
+    "scale_r_1_1",
+    "scale_r_1_2",
+    "scale_r_1_3",
+    "scale_r_2_0",
+    "scale_r_2_1",
+    "scale_r_2_2",
+    "scale_r_2_3",
+    "scale_r_3_0",
+    "scale_r_3_1",
+    "scale_r_3_2",
+    "scale_r_3_3",
+    "abyss_spot_0",
+    "abyss_spot_1",
+    "abyss_spot_2",
+    "coat_wear_r",
+    "hem_wear_r",
+    "coat_wear_l",
+    "hem_wear_l",
+    "blade_patina"
   ],
   "reviewGoals": [
-    "Quatro vistas coerentes e silhueta orgânica, não esqueleto exposto.",
-    "Tentáculos e tricórnio legíveis na escala de jogo; casaco longo e assimétrico.",
-    "Detalhes de escamas, rig e máscaras na iteração 3; animações e aprovação posteriores."
+    "Escamas e emissão localizada legíveis na escala de jogo, sem iluminar todo o corpo.",
+    "Máscaras independentes para cores, anatomia e equipamento, com part IDs estáveis.",
+    "Rig individual dos tentáculos e vínculo das escamas ao antebraço; clips V4 na próxima etapa."
   ]
 }
