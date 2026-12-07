@@ -5,6 +5,7 @@ import zlib
 from pathlib import Path
 
 from .reference_detail import SIZE, unpack
+from .reference_anchors import validate_anchors
 
 CONTRACT = 'A7_REFERENCE_LANDMARKS_V1'
 
@@ -48,7 +49,9 @@ def match(before, after, center, radius=4, search=5):
     return {'status':'matched','point':[xx,yy],**evidence}
 
 
-def track(detail, annotations, appearance=None, *, max_gap=0):
+def track(detail, annotations, appearance=None, *, max_gap=0, deform=False):
+    if type(deform) is not bool or (deform and appearance is None):
+        raise ValueError("Deformation requires appearance and a boolean option")
     if type(max_gap) is not int or not 0 <= max_gap <= 2:
         raise ValueError("max_gap must be 0..2")
     if max_gap and appearance is None:
@@ -61,15 +64,23 @@ def track(detail, annotations, appearance=None, *, max_gap=0):
         from .reference_appearance import unpack_appearance
         from .reference_match import match_appearance
         colors=unpack_appearance(appearance, detail)
+        if deform:
+            from .reference_deform import match_deformed
+            match_appearance=match_deformed
     seeds=annotations['seeds']
     if not isinstance(seeds,list) or not 1<=len(seeds)<=256:
         raise ValueError('Expected 1..256 seeds')
     seen=set(); tracks=[]
+    # Validate seeds before using them to index explicit intermediate anchors.
     for seed in seeds:
         name,action,index=seed['name'],seed['action'],seed['index']
-        if not isinstance(name,str) or not name.isascii() or not name.isidentifier() or type(index) is not int or (action,index) not in masks or (action,name) in seen:
+        if not isinstance(name,str) or not name.isascii() or not name.isidentifier() or not isinstance(action,str) or type(index) is not int or (action,index) not in masks or (action,name) in seen:
             raise ValueError('Invalid or duplicate seed')
-        seen.add((action,name)); center=point(seed['point'])
+        seen.add((action,name))
+    overrides=validate_anchors(annotations,masks,seeds,point)
+    for seed in seeds:
+        name,action,index=seed['name'],seed['action'],seed['index']
+        center=point(seed['point'])
         if center not in masks[action,index]:
             raise ValueError('Seed outside foreground: '+name)
         observations=[{'index':index,'point':list(center),'status':'manual'}]
@@ -79,6 +90,16 @@ def track(detail, annotations, appearance=None, *, max_gap=0):
         previous=masks[action,index]
         anchor=index
         for i in sorted(i for a,i in masks if a==action and i>index):
+            override=overrides.get((action,name,i))
+            if override is not None:
+                observations.append(override)
+                if override['status']=='manual':
+                    center=tuple(override['point']); previous=masks[action,i]; anchor=i
+                else:
+                    anchor=None
+                continue
+            if anchor is None:
+                observations.append({'index':i,'status':'unobservable'}); continue
             if i-anchor>max_gap+1 or (max_gap==0 and observations[-1]['status'] not in ('manual','matched')):
                 observations.append({'index':i,'status':'untracked'}); continue
             current=masks[action,i]
@@ -95,7 +116,7 @@ def track(detail, annotations, appearance=None, *, max_gap=0):
                 center=tuple(result['point']); previous=current; anchor=i
         tracks.append({'name':name,'action':action,'observations':observations})
     return {'contract':'A7_REFERENCE_TRACKS_V1','sourceSha256':detail['sourceSha256'],
-            'grid':[SIZE,SIZE],'method':'mask' if colors is None else 'appearance', 'maxGap':max_gap,'tracks':tracks,'rigInferred':False,'artApproved':False}
+            'grid':[SIZE,SIZE],'method':'mask' if colors is None else ('appearance-similarity' if deform else 'appearance'), 'maxGap':max_gap,'tracks':tracks,'rigInferred':False,'artApproved':False}
 
 
 def main():
@@ -104,10 +125,11 @@ def main():
         parser.add_argument('--'+arg,required=True,type=Path)
     parser.add_argument('--appearance',type=Path)
     parser.add_argument('--max-gap',type=int,default=0)
+    parser.add_argument('--deform',action='store_true')
     args=parser.parse_args()
     try:
         read=lambda path:json.loads(path.read_text(encoding='utf-8'))
-        result=track(read(args.detail),read(args.annotations),read(args.appearance) if args.appearance else None,max_gap=args.max_gap)
+        result=track(read(args.detail),read(args.annotations),read(args.appearance) if args.appearance else None,max_gap=args.max_gap,deform=args.deform)
         with args.output.open('x',encoding='utf-8') as stream:
             json.dump(result,stream,indent=2); stream.write('\n')
     except (ValueError,KeyError,TypeError,OSError,zlib.error) as exc:
