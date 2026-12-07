@@ -1,0 +1,23 @@
+{
+  "contract": "A7_SWORD_TRAIL_V1",
+  "assetId": "sword_trail_steel",
+  "kind": "steel",
+  "size": 80,
+  "frameCount": 10,
+  "frameDurationMs": 55,
+  "radius": 0.68,
+  "thickness": 0.17,
+  "sweepDegrees": 130,
+  "trailFraction": 0.72,
+  "clockwise": true,
+  "baseColor": [
+    106,
+    156,
+    204
+  ],
+  "accentColor": [
+    245,
+    253,
+    255
+  ]
+}

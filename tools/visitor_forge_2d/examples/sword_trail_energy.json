@@ -1,0 +1,23 @@
+{
+  "contract": "A7_SWORD_TRAIL_V1",
+  "assetId": "sword_trail_energy",
+  "kind": "energy",
+  "size": 80,
+  "frameCount": 10,
+  "frameDurationMs": 55,
+  "radius": 0.68,
+  "thickness": 0.17,
+  "sweepDegrees": 130,
+  "trailFraction": 0.72,
+  "clockwise": true,
+  "baseColor": [
+    129,
+    45,
+    238
+  ],
+  "accentColor": [
+    222,
+    248,
+    255
+  ]
+}
