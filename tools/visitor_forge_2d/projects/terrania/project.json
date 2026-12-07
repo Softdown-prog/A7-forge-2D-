@@ -1,0 +1,52 @@
+{
+  "contract": "A7_PROJECT_V1",
+  "id": "terrania",
+  "repository": "Softdown-prog/Terrania",
+  "revision": 1,
+  "camera": {
+    "elevation": 28
+  },
+  "lighting": {
+    "direction": [
+      -0.45,
+      -0.55,
+      0.7
+    ],
+    "ambient": 0.39,
+    "diffuse": 0.72,
+    "specular": 0.38,
+    "shadows": true
+  },
+  "contracts": {
+    "recipe": "A7_VOLUMETRIC_V1",
+    "animation": "A7_VOLUME_CLIP_V1",
+    "rig": "A7_VOLUME_RIG_V1",
+    "masks": "A7_VOLUME_MASK_SPEC_V1",
+    "scale": "A7_GAME_SCALE_V1"
+  },
+  "export": {
+    "directions": [
+      "south",
+      "east",
+      "north",
+      "west"
+    ],
+    "referenceHeightsPx": {
+      "humanoid": 96
+    },
+    "formats": [
+      "rgb565",
+      "rgba8888"
+    ],
+    "defaultBudgetBytes": 1000000,
+    "allowBudgetExceptions": true,
+    "requireVisualApproval": true
+  },
+  "rules": [
+    "Escala proporcional à criatura; 96 px é referência de humanoides, não tamanho fixo de quadro.",
+    "Exceções ao orçamento devem registrar justificativa, bytes reais e impacto de desempenho.",
+    "Não espelhar direções; manter câmera, escala e origem coerentes em todas as poses.",
+    "Limitações genéricas viram melhorias reutilizáveis do motor.",
+    "Executar somente testes impactados; aguardar CI verde; não promover assets sem aprovação visual."
+  ]
+}
