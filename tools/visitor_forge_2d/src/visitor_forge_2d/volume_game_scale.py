@@ -6,7 +6,7 @@ cropping, zoom or centering. The caller chooses scale, including large assets.
 """
 import math
 
-from .volumetric import DIRECTIONS, cross, dot, sub
+from .volumetric import DIRECTIONS, MAX_FRAME_SIZE, cross, dot, sub
 
 
 def axes(camera, direction):
@@ -33,7 +33,7 @@ def projected_bounds(camera, triangles):
 
 
 def plan_scale(camera, reference, poses, height_px, *, reference_direction="south",
-               padding=4, max_size=512):
+               padding=4, max_size=MAX_FRAME_SIZE):
     """Return a camera override, common square frame and projected origin.
 
     Reference is an explicit grounded rest pose; other poses include all
@@ -44,8 +44,8 @@ def plan_scale(camera, reference, poses, height_px, *, reference_direction="sout
         raise ValueError("Expected positive integer reference height")
     if type(padding) is not int or padding < 1:
         raise ValueError("Expected positive integer padding")
-    if type(max_size) is not int or not 32 <= max_size <= 512:
-        raise ValueError("Expected frame size limit 32..512")
+    if type(max_size) is not int or not 32 <= max_size <= MAX_FRAME_SIZE:
+        raise ValueError(f"Expected frame size limit 32..{MAX_FRAME_SIZE}")
     if reference_direction not in DIRECTIONS:
         raise ValueError("Unknown reference direction")
     ref = projected_bounds(camera, reference)

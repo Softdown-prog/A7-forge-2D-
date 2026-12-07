@@ -81,7 +81,7 @@ def test_reject_before_writing(tmp_path,defect):
     if defect=="duplicate": req["clips"].append(req["clips"][0])
     if defect=="size":
         req.pop("scaleClass")
-        req["heightPx"]=512
+        req["heightPx"]=1024
     with pytest.raises(ValueError):
         execute(tmp_path,"alpha",req)
     assert not (tmp_path/"alpha"/"renders").exists()
@@ -98,12 +98,12 @@ def test_cli_animation(tmp_path,capsys):
 def test_large_creature_preserves_native_height(tmp_path):
     req=fixture(tmp_path)
     req.pop("scaleClass")
-    req.update(heightPx=280,clips=req["clips"][:1],
+    req.update(heightPx=600,clips=req["clips"][:1],
                budgetException="Large creature retains native proportions")
     result=execute(tmp_path,"alpha",req)
     size=result["scale"]["size"]
-    assert 256<size<=512
-    assert result["scale"]["targetHeightPx"]==280
+    assert 512<size<=1024
+    assert result["scale"]["targetHeightPx"]==600
     assert result["maxEstimatedBufferBytes"]<=result["bufferLimitBytes"]
     assert result["budgetAccepted"] and not result["artApproved"]
     folder=tmp_path/"alpha"/"renders"/"preview"
@@ -113,7 +113,7 @@ def test_large_creature_preserves_native_height(tmp_path):
         assert im.getchannel("A").tobytes()==mask.tobytes()
         south=im.crop((0,size,size,2*size))
         b=south.getbbox()
-        assert b and abs(b[3]-b[1]-280)<=2
+        assert b and abs(b[3]-b[1]-600)<=2
         assert min(b[0],b[1],size-b[2],size-b[3])>=1
 
 
@@ -129,6 +129,9 @@ def test_atlas_capacity_rejects_before_output(tmp_path,monkeypatch):
 def test_large_atlas_guard_without_allocations():
     from visitor_forge_2d.volume_color_qa import validate_sheet_capacity
     groups={"slots":{"body":["body"]}}
-    assert validate_sheet_capacity(512,4,["south"],groups)>0
+    from visitor_forge_2d.volume_color_qa import MAX_BUFFER_BYTES
+    assert MAX_BUFFER_BYTES == 2*1024**3
+    estimate=validate_sheet_capacity(1024,4,["south","east","north","west"],groups)
+    assert 256*1024**2 < estimate <= MAX_BUFFER_BYTES
     with pytest.raises(ValueError,match="preserve scale"):
-        validate_sheet_capacity(512,32,["south","east","north","west"],groups)
+        validate_sheet_capacity(1024,32,["south","east","north","west"],groups)
