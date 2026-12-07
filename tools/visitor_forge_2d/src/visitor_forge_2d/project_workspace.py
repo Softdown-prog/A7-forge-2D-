@@ -32,9 +32,11 @@ def main(argv=None):
     animated = sub.add_parser("animate")
     animated.add_argument("id")
     animated.add_argument("--request",type=Path,required=True)
+    from .project_context import add_arguments, from_arguments
     for command in (job, animated):
         command.add_argument("--delivery", type=Path, help="Package the completed job here")
         command.add_argument("--form", type=Path, help="Original authoring form (requires --delivery)")
+        add_arguments(command)
     args = parser.parse_args(argv)
     def read(path):
         return json.loads(path.read_text(encoding="utf-8"))
@@ -53,8 +55,9 @@ def main(argv=None):
             else:
                 from .project_animation import execute
             request = read(args.request)
-            if args.form and not args.delivery:
-                raise ValueError("--form requires --delivery")
+            context = from_arguments(args)
+            if (args.form or context is not None) and not args.delivery:
+                raise ValueError("--form and context options require --delivery")
             if args.delivery:
                 from .project_delivery import package
                 profile = resume(args.root, args.id)["profile"]
@@ -74,7 +77,7 @@ def main(argv=None):
             result = execute(args.root, args.id, request)
             if args.delivery:
                 try:
-                    delivery = package(run, args.delivery, request, profile, form)
+                    delivery = package(run, args.delivery, request, profile, form, context=context)
                 except (ValueError, OSError, TypeError, KeyError) as exc:
                     # Keep the successful render for inspection/repackaging.
                     print(json.dumps({"error": str(exc), "render": result,

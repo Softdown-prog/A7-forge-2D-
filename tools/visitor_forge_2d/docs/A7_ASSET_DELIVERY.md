@@ -42,3 +42,22 @@ covers actual static and animated CPU jobs, unchanged sprite/mask bytes,
 form provenance and budget rejection. The context board still requires a
 real game capture or explicit project background; do not substitute a
 fabricated scene and label it gameplay.
+
+
+## Context review (optional)
+
+Both delivery commands accept `--context-background capture.png
+--context-origin X Y --context-source "project / scene / capture revision / zoom"`.
+Supply a native-resolution PNG of the intended game scene (up to 2048 px
+per side), and the intended ground contact point in screenshot pixels.
+For animations the explicitly selected reference clip, frame 0, is used.
+The package includes the original background and a direction-ordered
+context board, with native 1:1 sprite pixels and the projected ground
+origin aligned to the chosen point (rounded to the nearest pixel).
+Visible clipping rejects the package; source rendering is retained.
+The manifest records panel placement and caller-provided provenance.
+This is a compositing mockup, not a runtime screenshot or proof of
+correct occlusion, footprint, camera zoom or gameplay. The caller must
+supply a compatible scene/zoom and validate in the actual game separately.
+No background is fabricated by the engine. Synthetic captures are used
+only in tests. Review and evidence images do not count as runtime sprites.

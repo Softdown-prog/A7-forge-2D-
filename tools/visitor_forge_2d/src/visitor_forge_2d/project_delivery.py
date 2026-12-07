@@ -37,7 +37,7 @@ def source_file(root, name):
     return path
 
 
-def package(run, output, request, profile, form=None):
+def package(run, output, request, profile, form=None, *, context=None):
     """Package existing bytes, never rerender, recolor or promote an asset."""
     run, output = Path(run).resolve(), Path(output).absolute()
     if output.resolve().is_relative_to(run):
@@ -181,6 +181,9 @@ def package(run, output, request, profile, form=None):
                     "actions": actions, "authoringFormIncluded": form is not None,
                     "artApproved": False, "runtimePromotion": False,
                     "status": "pending-art-review", "files": files}
+        if context is not None:
+            from .project_context import build
+            manifest["contextReview"] = build(output, asset, report, actions, views, context, record)
         write(output / "manifest.json", manifest)
         return manifest
     except Exception:
@@ -193,10 +196,12 @@ def main():
     for key in ("run", "output", "request", "profile"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--form", type=Path)
+    from .project_context import add_arguments, from_arguments
+    add_arguments(parser)
     args = parser.parse_args()
     try:
         result = package(args.run, args.output, read(args.request), read(args.profile),
-                         read(args.form) if args.form else None)
+                         read(args.form) if args.form else None, context=from_arguments(args))
     except (ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(2, str(exc) + "\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

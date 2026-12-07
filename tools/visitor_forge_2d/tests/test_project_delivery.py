@@ -83,12 +83,24 @@ def test_real_static_cli_delivery_includes_original_form(tmp_path, capsys):
     output = tmp_path / "delivery"
     args = ["--root", str(tmp_path), "render", "alpha", "--request", str(request_path),
             "--delivery", str(output), "--form", str(form_path)]
+    background = tmp_path / "capture.png"
+    Image.new("RGBA", (160, 160), (40, 50, 60, 255)).save(background)
+    args += ["--context-background", str(background), "--context-origin", "80", "110",
+             "--context-source", "Synthetic test fixture; not gameplay"]
     assert main(args) == 0
     result = json.loads(capsys.readouterr().out)
     assert result["delivery"]["authoringFormIncluded"]
     assert json.loads((output / "source/ficha.json").read_text()) == form
     original = tmp_path / "alpha/renders/preview/south.png"
     assert (output / "sprites/test_house_south.png").read_bytes() == original.read_bytes()
+    context = result["delivery"]["contextReview"]
+    assert not context["runtimeCapture"] and context["scaleFactor"] == 1
+    x, y = context["placements"][0]["frameTopLeftPx"]
+    with Image.open(original) as sprite, Image.open(background) as bg, Image.open(output / context["board"]) as board:
+        expected = bg.convert("RGBA")
+        expected.alpha_composite(sprite.convert("RGBA"), (x, y))
+        assert board.tobytes() == expected.tobytes()
+    assert (output / context["background"]).read_bytes() == background.read_bytes()
     assert main(args) == 2
 
 
@@ -102,8 +114,11 @@ def test_real_animation_cli_delivery(tmp_path, capsys):
     request_path = tmp_path / "request.json"
     request_path.write_text(json.dumps(req))
     output = tmp_path / "delivery"
+    background = tmp_path / "capture.png"
+    Image.new("RGBA", (160, 160), (40, 50, 60, 255)).save(background)
     assert main(["--root", str(tmp_path), "animate", "alpha", "--request",
-                 str(request_path), "--delivery", str(output)]) == 0
+                 str(request_path), "--delivery", str(output), "--context-background", str(background),
+                 "--context-origin", "80", "110", "--context-source", "Synthetic test fixture"]) == 0
     result = json.loads(capsys.readouterr().out)
     delivery = result["delivery"]
     assert delivery["directionOrder"] == ["west", "south"]
@@ -116,6 +131,17 @@ def test_real_animation_cli_delivery(tmp_path, capsys):
         assert (output / entry["masks"]["slots/body"]).read_bytes() == (run / action / "mask_body.png").read_bytes()
         assert (output / ("review/test_creature_" + action + "_4view.png")).is_file()
     assert delivery["actions"]["idle"]["loop"] and not delivery["actions"]["attack"]["loop"]
+    context = delivery["contextReview"]
+    assert context["clip"] == "idle" and context["frame"] == 0
+    assert [p["direction"] for p in context["placements"]] == ["west", "south"]
+    with Image.open(output / context["board"]) as board:
+        assert board.size == (320, 160)
+    # Repackage without rerendering: clipped placement must roll back only the package.
+    profile = json.loads((tmp_path / "alpha/project.json").read_text())
+    bad = tmp_path / "clipped"
+    with pytest.raises(ValueError, match="clip visible sprite"):
+        package(run, bad, req, profile, context=(background, (0, 0), "Test fixture"))
+    assert not bad.exists() and (run / "idle/rgb565.png").is_file()
 
 
 def test_budget_rejection_preserves_render_for_diagnosis(tmp_path, capsys):
