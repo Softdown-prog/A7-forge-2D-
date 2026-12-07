@@ -67,6 +67,7 @@ class RigSpec(TypedDict):
     contract: Literal["A7_VOLUME_RIG_V1"]
     joints: list[RigJoint]
     bindings: dict[str, str]
+    skinChains: NotRequired[dict[str, list[str]]]
 
 
 class RecipeMetadata(TypedDict):
