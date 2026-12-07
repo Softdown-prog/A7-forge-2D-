@@ -28,6 +28,9 @@ def main(argv=None):
     job = sub.add_parser("render")
     job.add_argument("id")
     job.add_argument("--request",type=Path,required=True)
+    animated = sub.add_parser("animate")
+    animated.add_argument("id")
+    animated.add_argument("--request",type=Path,required=True)
     args = parser.parse_args(argv)
     def read(path):
         return json.loads(path.read_text(encoding="utf-8"))
@@ -42,6 +45,9 @@ def main(argv=None):
             result = revise(args.root,args.id,read(args.profile),args.expect)
         elif args.command=="render":
             from .project_render import execute
+            result = execute(args.root,args.id,read(args.request))
+        elif args.command=="animate":
+            from .project_animation import execute
             result = execute(args.root,args.id,read(args.request))
         else:
             result = checkpoint(args.root,args.id,read(args.handoff),
