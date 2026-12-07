@@ -1,6 +1,7 @@
 """Reusable, strictly validated joint-keyframe animation, independent of the renderer."""
 from .volume_validation import fields, array, number, obj, vector, fail
 from .volume_foot_contact import validate_contacts, center_xy, contact_offset
+from .volume_air_phase import validate_air_phases, air_height
 
 CONTRACT = "A7_VOLUME_CLIP_V1"
 ZERO = (0, 0, 0)
@@ -8,7 +9,7 @@ ZERO = (0, 0, 0)
 
 def validate_clip(clip, rig):
     data = fields(clip, "clip", {"contract", "id", "loop", "frameCount",
-                  "frameDurationMs", "groundParts", "keyframes"}, {"footContacts"})
+                  "frameDurationMs", "groundParts", "keyframes"}, {"footContacts", "airPhases"})
     if data["contract"] != CONTRACT:
         fail("clip.contract", "Unsupported animation contract")
     name = data["id"]
@@ -27,6 +28,9 @@ def validate_clip(clip, rig):
         fail("clip.groundParts", "Duplicate mesh part")
     if "footContacts" in data:
         validate_contacts(data["footContacts"], ground, rig)
+    if "airPhases" in data:
+        validate_air_phases(data["airPhases"], data.get("footContacts", []),
+                            data["frameCount"], data["loop"])
     keys = array(data["keyframes"], "clip.keyframes", 2, 32)
     previous = -1
     for i, key in enumerate(keys):
@@ -81,7 +85,11 @@ def clip_frames(triangles, rig, clip):
         posed = rig.pose(triangles, sample_pose(clip["keyframes"], time))
         ground = min(p[2] for name, _, vertices in posed if name in support for p in vertices)
         dx, dy = contact_offset(posed, time, contacts, anchors)
-        if dx or dy:
+        lift = air_height(time, clip.get("airPhases", []))
+        if lift:
+            yield [(name, mat, tuple((x+dx,y+dy,z-ground+lift) for x,y,z in vertices))
+                   for name, mat, vertices in posed]
+        elif dx or dy:
             yield [(name, mat, tuple((x+dx,y+dy,z-ground) for x,y,z in vertices))
                    for name, mat, vertices in posed]
         else:

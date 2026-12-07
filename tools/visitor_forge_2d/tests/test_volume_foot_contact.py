@@ -122,3 +122,53 @@ def test_v4_run_contacts():
         xy=center_xy(frames[anchor],part)
         for index in indices:
             assert center_xy(frames[index],part)==pytest.approx(xy)
+
+
+def test_generic_air_phase_preserves_grounded_poses_and_mesh_identity():
+    triangles, rig, clip = fixture()
+    clip["footContacts"][0].update(end=.5, anchor=.25)
+    raw = list(clip_frames(triangles, rig, clip))
+    clip["airPhases"] = [{"start":.5, "end":1, "height":.25}]
+    source = copy.deepcopy(clip)
+    lifted = list(clip_frames(triangles, rig, clip))
+    expected = [0, 0, 0, 0, 0, .1875, .25, .1875]
+    for before, after, height in zip(raw, lifted, expected, strict=True):
+        assert [(p,m) for p,m,_ in before] == [(p,m) for p,m,_ in after]
+        if not height:
+            assert before == after
+        for (_,_,vs),(_,_,ws) in zip(before,after,strict=True):
+            for (x,y,z), w in zip(vs,ws,strict=True):
+                assert w == pytest.approx((x,y,z+height))
+    assert list(clip_frames(triangles, rig, clip)) == lifted
+    assert clip == source
+
+
+@pytest.mark.parametrize("phases", [
+    [],
+    [{"start":.25, "end":.75, "height":.25}],
+    [{"start":.5, "end":.5, "height":.25}],
+    [{"start":.5, "end":1, "height":0}],
+    [{"start":.5, "end":1, "height":True}],
+    [{"start":.5, "end":1, "height":float("nan")}],
+    [{"start":.5, "end":.55, "height":.25}],
+    [{"start":.5, "end":.8, "height":.25},
+     {"start":.75, "end":1, "height":.25}],
+])
+def test_invalid_air_phases(phases):
+    _, rig, clip = fixture()
+    clip["footContacts"][0].update(end=.5, anchor=.25)
+    clip["airPhases"] = phases
+    with pytest.raises(ValueError, match="airPhases"):
+        validate_clip(clip, rig)
+
+
+def test_air_phase_nonloop_endpoint():
+    from visitor_forge_2d.volume_air_phase import air_height
+    triangles, rig, clip = fixture()
+    clip.pop("footContacts")
+    clip.update(loop=False, frameCount=5,
+                airPhases=[{"start":0, "end":1, "height":.5}])
+    frames = list(clip_frames(triangles, rig, clip))
+    assert [min(v[2] for p,_,vs in frame if p=="foot" for v in vs)
+            for frame in frames] == pytest.approx([0,.375,.5,.375,0])
+    assert air_height(0, clip["airPhases"]) == air_height(1, clip["airPhases"]) == 0
