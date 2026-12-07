@@ -21,6 +21,7 @@ class MaterialProfile(TypedDict, total=False):
     texture: Texture
     frequency: Number
     contrast: Number
+    saturation: Number
 
 
 class Lighting(TypedDict, total=False):

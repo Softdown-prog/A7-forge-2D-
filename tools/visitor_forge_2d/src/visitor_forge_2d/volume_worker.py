@@ -24,6 +24,9 @@ def capabilities():
             "typing": {"module": "visitor_forge_2d.volume_types",
                        "runtimeValidation": "visitor_forge_2d.volume_validation",
                        "strict": True, "coercion": False},
+            "materialColor": {"format": "RGB8", "saturation": [0, 2],
+                              "defaultSaturation": 1, "scope": "per material",
+                              "export": "effective RGB in MTL"},
             "pending": ["animation", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 

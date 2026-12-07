@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def walk_site(tmp_path_factory):
     output = tmp_path_factory.mktemp("walk")
-    recipe = json.loads((ROOT / "examples/volumetric_skeleton_pirate_02.json").read_text(encoding="utf-8"))
+    recipe = json.loads((ROOT / "examples/volumetric_skeleton_pirate_03.json").read_text(encoding="utf-8"))
     manifest = run(recipe, output, size=80, count=8)
     gifs = manifest["reviewGifs"]
     for filename in [*gifs["directions"].values(), gifs["overview"]]:
@@ -31,7 +31,7 @@ def walk_site(tmp_path_factory):
             assert sum(duration for _, duration in frames) == 1000
             assert any(ImageChops.difference(first, frame).getbbox() for frame, _ in frames[1:])
     # The existing CI artifact uploader includes the real frames and GIFs.
-    copytree(output, Path("out/browser-review/walk-v2"), dirs_exist_ok=True)
+    copytree(output, Path("out/browser-review/walk-v3"), dirs_exist_ok=True)
     copyfile(ROOT / "review/volume_walk.html", output / "index.html")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(SimpleHTTPRequestHandler, directory=str(output)))
     thread = Thread(target=server.serve_forever, daemon=True)

@@ -8,7 +8,7 @@ from PIL import Image
 
 from .volume_geometry import rotate_xyz, tube
 from .volume_validation import validate_recipe
-from .volume_materials import settings, shade, ShadowMap, samples
+from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
 CONTRACT = "A7_VOLUMETRIC_V1"
 DIRECTIONS = {"south": 0, "east": 90, "north": 180, "west": 270}
@@ -120,13 +120,15 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
     profiles,light,ambient,diffuse,specular,shadows=settings(recipe)
     if shadows and shadow_map is None:
         shadow_map=ShadowMap(triangles,light)
+    colors = {name: base_color(rgb, profiles.get(name, {}).get("saturation", 1))
+              for name, rgb in recipe["materials"].items()}
     for _,mat,verts in triangles:
         n=cross(sub(verts[1],verts[0]),sub(verts[2],verts[0]))
         length=math.sqrt(dot(n,n))
         if length<1e-10: continue
         if dot(n,toward)<0: n=tuple(-v for v in n)
         n=tuple(v/length for v in n)
-        rgb=recipe["materials"][mat]
+        rgb=colors[mat]
         profile=profiles.get(mat,{})
         a,b,c=map(project,verts)
         textured=profile.get("texture","plain")!="plain" and profile.get("contrast",0)>0
@@ -156,6 +158,7 @@ def export_obj(recipe, triangles, output):
     mtl=[]
     for name,rgb in recipe["materials"].items():
         profile=recipe.get("materialProfiles",{}).get(name,{})
+        rgb=base_color(rgb, profile.get("saturation", 1))
         rough=profile.get("roughness",.8)
         metal=profile.get("metallic",0)
         emission=profile.get("emission",0)

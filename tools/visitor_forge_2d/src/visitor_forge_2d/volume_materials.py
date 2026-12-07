@@ -19,10 +19,10 @@ def settings(recipe):
     if set(profiles)-set(recipe["materials"]):
         raise ValueError("Unknown material profile")
     for name,p in profiles.items():
-        if set(p)-{"roughness","metallic","emission","texture","frequency","contrast"}:
+        if set(p)-{"roughness","metallic","emission","texture","frequency","contrast","saturation"}:
             raise ValueError("Unsupported material field")
         for key,default,lo,hi in (("roughness",.8,0,1),("metallic",0,0,1),("emission",0,0,1),
-                                  ("frequency",12,.1,100),("contrast",0,0,.5)):
+                                  ("frequency",12,.1,100),("contrast",0,0,.5),("saturation",1,0,2)):
             scalar(p.get(key,default),lo,hi,key)
         if p.get("texture","plain") not in ("plain","grain","weave","marble"):
             raise ValueError("Unknown texture")
@@ -38,6 +38,25 @@ def settings(recipe):
     return (profiles,direction,scalar(light.get("ambient",.35),0,1,"ambient"),
             scalar(light.get("diffuse",.65),0,1,"diffuse"),
             scalar(light.get("specular",.3),0,1,"specular"),light.get("shadows",False))
+
+
+def base_color(rgb, saturation=1):
+    """Scale RGB chroma around weighted luma, limited to the RGB gamut.
+
+    Identity at 1; neutral grays remain neutral. This is an artistic
+    sRGB-space adjustment, not a physically based color transform.
+    """
+    if saturation == 1:
+        return tuple(rgb)
+    luma = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]
+    delta = tuple(value-luma for value in rgb)
+    factor = saturation
+    for d in delta:
+        if d > 0:
+            factor = min(factor, (255-luma)/d)
+        elif d < 0:
+            factor = min(factor, -luma/d)
+    return tuple(max(0, min(255, luma+factor*d)) for d in delta)
 
 
 def shade(rgb,profile,point,n,light,view,ambient,diffuse,specular,visibility):

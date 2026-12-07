@@ -115,7 +115,7 @@ def validate_metadata(value: object, path: str = "recipe", *, draft: bool = Fals
         vector(cam["target"], p + ".target")
     profiles = obj(data.get("materialProfiles", {}), path + ".materialProfiles")
     bounds = {"roughness": (0, 1), "metallic": (0, 1), "emission": (0, 1),
-              "frequency": (.1, 100), "contrast": (0, .5)}
+              "frequency": (.1, 100), "contrast": (0, .5), "saturation": (0, 2)}
     for name, profile in profiles.items():
         p = f"{path}.materialProfiles.{name}"
         if name not in materials:

@@ -34,7 +34,7 @@ gameplay scale. Neither the contract nor the pilot is approved for runtime use.
 
 ## CPU materials and lighting
 
-Optional materialProfiles maps existing material IDs to roughness, metallic and emission (0..1), texture (plain, grain, weave, marble), frequency (0.1..100) and contrast (0..0.5). Patterns use XYZ coordinates and remain consistent across views of a static mesh. Optional lighting configures a world-space direction, ambient, diffuse, specular and shadows. Shadows use an approximate filtered 192px depth map shared across views. This is a preview, not a physically based path tracer. OBJ/MTL carries approximate base colors and Pr/Pm/Ke; procedural patterns are not baked or transferred as shader nodes. No rig or animation yet.
+Optional materialProfiles maps existing material IDs to roughness, metallic and emission (0..1), texture (plain, grain, weave, marble), frequency (0.1..100) contrast (0..0.5), and saturation (0..2, default 1). Saturation adjusts base RGB chroma before lighting and is also applied to MTL base color; existing recipes remain unchanged. Patterns use XYZ coordinates and remain consistent across views of a static mesh. Optional lighting configures a world-space direction, ambient, diffuse, specular and shadows. Shadows use an approximate filtered 192px depth map shared across views. This is a preview, not a physically based path tracer. OBJ/MTL carries approximate base colors and Pr/Pm/Ke; procedural patterns are not baked or transferred as shader nodes. No rig or animation yet.
 
 ## Revisão no navegador (Playwright)
 
