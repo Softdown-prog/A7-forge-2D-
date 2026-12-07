@@ -60,3 +60,77 @@ def test_stale_request_rejected(tmp_path):
     request["jobId"] = "other"
     with pytest.raises(ValueError, match="does not match"):
         package(run, tmp_path / "delivery", request, profile)
+
+
+def test_real_static_cli_delivery_includes_original_form(tmp_path, capsys):
+    from test_project_workspace import profile
+    from test_project_render import job
+    from visitor_forge_2d.project_store import create
+    from visitor_forge_2d.project_workspace import main
+
+    ctx = create(tmp_path, profile())
+    req = job(ctx)
+    recipe = req["recipe"]
+    recipe["assetId"] = "test_house"
+    recipe["camera"].update(ctx["profile"]["camera"])
+    form = {"contract": "A7_REGION_FORM_V1", "regionSchema": ["body"],
+            "recipe": {k: v for k, v in recipe.items() if k != "parts"},
+            "regions": {"body": {"state": "present", "description": "Test body",
+                                 "parts": recipe["parts"]}}, "reviewGoals": []}
+    request_path, form_path = tmp_path / "request.json", tmp_path / "form.json"
+    request_path.write_text(json.dumps(req))
+    form_path.write_text(json.dumps(form))
+    output = tmp_path / "delivery"
+    args = ["--root", str(tmp_path), "render", "alpha", "--request", str(request_path),
+            "--delivery", str(output), "--form", str(form_path)]
+    assert main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["delivery"]["authoringFormIncluded"]
+    assert json.loads((output / "source/ficha.json").read_text()) == form
+    original = tmp_path / "alpha/renders/preview/south.png"
+    assert (output / "sprites/test_house_south.png").read_bytes() == original.read_bytes()
+    assert main(args) == 2
+
+
+def test_real_animation_cli_delivery(tmp_path, capsys):
+    from test_project_animation import fixture as animated_fixture
+    from visitor_forge_2d.project_workspace import main
+
+    req = animated_fixture(tmp_path)
+    req["recipe"]["assetId"] = "test_creature"
+    req["budgetException"] = "Fixture deliberately has a one-byte budget"
+    request_path = tmp_path / "request.json"
+    request_path.write_text(json.dumps(req))
+    output = tmp_path / "delivery"
+    assert main(["--root", str(tmp_path), "animate", "alpha", "--request",
+                 str(request_path), "--delivery", str(output)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    delivery = result["delivery"]
+    assert delivery["directionOrder"] == ["west", "south"]
+    assert set(delivery["actions"]) == {"idle", "attack"}
+    assert not delivery["artApproved"] and not delivery["runtimePromotion"]
+    run = tmp_path / "alpha/renders/preview"
+    for action, entry in delivery["actions"].items():
+        assert entry["frameCount"] == 4 and entry["frameDurationMs"] == 100
+        assert (output / entry["atlas"]).read_bytes() == (run / action / "rgb565.png").read_bytes()
+        assert (output / entry["masks"]["slots/body"]).read_bytes() == (run / action / "mask_body.png").read_bytes()
+        assert (output / ("review/test_creature_" + action + "_4view.png")).is_file()
+    assert delivery["actions"]["idle"]["loop"] and not delivery["actions"]["attack"]["loop"]
+
+
+def test_budget_rejection_preserves_render_for_diagnosis(tmp_path, capsys):
+    from test_project_animation import fixture as animated_fixture
+    from visitor_forge_2d.project_workspace import main
+
+    req = animated_fixture(tmp_path)
+    req["recipe"]["assetId"] = "test_creature"
+    req["clips"] = req["clips"][:1]
+    request_path = tmp_path / "request.json"
+    request_path.write_text(json.dumps(req))
+    output = tmp_path / "delivery"
+    assert main(["--root", str(tmp_path), "animate", "alpha", "--request",
+                 str(request_path), "--delivery", str(output)]) == 2
+    result = json.loads(capsys.readouterr().out)
+    assert not result["render"]["budgetAccepted"]
+    assert (tmp_path / "alpha/renders/preview/project-animation.json").is_file()
+    assert not output.exists()
