@@ -63,10 +63,15 @@ def test_pirate_export(tmp_path):
     result = run(recipe, spec, tmp_path/"masks", 48)
     assert len(result["objects"]) == 76
     assert len(result["groups"]["slots"]) == 7
+    assert len(result["groups"]["regions"]) == 12
+    assert len(result["groups"]["equipmentSlots"]) == 8
+    assert len(result["groups"]["materials"]) == 16
+    assert result["groups"]["equipmentSlots"]["bandana"] == ["bandana"]
+    assert result["groups"]["equipmentSlots"]["sash"] == ["sash"]
     assert set(result["directions"]) == {"south","east","north","west"}
     for entry in result["directions"].values():
         with Image.open(tmp_path/"masks"/entry["beauty"]) as beauty:
-            for family in ("slots", "materials"):
+            for family in result["groups"]:
                 values = []
                 for path in entry[family].values():
                     with Image.open(tmp_path/"masks"/path) as mask:
@@ -75,3 +80,35 @@ def test_pirate_export(tmp_path):
                 assert list(map(sum, zip(*values))) == list(beauty.getchannel("A").getdata())
     assert (tmp_path/"masks/model.obj").is_file()
     assert not result["artApproved"]
+
+
+@pytest.mark.parametrize("family", ["regions", "equipmentSlots"])
+@pytest.mark.parametrize("partition", [
+    {"a": ["front"]}, {"a": ["front", "back"], "b": ["front"]},
+    {"a": ["front", "unknown"]}, {"../escape": ["front", "back"]},
+])
+def test_optional_partition_invalid(family, partition):
+    recipe, spec = simple()
+    spec[family] = partition
+    with pytest.raises(ValueError):
+        validate_spec(recipe, spec)
+
+
+def test_asset_binding_and_same_color_occlusion():
+    recipe, spec = simple()
+    recipe["assetId"] = "overlap"
+    recipe["materials"]["blue"] = recipe["materials"]["red"][:]
+    spec["assetId"] = "wrong"
+    with pytest.raises(ValueError):
+        validate_spec(recipe, spec)
+    spec["assetId"] = "overlap"
+    spec["regions"] = {"front_region": ["front"], "back_region": ["back"]}
+    spec["equipmentSlots"] = {"front_item": ["front"], "back_item": ["back"]}
+    triangles = mesh(recipe)
+    for direction, expected in (("south", "front"), ("north", "back")):
+        beauty, ids, masks = view_masks(recipe, triangles, spec, direction, 64)
+        assert beauty.tobytes() == render(recipe, triangles, direction, 64).tobytes()
+        assert masks["regions"][expected + "_region"].getpixel((32,32)) == 255
+        assert masks["equipmentSlots"][expected + "_item"].getpixel((32,32)) == 255
+        for family in masks.values():
+            assert list(map(sum, zip(*(m.getdata() for m in family.values())))) == list(beauty.getchannel("A").getdata())

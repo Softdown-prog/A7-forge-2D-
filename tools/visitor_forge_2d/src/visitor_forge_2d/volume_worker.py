@@ -32,7 +32,9 @@ def capabilities():
                                  "rigAdapter": "pirate", "frames": [4, 32]},
             "maskExport": {"contract": "A7_VOLUME_MASK_SPEC_V1",
                            "module": "visitor_forge_2d.volume_masks",
-                           "families": ["slots", "materials"], "supersample": 1},
+                           "families": ["slots", "materials"],
+                           "optionalFamilies": ["regions", "equipmentSlots"],
+                           "supersample": 1},
             "pending": ["generic_animation_worker", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 

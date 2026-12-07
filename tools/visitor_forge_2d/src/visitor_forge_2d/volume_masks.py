@@ -12,37 +12,52 @@ from .volumetric import DIRECTIONS, mesh, render, export_obj
 CONTRACT = "A7_VOLUME_MASK_SPEC_V1"
 
 
-def validate_spec(recipe, spec):
-    validate_recipe(recipe)
-    data = fields(spec, "maskSpec", {"contract", "slots"}, set())
-    if data["contract"] != CONTRACT:
-        fail("maskSpec.contract", "Unsupported mask contract")
-    slots = obj(data["slots"], "maskSpec.slots")
-    if not 1 <= len(slots) <= 32:
-        fail("maskSpec.slots", "Expected 1..32 slots")
+def _validate_partition(recipe, partition, family, maximum):
+    path = "maskSpec." + family
+    entries = obj(partition, path)
+    if not 1 <= len(entries) <= maximum:
+        fail(path, f"Expected 1..{maximum} groups")
     parts = {p["id"] for p in recipe["parts"]}
     assigned = set()
-    for name, members in slots.items():
-        path = "maskSpec.slots."+name
-        if not name.isascii() or not name.isidentifier():
-            fail(path, "Expected ASCII slot identifier")
-        for member in array(members, path, 1, 256):
+    for name, members in entries.items():
+        if not isinstance(name, str) or not name.isascii() or not name.isidentifier():
+            fail(path, "Expected ASCII group identifier")
+        group_path = path + "." + name
+        for member in array(members, group_path, 1, 256):
             if not isinstance(member, str) or member not in parts:
-                fail(path, "Unknown part")
+                fail(group_path, "Unknown part")
             if member in assigned:
-                fail(path, "Part assigned more than once")
+                fail(group_path, "Part assigned more than once")
             assigned.add(member)
     if assigned != parts:
-        fail("maskSpec.slots", "Every part must be assigned exactly once")
+        fail(path, "Every part must be assigned exactly once")
+
+
+def validate_spec(recipe, spec):
+    validate_recipe(recipe)
+    data = fields(spec, "maskSpec", {"contract", "slots"},
+                  {"assetId", "regions", "equipmentSlots"})
+    if data["contract"] != CONTRACT:
+        fail("maskSpec.contract", "Unsupported mask contract")
+    if "assetId" in data and (not recipe.get("assetId") or data["assetId"] != recipe["assetId"]):
+        fail("maskSpec.assetId", "Must match recipe assetId")
+    _validate_partition(recipe, data["slots"], "slots", 32)
+    for family in ("regions", "equipmentSlots"):
+        if family in data:
+            _validate_partition(recipe, data[family], family, 64)
     return data
 
 
 def groups(recipe, spec):
     validate_spec(recipe, spec)
-    return {"slots": spec["slots"],
-            "materials": {name: [p["id"] for p in recipe["parts"] if p["material"] == name]
-                          for name in recipe["materials"]
-                          if any(p["material"] == name for p in recipe["parts"])}}
+    result = {"slots": spec["slots"],
+              "materials": {name: [p["id"] for p in recipe["parts"] if p["material"] == name]
+                            for name in recipe["materials"]
+                            if any(p["material"] == name for p in recipe["parts"])}}
+    for family in ("regions", "equipmentSlots"):
+        if family in spec:
+            result[family] = spec[family]
+    return result
 
 
 def view_masks(recipe, triangles, spec, direction, size=112, *, shadow_map=None):

@@ -29,3 +29,19 @@ A nomenclatura de slots é provisória e ainda deve ser mapeada ao Terrania.
 A suíte valida oclusão, partição do alfa, código 256, entradas inválidas e
 exportação em quatro direções. O CI inclui os PNGs em
 a7-browser-review/masks-v3. Nenhuma promoção automática para jogo.
+
+## Consolidação do PR #143
+
+O contrato existente A7_VOLUME_MASK_SPEC_V1 permanece compatível.
+Campos opcionais: assetId (deve coincidir com a receita), regions (partição
+anatômica) e equipmentSlots (partição de equipamento). Cada família adicional
+deve cobrir todas as peças exatamente uma vez, independentemente das demais.
+O piloto V3 preserva os sete slots originais e 16 materiais; acrescenta 12
+regiões e oito grupos de equipamento, incluindo chapéu, bandana, casaco,
+faixa, cinto, botas, corpo e arma. São 43 máscaras por direção, 172 no total.
+Os novos PNGs ficam nas pastas regions/ e equipmentSlots/ de cada direção;
+o manifesto mantém os caminhos e grupos existentes. O mesmo mapa de IDs
+é usado por todas as famílias, inclusive quando materiais têm RGB idêntico.
+O QA de animação existente valida todas as partições presentes, mas ainda
+exporta apenas as folhas de slots originais. O batch estático reutiliza
+automaticamente todas as novas famílias. Não há nova integração Blender.

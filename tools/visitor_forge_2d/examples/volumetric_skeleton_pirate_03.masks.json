@@ -91,5 +91,202 @@
       "hilt",
       "sabre_edge"
     ]
+  },
+  "assetId": "skeleton_pirate_v3",
+  "regions": {
+    "head": [
+      "skull",
+      "jaw"
+    ],
+    "face": [
+      "nose",
+      "socket_r",
+      "eye_r",
+      "socket_l",
+      "eye_l",
+      "tooth0",
+      "tooth1",
+      "tooth2",
+      "tooth3",
+      "tooth4",
+      "tooth5"
+    ],
+    "neck": [
+      "neck_column"
+    ],
+    "torso": [
+      "spine",
+      "rib_r0",
+      "rib_r1",
+      "rib_r2",
+      "rib_r3",
+      "rib_l0",
+      "rib_l1",
+      "rib_l2",
+      "rib_l3",
+      "sternum",
+      "pelvis"
+    ],
+    "arms": [
+      "arm_r",
+      "arm_l",
+      "elbow_r",
+      "elbow_l"
+    ],
+    "hands": [
+      "hand_r",
+      "hand_l",
+      "finger_r_0",
+      "finger_r_1",
+      "finger_r_2",
+      "finger_l_0",
+      "finger_l_1",
+      "finger_l_2"
+    ],
+    "legs": [
+      "leg_r",
+      "leg_l",
+      "knee_r",
+      "shin_r",
+      "knee_l",
+      "shin_l"
+    ],
+    "feet": [
+      "sole_r",
+      "sole_l"
+    ],
+    "headwear": [
+      "crown",
+      "brim",
+      "hat_trim",
+      "bandana",
+      "hat_wing_r",
+      "hat_wing_l",
+      "hat_edge_r",
+      "hat_edge_l"
+    ],
+    "clothing": [
+      "sash",
+      "coat_r",
+      "tail_r",
+      "sleeve_r",
+      "boot_r",
+      "coat_l",
+      "tail_l",
+      "sleeve_l",
+      "boot_l",
+      "boot_cuff_r",
+      "boot_buckle_r",
+      "wrist_cuff_r",
+      "coat_seam_r",
+      "boot_cuff_l",
+      "boot_buckle_l",
+      "wrist_cuff_l",
+      "coat_seam_l"
+    ],
+    "accessories": [
+      "belt",
+      "buckle"
+    ],
+    "equipment": [
+      "blade",
+      "guard",
+      "hilt",
+      "sabre_edge"
+    ]
+  },
+  "equipmentSlots": {
+    "body": [
+      "skull",
+      "jaw",
+      "nose",
+      "socket_r",
+      "eye_r",
+      "socket_l",
+      "eye_l",
+      "tooth0",
+      "tooth1",
+      "tooth2",
+      "tooth3",
+      "tooth4",
+      "tooth5",
+      "neck_column",
+      "spine",
+      "rib_r0",
+      "rib_r1",
+      "rib_r2",
+      "rib_r3",
+      "rib_l0",
+      "rib_l1",
+      "rib_l2",
+      "rib_l3",
+      "sternum",
+      "pelvis",
+      "arm_r",
+      "arm_l",
+      "elbow_r",
+      "elbow_l",
+      "hand_r",
+      "hand_l",
+      "finger_r_0",
+      "finger_r_1",
+      "finger_r_2",
+      "finger_l_0",
+      "finger_l_1",
+      "finger_l_2",
+      "leg_r",
+      "leg_l",
+      "knee_r",
+      "shin_r",
+      "knee_l",
+      "shin_l"
+    ],
+    "hat": [
+      "crown",
+      "brim",
+      "hat_trim",
+      "hat_wing_r",
+      "hat_wing_l",
+      "hat_edge_r",
+      "hat_edge_l"
+    ],
+    "bandana": [
+      "bandana"
+    ],
+    "coat": [
+      "coat_r",
+      "tail_r",
+      "sleeve_r",
+      "coat_l",
+      "tail_l",
+      "sleeve_l",
+      "wrist_cuff_r",
+      "coat_seam_r",
+      "wrist_cuff_l",
+      "coat_seam_l"
+    ],
+    "sash": [
+      "sash"
+    ],
+    "belt": [
+      "belt",
+      "buckle"
+    ],
+    "boots": [
+      "sole_r",
+      "sole_l",
+      "boot_r",
+      "boot_l",
+      "boot_cuff_r",
+      "boot_buckle_r",
+      "boot_cuff_l",
+      "boot_buckle_l"
+    ],
+    "weapon": [
+      "blade",
+      "guard",
+      "hilt",
+      "sabre_edge"
+    ]
   }
 }
