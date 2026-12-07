@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 from visitor_forge_2d.volume_color_depth import rgb565
+from visitor_forge_2d.volume_materials import ShadowMap, settings
 from visitor_forge_2d.volumetric import DIRECTIONS, mesh, render
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,8 +24,11 @@ def test_anatomy_preview():
     for row,name in enumerate(names):
         recipe=json.loads((ROOT/"examples"/(name+".json")).read_text())
         triangles=mesh(recipe)
+        # Geometry and world-space light are identical for all four directions.
+        _, light, _, _, _, shadows = settings(recipe)
+        shadow = ShadowMap(triangles, light) if shadows else None
         for col,direction in enumerate(DIRECTIONS):
-            im=render(recipe,triangles,direction,size,supersample=2)
+            im=render(recipe,triangles,direction,size,supersample=2,shadow_map=shadow)
             reduced=rgb565(im)
             assert im.getchannel("A").tobytes()==reduced.getchannel("A").tobytes()
             x,y=col*size,row*(size+20)
