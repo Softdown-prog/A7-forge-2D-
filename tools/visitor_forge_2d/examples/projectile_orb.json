@@ -1,0 +1,18 @@
+{
+  "contract": "A7_PROJECTILE_V1",
+  "assetId": "projectile_orb",
+  "kind": "orb",
+  "size": 64,
+  "frameCount": 8,
+  "frameDurationMs": 80,
+  "baseColor": [
+    37,
+    123,
+    242
+  ],
+  "accentColor": [
+    206,
+    250,
+    255
+  ]
+}

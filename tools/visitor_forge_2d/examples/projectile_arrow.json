@@ -1,0 +1,18 @@
+{
+  "contract": "A7_PROJECTILE_V1",
+  "assetId": "projectile_arrow",
+  "kind": "arrow",
+  "size": 64,
+  "frameCount": 8,
+  "frameDurationMs": 80,
+  "baseColor": [
+    151,
+    97,
+    49
+  ],
+  "accentColor": [
+    211,
+    222,
+    229
+  ]
+}

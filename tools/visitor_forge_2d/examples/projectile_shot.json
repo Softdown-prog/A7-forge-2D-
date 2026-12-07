@@ -1,0 +1,18 @@
+{
+  "contract": "A7_PROJECTILE_V1",
+  "assetId": "projectile_shot",
+  "kind": "shot",
+  "size": 64,
+  "frameCount": 8,
+  "frameDurationMs": 80,
+  "baseColor": [
+    204,
+    164,
+    83
+  ],
+  "accentColor": [
+    255,
+    193,
+    73
+  ]
+}
