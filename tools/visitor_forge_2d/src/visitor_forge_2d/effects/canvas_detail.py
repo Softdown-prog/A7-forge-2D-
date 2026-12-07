@@ -11,19 +11,20 @@ from PIL import Image
 from . import area_spells, projectiles
 from .export import DIRECTIONS, export
 
-SCRIPTS = ("canvas_common.js", "canvas_arrow.js", "canvas_frost.js")
+SCRIPTS = ("canvas_common.js", "canvas_arrow.js", "canvas_frost.js",
+           "canvas_shot.js", "canvas_orb.js")
 
 
 def validate(recipe):
     if not isinstance(recipe, dict):
         raise ValueError("Expected effect recipe")
-    if recipe.get("contract") == projectiles.CONTRACT and recipe.get("kind") == "arrow":
+    if recipe.get("contract") == projectiles.CONTRACT and recipe.get("kind") in projectiles.KINDS:
         projectiles.validate(recipe)
         return DIRECTIONS
     if recipe.get("contract") == area_spells.CONTRACT and recipe.get("kind") == "frost":
         area_spells.validate(recipe)
         return ("center",)
-    raise ValueError("Canvas2D pilot supports arrow and frost only")
+    raise ValueError("Canvas2D pilot supports projectiles and frost only")
 
 
 def install_renderer(page):
@@ -62,8 +63,8 @@ def run(recipe, output):
         finally:
             browser.close()
     manifest.update({"renderer":"A7_CANVAS_DETAIL_V1","supersample":4,
-                     "loop":recipe["kind"]=="arrow",
-                     "anchor":"projectileCenter" if recipe["kind"]=="arrow" else "groundCenter"})
+                     "loop":recipe["contract"]==projectiles.CONTRACT,
+                     "anchor":"projectileCenter" if recipe["contract"]==projectiles.CONTRACT else "groundCenter"})
     if recipe["kind"] == "frost":
         manifest.update({"radius":recipe["radius"],"groundAspect":recipe["groundAspect"]})
     (output/"effect.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")

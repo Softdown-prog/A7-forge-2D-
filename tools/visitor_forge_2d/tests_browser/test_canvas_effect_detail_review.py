@@ -17,7 +17,8 @@ OUT=Path("out/browser-review/canvas-detail")
 @pytest.fixture(scope="module")
 def pilots():
     results=[]
-    for name, old in (("projectile_arrow",projectiles),("area_spell_frost",area_spells)):
+    for name, old in (("projectile_arrow",projectiles),("projectile_shot",projectiles),
+                      ("projectile_orb",projectiles),("area_spell_frost",area_spells)):
         recipe=json.loads((ROOT/"examples"/(name+".json")).read_text())
         original=copy.deepcopy(recipe)
         folder=OUT/name
@@ -28,6 +29,8 @@ def pilots():
             assert before[key]==after[key]
         assert not after["artApproved"] and not after["runtimePromotion"]
         assert after["supersample"]==4
+        assert after["loop"] == name.startswith("projectile_")
+        assert after["anchor"] == ("projectileCenter" if after["loop"] else "groundCenter")
         s,n,rows=after["size"],after["frameCount"],len(after["rowOrder"])
         with Image.open(folder/"canvas"/"rgba8888.png") as full, Image.open(folder/"canvas"/"rgb565.png") as reduced, Image.open(folder/"baseline"/"rgba8888.png") as previous:
             assert full.size==reduced.size==previous.size==(s*n,s*rows)
@@ -43,6 +46,8 @@ def pilots():
                         assert bbox is not None
                         assert 0<bbox[0]<bbox[2]<s and 0<bbox[1]<bbox[3]<s
             assert len(set(full.getchannel("A").getdata()))>2
+            if name in ("projectile_shot", "projectile_orb"):
+                assert full.crop((0,0,s,s)).tobytes()!=full.crop((s*(n//2),0,s*(n//2+1),s)).tobytes()
         assert all(v["bytes"]<=1_000_000 for v in after["formats"].values())
         paths=[folder/"baseline"/"rgb565.png",folder/"canvas"/"rgb565.png",folder/"canvas"/"rgba8888.png"]
         urls=["data:image/png;base64,"+base64.b64encode(p.read_bytes()).decode() for p in paths]

@@ -31,11 +31,11 @@
     ctx.translate(high.width/2,high.height/2);
     ctx.scale(high.width/2,high.height/2);
     const count=recipe.frameCount;
-    if(recipe.kind==="arrow"){
+    if(["arrow","shot","orb"].includes(recipe.kind)){
       const dirs=["east","southeast","south","southwest","west","northwest","north","northeast"];
       if(!dirs.includes(direction))throw Error("bad direction");
       ctx.rotate(dirs.indexOf(direction)*Math.PI/4);
-      api.arrow(ctx,recipe,2*Math.PI*index/count);
+      api[recipe.kind](ctx,recipe,2*Math.PI*index/count);
     }else if(recipe.kind==="frost"&&direction==="center"){
       if(index!==0&&index!==count-1)api.frost(ctx,recipe,index/(count-1));
     }else throw Error("unsupported Canvas2D pilot");
