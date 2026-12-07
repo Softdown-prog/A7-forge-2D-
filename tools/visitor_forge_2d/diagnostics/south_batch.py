@@ -22,6 +22,7 @@ def one(source, output, kind):
     from visitor_forge_2d.reference_extract import extract
     from visitor_forge_2d.reference_detail import pack, unpack
     from visitor_forge_2d.reference_shape import analyze
+    from visitor_forge_2d.reference_topology import analyze as topology_analyze
     from visitor_forge_2d.reference_appearance import pack as appearance_pack, unpack_appearance
 
     started = time.monotonic()
@@ -37,6 +38,11 @@ def one(source, output, kind):
         stage = 'shape'
         shapes = analyze(report)
         write(output/'shape.json', shapes)
+        stage = 'topology'
+        topology = topology_analyze(output, report)
+        write(output/'topology.json', topology)
+        if any(not f['skeleton'] for f in topology['frames']):
+            raise ValueError('Empty adaptive skeleton')
         stage = 'appearance'
         appearance = appearance_pack(image, report, detail)
         colors = unpack_appearance(appearance, detail)
@@ -48,7 +54,9 @@ def one(source, output, kind):
         result = {'status':'pass','frames':len(masks),'sourceSha256':report['sourceSha256'],
                   'maskSha256':detail['maskSha256'],
                   'foregroundPixels':[f['pixels'] for f in report['frames']],
-                  'skeletonEndpoints':[len(f['endpoints']) for f in shapes['frames']]}
+                  'skeletonEndpoints':[len(f['endpoints']) for f in shapes['frames']],
+                  'adaptiveEndpoints':[len(f['endpoints']) for f in topology['frames']],
+                  'adaptiveSkeletonCells':[len(f['skeleton']) for f in topology['frames']]}
     except Exception as error:
         result = {'status':'failed','stage':stage,'error':f'{type(error).__name__}: {error}'[:1000]}
     usage = resource.getrusage(resource.RUSAGE_SELF)

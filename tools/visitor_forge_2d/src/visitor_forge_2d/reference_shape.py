@@ -38,6 +38,22 @@ def thin(pixels):
                 triples = ((0,2,4),(2,4,6)) if phase == 0 else ((0,2,6),(0,4,6))
                 if all(not all(n[i] for i in t) for t in triples):
                     remove.add(p)
+            # A complete 2x2 component can disappear in a single subiteration.
+            # Preserve one deterministic representative of any vanishing component.
+            pending = set(remove)
+            while pending:
+                seed = pending.pop(); component = {seed}; stack = [seed]
+                touches_survivor = False
+                while stack:
+                    x,y = stack.pop()
+                    for dx,dy in NEIGHBORS:
+                        q = (x+dx,y+dy)
+                        if q in pending:
+                            pending.remove(q); component.add(q); stack.append(q)
+                        elif q in pixels and q not in remove:
+                            touches_survivor = True
+                if not touches_survivor:
+                    remove.discard(min(component, key=lambda p:(p[1],p[0])))
             pixels.difference_update(remove)
             changed |= bool(remove)
         if not changed:
