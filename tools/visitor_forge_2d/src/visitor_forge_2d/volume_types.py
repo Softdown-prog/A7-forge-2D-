@@ -1,0 +1,79 @@
+"""Native JSON types for volumetric authoring (Python 3.11+)."""
+from typing import Literal, NotRequired, TypedDict, TypeAlias
+
+Number: TypeAlias = int | float
+Vec3: TypeAlias = list[Number]
+RGB: TypeAlias = list[int]
+RegionState: TypeAlias = Literal["pending", "present", "absent"]
+Texture: TypeAlias = Literal["plain", "grain", "weave", "marble"]
+
+
+class Camera(TypedDict):
+    elevation: Number
+    span: Number
+    target: Vec3
+
+
+class MaterialProfile(TypedDict, total=False):
+    roughness: Number
+    metallic: Number
+    emission: Number
+    texture: Texture
+    frequency: Number
+    contrast: Number
+
+
+class Lighting(TypedDict, total=False):
+    direction: Vec3
+    ambient: Number
+    diffuse: Number
+    specular: Number
+    shadows: bool
+
+
+class SolidPart(TypedDict):
+    id: str
+    kind: Literal["box", "ellipsoid"]
+    material: str
+    center: Vec3
+    radii: Vec3
+    rotation: NotRequired[Vec3]
+
+
+class TubePart(TypedDict):
+    id: str
+    kind: Literal["tube"]
+    material: str
+    points: list[Vec3]
+    radii: list[Number]
+    sides: NotRequired[int]
+
+
+Part: TypeAlias = SolidPart | TubePart
+
+
+class RecipeMetadata(TypedDict):
+    contract: Literal["A7_VOLUMETRIC_V1"]
+    materials: dict[str, RGB]
+    camera: Camera
+    assetId: NotRequired[str]
+    materialProfiles: NotRequired[dict[str, MaterialProfile]]
+    lighting: NotRequired[Lighting]
+
+
+class VolumeRecipe(RecipeMetadata):
+    parts: list[Part]
+
+
+class Region(TypedDict):
+    state: RegionState
+    description: str
+    parts: list[Part]
+
+
+class HumanoidForm(TypedDict):
+    contract: Literal["A7_HUMANOID_FORM_V1"]
+    recipe: RecipeMetadata
+    regions: dict[str, Region]
+    partOrder: NotRequired[list[str]]
+    reviewGoals: NotRequired[list[str]]

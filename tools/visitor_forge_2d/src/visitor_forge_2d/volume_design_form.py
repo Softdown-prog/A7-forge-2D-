@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 from .volume_worker import CONTRACT, execute, digest
+from .volume_types import VolumeRecipe
+from .volume_validation import validate_metadata, validate_part
 
 FORM = "A7_HUMANOID_FORM_V1"
 REGIONS = {
@@ -49,6 +51,7 @@ def assess(form):
     if not isinstance(regions, dict) or set(regions) != set(REGIONS):
         raise ValueError("Every named region is required, even when absent")
     pending, issues, parts = [], [], {}
+    materials = validate_metadata(metadata, draft=True)
     for name in REGIONS:
         region = regions[name]
         if not isinstance(region, dict) or set(region) != {"state", "description", "parts"}:
@@ -64,12 +67,16 @@ def assess(form):
             issues.append(name + ": missing procedural geometry")
         if state == "absent" and geometry:
             issues.append(name + ": absent region cannot contain geometry")
-        for part in geometry:
+        for index, part in enumerate(geometry):
             if not isinstance(part, dict) or not isinstance(part.get("id"), str):
                 raise ValueError("Invalid part in " + name)
             if part["id"] in parts:
                 raise ValueError("Duplicate part ID: " + part["id"])
             parts[part["id"]] = part
+            try:
+                validate_part(part, f"regions.{name}.parts[{index}]", materials)
+            except ValueError as error:
+                issues.append(str(error))
     if not isinstance(metadata.get("assetId"), str) or not metadata["assetId"].strip():
         issues.append("recipe.assetId: required")
     if not isinstance(metadata.get("camera"), dict):
@@ -91,7 +98,7 @@ def assess(form):
             "artApproved": False, "runtimePromotion": False}
 
 
-def compile_recipe(form):
+def compile_recipe(form: dict) -> VolumeRecipe:
     report = assess(form)
     if not report["readyToCompile"]:
         raise ValueError("Incomplete form: " + "; ".join(report["pending"] + report["issues"]))

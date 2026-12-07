@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from .volume_geometry import rotate_xyz, tube
+from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples
 
 CONTRACT = "A7_VOLUMETRIC_V1"
@@ -32,6 +33,7 @@ def vector(v, n):
 
 
 def mesh(recipe):
+    recipe = validate_recipe(recipe)
     if recipe.get("contract") != CONTRACT:
         raise ValueError("Unsupported volume contract")
     materials = recipe["materials"]

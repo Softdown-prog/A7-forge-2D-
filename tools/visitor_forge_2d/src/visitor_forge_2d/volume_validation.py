@@ -1,0 +1,155 @@
+"""Runtime boundary for agent-authored JSON; reject invalid fields without coercion."""
+import math
+from typing import cast
+
+from .volume_types import VolumeRecipe
+
+
+def fail(path: str, message: str) -> None:
+    raise ValueError(f"{path}: {message}")
+
+
+def obj(value: object, path: str) -> dict:
+    if not isinstance(value, dict):
+        fail(path, "Expected object")
+    return cast(dict, value)
+
+
+def fields(value: object, path: str, required: set[str], optional: set[str]) -> dict:
+    data = obj(value, path)
+    for key in sorted(required - data.keys()):
+        fail(f"{path}.{key}", "Required field")
+    for key in data:
+        if key not in required | optional:
+            fail(f"{path}.{key}", "Unknown field")
+    return data
+
+
+def number(value: object, path: str, low: float | None = None,
+           high: float | None = None, *, integer: bool = False,
+           exclusive_low: bool = False, exclusive_high: bool = False) -> None:
+    if type(value) not in ((int,) if integer else (int, float)):
+        fail(path, "Expected integer" if integer else "Expected finite number")
+    n = cast(float, value)
+    try:
+        finite = math.isfinite(n)
+    except OverflowError:
+        finite = False
+    if not finite:
+        fail(path, "Expected finite number")
+    if low is not None and (n < low or exclusive_low and n == low):
+        fail(path, f"Must be {'greater than' if exclusive_low else 'at least'} {low}")
+    if high is not None and (n > high or exclusive_high and n == high):
+        fail(path, f"Must be {'less than' if exclusive_high else 'at most'} {high}")
+
+
+def array(value: object, path: str, minimum: int, maximum: int) -> list:
+    if not isinstance(value, list) or not minimum <= len(value) <= maximum:
+        fail(path, f"Expected array with {minimum}..{maximum} entries")
+    return cast(list, value)
+
+
+def vector(value: object, path: str, low: float | None = None,
+           high: float | None = None, *, integer: bool = False,
+           positive: bool = False) -> None:
+    for i, item in enumerate(array(value, path, 3, 3)):
+        number(item, f"{path}[{i}]", low, high, integer=integer, exclusive_low=positive)
+
+
+def identifier(value: object, path: str) -> None:
+    if not isinstance(value, str) or not value.isidentifier():
+        fail(path, "Expected identifier")
+
+
+def validate_part(value: object, path: str, materials: dict) -> None:
+    part = obj(value, path)
+    common = {"id", "kind", "material"}
+    kind = part.get("kind")
+    if kind == "tube":
+        fields(part, path, common | {"points", "radii"}, {"sides"})
+    elif kind in ("box", "ellipsoid"):
+        fields(part, path, common | {"center", "radii"}, {"rotation"})
+    else:
+        fail(path + ".kind", "Expected box, ellipsoid or tube")
+    identifier(part["id"], path + ".id")
+    identifier(part["material"], path + ".material")
+    if part["material"] not in materials:
+        fail(path + ".material", "Unknown material")
+    if kind == "tube":
+        points = array(part["points"], path + ".points", 2, 64)
+        for i, point in enumerate(points):
+            vector(point, f"{path}.points[{i}]", -20, 20)
+        radii = array(part["radii"], path + ".radii", len(points), len(points))
+        for i, radius in enumerate(radii):
+            number(radius, f"{path}.radii[{i}]", 0, 10, exclusive_low=True)
+        if "sides" in part:
+            number(part["sides"], path + ".sides", 6, 32, integer=True)
+    else:
+        vector(part["center"], path + ".center", -20, 20)
+        vector(part["radii"], path + ".radii", 0, 10, positive=True)
+        if "rotation" in part:
+            vector(part["rotation"], path + ".rotation")
+
+
+def validate_metadata(value: object, path: str = "recipe", *, draft: bool = False) -> dict:
+    data = fields(value, path, {"contract", "materials", "camera"},
+                  {"assetId", "materialProfiles", "lighting"})
+    if data["contract"] != "A7_VOLUMETRIC_V1":
+        fail(path + ".contract", "Unsupported volume contract")
+    if "assetId" in data and (not isinstance(data["assetId"], str)
+                             or not draft and not data["assetId"].strip()):
+        fail(path + ".assetId", "Expected nonempty string")
+    materials = obj(data["materials"], path + ".materials")
+    if not materials and not draft:
+        fail(path + ".materials", "Expected at least one material")
+    for name, rgb in materials.items():
+        p = f"{path}.materials.{name}"
+        identifier(name, p)
+        vector(rgb, p, 0, 255, integer=True)
+    if not (draft and data["camera"] is None):
+        p = path + ".camera"
+        cam = fields(data["camera"], p, {"elevation", "span", "target"}, set())
+        number(cam["elevation"], p + ".elevation", 0, 90,
+               exclusive_low=True, exclusive_high=True)
+        number(cam["span"], p + ".span", 0, 40, exclusive_low=True)
+        vector(cam["target"], p + ".target")
+    profiles = obj(data.get("materialProfiles", {}), path + ".materialProfiles")
+    bounds = {"roughness": (0, 1), "metallic": (0, 1), "emission": (0, 1),
+              "frequency": (.1, 100), "contrast": (0, .5)}
+    for name, profile in profiles.items():
+        p = f"{path}.materialProfiles.{name}"
+        if name not in materials:
+            fail(p, "Unknown material profile")
+        profile = fields(profile, p, set(), set(bounds) | {"texture"})
+        for key, (lo, hi) in bounds.items():
+            if key in profile:
+                number(profile[key], p + "." + key, lo, hi)
+        if "texture" in profile and profile["texture"] not in ("plain", "grain", "weave", "marble"):
+            fail(p + ".texture", "Unknown texture")
+    p = path + ".lighting"
+    light = fields(data.get("lighting", {}), p, set(),
+                   {"direction", "ambient", "diffuse", "specular", "shadows"})
+    if "direction" in light:
+        vector(light["direction"], p + ".direction", -1, 1)
+        if math.hypot(*light["direction"]) < 1e-10:
+            fail(p + ".direction", "Degenerate vector")
+    for key in ("ambient", "diffuse", "specular"):
+        if key in light:
+            number(light[key], p + "." + key, 0, 1)
+    if "shadows" in light and type(light["shadows"]) is not bool:
+        fail(p + ".shadows", "Expected boolean")
+    return materials
+
+
+def validate_recipe(value: object) -> VolumeRecipe:
+    data = obj(value, "recipe")
+    materials = validate_metadata({k: v for k, v in data.items() if k != "parts"})
+    parts = array(data.get("parts"), "recipe.parts", 1, 256)
+    ids: set[str] = set()
+    for i, part in enumerate(parts):
+        p = f"recipe.parts[{i}]"
+        validate_part(part, p, materials)
+        if part["id"] in ids:
+            fail(p + ".id", "Duplicate part ID")
+        ids.add(part["id"])
+    return cast(VolumeRecipe, data)

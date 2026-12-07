@@ -31,3 +31,15 @@ O arquivo compilado pode ser enviado ao worker e guardado no catálogo existente
 Versione também a ficha de autoria no Git; a integração automática de fichas
 com o histórico do catálogo, a interface gráfica e fichas para outras famílias
 ficam para demandas reais. Nunca enviar ao CH Blender antes da validação procedural.
+
+## Tipagem e validação de entrada
+
+`volume_types.py` define TypedDicts para receitas, materiais, câmera, luz, formas,
+regiões e fichas completas. A ficha vazia é um rascunho, não uma receita válida.
+`volume_validation.py` verifica JSON em tempo de execução, sem converter strings
+em números nem aceitar booleanos como números. Campos desconhecidos, tipos,
+vetores, cores RGB, faixas, materiais e formas incompatíveis são rejeitados.
+Erros identificam o caminho, por exemplo `regions.head.parts[0].radii[2]`.
+A inspeção do motor e a geração da malha continuam responsáveis por topologia e
+geometria; a tipagem não aprova arte. As anotações são uma base estática, não há
+checador estático global obrigatório nesta etapa. O legado vetorial não muda.
