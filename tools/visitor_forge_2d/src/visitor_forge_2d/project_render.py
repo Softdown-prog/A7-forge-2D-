@@ -15,10 +15,10 @@ from .volumetric import mesh, render
 CONTRACT = "A7_PROJECT_RENDER_V1"
 
 
-def execute(root, pid, request):
+def prepare(root, pid, request, *, contract=CONTRACT, extra_required=()):
     req = fields(request,"job",{"contract","projectId","profileSha256","jobId",
-                 "recipe","format"},{"scaleClass","heightPx","budgetException"})
-    if req["contract"]!=CONTRACT or req["projectId"]!=pid:
+                 "recipe","format"} | set(extra_required),{"scaleClass","heightPx","budgetException"})
+    if req["contract"]!=contract or req["projectId"]!=pid:
         raise ValueError("Job contract or project mismatch")
     job_id = project_id(req["jobId"])
     context = resume(root,pid)
@@ -54,6 +54,14 @@ def execute(root, pid, request):
     if "budgetException" in req and (not policy["allowBudgetExceptions"]
             or not isinstance(reason,str) or not reason.strip()):
         raise ValueError("Budget exception not permitted or missing justification")
+    return req, context, recipe, height, job_id, reason
+
+
+def execute(root, pid, request):
+    req, context, recipe, height, job_id, reason = prepare(root,pid,request)
+    profile = context["profile"]
+    policy = profile["export"]
+    fmt = req["format"]
     triangles = mesh(recipe)
     directions = policy["directions"]
     reference_direction = "south" if "south" in directions else directions[0]
