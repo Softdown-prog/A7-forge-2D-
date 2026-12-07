@@ -88,3 +88,16 @@ python -m visitor_forge_2d.reference_landmarks --detail projects/terrania/hydra/
 ```
 
 A revisão do piloto registra uma estimativa visual de âncora para o torso no segundo quadro de morte (índice 1), e seis identidades de cabeça/pescoço como não observáveis após a queda. São 30 observações explicitamente sem coordenadas. Na revisão, as duas correspondências automáticas anteriores da morte deixam de ser aceitas (zero novas correspondências automáticas); a âncora do torso não garante seguimento posterior. Mantém-se o arquivo original de sementes para comparação. Onze testes locais de detalhe, aparência, recuperação, similaridade e âncoras passaram. O CI completo, a validação anatômica independente e a reconstrução do rig continuam pendentes. Nenhuma renderização.
+
+## Grafo de relações anatômicas 2D
+
+`A7_REFERENCE_GRAPH_V1` define até 128 relações explícitas entre nomes de pontos. Cada relação usa a primeira observação manual simultânea dos dois pontos, por ação, como distância de referência. A faixa projetada é [max(0, distância*minRatio-slack), distância*maxRatio+slack]. Distâncias em células da grade normalizada 64x64, não comprimentos de ossos. Os limites são hipóteses do autor, não validação anatômica. Não há inferência de relações ocultas, ajuste de coordenadas, correção de rig ou realimentação do rastreador nesta etapa.
+
+```sh
+python -m visitor_forge_2d.reference_landmarks --detail projects/terrania/hydra/reference.detail.json --annotations projects/terrania/hydra/reference.landmarks.review.json --appearance projects/terrania/hydra/reference.appearance.json --max-gap 2 --output /tmp/tracks-review.json
+python -m visitor_forge_2d.reference_graph --tracks /tmp/tracks-review.json --graph projects/terrania/hydra/reference.graph.json --output /tmp/graph-review.json
+```
+
+O relatório A7_REFERENCE_GRAPH_REPORT_V1 classifica cada relação/quadro como within, outside ou unknown. Quando uma relação fica fora da faixa, sinaliza os dois extremos observados, separando candidatos automáticos de marcações manuais; não decide qual está errado. Um candidato não sinalizado não é um candidato aprovado: pode não ter nenhuma relação observável. Não preencher oclusões, não apagar entradas e não usar este relatório como autorização de promoção.
+
+Piloto Hydra: 11 pontos, 10 relações declaradas manualmente (três pares cabeça/pescoço, três pescoços/tronco, tronco/cauda e três patas visíveis), 50 relações por ação e 320 verificações ao longo dos 32 quadros. Com as sementes revisadas, aparência e max-gap 2 (sem modo de similaridade), 147 verificações dentro dos limites, zero fora e 173 desconhecidas. Os 180 candidatos automáticos não foram sinalizados por estas regras, mas não foram validados visualmente. Três testes novos locais passaram, incluindo deslocamento sintético incompatível e ausência explícita de pontos. CI completo pendente. Próximo passo: usar relações observáveis para classificar hipóteses de correspondência antes de aceitar um ponto, com abstenção em ambiguidades. Nenhuma renderização.
