@@ -1,30 +1,47 @@
-# Máscaras procedurais — V1
+# Máscaras procedurais A7 — V1
 
-A receita de geometria não muda. O manifesto auxiliar A7_VOLUME_MASKS_V1
-associa cada peça a exatamente uma região e um slot, e os materiais já
-existentes definem uma terceira partição. Não utiliza reconhecimento de
-cor, nem depende de criar uma máscara manual no Blender.
-
-O piloto pirata V3 mapeia as 76 peças, 12 regiões, 8 slots (body, hat,
-bandana, coat, sash, belt, boots, weapon) e 16 materiais.
+A especificação A7_VOLUME_MASK_SPEC_V1 é um JSON separado da receita,
+com slots semânticos e IDs de peças. Todo objeto pertence a exatamente
+um slot. Os grupos de material são derivados automaticamente da receita,
+independentemente dos slots. O piloto usa 7 slots e 16 materiais do pirata V3.
+Nenhuma cor, geometria ou animação original é alterada.
 
 ```sh
-python -m visitor_forge_2d.volume_masks --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.json --masks tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.masks.json --output out/pirate-masks
+python -m visitor_forge_2d.volume_masks --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.json --spec tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.masks.json --output out/pirate-masks
 ```
 
-Cada vista independente S/E/N/W produz beauty.png RGBA, part_ids.png RGB
-(ID = R + 256*G, B=0, fundo=0), máscaras L8 por região/slot/material e
-masks.json com nomes de objetos iguais aos IDs exportados pelo OBJ.
-Apenas a superfície visível de cada peça entra na máscara: o mesmo teste
-de profundidade do beauty decide a propriedade do pixel, inclusive quando
-dois materiais possuem a mesma cor. Sem espelhamento.
+Cada direção tem beauty RGBA, mapa de IDs RGB (R+256*G, B=0,
+0=fundo), máscaras PNG L de 8 bits (0=fundo, 255=peça visível) por
+slot e material. Os pixels vêm do mesmo teste de profundidade da beauty,
+logo regiões ocultas não entram. Cada família particiona o alfa da imagem
+nativa. O mapa de IDs é categórico: não interpolar, aplicar conversão de cor
+ou suavizar. V1 exige supersample=1, sem cobertura subpixel.
 
-A primeira versão usa rasterização 1x, máscaras binárias sem antialias.
-Não deve ser misturada com beauty de resolução ou câmera diferente.
-export_view aceita malha posada; a CLI e o piloto CI exportam pose estática.
-Ainda não exporta todas as animações com máscara nem cria roupa alternativa,
-não usa UV, e não executa importação ou renderização no CH Blender.
-O consumidor Blender deverá usar objectNames/grupos para atribuir índices
-ou materiais e renderizar seus próprios passes na mesma câmera; os PNGs
-da CPU são referência, não garantia de correspondência pixel a pixel.
-O próximo lote implementará variantes de materiais e integração em batch.
+masks.json mapeia códigos, IDs de objetos, materiais e grupos; model.obj e
+model.mtl mantêm nomes. O CH Blender poderá reconstruir máscaras na câmera
+final usando esses IDs e grupos, sem desenhá-las manualmente. Os PNGs da
+CPU são referência, não uma máscara universal para câmeras diferentes.
+Não foi implementada a importação no CH Blender nem a exportação automática
+de todos os quadros animados; view_masks aceita uma malha já posada.
+Troca real de roupas requer geometria de roupa alternativa, não só máscaras.
+A nomenclatura de slots é provisória e ainda deve ser mapeada ao Terrania.
+
+A suíte valida oclusão, partição do alfa, código 256, entradas inválidas e
+exportação em quatro direções. O CI inclui os PNGs em
+a7-browser-review/masks-v3. Nenhuma promoção automática para jogo.
+
+## Consolidação do PR #143
+
+O contrato existente A7_VOLUME_MASK_SPEC_V1 permanece compatível.
+Campos opcionais: assetId (deve coincidir com a receita), regions (partição
+anatômica) e equipmentSlots (partição de equipamento). Cada família adicional
+deve cobrir todas as peças exatamente uma vez, independentemente das demais.
+O piloto V3 preserva os sete slots originais e 16 materiais; acrescenta 12
+regiões e oito grupos de equipamento, incluindo chapéu, bandana, casaco,
+faixa, cinto, botas, corpo e arma. São 43 máscaras por direção, 172 no total.
+Os novos PNGs ficam nas pastas regions/ e equipmentSlots/ de cada direção;
+o manifesto mantém os caminhos e grupos existentes. O mesmo mapa de IDs
+é usado por todas as famílias, inclusive quando materiais têm RGB idêntico.
+O QA de animação existente valida todas as partições presentes, mas ainda
+exporta apenas as folhas de slots originais. O batch estático reutiliza
+automaticamente todas as novas famílias. Não há nova integração Blender.

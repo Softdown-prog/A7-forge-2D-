@@ -30,9 +30,11 @@ def capabilities():
             "animationPreview": {"contract": "A7_VOLUME_CLIP_V1",
                                  "module": "visitor_forge_2d.volume_animation_preview",
                                  "rigAdapter": "pirate", "frames": [4, 32]},
-            "maskPreview": {"contract": "A7_VOLUME_MASKS_V1",
-                            "module": "visitor_forge_2d.volume_masks",
-                            "scope": "visible part, region, slot and material"},
+            "maskExport": {"contract": "A7_VOLUME_MASK_SPEC_V1",
+                           "module": "visitor_forge_2d.volume_masks",
+                           "families": ["slots", "materials"],
+                           "optionalFamilies": ["regions", "equipmentSlots"],
+                           "supersample": 1},
             "pending": ["generic_animation_worker", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 
