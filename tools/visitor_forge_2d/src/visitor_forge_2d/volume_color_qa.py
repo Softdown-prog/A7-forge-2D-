@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .volume_animation import clip_frames
+from .volume_animation import clip_frames, validate_clip
 from .volume_color_depth import indexed256, rgb565
 from .volume_masks import groups, view_masks
 from .volume_materials import settings, ShadowMap
@@ -32,12 +32,21 @@ def metrics(reference, candidate):
     return {"visibleColors": len(colors), "meanAbsoluteRgbError": error/(3*count) if count else 0}
 
 
-def run(recipe, clips, spec, output, size=112):
+def run(recipe, clips, spec, output, size=112, *, formats=FORMATS):
     if type(size) is not int or not 32 <= size <= 256:
         raise ValueError("Expected size 32..256")
     grouped = groups(recipe, spec)
     triangles = mesh(recipe)
     rig = pirate_rig(triangles)
+    if not isinstance(clips, list) or not 1 <= len(clips) <= 8:
+        raise ValueError("Expected 1..8 clips")
+    for clip in clips:
+        validate_clip(clip, rig)
+    names = [clip["id"] for clip in clips]
+    if len(set(names)) != len(names) or "walk" in names:
+        raise ValueError("Duplicate or reserved clip ID")
+    if not isinstance(formats, (tuple, list)) or not formats or len(set(formats)) != len(formats) or not set(formats) <= set(FORMATS):
+        raise ValueError("Unsupported color formats")
     output = Path(output)
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Expected empty output directory")
@@ -47,18 +56,23 @@ def run(recipe, clips, spec, output, size=112):
                 clip_frames(triangles,rig,c)) for c in clips]
     actions.append(("walk",8,125,True,walk_frames(recipe,8)))
     result = {"contract":"A7_COLOR_QA_V1","size":size,"rowOrder":list(DIRECTIONS),
-              "budgetBytes":BUDGET,"formats":list(FORMATS),"actions":{},
+              "budgetBytes":BUDGET,"formats":list(formats),"actions":{},
+              "assetId":recipe.get("assetId"),"groups":grouped,
+              "objects":[{"code":i+1,"part":p["id"],"material":p["material"]} for i,p in enumerate(recipe["parts"])],
+              "idEncoding":"R+256*G; B=0; 0=background",
               "artApproved":False,"runtimePromotion":False,
               "formatNotes":{"indexed256":"PNG P, 255 opaque colors + transparent index",
                              "rgb565":"5/6/5 RGB levels stored in PNG RGBA8; alpha unchanged",
                              "rgba8888":"PNG RGBA8, no indexed palette"}}
-    totals = dict.fromkeys(FORMATS,0)
+    totals = dict.fromkeys(formats,0)
     for name,count,duration,loop,frames in actions:
         folder = output/name
         folder.mkdir()
         shape = (size*count,size*4)
         sheet = Image.new("RGBA",shape)
-        masks = {slot:Image.new("L",shape) for slot in grouped["slots"]}
+        id_sheet = Image.new("RGB",shape)
+        masks = {family:{name:Image.new("L",shape) for name in entries}
+                 for family,entries in grouped.items()}
         actual_count = 0
         for col,posed in enumerate(frames):
             actual_count += 1
@@ -72,13 +86,19 @@ def run(recipe, clips, spec, output, size=112):
                         raise ValueError("Mask coverage mismatch")
                 xy = (col*size,row*size)
                 sheet.paste(beauty,xy)
-                for slot,image in by_family["slots"].items():
-                    masks[slot].paste(image,xy)
+                id_sheet.paste(ids,xy)
+                for family,entries in by_family.items():
+                    for group,image in entries.items():
+                        masks[family][group].paste(image,xy)
         if actual_count != count:
             raise ValueError("Frame count mismatch")
         entry = {"frameCount":count,"frameDurationMs":duration,"loop":loop,
-                 "formats":{},"masks":{}}
-        for key,image in (("rgba8888",sheet),("rgb565",rgb565(sheet)),("indexed256",indexed256(sheet))):
+                 "formats":{},"masks":{},"maskFamilies":{},
+                 "partIds":f"{name}/part_ids.png"}
+        id_sheet.save(output/entry["partIds"], optimize=True)
+        converters = {"rgba8888":lambda im:im,"rgb565":rgb565,"indexed256":indexed256}
+        for key in formats:
+            image = converters[key](sheet)
             path = folder/(key+".png")
             image.save(path, optimize=True)
             with Image.open(path) as decoded:
@@ -88,10 +108,17 @@ def run(recipe, clips, spec, output, size=112):
                              "withinBudget":path.stat().st_size<=BUDGET})
             totals[key] += measured["bytes"]
             entry["formats"][key] = measured
-        for slot,image in masks.items():
-            path = folder/("mask_"+slot+".png")
-            image.save(path,optimize=True)
-            entry["masks"][slot] = f"{name}/{path.name}"
+        for family,entries in masks.items():
+            entry["maskFamilies"][family] = {}
+            for index,(group,image) in enumerate(entries.items()):
+                filename = "mask_"+group+".png" if family == "slots" else f"{family}_{index:03}.png"
+                path = folder/filename
+                image.save(path,optimize=True)
+                entry["maskFamilies"][family][group] = f"{name}/{filename}"
+        entry["masks"] = entry["maskFamilies"]["slots"]
+        entry["maskBytes"] = (output/entry["partIds"]).stat().st_size + sum(
+            (output/path).stat().st_size for family in entry["maskFamilies"].values()
+            for path in family.values())
         result["actions"][name] = entry
     result["totalSheetBytes"] = totals
     result["withinCombinedBudget"] = {k:v<=BUDGET for k,v in totals.items()}

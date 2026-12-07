@@ -11,8 +11,8 @@ PNG não tem um modo nativo RGB565; a opção experimental quantiza
 O QA usa as mesmas poses, iluminação, câmera e materiais V3.
 Para cada ação, gera três spritesheets com quatro linhas independentes:
 PNG indexado (255 cores opacas + transparência), RGB565 em RGBA8,
-e RGBA8888 original. Também exporta sete máscaras de slot sincronizadas
-e valida a cobertura dos materiais e slots em cada quadro.
+e RGBA8888 original. Exporta todas as famílias de máscaras sincronizadas
+(slots, materiais, regiões e equipamento) e o mapa de IDs em cada ação.
 A resolução 112 é a dimensão do quadro, não altura do personagem.
 
 ```sh
@@ -36,3 +36,24 @@ screenshots das cinco ações. Não usa GIF para julgamento de cor.
 Não altera iluminação, Blender ou jogos; valida o formato antes da etapa
 de refinamento gráfico e da homologação no celular físico. Aprovação
 visual do usuário continua necessária.
+
+## Lote animado
+
+O parâmetro --clips de volume_color_batch ativa as cinco ações do piloto,
+com receitas separadas por variante, RGBA8888 e RGB565 com alfa8. O lote
+verifica igualdade dos mapas de IDs e máscaras entre variantes via SHA-256.
+Não altera geometria, iluminação, rig ou receita de origem. Os arquivos de
+máscara são independentes por variante nesta versão; o manifesto informa
+seu peso separado e o total das folhas visuais por formato. O teto de 1 MB
+é exigido por folha visual e o orçamento combinado é reportado.
+
+Exemplo (na raiz do repositório):
+
+```sh
+python -m visitor_forge_2d.volume_color_batch --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.json --spec tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.masks.json --clips tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.clips.json --batch tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.colors.json --output out/pirate-animated-batch
+```
+
+São 43 folhas de máscaras e um mapa de IDs por ação, em quatro linhas S/E/N/W.
+O campo legado actions.*.masks continua apontando para os sete slots.
+A aprovação do pirata RGB565 anterior não aprova automaticamente as variantes.
+Ainda é um adaptador do rig do pirata; sem integração CH Blender ou Terrania.

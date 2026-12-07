@@ -43,7 +43,7 @@ def test_color_formats(site,device):
         page.goto(url)
         results={}
         for name,entry in manifest["actions"].items():
-            result=page.evaluate("""async ({name,entry,size,formats}) => {
+            result=page.evaluate("""async ({name,entry,size,formats,objects,groups}) => {
               const canvas=document.querySelector('#preview'), ctx=canvas.getContext('2d');
               const sheet=document.createElement('canvas');
               sheet.width=size*entry.frameCount; sheet.height=size*4;
@@ -68,15 +68,31 @@ def test_color_formats(site,device):
               }
               const ref=alphas.rgba8888;
               for(const format of formats)if(!alphas[format].every((a,i)=>a===ref[i]))throw Error('alpha mismatch');
-              const coverage=new Uint16Array(ref.length);
-              for(const file of Object.values(entry.masks)){
-                const {bitmap}=await load(file);
-                read.clearRect(0,0,sheet.width,sheet.height);read.drawImage(bitmap,0,0);
-                const data=read.getImageData(0,0,sheet.width,sheet.height).data;
-                for(let i=0;i<coverage.length;i++)coverage[i]+=data[i*4];
-                bitmap.close();
+              const {bitmap:ids}=await load(entry.partIds);
+              if(ids.width!==sheet.width||ids.height!==sheet.height)throw Error('ID size');
+              read.clearRect(0,0,sheet.width,sheet.height);read.drawImage(ids,0,0);
+              const idData=read.getImageData(0,0,sheet.width,sheet.height).data;
+              ids.close();
+              const owners=Uint16Array.from({length:ref.length},(_,i)=>idData[i*4]+256*idData[i*4+1]);
+              if(!owners.every((id,i)=>id<=objects.length&&(id>0)===(ref[i]>0)))throw Error('ID coverage');
+              const codes=new Map(objects.map(o=>[o.part,o.code]));
+              for(const [family,entries] of Object.entries(entry.maskFamilies)){
+                const coverage=new Uint16Array(ref.length);
+                for(const [group,file] of Object.entries(entries)){
+                  const {bitmap}=await load(file);
+                  if(bitmap.width!==sheet.width||bitmap.height!==sheet.height)throw Error('mask size');
+                  read.clearRect(0,0,sheet.width,sheet.height);read.drawImage(bitmap,0,0);
+                  const data=read.getImageData(0,0,sheet.width,sheet.height).data;
+                  const selected=new Set(groups[family][group].map(p=>codes.get(p)));
+                  for(let i=0;i<coverage.length;i++){
+                    const value=data[i*4];
+                    if(value!==(selected.has(owners[i])?255:0))throw Error('mask ownership '+family+'/'+group);
+                    coverage[i]+=value;
+                  }
+                  bitmap.close();
+                }
+                if(!coverage.every((a,i)=>a===ref[i]))throw Error('mask mismatch '+family);
               }
-              if(!coverage.every((a,i)=>a===ref[i]))throw Error('mask mismatch');
               // Same four directions and frame sequence for each variant; measures draw submission, not GPU time.
               canvas.width=size*4;canvas.height=(size+20)*formats.length;
               ctx.imageSmoothingEnabled=false;
@@ -113,10 +129,13 @@ def test_color_formats(site,device):
               document.querySelector('#status').textContent=name+' · quatro direções · quadro '+(Math.floor(entry.frameCount/2)+1);
               Object.values(images).forEach(b=>b.close());
               return {formats:stats,framesDisplayed:displayed.size,rafIntervalsMs:intervals,
+                      maskFamilies:Object.keys(entry.maskFamilies),
                       alphaMatches:true,maskCoverageMatches:true,actualHeapBytes:null};
-            }""",{"name":name,"entry":entry,"size":manifest["size"],"formats":manifest["formats"]})
+            }""",{"name":name,"entry":entry,"size":manifest["size"],"formats":manifest["formats"],
+                 "objects":manifest["objects"],"groups":manifest["groups"]})
             assert result["alphaMatches"] and result["maskCoverageMatches"]
             assert result["framesDisplayed"] >= 2
+            assert set(result["maskFamilies"]) == {"slots","materials","regions","equipmentSlots"}
             for fmt,stat in result["formats"].items():
                 assert stat["bytes"] == entry["formats"][fmt]["bytes"]
                 assert stat["decodedRgbaBytesEstimate"] == manifest["size"]**2*entry["frameCount"]*4*4

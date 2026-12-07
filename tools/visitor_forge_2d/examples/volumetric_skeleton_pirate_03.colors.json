@@ -1,0 +1,33 @@
+{
+  "contract": "A7_VOLUME_COLOR_BATCH_V1",
+  "variants": {
+    "original": {},
+    "emerald": {
+      "navy": [
+        35,
+        125,
+        91
+      ],
+      "hat_blue": [
+        24,
+        75,
+        58
+      ],
+      "coat_tail": [
+        31,
+        102,
+        77
+      ],
+      "cuff_blue": [
+        62,
+        158,
+        111
+      ],
+      "seam": [
+        116,
+        195,
+        155
+      ]
+    }
+  }
+}

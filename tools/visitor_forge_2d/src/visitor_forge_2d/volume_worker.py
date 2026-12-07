@@ -35,6 +35,12 @@ def capabilities():
                            "families": ["slots", "materials"],
                            "optionalFamilies": ["regions", "equipmentSlots"],
                            "supersample": 1},
+            "animatedMaskExport": {"module":"visitor_forge_2d.volume_color_qa",
+                                   "contract":"A7_COLOR_QA_V1","rigAdapter":"pirate",
+                                   "families":["slots","materials","regions","equipmentSlots"]},
+            "animatedColorBatch": {"module":"visitor_forge_2d.volume_color_batch",
+                                   "contract":"A7_VOLUME_ANIMATED_COLOR_BATCH_V1",
+                                   "maxVariants":16,"cliOption":"--clips"},
             "pending": ["generic_animation_worker", "bounded_repair", "cache", "browser_worker"],
             "requiresBlender": False, "artApproval": False}
 

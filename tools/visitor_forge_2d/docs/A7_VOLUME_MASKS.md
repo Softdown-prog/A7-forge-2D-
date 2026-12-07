@@ -45,3 +45,5 @@ o manifesto mantém os caminhos e grupos existentes. O mesmo mapa de IDs
 O QA de animação existente valida todas as partições presentes, mas ainda
 exporta apenas as folhas de slots originais. O batch estático reutiliza
 automaticamente todas as novas famílias. Não há nova integração Blender.
+
+Atualização: `volume_color_qa` agora exporta todas as famílias e o mapa de IDs por ação; `volume_color_batch --clips` usa a mesma exportação e verifica a identidade das máscaras entre variantes. A limitação anterior de exportar apenas os slots no QA foi removida.
