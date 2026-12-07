@@ -93,11 +93,16 @@ def mesh(recipe):
     return triangles
 
 
-def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=None):
+def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=None,
+           with_part_ids=False):
     if type(supersample) is not int or supersample not in (1,2,3):
         raise ValueError("Supersample must be 1, 2 or 3")
     if type(size) is not int or not 32<=size<=512:
         raise ValueError("Size outside 32..512")
+    if type(with_part_ids) is not bool:
+        raise ValueError("Expected boolean with_part_ids")
+    if with_part_ids and supersample != 1:
+        raise ValueError("Part ID pass requires supersample=1")
     output_size=size
     size *= supersample
     camera=recipe["camera"]
@@ -117,12 +122,15 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
     # Greater depth means closer to camera. Rasterize both sides, opaque meshes only.
     depth=[-math.inf]*(size*size)
     pixels=[(0,0,0,0)]*(size*size)
+    part_ids = {part["id"]: index+1 for index, part in enumerate(recipe["parts"])} if with_part_ids else None
+    owners = [0]*(size*size) if with_part_ids else None
     profiles,light,ambient,diffuse,specular,shadows=settings(recipe)
     if shadows and shadow_map is None:
         shadow_map=ShadowMap(triangles,light)
     colors = {name: base_color(rgb, profiles.get(name, {}).get("saturation", 1))
               for name, rgb in recipe["materials"].items()}
-    for _,mat,verts in triangles:
+    for part,mat,verts in triangles:
+        owner = part_ids[part] if part_ids is not None else 0
         n=cross(sub(verts[1],verts[0]),sub(verts[2],verts[0]))
         length=math.sqrt(dot(n,n))
         if length<1e-10: continue
@@ -138,6 +146,8 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
             index=y*size+x
             if z>depth[index]:
                 depth[index]=z
+                if owners is not None:
+                    owners[index]=owner
                 if textured or shadows:
                     point=tuple(u*i+v*j+w*k for i,j,k in zip(*verts))
                     visibility=shadow_map.visibility(point,n) if shadows else 1
@@ -149,7 +159,7 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
     if supersample>1:
         # Premultiplied alpha avoids colored fringes on transparent edges.
         image=image.convert("RGBa").resize((output_size,output_size),Image.Resampling.LANCZOS).convert("RGBA")
-    return image
+    return (image, owners) if with_part_ids else image
 
 
 def export_obj(recipe, triangles, output):
