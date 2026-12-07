@@ -22,6 +22,10 @@ class MaterialProfile(TypedDict, total=False):
     frequency: Number
     contrast: Number
     saturation: Number
+    rimStrength: Number
+    rimPower: Number
+    shadowAmbient: Number
+    toneSteps: int
 
 
 class Lighting(TypedDict, total=False):

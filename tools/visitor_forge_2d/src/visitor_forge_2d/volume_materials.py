@@ -19,11 +19,14 @@ def settings(recipe):
     if set(profiles)-set(recipe["materials"]):
         raise ValueError("Unknown material profile")
     for name,p in profiles.items():
-        if set(p)-{"roughness","metallic","emission","texture","frequency","contrast","saturation"}:
+        if set(p)-{"roughness","metallic","emission","texture","frequency","contrast","saturation","rimStrength","rimPower","shadowAmbient","toneSteps"}:
             raise ValueError("Unsupported material field")
         for key,default,lo,hi in (("roughness",.8,0,1),("metallic",0,0,1),("emission",0,0,1),
-                                  ("frequency",12,.1,100),("contrast",0,0,.5),("saturation",1,0,2)):
+                                  ("frequency",12,.1,100),("contrast",0,0,.5),("saturation",1,0,2),
+                                  ("rimStrength",0,0,1),("rimPower",3,1,8),("shadowAmbient",0,0,1)):
             scalar(p.get(key,default),lo,hi,key)
+        if "toneSteps" in p and (type(p["toneSteps"]) is not int or not 2<=p["toneSteps"]<=16):
+            raise ValueError("Invalid toneSteps")
         if p.get("texture","plain") not in ("plain","grain","weave","marble"):
             raise ValueError("Unknown texture")
     light=recipe.get("lighting",{})
@@ -80,11 +83,24 @@ def shade(rgb,profile,point,n,light,view,ambient,diffuse,specular,visibility):
     hlen=math.sqrt(dot(half,half))
     highlight=max(0,dot(n,half)/hlen)**(4+124*(1-rough)**2) if hlen>1e-8 and ndl>0 else 0
     base=ambient+visibility*diffuse*ndl*(1-.35*metal)
+    # Opt-in stylization. Direct shadow visibility is only a cavity proxy,
+    # not ambient occlusion; emission and specular remain separate.
+    shadow_ambient=profile.get("shadowAmbient",0)
+    if shadow_ambient:
+        base-=ambient*shadow_ambient*(1-visibility)
+    steps=profile.get("toneSteps")
+    if steps is not None:
+        base=round(max(0,min(1,base))*(steps-1))/(steps-1)
+    rim_strength=profile.get("rimStrength",0)
+    rim=0
+    if rim_strength:
+        facing=max(0,min(1,dot(n,view)))
+        rim=rim_strength*(1-facing)**profile.get("rimPower",3)
     result=[]
     for value in rgb:
         color=value/255
         reflected=specular*visibility*highlight*(.04*(1-metal)+color*metal)
-        result.append(round(255*max(0,min(1,color*(modulation*base+emission)+reflected))))
+        result.append(round(255*max(0,min(1,color*(modulation*base+emission+rim)+reflected))))
     return tuple(result)+(255,)
 
 

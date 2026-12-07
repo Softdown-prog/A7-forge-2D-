@@ -115,15 +115,18 @@ def validate_metadata(value: object, path: str = "recipe", *, draft: bool = Fals
         vector(cam["target"], p + ".target")
     profiles = obj(data.get("materialProfiles", {}), path + ".materialProfiles")
     bounds = {"roughness": (0, 1), "metallic": (0, 1), "emission": (0, 1),
-              "frequency": (.1, 100), "contrast": (0, .5), "saturation": (0, 2)}
+              "frequency": (.1, 100), "contrast": (0, .5), "saturation": (0, 2),
+              "rimStrength": (0, 1), "rimPower": (1, 8), "shadowAmbient": (0, 1)}
     for name, profile in profiles.items():
         p = f"{path}.materialProfiles.{name}"
         if name not in materials:
             fail(p, "Unknown material profile")
-        profile = fields(profile, p, set(), set(bounds) | {"texture"})
+        profile = fields(profile, p, set(), set(bounds) | {"texture", "toneSteps"})
         for key, (lo, hi) in bounds.items():
             if key in profile:
                 number(profile[key], p + "." + key, lo, hi)
+        if "toneSteps" in profile:
+            number(profile["toneSteps"], p + ".toneSteps", 2, 16, integer=True)
         if "texture" in profile and profile["texture"] not in ("plain", "grain", "weave", "marble"):
             fail(p + ".texture", "Unknown texture")
     p = path + ".lighting"
