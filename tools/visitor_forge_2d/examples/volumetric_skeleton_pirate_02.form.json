@@ -1,0 +1,2054 @@
+{
+  "contract": "A7_HUMANOID_FORM_V1",
+  "recipe": {
+    "contract": "A7_VOLUMETRIC_V1",
+    "assetId": "skeleton_pirate_v2",
+    "camera": {
+      "elevation": 28,
+      "span": 5,
+      "target": [
+        0,
+        0,
+        1.9
+      ]
+    },
+    "materials": {
+      "bone": [
+        210,
+        184,
+        132
+      ],
+      "dark": [
+        24,
+        20,
+        18
+      ],
+      "navy": [
+        48,
+        66,
+        105
+      ],
+      "red": [
+        170,
+        35,
+        38
+      ],
+      "gold": [
+        196,
+        143,
+        55
+      ],
+      "leather": [
+        89,
+        51,
+        31
+      ],
+      "steel": [
+        137,
+        111,
+        89
+      ],
+      "eye": [
+        45,
+        240,
+        194
+      ],
+      "bone_joint": [
+        185,
+        158,
+        112
+      ],
+      "seam": [
+        78,
+        94,
+        129
+      ],
+      "sole": [
+        45,
+        31,
+        24
+      ]
+    },
+    "materialProfiles": {
+      "bone": {
+        "roughness": 0.85,
+        "texture": "grain",
+        "frequency": 26,
+        "contrast": 0.14
+      },
+      "navy": {
+        "roughness": 0.92,
+        "texture": "weave",
+        "frequency": 55,
+        "contrast": 0.12
+      },
+      "red": {
+        "roughness": 0.85,
+        "texture": "weave",
+        "frequency": 42,
+        "contrast": 0.1
+      },
+      "leather": {
+        "roughness": 0.8,
+        "texture": "grain",
+        "frequency": 36,
+        "contrast": 0.22
+      },
+      "steel": {
+        "roughness": 0.55,
+        "metallic": 0.75,
+        "texture": "grain",
+        "frequency": 28,
+        "contrast": 0.25
+      },
+      "gold": {
+        "roughness": 0.38,
+        "metallic": 0.8
+      },
+      "eye": {
+        "emission": 0.85,
+        "roughness": 0.2
+      },
+      "dark": {
+        "roughness": 1
+      },
+      "bone_joint": {
+        "roughness": 0.86,
+        "texture": "grain",
+        "frequency": 26,
+        "contrast": 0.13
+      },
+      "seam": {
+        "roughness": 0.95,
+        "texture": "weave",
+        "frequency": 48,
+        "contrast": 0.08
+      },
+      "sole": {
+        "roughness": 0.96,
+        "texture": "grain",
+        "frequency": 34,
+        "contrast": 0.1
+      }
+    },
+    "lighting": {
+      "direction": [
+        -0.45,
+        -0.55,
+        0.7
+      ],
+      "ambient": 0.39,
+      "diffuse": 0.72,
+      "specular": 0.38,
+      "shadows": true
+    }
+  },
+  "regions": {
+    "head": {
+      "state": "present",
+      "description": "Crânio e mandíbula em osso envelhecido.",
+      "parts": [
+        {
+          "id": "skull",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            0,
+            0,
+            2.78
+          ],
+          "radii": [
+            0.36,
+            0.31,
+            0.38
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "jaw",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            0,
+            -0.14,
+            2.45
+          ],
+          "radii": [
+            0.24,
+            0.19,
+            0.12
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "face": {
+      "state": "present",
+      "description": "Órbitas escuras, olhos emissivos, cavidade nasal e seis dentes.",
+      "parts": [
+        {
+          "id": "nose",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            0,
+            -0.33,
+            2.65
+          ],
+          "radii": [
+            0.05,
+            0.035,
+            0.07
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "socket_r",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            -0.145,
+            -0.29,
+            2.79
+          ],
+          "radii": [
+            0.12,
+            0.075,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eye_r",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            -0.145,
+            -0.35,
+            2.79
+          ],
+          "radii": [
+            0.05,
+            0.026,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "socket_l",
+          "kind": "ellipsoid",
+          "material": "dark",
+          "center": [
+            0.145,
+            -0.29,
+            2.79
+          ],
+          "radii": [
+            0.12,
+            0.075,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eye_l",
+          "kind": "ellipsoid",
+          "material": "eye",
+          "center": [
+            0.145,
+            -0.35,
+            2.79
+          ],
+          "radii": [
+            0.05,
+            0.026,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tooth0",
+          "kind": "box",
+          "material": "bone",
+          "center": [
+            -0.15,
+            -0.3,
+            2.52
+          ],
+          "radii": [
+            0.025,
+            0.04,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tooth1",
+          "kind": "box",
+          "material": "bone",
+          "center": [
+            -0.09,
+            -0.3,
+            2.52
+          ],
+          "radii": [
+            0.025,
+            0.04,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tooth2",
+          "kind": "box",
+          "material": "bone",
+          "center": [
+            -0.03,
+            -0.3,
+            2.52
+          ],
+          "radii": [
+            0.025,
+            0.04,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tooth3",
+          "kind": "box",
+          "material": "bone",
+          "center": [
+            0.03,
+            -0.3,
+            2.52
+          ],
+          "radii": [
+            0.025,
+            0.04,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tooth4",
+          "kind": "box",
+          "material": "bone",
+          "center": [
+            0.09,
+            -0.3,
+            2.52
+          ],
+          "radii": [
+            0.025,
+            0.04,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tooth5",
+          "kind": "box",
+          "material": "bone",
+          "center": [
+            0.15,
+            -0.3,
+            2.52
+          ],
+          "radii": [
+            0.025,
+            0.04,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "neck": {
+      "state": "present",
+      "description": "Coluna cervical tubular conecta o crânio ao tórax.",
+      "parts": [
+        {
+          "id": "neck_column",
+          "kind": "tube",
+          "material": "bone",
+          "points": [
+            [
+              0,
+              0.05,
+              2.24
+            ],
+            [
+              0,
+              0.04,
+              2.33
+            ],
+            [
+              0,
+              0.02,
+              2.46
+            ]
+          ],
+          "radii": [
+            0.085,
+            0.07,
+            0.09
+          ],
+          "sides": 8
+        }
+      ]
+    },
+    "torso": {
+      "state": "present",
+      "description": "Coluna, esterno e oito costelas curvadas; tórax exposto. Pelve óssea sob a faixa.",
+      "parts": [
+        {
+          "id": "spine",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            0,
+            0.08,
+            1.8
+          ],
+          "radii": [
+            0.11,
+            0.12,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "rib_r0",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              -0.07,
+              0.12,
+              2.08
+            ],
+            [
+              -0.43,
+              0.06,
+              2.04
+            ],
+            [
+              -0.43,
+              -0.17,
+              1.98
+            ],
+            [
+              -0.13,
+              -0.29,
+              1.99
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_r1",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              -0.07,
+              0.12,
+              1.9300000000000002
+            ],
+            [
+              -0.395,
+              0.06,
+              1.8900000000000001
+            ],
+            [
+              -0.395,
+              -0.17,
+              1.83
+            ],
+            [
+              -0.13,
+              -0.29,
+              1.84
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_r2",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              -0.07,
+              0.12,
+              1.78
+            ],
+            [
+              -0.36,
+              0.06,
+              1.74
+            ],
+            [
+              -0.36,
+              -0.17,
+              1.68
+            ],
+            [
+              -0.13,
+              -0.29,
+              1.69
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_r3",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              -0.07,
+              0.12,
+              1.6300000000000001
+            ],
+            [
+              -0.32499999999999996,
+              0.06,
+              1.59
+            ],
+            [
+              -0.32499999999999996,
+              -0.17,
+              1.53
+            ],
+            [
+              -0.13,
+              -0.29,
+              1.54
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_l0",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              0.07,
+              0.12,
+              2.08
+            ],
+            [
+              0.43,
+              0.06,
+              2.04
+            ],
+            [
+              0.43,
+              -0.17,
+              1.98
+            ],
+            [
+              0.13,
+              -0.29,
+              1.99
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_l1",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              0.07,
+              0.12,
+              1.9300000000000002
+            ],
+            [
+              0.395,
+              0.06,
+              1.8900000000000001
+            ],
+            [
+              0.395,
+              -0.17,
+              1.83
+            ],
+            [
+              0.13,
+              -0.29,
+              1.84
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_l2",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              0.07,
+              0.12,
+              1.78
+            ],
+            [
+              0.36,
+              0.06,
+              1.74
+            ],
+            [
+              0.36,
+              -0.17,
+              1.68
+            ],
+            [
+              0.13,
+              -0.29,
+              1.69
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "rib_l3",
+          "kind": "tube",
+          "material": "bone",
+          "radii": [
+            0.048,
+            0.048,
+            0.043,
+            0.035
+          ],
+          "points": [
+            [
+              0.07,
+              0.12,
+              1.6300000000000001
+            ],
+            [
+              0.32499999999999996,
+              0.06,
+              1.59
+            ],
+            [
+              0.32499999999999996,
+              -0.17,
+              1.53
+            ],
+            [
+              0.13,
+              -0.29,
+              1.54
+            ]
+          ],
+          "sides": 12
+        },
+        {
+          "id": "sternum",
+          "kind": "tube",
+          "material": "bone",
+          "points": [
+            [
+              0,
+              -0.27,
+              2.12
+            ],
+            [
+              0,
+              -0.31,
+              1.89
+            ],
+            [
+              0,
+              -0.26,
+              1.64
+            ]
+          ],
+          "radii": [
+            0.065,
+            0.06,
+            0.045
+          ]
+        },
+        {
+          "id": "pelvis",
+          "kind": "ellipsoid",
+          "material": "bone_joint",
+          "center": [
+            0,
+            0.02,
+            1.22
+          ],
+          "radii": [
+            0.28,
+            0.17,
+            0.13
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "arms": {
+      "state": "present",
+      "description": "Antebraços e cotovelos ósseos separados; articulação hierárquica.",
+      "parts": [
+        {
+          "id": "arm_r",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            -0.62,
+            0,
+            1.65
+          ],
+          "radii": [
+            0.08,
+            0.08,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "arm_l",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            0.62,
+            0,
+            1.65
+          ],
+          "radii": [
+            0.08,
+            0.08,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "elbow_r",
+          "kind": "ellipsoid",
+          "material": "bone_joint",
+          "center": [
+            -0.6,
+            0,
+            1.8
+          ],
+          "radii": [
+            0.087,
+            0.089,
+            0.083
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "elbow_l",
+          "kind": "ellipsoid",
+          "material": "bone_joint",
+          "center": [
+            0.6,
+            0,
+            1.8
+          ],
+          "radii": [
+            0.087,
+            0.089,
+            0.083
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "hands": {
+      "state": "present",
+      "description": "Palmas originais com três dedos curvados visíveis por mão; empunhadura direita preservada.",
+      "parts": [
+        {
+          "id": "hand_r",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            -0.65,
+            -0.03,
+            1.16
+          ],
+          "radii": [
+            0.11,
+            0.09,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hand_l",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            0.65,
+            -0.03,
+            1.16
+          ],
+          "radii": [
+            0.11,
+            0.09,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "finger_r_0",
+          "kind": "tube",
+          "material": "bone_joint",
+          "points": [
+            [
+              -0.6990000000000001,
+              -0.105,
+              1.16
+            ],
+            [
+              -0.6990000000000001,
+              -0.12,
+              1.09
+            ],
+            [
+              -0.6990000000000001,
+              -0.082,
+              1.055
+            ]
+          ],
+          "radii": [
+            0.023,
+            0.022,
+            0.019
+          ],
+          "sides": 8
+        },
+        {
+          "id": "finger_r_1",
+          "kind": "tube",
+          "material": "bone_joint",
+          "points": [
+            [
+              -0.65,
+              -0.105,
+              1.16
+            ],
+            [
+              -0.65,
+              -0.12,
+              1.09
+            ],
+            [
+              -0.65,
+              -0.082,
+              1.055
+            ]
+          ],
+          "radii": [
+            0.023,
+            0.022,
+            0.019
+          ],
+          "sides": 8
+        },
+        {
+          "id": "finger_r_2",
+          "kind": "tube",
+          "material": "bone_joint",
+          "points": [
+            [
+              -0.601,
+              -0.105,
+              1.16
+            ],
+            [
+              -0.601,
+              -0.12,
+              1.09
+            ],
+            [
+              -0.601,
+              -0.082,
+              1.055
+            ]
+          ],
+          "radii": [
+            0.023,
+            0.022,
+            0.019
+          ],
+          "sides": 8
+        },
+        {
+          "id": "finger_l_0",
+          "kind": "tube",
+          "material": "bone_joint",
+          "points": [
+            [
+              0.601,
+              -0.105,
+              1.16
+            ],
+            [
+              0.601,
+              -0.12,
+              1.09
+            ],
+            [
+              0.601,
+              -0.082,
+              1.055
+            ]
+          ],
+          "radii": [
+            0.023,
+            0.022,
+            0.019
+          ],
+          "sides": 8
+        },
+        {
+          "id": "finger_l_1",
+          "kind": "tube",
+          "material": "bone_joint",
+          "points": [
+            [
+              0.65,
+              -0.105,
+              1.16
+            ],
+            [
+              0.65,
+              -0.12,
+              1.09
+            ],
+            [
+              0.65,
+              -0.082,
+              1.055
+            ]
+          ],
+          "radii": [
+            0.023,
+            0.022,
+            0.019
+          ],
+          "sides": 8
+        },
+        {
+          "id": "finger_l_2",
+          "kind": "tube",
+          "material": "bone_joint",
+          "points": [
+            [
+              0.6990000000000001,
+              -0.105,
+              1.16
+            ],
+            [
+              0.6990000000000001,
+              -0.12,
+              1.09
+            ],
+            [
+              0.6990000000000001,
+              -0.082,
+              1.055
+            ]
+          ],
+          "radii": [
+            0.023,
+            0.022,
+            0.019
+          ],
+          "sides": 8
+        }
+      ]
+    },
+    "legs": {
+      "state": "present",
+      "description": "Coxas, joelhos e canelas independentes, com pivôs em quadril, joelho e tornozelo.",
+      "parts": [
+        {
+          "id": "leg_r",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            -0.23,
+            0,
+            1.015
+          ],
+          "radii": [
+            0.088,
+            0.088,
+            0.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "leg_l",
+          "kind": "ellipsoid",
+          "material": "bone",
+          "center": [
+            0.23,
+            0,
+            1.015
+          ],
+          "radii": [
+            0.088,
+            0.088,
+            0.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "knee_r",
+          "kind": "ellipsoid",
+          "material": "bone_joint",
+          "center": [
+            -0.23,
+            0,
+            0.79
+          ],
+          "radii": [
+            0.106,
+            0.104,
+            0.105
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "shin_r",
+          "kind": "tube",
+          "material": "bone",
+          "points": [
+            [
+              -0.23,
+              0,
+              0.79
+            ],
+            [
+              -0.23,
+              0.015,
+              0.56
+            ],
+            [
+              -0.23,
+              0,
+              0.34
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.065,
+            0.085
+          ],
+          "sides": 8
+        },
+        {
+          "id": "knee_l",
+          "kind": "ellipsoid",
+          "material": "bone_joint",
+          "center": [
+            0.23,
+            0,
+            0.79
+          ],
+          "radii": [
+            0.106,
+            0.104,
+            0.105
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "shin_l",
+          "kind": "tube",
+          "material": "bone",
+          "points": [
+            [
+              0.23,
+              0,
+              0.79
+            ],
+            [
+              0.23,
+              0.015,
+              0.56
+            ],
+            [
+              0.23,
+              0,
+              0.34
+            ]
+          ],
+          "radii": [
+            0.078,
+            0.065,
+            0.085
+          ],
+          "sides": 8
+        }
+      ]
+    },
+    "feet": {
+      "state": "present",
+      "description": "Solas planas independentes presas às botas; apoio corrigido durante a caminhada.",
+      "parts": [
+        {
+          "id": "sole_r",
+          "kind": "box",
+          "material": "sole",
+          "center": [
+            -0.23,
+            -0.1,
+            0.045
+          ],
+          "radii": [
+            0.145,
+            0.205,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "sole_l",
+          "kind": "box",
+          "material": "sole",
+          "center": [
+            0.23,
+            -0.1,
+            0.045
+          ],
+          "radii": [
+            0.145,
+            0.205,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "headwear": {
+      "state": "present",
+      "description": "Chapéu azul-marinho de abas levantadas, detalhe dourado e bandana vermelha. Filetes dourados laterais.",
+      "parts": [
+        {
+          "id": "crown",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            0,
+            0,
+            3.12
+          ],
+          "radii": [
+            0.35,
+            0.32,
+            0.19
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "brim",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            0,
+            0,
+            3.13
+          ],
+          "radii": [
+            0.64,
+            0.4,
+            0.075
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hat_trim",
+          "kind": "ellipsoid",
+          "material": "gold",
+          "center": [
+            0,
+            -0.32,
+            3.19
+          ],
+          "radii": [
+            0.36,
+            0.09,
+            0.035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "bandana",
+          "kind": "ellipsoid",
+          "material": "red",
+          "center": [
+            0,
+            0,
+            3
+          ],
+          "radii": [
+            0.35,
+            0.31,
+            0.08
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hat_wing_r",
+          "kind": "box",
+          "material": "navy",
+          "center": [
+            -0.41,
+            0,
+            3.24
+          ],
+          "radii": [
+            0.24,
+            0.29,
+            0.09
+          ],
+          "rotation": [
+            0,
+            22,
+            0
+          ]
+        },
+        {
+          "id": "hat_wing_l",
+          "kind": "box",
+          "material": "navy",
+          "center": [
+            0.41,
+            0,
+            3.24
+          ],
+          "radii": [
+            0.24,
+            0.29,
+            0.09
+          ],
+          "rotation": [
+            0,
+            -22,
+            0
+          ]
+        },
+        {
+          "id": "hat_edge_r",
+          "kind": "tube",
+          "material": "gold",
+          "points": [
+            [
+              -0.17,
+              -0.36,
+              3.15
+            ],
+            [
+              -0.36,
+              -0.33,
+              3.2
+            ],
+            [
+              -0.52,
+              -0.25,
+              3.28
+            ]
+          ],
+          "radii": [
+            0.019,
+            0.018,
+            0.016
+          ],
+          "sides": 8
+        },
+        {
+          "id": "hat_edge_l",
+          "kind": "tube",
+          "material": "gold",
+          "points": [
+            [
+              0.17,
+              -0.36,
+              3.15
+            ],
+            [
+              0.36,
+              -0.33,
+              3.2
+            ],
+            [
+              0.52,
+              -0.25,
+              3.28
+            ]
+          ],
+          "radii": [
+            0.019,
+            0.018,
+            0.016
+          ],
+          "sides": 8
+        }
+      ]
+    },
+    "clothing": {
+      "state": "present",
+      "description": "Casaco azul-marinho com mangas volumosas, abas traseiras e faixa vermelha. Punhos, canos, fivelas das botas e costuras nas lapelas.",
+      "parts": [
+        {
+          "id": "sash",
+          "kind": "ellipsoid",
+          "material": "red",
+          "center": [
+            0,
+            0,
+            1.26
+          ],
+          "radii": [
+            0.39,
+            0.3,
+            0.1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coat_r",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            -0.36,
+            0.04,
+            1.8
+          ],
+          "radii": [
+            0.16,
+            0.28,
+            0.51
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tail_r",
+          "kind": "box",
+          "material": "navy",
+          "center": [
+            -0.26,
+            0.27,
+            1
+          ],
+          "radii": [
+            0.22,
+            0.09,
+            0.44
+          ],
+          "rotation": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "id": "sleeve_r",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            -0.55,
+            0,
+            2.03
+          ],
+          "radii": [
+            0.22,
+            0.23,
+            0.28
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "boot_r",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.23,
+            -0.07,
+            0.23
+          ],
+          "radii": [
+            0.17,
+            0.25,
+            0.23
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coat_l",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            0.36,
+            0.04,
+            1.8
+          ],
+          "radii": [
+            0.16,
+            0.28,
+            0.51
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "tail_l",
+          "kind": "box",
+          "material": "navy",
+          "center": [
+            0.26,
+            0.27,
+            1
+          ],
+          "radii": [
+            0.22,
+            0.09,
+            0.44
+          ],
+          "rotation": [
+            0,
+            -12,
+            0
+          ]
+        },
+        {
+          "id": "sleeve_l",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            0.55,
+            0,
+            2.03
+          ],
+          "radii": [
+            0.22,
+            0.23,
+            0.28
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "boot_l",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0.23,
+            -0.07,
+            0.23
+          ],
+          "radii": [
+            0.17,
+            0.25,
+            0.23
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "boot_cuff_r",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.23,
+            0,
+            0.37
+          ],
+          "radii": [
+            0.155,
+            0.16,
+            0.065
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "boot_buckle_r",
+          "kind": "box",
+          "material": "gold",
+          "center": [
+            -0.23,
+            -0.158,
+            0.36
+          ],
+          "radii": [
+            0.042,
+            0.018,
+            0.035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "wrist_cuff_r",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            -0.65,
+            -0.03,
+            1.3
+          ],
+          "radii": [
+            0.104,
+            0.1,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coat_seam_r",
+          "kind": "tube",
+          "material": "seam",
+          "points": [
+            [
+              -0.245,
+              -0.205,
+              2.16
+            ],
+            [
+              -0.29,
+              -0.235,
+              1.88
+            ],
+            [
+              -0.31,
+              -0.215,
+              1.58
+            ]
+          ],
+          "radii": [
+            0.018,
+            0.018,
+            0.016
+          ],
+          "sides": 8
+        },
+        {
+          "id": "boot_cuff_l",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0.23,
+            0,
+            0.37
+          ],
+          "radii": [
+            0.155,
+            0.16,
+            0.065
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "boot_buckle_l",
+          "kind": "box",
+          "material": "gold",
+          "center": [
+            0.23,
+            -0.158,
+            0.36
+          ],
+          "radii": [
+            0.042,
+            0.018,
+            0.035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "wrist_cuff_l",
+          "kind": "ellipsoid",
+          "material": "navy",
+          "center": [
+            0.65,
+            -0.03,
+            1.3
+          ],
+          "radii": [
+            0.104,
+            0.1,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coat_seam_l",
+          "kind": "tube",
+          "material": "seam",
+          "points": [
+            [
+              0.245,
+              -0.205,
+              2.16
+            ],
+            [
+              0.29,
+              -0.235,
+              1.88
+            ],
+            [
+              0.31,
+              -0.215,
+              1.58
+            ]
+          ],
+          "radii": [
+            0.018,
+            0.018,
+            0.016
+          ],
+          "sides": 8
+        }
+      ]
+    },
+    "accessories": {
+      "state": "present",
+      "description": "Cinto de couro e fivela dourada.",
+      "parts": [
+        {
+          "id": "belt",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0,
+            0,
+            1.35
+          ],
+          "radii": [
+            0.4,
+            0.31,
+            0.065
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "buckle",
+          "kind": "box",
+          "material": "gold",
+          "center": [
+            0,
+            -0.32,
+            1.35
+          ],
+          "radii": [
+            0.11,
+            0.045,
+            0.07
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "equipment": {
+      "state": "present",
+      "description": "Sabre com lâmina de aço, fio dourado, guarda e cabo de couro.",
+      "parts": [
+        {
+          "id": "blade",
+          "kind": "box",
+          "material": "steel",
+          "center": [
+            -0.9,
+            -0.06,
+            1.73
+          ],
+          "radii": [
+            0.065,
+            0.035,
+            0.57
+          ],
+          "rotation": [
+            0,
+            -24,
+            0
+          ]
+        },
+        {
+          "id": "guard",
+          "kind": "ellipsoid",
+          "material": "gold",
+          "center": [
+            -0.67,
+            -0.06,
+            1.24
+          ],
+          "radii": [
+            0.17,
+            0.07,
+            0.055
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hilt",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.65,
+            -0.05,
+            1.14
+          ],
+          "radii": [
+            0.045,
+            0.045,
+            0.12
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "sabre_edge",
+          "kind": "tube",
+          "material": "gold",
+          "points": [
+            [
+              -0.68,
+              -0.065,
+              1.29
+            ],
+            [
+              -0.84,
+              -0.065,
+              1.68
+            ],
+            [
+              -1.1,
+              -0.065,
+              2.23
+            ]
+          ],
+          "radii": [
+            0.021,
+            0.018,
+            0.012
+          ]
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "skull",
+    "jaw",
+    "nose",
+    "spine",
+    "sash",
+    "crown",
+    "brim",
+    "hat_trim",
+    "bandana",
+    "belt",
+    "buckle",
+    "socket_r",
+    "eye_r",
+    "coat_r",
+    "tail_r",
+    "sleeve_r",
+    "arm_r",
+    "hand_r",
+    "leg_r",
+    "boot_r",
+    "hat_wing_r",
+    "rib_r0",
+    "rib_r1",
+    "rib_r2",
+    "rib_r3",
+    "socket_l",
+    "eye_l",
+    "coat_l",
+    "tail_l",
+    "sleeve_l",
+    "arm_l",
+    "hand_l",
+    "leg_l",
+    "boot_l",
+    "hat_wing_l",
+    "rib_l0",
+    "rib_l1",
+    "rib_l2",
+    "rib_l3",
+    "blade",
+    "guard",
+    "hilt",
+    "tooth0",
+    "tooth1",
+    "tooth2",
+    "tooth3",
+    "tooth4",
+    "tooth5",
+    "sternum",
+    "sabre_edge",
+    "neck_column",
+    "pelvis",
+    "knee_r",
+    "shin_r",
+    "sole_r",
+    "boot_cuff_r",
+    "boot_buckle_r",
+    "elbow_r",
+    "wrist_cuff_r",
+    "finger_r_0",
+    "finger_r_1",
+    "finger_r_2",
+    "coat_seam_r",
+    "hat_edge_r",
+    "knee_l",
+    "shin_l",
+    "sole_l",
+    "boot_cuff_l",
+    "boot_buckle_l",
+    "elbow_l",
+    "wrist_cuff_l",
+    "finger_l_0",
+    "finger_l_1",
+    "finger_l_2",
+    "coat_seam_l",
+    "hat_edge_l"
+  ],
+  "reviewGoals": [
+    "Comparar a silhueta original e a V2 nas quatro direções, sem aprovar automaticamente.",
+    "Revisar flexão dos joelhos, apoio de uma sola a cada quadro e eventual deslizamento horizontal.",
+    "Conferir dedos na empunhadura do sabre, pescoço, costuras e fivelas em escala de jogo.",
+    "Validar separadamente o ciclo de ataque (ainda não implementado nesta revisão)."
+  ]
+}
