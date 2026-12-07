@@ -93,3 +93,42 @@ def test_cli_animation(tmp_path,capsys):
     path.write_text(json.dumps(req))
     assert main(["--root",str(tmp_path),"animate","alpha","--request",str(path)])==0
     assert json.loads(capsys.readouterr().out)["contract"]=="A7_PROJECT_ANIMATION_RESULT_V1"
+
+
+def test_large_creature_preserves_native_height(tmp_path):
+    req=fixture(tmp_path)
+    req.pop("scaleClass")
+    req.update(heightPx=280,clips=req["clips"][:1],
+               budgetException="Large creature retains native proportions")
+    result=execute(tmp_path,"alpha",req)
+    size=result["scale"]["size"]
+    assert 256<size<=512
+    assert result["scale"]["targetHeightPx"]==280
+    assert result["maxEstimatedBufferBytes"]<=result["bufferLimitBytes"]
+    assert result["budgetAccepted"] and not result["artApproved"]
+    folder=tmp_path/"alpha"/"renders"/"preview"
+    with Image.open(folder/"idle/rgb565.png") as im, \
+         Image.open(folder/"idle/mask_body.png") as mask:
+        assert im.size==(size*4,size*2)
+        assert im.getchannel("A").tobytes()==mask.tobytes()
+        south=im.crop((0,size,size,2*size))
+        b=south.getbbox()
+        assert b and abs(b[3]-b[1]-280)<=2
+        assert min(b[0],b[1],size-b[2],size-b[3])>=1
+
+
+def test_atlas_capacity_rejects_before_output(tmp_path,monkeypatch):
+    from visitor_forge_2d import volume_color_qa
+    req=fixture(tmp_path)
+    monkeypatch.setattr(volume_color_qa,"MAX_BUFFER_BYTES",1)
+    with pytest.raises(ValueError,match="Estimated atlas buffers"):
+        execute(tmp_path,"alpha",req)
+    assert not (tmp_path/"alpha"/"renders").exists()
+
+
+def test_large_atlas_guard_without_allocations():
+    from visitor_forge_2d.volume_color_qa import validate_sheet_capacity
+    groups={"slots":{"body":["body"]}}
+    assert validate_sheet_capacity(512,4,["south"],groups)>0
+    with pytest.raises(ValueError,match="preserve scale"):
+        validate_sheet_capacity(512,32,["south","east","north","west"],groups)

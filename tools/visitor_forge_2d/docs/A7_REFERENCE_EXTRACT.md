@@ -66,3 +66,13 @@ A7_REFERENCE_APPEARANCE_V1 preserva a aparência dos pixels de primeiro plano na
 O rastreador opcional pondera 35% IoU local, 45% diferença RGB e 20% diferenças de luminância entre vizinhos. A janela 9x9 busca +/-5 células; exige escore >=0,72, margem >=0,035 e verificação inversa com erro <=1 célula. Pesos e limiares experimentais; não são probabilidades. Regiões uniformes, oclusões, perdas e empates permanecem explícitos. O modo sem aparência continua disponível. Não há fallback silencioso se faltarem quadros de aparência.
 
 Piloto idle (11 sementes manuais e 55 transições potenciais): máscara isolada 16 correspondências, 7 ambiguidades, 1 perda e 31 não rastreadas; aparência 41 correspondências, 2 ambiguidades, 1 perda e 11 não rastreadas. As três cabeças e três patas visíveis mantiveram correspondências nos cinco passos. Duas regiões do pescoço e a ponta da cauda ainda não completam o seguimento. Não há ground truth de trajetórias; os resultados são candidatos, não precisão anatômica. Seis testes locais (três novos e três anteriores) passaram. Nenhuma renderização. Antes de inferir rig, revisar manualmente os pontos e estender as sementes às demais ações.
+
+## Recuperação limitada e cinco ações
+
+```sh
+python -m visitor_forge_2d.reference_landmarks --detail projects/terrania/hydra/reference.detail.json --annotations projects/terrania/hydra/reference.landmarks.all.json --appearance projects/terrania/hydra/reference.appearance.json --max-gap 2 --output /tmp/hydra-tracks-all.json
+```
+
+O pacote de aparência completo (29251 bytes) contém os 32 quadros e preserva a paleta compartilhada, não o JPEG original. Foram marcadas 55 sementes (11 por ação, no primeiro quadro), estimativas visuais provisórias ajustadas à máscara, sem inferência anatômica. O modo opcional max-gap aceita 0..2 quadros perdidos, requer aparência e compara com a última correspondência válida usando o mesmo verificador inverso. Recuperações exigem escore >=0,80 e margem >=0,055, mantêm anchorIndex e status reacquired. Não preenche lacunas nem inventa pontos. O padrão 0 preserva interrupção após perda.
+
+Resultados do piloto, sem recuperação versus com recuperação: idle 41 -> 51; walk 26 -> 45; attack 51 -> 58; hit 24 -> 26; death 2 -> 2. Total 144 -> 182 candidatos (165 correspondências consecutivas e 17 recuperações), em 297 observações potenciais além das 55 sementes. A morte segue limitada pela mudança brusca de pose e oclusão. A precisão anatômica não foi validada; não promover para rig nem renderizar a partir destes resultados. Oito testes locais dos módulos de detalhe, aparência e recuperação passaram; CI completo reservado para integração.

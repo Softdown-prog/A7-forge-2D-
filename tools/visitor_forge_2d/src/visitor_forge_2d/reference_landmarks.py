@@ -48,7 +48,11 @@ def match(before, after, center, radius=4, search=5):
     return {'status':'matched','point':[xx,yy],**evidence}
 
 
-def track(detail, annotations, appearance=None):
+def track(detail, annotations, appearance=None, *, max_gap=0):
+    if type(max_gap) is not int or not 0 <= max_gap <= 2:
+        raise ValueError("max_gap must be 0..2")
+    if max_gap and appearance is None:
+        raise ValueError("Recovery requires appearance")
     if annotations.get('contract')!=CONTRACT or annotations.get('sourceSha256')!=detail.get('sourceSha256') or annotations.get('grid')!=[SIZE,SIZE]:
         raise ValueError('Annotation reference mismatch')
     masks=unpack(detail)
@@ -73,18 +77,25 @@ def track(detail, annotations, appearance=None):
         if colors is not None and any((action,i) not in colors for i in sequence):
             raise ValueError("Missing appearance frame for "+action)
         previous=masks[action,index]
+        anchor=index
         for i in sorted(i for a,i in masks if a==action and i>index):
-            if i!=observations[-1]['index']+1 or observations[-1]['status'] not in ('manual','matched'):
+            if i-anchor>max_gap+1 or (max_gap==0 and observations[-1]['status'] not in ('manual','matched')):
                 observations.append({'index':i,'status':'untracked'}); continue
             current=masks[action,i]
             result=(match(previous,current,center) if colors is None else
-                    match_appearance(colors[action,i-1],colors[action,i],center))
+                    match_appearance(colors[action,anchor],colors[action,i],center))
+            if i-anchor>1 and result['status']=='matched':
+                result={**result,'status':'reacquired','anchorIndex':anchor}
+                # A gap is never filled; resume only after stronger evidence.
+                if result['score']<.80 or result['margin']<.055:
+                    result={'status':'ambiguous','reason':'weak_recovery',
+                            'score':result['score'],'margin':result['margin']}
             observations.append({'index':i,**result})
-            if result['status']=='matched':
-                center=tuple(result['point']); previous=current
+            if result['status'] in ('matched','reacquired'):
+                center=tuple(result['point']); previous=current; anchor=i
         tracks.append({'name':name,'action':action,'observations':observations})
     return {'contract':'A7_REFERENCE_TRACKS_V1','sourceSha256':detail['sourceSha256'],
-            'grid':[SIZE,SIZE],'method':'mask' if colors is None else 'appearance', 'tracks':tracks,'rigInferred':False,'artApproved':False}
+            'grid':[SIZE,SIZE],'method':'mask' if colors is None else 'appearance', 'maxGap':max_gap,'tracks':tracks,'rigInferred':False,'artApproved':False}
 
 
 def main():
@@ -92,10 +103,11 @@ def main():
     for arg in ('detail','annotations','output'):
         parser.add_argument('--'+arg,required=True,type=Path)
     parser.add_argument('--appearance',type=Path)
+    parser.add_argument('--max-gap',type=int,default=0)
     args=parser.parse_args()
     try:
         read=lambda path:json.loads(path.read_text(encoding='utf-8'))
-        result=track(read(args.detail),read(args.annotations),read(args.appearance) if args.appearance else None)
+        result=track(read(args.detail),read(args.annotations),read(args.appearance) if args.appearance else None,max_gap=args.max_gap)
         with args.output.open('x',encoding='utf-8') as stream:
             json.dump(result,stream,indent=2); stream.write('\n')
     except (ValueError,KeyError,TypeError,OSError,zlib.error) as exc:

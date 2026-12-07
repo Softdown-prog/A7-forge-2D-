@@ -78,9 +78,13 @@ Exige rig declarativo e contratos de animação, rig, máscara e escala
 compatíveis com o perfil. A referência é o quadro zero do clip informado:
 escolher repouso apoiado no solo. O plano de escala inclui todas as poses;
 nenhum quadro é redimensionado separadamente. As linhas seguem exatamente
-a ordem do perfil. O exportador atual de animação/máscaras aceita até
-256 px por quadro; quando não couber, falha explicitamente, sem reduzir
-altura. Ampliar essa capacidade como melhoria genérica futura.
+a ordem do perfil. O exportador de animação/máscaras aceita até 512 px
+por quadro, limitado também por estimativa conservadora de buffers de
+256 MiB por ação. O manifesto registra a estimativa e o limite; não são
+medição de RAM total. Quando não couber, falha antes de escrever, sem
+reduzir altura. Dividir exportações mantendo o mesmo plano global
+requer suporte adicional; não recalcular escala separadamente como
+atalho. Os exportadores legados de GIF e lote ainda limitam 256 px.
 
 project-animation.json vincula a revisão do perfil ao color-qa.json.
 O orçamento padrão conta a soma de todos os spritesheets da variante
