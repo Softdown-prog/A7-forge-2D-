@@ -7,6 +7,8 @@ on:
       - '.github/workflows/a7-volumetric-browser.yml'
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '47 4 * * 0'
 permissions:
   contents: read
 jobs:
@@ -17,14 +19,27 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Select impacted A7 tests
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python tools/visitor_forge_2d/ci/select_tests.py --event "$GITHUB_EVENT_NAME" --base "$BASE_SHA" --output "$GITHUB_OUTPUT"
       - run: python -m pip install -e tools/visitor_forge_2d pytest playwright==1.56.0
       - name: Validate volumetric contracts and workers
+        if: steps.scope.outputs.mode == 'full'
         run: python -m pytest -q tools/visitor_forge_2d/tests/test_volume*.py
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest -q tools/visitor_forge_2d/tests_browser
+      - name: Run selected browser previews
+        env:
+          A7_TESTS: ${{ steps.scope.outputs.browser }}
+        run: |
+          read -r -a tests <<< "$A7_TESTS"
+          python -m pytest -q "${tests[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

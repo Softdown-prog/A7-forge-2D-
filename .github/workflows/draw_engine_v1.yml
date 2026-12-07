@@ -5,11 +5,17 @@ on:
     paths:
       - 'tools/visitor_forge_2d/**'
       - '.github/workflows/draw_engine_v1.yml'
+      - '.github/workflows/lhs-runner-route.yml'
+      - 'games/lan_house_simulator/authoring/recipes/vending_machine_study.json'
   pull_request:
     paths:
       - 'tools/visitor_forge_2d/**'
       - '.github/workflows/draw_engine_v1.yml'
+      - '.github/workflows/lhs-runner-route.yml'
+      - 'games/lan_house_simulator/authoring/recipes/vending_machine_study.json'
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 0'
 
 permissions:
   contents: read
@@ -28,17 +34,27 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Select impacted A7 tests
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python tools/visitor_forge_2d/ci/select_tests.py --event "$GITHUB_EVENT_NAME" --base "$BASE_SHA" --output "$GITHUB_OUTPUT"
       - name: Install test dependencies
         run: python -m pip install -e tools/visitor_forge_2d pytest
-      - name: Run all retained Forge contract tests
+      - name: Run selected Forge contract tests
         env:
           PYTHONPATH: tools/visitor_forge_2d/src
+          A7_TESTS: ${{ steps.scope.outputs.unit }}
         run: |
-          python -m pytest -q tools/visitor_forge_2d/tests
+          read -r -a tests <<< "$A7_TESTS"
+          python -m pytest -q "${tests[@]}"
       - name: Build and test the portable wheel outside the checkout
+        if: steps.scope.outputs.mode == 'full'
         run: |
           python -m pip wheel --no-deps tools/visitor_forge_2d -w out/a7-wheel
           python tools/visitor_forge_2d/tests/wheel_smoke.py \
@@ -47,9 +63,11 @@ jobs:
             --lhs-recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json \
             --output out/a7-package-smoke
       - name: Verify active Lan House authoring compatibility
+        if: steps.scope.outputs.mode == 'full'
         run: |
           python -m visitor_forge_2d draw-recipe --recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json --output out/lhs-forge/vending
       - name: Upload portable package and LHS compatibility smoke
+        if: steps.scope.outputs.mode == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: a7-compatibility-smoke
