@@ -17,27 +17,77 @@
         "rotations": {}
       },
       {
-        "time": 0.5,
+        "time": 0.25,
         "rotations": {
           "neck_left_1": [
-            4,
+            3,
             0,
-            -5
+            -6
           ],
           "neck_center_1": [
-            -3,
+            -2,
             0,
-            3
+            2
           ],
           "neck_right_1": [
-            2,
+            1,
             0,
-            6
+            3
           ],
           "tail_2": [
             0,
             0,
-            9
+            8
+          ]
+        }
+      },
+      {
+        "time": 0.5,
+        "rotations": {
+          "neck_left_1": [
+            1,
+            0,
+            -2
+          ],
+          "neck_center_1": [
+            3,
+            0,
+            -4
+          ],
+          "neck_right_1": [
+            -3,
+            0,
+            5
+          ],
+          "tail_2": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 0.75,
+        "rotations": {
+          "neck_left_1": [
+            -2,
+            0,
+            3
+          ],
+          "neck_center_1": [
+            -1,
+            0,
+            3
+          ],
+          "neck_right_1": [
+            3,
+            0,
+            -5
+          ],
+          "tail_2": [
+            0,
+            0,
+            -8
           ]
         }
       },
@@ -195,55 +245,100 @@
         "rotations": {}
       },
       {
-        "time": 0.25,
+        "time": 0.2,
         "rotations": {
           "neck_left_0": [
-            -12,
+            -9,
             0,
-            -8
+            -7
           ],
           "neck_center_0": [
-            -15,
+            -13,
             0,
             0
           ],
           "neck_right_0": [
-            -12,
+            -9,
             0,
-            8
+            7
           ]
         }
       },
       {
-        "time": 0.55,
+        "time": 0.4,
         "rotations": {
           "neck_left_0": [
-            25,
+            22,
             0,
             6
           ],
-          "neck_center_0": [
+          "jaw_left": [
             32,
             0,
             0
           ],
-          "neck_right_0": [
-            20,
+          "neck_center_0": [
+            5,
             0,
-            -6
+            0
+          ],
+          "neck_right_0": [
+            -6,
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "time": 0.57,
+        "rotations": {
+          "neck_left_0": [
+            8,
+            0,
+            3
           ],
           "jaw_left": [
-            35,
+            10,
+            0,
+            0
+          ],
+          "neck_center_0": [
+            30,
             0,
             0
           ],
           "jaw_center": [
-            40,
+            38,
             0,
             0
           ],
+          "neck_right_0": [
+            7,
+            0,
+            -3
+          ]
+        }
+      },
+      {
+        "time": 0.72,
+        "rotations": {
+          "neck_center_0": [
+            10,
+            0,
+            0
+          ],
+          "jaw_center": [
+            12,
+            0,
+            0
+          ],
+          "neck_right_0": [
+            25,
+            0,
+            -6
+          ],
           "jaw_right": [
-            30,
+            34,
             0,
             0
           ]
@@ -375,6 +470,7 @@
           ]
         }
       }
-    ]
+    ],
+    "groundMode": "mesh"
   }
 ]
