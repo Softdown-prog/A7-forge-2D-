@@ -11,13 +11,12 @@ from .volume_masks import groups, view_masks
 from .volume_materials import settings, ShadowMap
 from .volume_pirate_walk import walk_frames
 from .volume_rig_catalog import rig_for_recipe
-from .volumetric import DIRECTIONS, mesh
+from .volumetric import DIRECTIONS, MAX_FRAME_SIZE, mesh
 
 BUDGET = 1_000_000  # decimal bytes per animation sheet; also report sum per variant
 FORMATS = ("indexed256", "rgb565", "rgba8888")
-MAX_FRAME_SIZE = 512
-# Conservative atlas-buffer estimate, not a process RSS guarantee.
-MAX_BUFFER_BYTES = 256 * 1024 * 1024
+# Ceiling for estimated buffers, not preallocated RAM or a process RSS guarantee.
+MAX_BUFFER_BYTES = 2 * 1024**3
 
 
 def validate_sheet_capacity(size, count, directions, grouped):
@@ -148,6 +147,8 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS,
                              "withinBudget":path.stat().st_size<=BUDGET})
             totals[key] += measured["bytes"]
             entry["formats"][key] = measured
+            if image is not sheet:
+                image.close()
         for family,entries in masks.items():
             entry["maskFamilies"][family] = {}
             for index,(group,image) in enumerate(entries.items()):
@@ -160,6 +161,12 @@ def run(recipe, clips, spec, output, size=112, *, formats=FORMATS,
             (output/path).stat().st_size for family in entry["maskFamilies"].values()
             for path in family.values())
         result["actions"][name] = entry
+        # Release the previous action's atlas buffers before allocating the next.
+        sheet.close()
+        id_sheet.close()
+        for entries in masks.values():
+            for image in entries.values():
+                image.close()
     result["totalSheetBytes"] = totals
     result["withinCombinedBudget"] = {k:v<=BUDGET for k,v in totals.items()}
     (output/"color-qa.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

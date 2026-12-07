@@ -4,12 +4,13 @@ import hashlib
 import json
 from pathlib import Path
 
-from .volumetric import mesh, run, DIRECTIONS
+from .volumetric import mesh, run, DIRECTIONS, MAX_FRAME_SIZE, MAX_RASTER_EDGE
 
 CONTRACT = "A7_WORKER_REQUEST_V1"
 
 
 def capabilities():
+    from .volume_color_qa import MAX_BUFFER_BYTES
     return {"contract": "A7_WORKER_CAPABILITIES_V1",
             "operations": {
                 "inspect": {"output": "geometry and material inventory", "writes": False},
@@ -24,10 +25,35 @@ def capabilities():
                                  "deliveryContract":"A7_ASSET_DELIVERY_V1",
                                  "deliveryOption":"--delivery",
                                  "deliveryFormOption":"--form",
-                                 "animationFrameLimit":512,
-                                 "animationAtlasBufferLimitBytes":256*1024*1024},
+                                 "deliveryContextOptions":["--context-background","--context-origin","--context-source"],
+                                 "staticFrameLimit":MAX_FRAME_SIZE,
+                                 "animationFrameLimit":MAX_FRAME_SIZE,
+                                 "maxRasterEdge":MAX_RASTER_EDGE,
+                                 "animationAtlasBufferLimitBytes":MAX_BUFFER_BYTES},
             "recipeCatalog": {"module": "visitor_forge_2d.volume_recipe_catalog",
                               "commands": ["save", "search", "history", "show"]},
+            "referenceExtract": {"module": "visitor_forge_2d.reference_extract",
+                                 "layoutContract": "A7_REFERENCE_LAYOUT_V1",
+                                 "reportContract": "A7_REFERENCE_REPORT_V1",
+                                 "requiresAI": False, "infersRig": False,
+                                 "shapeModule": "visitor_forge_2d.reference_shape",
+                                 "shapeContract": "A7_REFERENCE_SHAPE_V1",
+                                 "detailModule": "visitor_forge_2d.reference_detail",
+                                 "detailContract": "A7_REFERENCE_DETAIL_V1",
+                                 "landmarkModule": "visitor_forge_2d.reference_landmarks",
+                                 "landmarkContract": "A7_REFERENCE_LANDMARKS_V1",
+                                 "trackContract": "A7_REFERENCE_TRACKS_V1",
+                                 "appearanceModule": "visitor_forge_2d.reference_appearance",
+                                 "appearanceContract": "A7_REFERENCE_APPEARANCE_V1",
+                                 "recoveryMaxGap": [0, 2],
+                                 "similarityModule": "visitor_forge_2d.reference_deform",
+                                 "similarityOption": "--deform",
+                                 "intermediateAnchors": ["manual", "unobservable"],
+                                 "graphModule": "visitor_forge_2d.reference_graph",
+                                 "graphContract": "A7_REFERENCE_GRAPH_V1",
+                                 "graphReportContract": "A7_REFERENCE_GRAPH_REPORT_V1",
+                                 "guidedModule": "visitor_forge_2d.reference_guided",
+                                 "guidanceContract": "A7_REFERENCE_GUIDANCE_V1"},
             "designForm": {"module": "visitor_forge_2d.volume_design_form",
                            "contract": "A7_HUMANOID_FORM_V1",
                            "contracts": ["A7_HUMANOID_FORM_V1", "A7_REGION_FORM_V1"],

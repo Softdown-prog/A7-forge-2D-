@@ -1,0 +1,25 @@
+[Unit]
+Description=A7 Forge main validation independent from GitHub Actions
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0027
+StateDirectory=a7-independent-ci
+StateDirectoryMode=0750
+Environment=A7_CI_STATE=/var/lib/a7-independent-ci
+Environment=A7_CI_TIMEOUT_SECONDS=10800
+ExecStart=/opt/a7-independent-ci/a7-vps-ci.sh --once
+SuccessExitStatus=75
+TimeoutStartSec=200min
+TimeoutStopSec=50s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StandardOutput=journal
+StandardError=journal
