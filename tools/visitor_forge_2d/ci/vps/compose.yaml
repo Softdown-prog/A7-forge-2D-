@@ -1,0 +1,28 @@
+name: a7-independent-ci
+services:
+  ci:
+    build: .
+    image: a7-independent-ci:local
+    container_name: a7-independent-ci
+    restart: unless-stopped
+    init: true
+    cpus: 2.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    shm_size: 256m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      A7_CI_INTERVAL: "120"
+    volumes:
+      - state:/state
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '2'}
+    stop_grace_period: 45s
+volumes:
+  state:
+    name: a7_independent_ci_state
