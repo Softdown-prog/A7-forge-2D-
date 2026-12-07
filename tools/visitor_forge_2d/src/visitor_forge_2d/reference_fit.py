@@ -29,9 +29,19 @@ def reference_mask(report, action, index):
     width, height = x1-x0, y1-y0
     if not (1 <= width <= 2048 and 1 <= height <= 2048):
         raise ValueError("Invalid reference cell size")
-    small = Image.new("L", (24, 24))
-    points = decode(frame["mask24Hex"])
-    small.putdata([255 if (x,y) in points else 0 for y in range(24) for x in range(24)])
+    if detail is None:
+        grid = 24
+        points = decode(frame["mask24Hex"])
+    else:
+        if detail.get("sourceSha256") != report["sourceSha256"]:
+            raise ValueError("Detailed mask source mismatch")
+        masks = unpack(detail)
+        if not set(masks) <= set(ids) or (action,index) not in masks:
+            raise ValueError("Detailed mask frame mismatch")
+        grid = DETAIL_SIZE
+        points = masks[action,index]
+    small = Image.new("L", (grid, grid))
+    small.putdata([255 if (x,y) in points else 0 for y in range(grid) for x in range(grid)])
     # Restore the aspect of the source cell before extracting its silhouette.
     return small.resize((width, height), Image.Resampling.NEAREST)
 
@@ -105,12 +115,12 @@ def scaled(recipe, group, factor):
     return result
 
 
-def fit(recipe, report, action, index, direction, groups, height=96):
+def fit(recipe, report, action, index, direction, groups, height=96, *, detail=None):
     """One baseline + at most eight single-group trials on a fixed camera."""
     if direction not in DIRECTIONS or type(height) is not int or not 32 <= height <= 128:
         raise ValueError("Explicit direction and comparison height 32..128 required")
     validate_groups(recipe,groups)
-    ref = reference_mask(report,action,index)
+    ref = reference_mask(report,action,index,detail=detail)
     bounds = ref.getbbox()
     if not bounds:
         raise ValueError("Empty reference silhouette")
@@ -159,7 +169,9 @@ def fit(recipe, report, action, index, direction, groups, height=96):
     return {"contract":CONTRACT,"sourceSha256":report["sourceSha256"],
             "referenceReportSha256":fingerprint(report),"inputRecipeSha256":fingerprint(recipe),
             "frame":{"action":action,"index":index,"direction":direction},
-            "referenceResolution":"mask24Hex","comparisonHeightPx":height,
+            "referenceResolution":"detail64" if detail is not None else "mask24Hex",
+            "referenceDetailSha256":fingerprint(detail) if detail is not None else None,
+            "comparisonHeightPx":height,
             "fixedCamera":camera,"frameSize":size,"groups":deepcopy(groups),
             "baseline":baseline,"trials":trials,"renderAttempts":1+len(trials),
             "bestChange":best_change,"bestIou":best_score,
@@ -171,6 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("recipe","report","groups","output"):
         parser.add_argument("--"+key,required=True,type=Path)
+    parser.add_argument("--detail",type=Path,help="Optional verified A7_REFERENCE_DETAIL_V1 mask")
     parser.add_argument("--action",required=True)
     parser.add_argument("--index",required=True,type=int)
     parser.add_argument("--direction",required=True,choices=tuple(DIRECTIONS))
@@ -181,11 +194,12 @@ def main():
         if args.output.exists():
             raise FileExistsError("Output already exists")
         result = fit(read(args.recipe),read(args.report),args.action,args.index,
-                     args.direction,read(args.groups),args.height)
+                     args.direction,read(args.groups),args.height,
+                     detail=read(args.detail) if args.detail else None)
         with args.output.open("x",encoding="utf-8") as stream:
             json.dump(result,stream,indent=2,allow_nan=False)
             stream.write("\n")
-    except (ValueError,KeyError,TypeError,OSError) as exc:
+    except (ValueError,KeyError,TypeError,OSError,zlib.error) as exc:
         parser.exit(2,str(exc)+"\n")
 
 

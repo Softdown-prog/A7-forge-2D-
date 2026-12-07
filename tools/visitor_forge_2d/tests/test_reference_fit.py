@@ -77,3 +77,42 @@ def test_wizard_reference_and_native_recipe_pilot():
     assert result["renderAttempts"]==3
     assert 0<=result["baseline"]["iou"]<=result["bestIou"]<=1
     assert not result["artApproved"]
+
+
+def test_verified_idle_detail_and_wrong_source():
+    report=json.loads((PROJECTS/"reference.summary.json").read_text())
+    detail=json.loads((PROJECTS/"reference.detail.idle.json").read_text())
+    from visitor_forge_2d.reference_detail import unpack
+    assert len(unpack(detail))==6
+    assert reference_mask(report,"idle",0,detail=detail).size==(160,156)
+    with pytest.raises(ValueError,match="source mismatch"):
+        reference_mask(report,"idle",0,detail={**detail,"sourceSha256":"0"*64})
+    with pytest.raises(ValueError,match="frame mismatch"):
+        reference_mask(report,"walk",0,detail=detail)
+    with pytest.raises(ValueError,match="integrity mismatch"):
+        reference_mask(report,"idle",0,detail={**detail,"maskSha256":"0"*64})
+
+
+def test_wizard_detailed_fit_measurement(capsys):
+    from time import perf_counter
+    recipe=json.loads((PROJECTS/"wizard_v01.recipe.json").read_text())
+    report=json.loads((PROJECTS/"reference.summary.json").read_text())
+    detail=json.loads((PROJECTS/"reference.detail.idle.json").read_text())
+    groups=json.loads((PROJECTS/"reference.fit-groups.json").read_text())
+    start=perf_counter()
+    result=fit(recipe,report,"idle",0,"south",groups,96,detail=detail)
+    elapsed=perf_counter()-start
+    assert result["renderAttempts"]==7 and result["referenceResolution"]=="detail64"
+    assert 0<=result["baseline"]["iou"]<=result["bestIou"]<=1
+    assert not result["artApproved"] and not result["runtimePromotion"]
+    # Emit evidence in normal pytest logs even with capture enabled.
+    # Timing is deliberately outside the deterministic fit report.
+    with capsys.disabled():
+        print("A7_WIZARD_FIT_METRICS "+json.dumps({
+            "resolution":result["referenceResolution"],
+            "baselineIou":result["baseline"]["iou"],"bestIou":result["bestIou"],
+            "bestChange":result["bestChange"],"trials":result["trials"],
+            "renderAttempts":result["renderAttempts"],"elapsedSeconds":round(elapsed,3),
+            "inputRecipeSha256":result["inputRecipeSha256"],
+            "proposedRecipeSha256":result["proposedRecipeSha256"]
+        },sort_keys=True),flush=True)

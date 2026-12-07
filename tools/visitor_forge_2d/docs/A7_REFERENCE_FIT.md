@@ -32,3 +32,24 @@ joint pivots/attachments cannot safely be modified by this static tool.
 No automated chained search or runtime promotion. Next: full-resolution
 reference and semantic region scoring, validated constraints for attachments,
 and measured timing. No speedup claim until measured.
+
+
+## Higher-resolution reference and measured pilot
+
+The optional `--detail projects/terrania/wizard/reference.detail.idle.json`
+selects the existing 64×64 packed-mask contract, verifies its packed hash
+and source identity against the report, and checks frame membership.
+A subset of frames is allowed, but the requested frame must be present;
+there is no silent fallback to the coarser signature. Without this option
+the previous 24×24 path is unchanged.
+
+The six idle masks were packed from the actual local extracted native
+masks using BOX resampling, threshold 64, row-major MSB-first bit packing
+and zlib/base64, as defined by reference_detail. Original segmentation
+limitations remain. This is not native-resolution recovery or proof of
+correct anatomy. The other 26 reference frames remain in the existing
+24×24 summary. The pilot retains the 96-pixel comparison height and
+explicit south hypothesis. Its regression test emits A7_WIZARD_FIT_METRICS
+with measured baseline, proposed change, candidate scores, attempt count,
+hashes and wall time. Timing is runner-dependent, not a deterministic
+field or a measurement of human productivity.
