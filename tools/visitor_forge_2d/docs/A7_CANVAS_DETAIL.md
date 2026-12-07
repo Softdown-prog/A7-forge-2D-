@@ -9,7 +9,11 @@ Pilotos: flecha com madeira, penas, amarrações, aço facetado e reflexo
 animado; gelo com cristais facetados, crescimento escalonado, fragmentos
 e onda de choque elíptica. Iteração inicial #147: tiro estilizado com
 corpo sombreado, brilho e rastro; orbe mágico com núcleo luminoso,
-filamentos orbitais e partículas periódicas. A geometria e as partículas são determinísticas
+filamentos orbitais e partículas periódicas. Iteração 2 (#147): contraste
+metálico, brilho localizado, profundidade do núcleo e filamentos internos
+recortados no orbe, sem alterar o tamanho, pivô ou direção. O teste no
+Chromium compara também uma variante de cor e preservação do alfa.
+A geometria e as partículas são determinísticas
 por quadro, sem relógio ou aleatoriedade. Desenho em resolução linear 4x
 e redução pelo Canvas com suavização de alta qualidade.
 

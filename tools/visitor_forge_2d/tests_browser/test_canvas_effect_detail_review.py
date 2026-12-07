@@ -81,6 +81,19 @@ def test_comparison(pilots,device):
             d=m["rowOrder"][0]; i=m["frameCount"]//2
             first=canvas_detail.frame(page,recipe,d,i)
             assert first.tobytes()==canvas_detail.frame(page,recipe,d,i).tobytes()
+            if name in ("projectile_shot", "projectile_orb"):
+                # Palette changes should retain the same animated geometry and opacity.
+                variant=copy.deepcopy(recipe)
+                variant["baseColor"]=[88,190,92]
+                variant["accentColor"]=[242,255,169]
+                recolored=canvas_detail.frame(page,variant,d,i)
+                assert recolored.getchannel("A").tobytes()==first.getchannel("A").tobytes()
+                assert recolored.tobytes()!=first.tobytes()
+                # Confirm readable opaque material and translucent energy coexist.
+                alpha=first.getchannel("A")
+                assert alpha.getextrema()==(0,255)
+                visible=[max(pixel[:3])-min(pixel[:3]) for pixel in first.getdata() if pixel[3]>=240]
+                assert len(visible)>12 and max(visible)>24
             result=page.evaluate("""async ({name,m,urls})=>{
                 const imgs=[];
                 for(const url of urls){const im=new Image();im.src=url;await im.decode();imgs.push(im);}

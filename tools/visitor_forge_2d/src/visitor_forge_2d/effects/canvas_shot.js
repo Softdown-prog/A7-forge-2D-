@@ -17,8 +17,14 @@
     A.glow(ctx,.26,0,.28,accent,.28+.12*pulse);
     // Rounded game-art capsule with shading and a narrow specular edge.
     const metal=ctx.createLinearGradient(0,-.15,0,.15);
-    metal.addColorStop(0,rgb(base,.63));metal.addColorStop(.24,rgb(base,1.38));
-    metal.addColorStop(.48,rgb(base,1.06));metal.addColorStop(1,rgb(base,.42));
+    // Deep shadow, warm midtone and a compact bright reflection band.
+    metal.addColorStop(0,rgb(base,.45));
+    metal.addColorStop(.19,rgb(base,.95));
+    metal.addColorStop(.32,rgb(A.mix(base,accent,.42),1.28));
+    metal.addColorStop(.43,rgb(base,1.06));
+    metal.addColorStop(.66,rgb(base,.76));
+    metal.addColorStop(.83,rgb(base,.48));
+    metal.addColorStop(1,rgb(base,.29));
     ctx.beginPath();ctx.moveTo(.02,-.105);
     ctx.quadraticCurveTo(.37,-.18,.66,-.083);
     ctx.quadraticCurveTo(.77,-.04,.77,0);
@@ -26,11 +32,22 @@
     ctx.quadraticCurveTo(.37,.18,.02,.105);
     ctx.quadraticCurveTo(-.08,0,.02,-.105);
     ctx.closePath();ctx.fillStyle=metal;ctx.fill();
-    ctx.strokeStyle=rgb(base,.32);ctx.lineWidth=.018;ctx.stroke();
-    A.line(ctx,[[.12,-.079],[.36,-.098],[.60,-.057]],rgb(accent,1.25,.85),.027);
+    ctx.strokeStyle=rgb(base,.25);ctx.lineWidth=.024;ctx.stroke();
+    // A clipped surface sheen gives depth without widening the silhouette.
+    ctx.save();ctx.clip();
+    const sheen=ctx.createLinearGradient(.02,0,.76,0);
+    sheen.addColorStop(0,rgb(base,.28,.42));
+    sheen.addColorStop(.35,rgb(base,1,0));
+    sheen.addColorStop(.77,rgb(accent,1.16,.19));
+    sheen.addColorStop(1,rgb(base,.33,.60));
+    ctx.fillStyle=sheen;ctx.fillRect(-.08,-.18,.86,.36);
+    ctx.restore();
+    A.line(ctx,[[.12,-.079],[.36,-.098],[.60,-.057]],rgb(accent,1.25,.95),.032);
     A.line(ctx,[[.16,.072],[.51,.079],[.65,.042]],rgb(base,.46,.86),.018);
     const x=.18+.27*pulse;
-    A.line(ctx,[[x,-.09],[x+.10,-.073]],rgb([255,255,235],1,.4+.5*pulse),.027);
+    A.line(ctx,[[x,-.09],[x+.10,-.073]],rgb([255,255,235],1,.4+.5*pulse),.032);
+    // Fine hot center in the wake; wider colored layer remains visible.
+    A.line(ctx,[[-.68,0],[-.33,-.008],[-.09,0]],rgb(accent,1.18,.38+.22*pulse),.024);
     // Small deterministic glowing motes behind the capsule.
     for(let i=0;i<5;i++){
       const a=phase+i*1.71, x=-.23-i*.125+.036*Math.sin(a);

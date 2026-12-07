@@ -23,10 +23,28 @@
     A.glow(ctx,cx,0,.43,base,.76);
     const core=ctx.createRadialGradient(cx-.065,-.07,.015,cx,0,rad);
     core.addColorStop(0,rgb([255,255,255]));
-    core.addColorStop(.25,rgb(accent,1.08));
-    core.addColorStop(.65,rgb(A.mix(base,accent,.52)));
-    core.addColorStop(1,rgb(base,.62));
+    core.addColorStop(.20,rgb(accent,1.15));
+    core.addColorStop(.48,rgb(A.mix(base,accent,.70)));
+    core.addColorStop(.73,rgb(A.mix(base,accent,.20)));
+    core.addColorStop(.93,rgb(base,.64));
+    core.addColorStop(1,rgb(base,.39));
     ctx.beginPath();ctx.arc(cx,0,rad,0,tau);ctx.fillStyle=core;ctx.fill();
+    // Refracted internal filaments: clipped to the sphere and never to the halo.
+    ctx.save();ctx.beginPath();ctx.arc(cx,0,rad,0,tau);ctx.clip();
+    for(let k=0;k<3;k++){
+      const a=phase+k*tau/3;
+      const x=cx+Math.cos(a)*rad*.55, y=Math.sin(a)*rad*.55;
+      ctx.beginPath();ctx.moveTo(cx-rad*.95,y*.55);
+      ctx.bezierCurveTo(x-rad*.38,y-rad*.48,x+rad*.30,y+rad*.43,cx+rad*.95,-y*.55);
+      ctx.strokeStyle=rgb(accent,1,.38);ctx.lineWidth=.035;ctx.stroke();
+      ctx.strokeStyle=rgb(base,.48,.50);ctx.lineWidth=.012;ctx.stroke();
+    }
+    // A dark rim and a bright crescent communicate curvature at 64 px.
+    ctx.beginPath();ctx.arc(cx,0,rad*.95,.15,2.45);
+    ctx.strokeStyle=rgb(base,.40,.68);ctx.lineWidth=.035;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,0,rad*.88,3.62,4.95);
+    ctx.strokeStyle=rgb(accent,1.22,.92);ctx.lineWidth=.028;ctx.stroke();
+    ctx.restore();
     // Rotating arcs wrap around the core and remain periodic across the loop.
     for(let k=0;k<3;k++){
       const a=phase+k*tau/3;
