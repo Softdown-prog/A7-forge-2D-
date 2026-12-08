@@ -1,5 +1,6 @@
 """Render and exercise the real before/after pirate gait atlases in Playwright."""
 import base64
+from io import BytesIO
 import json
 from pathlib import Path
 from shutil import copytree
@@ -25,7 +26,7 @@ button{margin:8px 8px 8px 0}
 <h1>Revisão do Pirata V4</h1>
 <button data-clip="walk">Caminhada</button><button data-clip="run">Corrida</button>
 <button id="next">Próximo quadro</button>
-<p id="caption"></p><canvas width="768" height="192"></canvas>"""
+<p id="caption"></p><canvas width="384" height="192"></canvas>"""
 
 
 def test_ik_walk_and_run_review(tmp_path):
@@ -33,34 +34,47 @@ def test_ik_walk_and_run_review(tmp_path):
     output = tmp_path / "review"
     size = 96
     report = compare_animations(baseline, baseline_clips, candidate, candidate_clips, output, size)
+    verify_ik_review(output, report)
+    copytree(output, Path("out/browser-review/abyssal-v4-ik"), dirs_exist_ok=True)
+
+
+def verify_ik_review(output, report):
+    """Verify Chromium playback from an already rendered comparison."""
+    size = report["frameSize"]
     assert not report["artApproved"]
     schedules = report["clips"]
     assert len(schedules["walk"]["after"]["supportPartsByFrame"][0]) == 2
     assert schedules["run"]["after"]["groundClearanceByFrame"][3] > .15
     assert schedules["run"]["after"]["groundClearanceByFrame"][7] > .15
     atlases = {}
+    expected_frames = {}
     for clip, variants in schedules.items():
         atlases[clip] = []
-        for name, metrics in variants.items():
+        boards = [Image.new("RGBA", (size * 4, size * 2)) for _ in range(8)]
+        for variant, (name, metrics) in enumerate(variants.items()):
             assert metrics["withinDefaultBudget"]
             assert not any(finding["kind"] == "meshIdentity" for finding in metrics["findings"])
             assert metrics["metrics"]["loopEndpointError"] < 1e-7
             path = output / clip / name
             manifest = json.loads((path / "animation.json").read_text(encoding="utf-8"))
             assert manifest["rowOrder"] == ["south", "east", "north", "west"]
+            assert manifest["frameCount"] == len(boards)
             assert (output / clip / "comparison.png").is_file()
             with (Image.open(path / "spritesheet.png") as drawing,
                   Image.open(path / "rgb565.png") as optimized):
                 assert drawing.mode == "RGBA"
                 assert drawing.getchannel("A").tobytes() == optimized.getchannel("A").tobytes()
-                for row in range(4):
-                    for col in range(manifest["frameCount"]):
+                for col, board in enumerate(boards):
+                    for row in range(4):
                         tile = optimized.crop((col * size, row * size,
                                                (col + 1) * size, (row + 1) * size))
                         assert tile.getchannel("A").getbbox()
+                        board.paste(tile, (row * size, variant * size))
             encoded = base64.b64encode((path / "rgb565.png").read_bytes()).decode("ascii")
             atlases[clip].append("data:image/png;base64," + encoded)
         assert atlases[clip][0] != atlases[clip][1]
+        expected_frames[clip] = [board.tobytes() for board in boards]
+        assert len(set(expected_frames[clip])) > 1
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -90,7 +104,7 @@ def test_ik_walk_and_run_review(tmp_path):
                     for (const [variant, image] of sets[state.clip].entries()) {
                         for (let dir = 0; dir < 4; dir++) {
                             ctx.drawImage(image, state.frame * size, dir * size, size, size,
-                                          (variant * 4 + dir) * size, 0, size, size);
+                                          dir * size, variant * size, size, size);
                         }
                     }
                     document.querySelector('#caption').textContent =
@@ -109,17 +123,15 @@ def test_ik_walk_and_run_review(tmp_path):
             assert canvas["width"] <= page.evaluate("window.innerWidth")
             for clip in ("walk", "run"):
                 page.locator(f"[data-clip='{clip}']").click()
-                frames = set()
-                for frame in range(8):
+                for frame, expected in enumerate(expected_frames[clip]):
                     assert page.locator("#caption").inner_text().startswith(f"{clip} {frame}")
-                    frames.add(page.locator("canvas").evaluate("(canvas) => canvas.toDataURL()"))
+                    data_url = page.locator("canvas").evaluate("(canvas) => canvas.toDataURL()")
+                    with Image.open(BytesIO(base64.b64decode(data_url.partition(",")[2]))) as actual:
+                        assert actual.convert("RGBA").tobytes() == expected
                     if frame == 3:
                         page.screenshot(path=output / f"{clip}-{device}.png")
                     page.locator("#next").click()
-                assert len(frames) == 8
                 assert page.locator("#caption").inner_text().startswith(f"{clip} 0")
             assert not errors
             context.close()
         browser.close()
-
-    copytree(output, Path("out/browser-review/abyssal-v4-ik"), dirs_exist_ok=True)

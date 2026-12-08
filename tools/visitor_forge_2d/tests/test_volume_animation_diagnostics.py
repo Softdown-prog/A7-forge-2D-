@@ -63,7 +63,8 @@ def test_preview_preserves_native_1024_pixels_and_caps_gif(monkeypatch, tmp_path
     def render(_, posed, direction, size, **kwargs):
         frame = Image.new("RGBA", (size, size))
         pixel = (posed, list(volume_animation_preview.DIRECTIONS).index(direction), 0, 255)
-        frame.putpixel((size // 2, size // 2), pixel)
+        middle = size // 2
+        frame.paste(pixel, (middle, middle, middle + 4, middle + 4))
         return frame
 
     monkeypatch.setattr(volume_animation_preview, "render", render)
@@ -77,5 +78,6 @@ def test_preview_preserves_native_1024_pixels_and_caps_gif(monkeypatch, tmp_path
         assert sheet.getpixel((0, 0)) == (0, 0, 0, 0)
     with Image.open(tmp_path / "overview.gif") as review:
         assert review.size == (1536, 1536)
+        assert review.n_frames == 4
     with pytest.raises(ValueError, match="1024"):
         volume_animation_preview.export_clip({}, (), None, clip, tmp_path, 1025)

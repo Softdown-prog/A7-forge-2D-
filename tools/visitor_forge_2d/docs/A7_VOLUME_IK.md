@@ -54,6 +54,8 @@ A exportação usa a projeção real nas quatro direções e PNG RGBA. A prévia
 
 O piloto usa a caminhada e a corrida do Pirata Abissal V4. A configuração de IK é aplicada em memória sobre as mesmas geometrias e chaves FK. A caminhada compara uma agenda com apoio simultâneo e a corrida mantém os intervalos aéreos da receita.
 
+As [pranchas e métricas do piloto](ik-review/README.md) incluem caminhada, corrida, empunhadura dupla e escudo.
+
 ```sh
 python tools/visitor_forge_2d/examples/volume_ik_pilot.py out/ik-pirate --size 96
 python -m pytest -q tools/visitor_forge_2d/tests_browser/test_volume_ik_review.py

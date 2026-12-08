@@ -1,0 +1,251 @@
+{
+  "artApproved": false,
+  "frameSize": 96,
+  "budgetBytes": 1000000,
+  "coordinateSpace": "exported in-place mesh",
+  "supportSchedule": "candidate full contacts, applied to both variants",
+  "clips": {
+    "attack": {
+      "before": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 4,
+        "fullSupportSamples": 0,
+        "metrics": {
+          "footSlip": 0.0,
+          "footAnchorError": 0.0,
+          "footTargetError": 0.0,
+          "groundPenetration": 0.0,
+          "limbLengthError": 1.6653345369377348e-16,
+          "vertexStep": 0.16788680954389326,
+          "jointLimitError": 0.0,
+          "equipmentGap": 0.5358858753201435,
+          "velocityChange": 0.2709243436828813,
+          "loopStep": 0.16362500657214088,
+          "loopEndpointError": 0.0
+        },
+        "findings": [
+          {
+            "kind": "equipmentGap",
+            "sample": 0,
+            "subject": "secondary_grip",
+            "value": 0.46086874487211654,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "equipmentGap",
+            "sample": 1,
+            "subject": "secondary_grip",
+            "value": 0.470068833931847,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "equipmentGap",
+            "sample": 2,
+            "subject": "secondary_grip",
+            "value": 0.5358858753201435,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "equipmentGap",
+            "sample": 3,
+            "subject": "secondary_grip",
+            "value": 0.470068833931847,
+            "threshold": 0.02,
+            "seam": false
+          }
+        ],
+        "supportPartsByFrame": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "sampleCpuMs": 15.625,
+        "exportCpuMs": 609.375,
+        "rgbaBytes": 5417,
+        "rgb565Bytes": 4530,
+        "withinDefaultBudget": true
+      },
+      "after": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 4,
+        "fullSupportSamples": 0,
+        "metrics": {
+          "footSlip": 0.0,
+          "footAnchorError": 0.0,
+          "footTargetError": 0.0,
+          "groundPenetration": 0.0,
+          "limbLengthError": 1.6653345369377348e-16,
+          "vertexStep": 0.2220307951314987,
+          "jointLimitError": 0.0,
+          "equipmentGap": 2.7755575615628914e-17,
+          "velocityChange": 0.30777633547175665,
+          "loopStep": 0.2220307951314987,
+          "loopEndpointError": 0.0
+        },
+        "findings": [],
+        "supportPartsByFrame": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "sampleCpuMs": 15.625,
+        "exportCpuMs": 640.625,
+        "rgbaBytes": 6649,
+        "rgb565Bytes": 5685,
+        "withinDefaultBudget": true
+      }
+    },
+    "raise_shield": {
+      "before": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 5,
+        "fullSupportSamples": 0,
+        "metrics": {
+          "footSlip": 0.0,
+          "footAnchorError": 0.0,
+          "footTargetError": 0.0,
+          "groundPenetration": 0.0,
+          "limbLengthError": 1.3877787807814457e-16,
+          "vertexStep": 0.14516877626768632,
+          "jointLimitError": 0.0,
+          "equipmentGap": 0.0,
+          "velocityChange": 0.052183683951016704,
+          "loopStep": 0.0,
+          "loopEndpointError": null
+        },
+        "findings": [],
+        "supportPartsByFrame": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "sampleCpuMs": 15.625,
+        "exportCpuMs": 765.625,
+        "rgbaBytes": 5888,
+        "rgb565Bytes": 5021,
+        "withinDefaultBudget": true,
+        "shieldWristTargetResidualByFrame": [
+          0.0,
+          0.10368776886230881,
+          0.3296797411038545,
+          0.5537488102435462,
+          0.6550792091413131
+        ],
+        "shieldWristTargetResidualMax": 0.6550792091413131
+      },
+      "after": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 5,
+        "fullSupportSamples": 0,
+        "metrics": {
+          "footSlip": 0.0,
+          "footAnchorError": 0.0,
+          "footTargetError": 0.0,
+          "groundPenetration": 0.0,
+          "limbLengthError": 1.6653345369377348e-16,
+          "vertexStep": 0.40122990192675906,
+          "jointLimitError": 0.0,
+          "equipmentGap": 0.0,
+          "velocityChange": 0.15102869601113286,
+          "loopStep": 0.0,
+          "loopEndpointError": null
+        },
+        "findings": [],
+        "supportPartsByFrame": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "sampleCpuMs": 0.0,
+        "exportCpuMs": 781.25,
+        "rgbaBytes": 6566,
+        "rgb565Bytes": 5603,
+        "withinDefaultBudget": true,
+        "shieldWristTargetResidualByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.551115123125783e-17
+        ],
+        "shieldWristTargetResidualMax": 5.551115123125783e-17
+      }
+    }
+  },
+  "comparisonMethod": {
+    "units": "model coordinates",
+    "attack": "Both versions use the same animated primary sword target. The baseline only observes the off-hand socket; the changed rig also drives its arm.",
+    "raise_shield": "Both versions use the same FK shoulder, elbow and hinge animation and passive strap contact. The changed clip also solves the wrist trajectory, which is measured against the same targets."
+  }
+}

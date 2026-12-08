@@ -1,0 +1,821 @@
+{
+  "artApproved": false,
+  "frameSize": 96,
+  "budgetBytes": 1000000,
+  "clips": {
+    "walk": {
+      "before": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 8,
+        "fullSupportSamples": 10,
+        "metrics": {
+          "footSlip": 0.36846031597731294,
+          "footAnchorError": 0.36846031597731294,
+          "footTargetError": null,
+          "groundPenetration": 0.0,
+          "limbLengthError": 5.551115123125783e-16,
+          "vertexStep": 0.37457628259641956,
+          "jointLimitError": 4.0,
+          "equipmentGap": 0.0,
+          "velocityChange": 0.5911711459367551,
+          "loopStep": 0.37457628259641956,
+          "loopEndpointError": 0.0
+        },
+        "findings": [
+          {
+            "kind": "jointLimitError",
+            "sample": 0,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 0,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footAnchorError",
+            "sample": 1,
+            "subject": "sole_r",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 1,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footAnchorError",
+            "sample": 2,
+            "subject": "sole_r",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 2,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footAnchorError",
+            "sample": 3,
+            "subject": "sole_r",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 3,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 4,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 4,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footAnchorError",
+            "sample": 5,
+            "subject": "sole_l",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 5,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footAnchorError",
+            "sample": 6,
+            "subject": "sole_l",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 6,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footAnchorError",
+            "sample": 7,
+            "subject": "sole_l",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 7,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "footSlip",
+            "sample": 1,
+            "subject": "sole_r",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 2,
+            "subject": "knee_l",
+            "value": 0.5122656057457156,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 2,
+            "subject": "wrist_r",
+            "value": 0.5911711459367551,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "footSlip",
+            "sample": 4,
+            "subject": "sole_r",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "footSlip",
+            "sample": 5,
+            "subject": "sole_l",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 6,
+            "subject": "knee_r",
+            "value": 0.5122656057457156,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 6,
+            "subject": "wrist_l",
+            "value": 0.5911711459367551,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "footSlip",
+            "sample": 0,
+            "subject": "sole_l",
+            "value": 0.36846031597731294,
+            "threshold": 0.02,
+            "seam": true
+          }
+        ],
+        "supportPartsByFrame": [
+          [
+            "sole_l",
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_l",
+            "sole_r"
+          ],
+          [
+            "sole_l"
+          ],
+          [
+            "sole_l"
+          ],
+          [
+            "sole_l"
+          ]
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sampleCpuMs": 8796.875,
+        "exportCpuMs": 120390.625,
+        "rgbaBytes": 64752,
+        "rgb565Bytes": 44942,
+        "withinDefaultBudget": true,
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "ankleTargetSamples": 0
+      },
+      "after": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 8,
+        "fullSupportSamples": 10,
+        "metrics": {
+          "footSlip": 3.925231146709438e-17,
+          "footAnchorError": 3.925231146709438e-17,
+          "footTargetError": 0.0,
+          "groundPenetration": 2.7755575615628914e-17,
+          "limbLengthError": 5.551115123125783e-16,
+          "vertexStep": 0.3204352594175833,
+          "jointLimitError": 2.3225865675158275e-13,
+          "equipmentGap": 0.0,
+          "velocityChange": 0.29165863548852866,
+          "loopStep": 0.3204352594175833,
+          "loopEndpointError": 0.0
+        },
+        "findings": [],
+        "supportPartsByFrame": [
+          [
+            "sole_l",
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_l",
+            "sole_r"
+          ],
+          [
+            "sole_l"
+          ],
+          [
+            "sole_l"
+          ],
+          [
+            "sole_l"
+          ]
+        ],
+        "groundClearanceByFrame": [
+          -2.7755575615628914e-17,
+          0.0,
+          0.0,
+          0.0,
+          -2.7755575615628914e-17,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sampleCpuMs": 5703.125,
+        "exportCpuMs": 115703.125,
+        "rgbaBytes": 61828,
+        "rgb565Bytes": 42523,
+        "withinDefaultBudget": true,
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "ankleTargetSamples": 10
+      }
+    },
+    "run": {
+      "before": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 8,
+        "fullSupportSamples": 4,
+        "metrics": {
+          "footSlip": 0.0,
+          "footAnchorError": 0.0,
+          "footTargetError": null,
+          "groundPenetration": 0.0,
+          "limbLengthError": 7.216449660063518e-16,
+          "vertexStep": 0.5263113043710975,
+          "jointLimitError": 4.0,
+          "equipmentGap": 0.0,
+          "velocityChange": 0.6143912282740421,
+          "loopStep": 0.3413424736101413,
+          "loopEndpointError": 0.0
+        },
+        "findings": [
+          {
+            "kind": "jointLimitError",
+            "sample": 0,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 0,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 1,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 2,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 3,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 4,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 4,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 5,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 6,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 7,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 1,
+            "subject": "boot_r",
+            "value": 0.5195803350595164,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 1,
+            "subject": "finger_l_0",
+            "value": 0.5200944895905795,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 1,
+            "subject": "finger_l_1",
+            "value": 0.5219538224383987,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 1,
+            "subject": "finger_l_2",
+            "value": 0.5238131598313509,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 1,
+            "subject": "hand_l",
+            "value": 0.5260849483714485,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 1,
+            "subject": "sole_r",
+            "value": 0.5192523918699492,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 1,
+            "subject": "ankle_r",
+            "value": 0.5124563524797527,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 1,
+            "subject": "elbow_l",
+            "value": 0.502217809806262,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 1,
+            "subject": "knee_r",
+            "value": 0.5052991240644358,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 1,
+            "subject": "wrist_l",
+            "value": 0.505008626753518,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 2,
+            "subject": "elbow_r",
+            "value": 0.5073735617886072,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 2,
+            "subject": "wrist_r",
+            "value": 0.6143912282740421,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "boot_l",
+            "value": 0.5195803350595164,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "finger_r_0",
+            "value": 0.5238131598313509,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "finger_r_1",
+            "value": 0.5219538224383987,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "finger_r_2",
+            "value": 0.5200944895905795,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "hand_r",
+            "value": 0.5260849483714485,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "hilt",
+            "value": 0.5263113043710975,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "vertexStep",
+            "sample": 5,
+            "subject": "sole_l",
+            "value": 0.5192523918699492,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 5,
+            "subject": "ankle_l",
+            "value": 0.5124563524797527,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 5,
+            "subject": "elbow_r",
+            "value": 0.502217809806262,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 5,
+            "subject": "knee_l",
+            "value": 0.5052991240644358,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 5,
+            "subject": "wrist_r",
+            "value": 0.505008626753518,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 6,
+            "subject": "elbow_l",
+            "value": 0.5073735617886072,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 6,
+            "subject": "wrist_l",
+            "value": 0.6143912282740421,
+            "threshold": 0.5,
+            "seam": false
+          }
+        ],
+        "supportPartsByFrame": [
+          [],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [],
+          [],
+          [
+            "sole_l"
+          ],
+          [
+            "sole_l"
+          ],
+          []
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.18,
+          0.0,
+          0.0,
+          0.0,
+          0.18
+        ],
+        "sampleCpuMs": 10515.625,
+        "exportCpuMs": 119765.625,
+        "rgbaBytes": 86448,
+        "rgb565Bytes": 60374,
+        "withinDefaultBudget": true,
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "ankleTargetSamples": 0
+      },
+      "after": {
+        "units": {
+          "distance": "mesh",
+          "velocityChange": "meshPerFrame",
+          "angle": "degrees"
+        },
+        "sampleCount": 8,
+        "fullSupportSamples": 4,
+        "metrics": {
+          "footSlip": 0.0,
+          "footAnchorError": 0.0,
+          "footTargetError": 2.7755575615628914e-17,
+          "groundPenetration": 0.0,
+          "limbLengthError": 7.216449660063518e-16,
+          "vertexStep": 0.44308375068487266,
+          "jointLimitError": 4.0,
+          "equipmentGap": 0.0,
+          "velocityChange": 0.5194952525554702,
+          "loopStep": 0.3413424736101413,
+          "loopEndpointError": 0.0
+        },
+        "findings": [
+          {
+            "kind": "jointLimitError",
+            "sample": 0,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 0,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 3,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 4,
+            "subject": "knee_r",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 4,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "jointLimitError",
+            "sample": 7,
+            "subject": "knee_l",
+            "value": 4.0,
+            "threshold": 0.1,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 2,
+            "subject": "wrist_l",
+            "value": 0.5194952525554702,
+            "threshold": 0.5,
+            "seam": false
+          },
+          {
+            "kind": "velocityChange",
+            "sample": 6,
+            "subject": "wrist_r",
+            "value": 0.5194952525554702,
+            "threshold": 0.5,
+            "seam": false
+          }
+        ],
+        "supportPartsByFrame": [
+          [],
+          [
+            "sole_r"
+          ],
+          [
+            "sole_r"
+          ],
+          [],
+          [],
+          [
+            "sole_l"
+          ],
+          [
+            "sole_l"
+          ],
+          []
+        ],
+        "groundClearanceByFrame": [
+          0.0,
+          0.0,
+          0.0,
+          0.18,
+          0.0,
+          0.0,
+          0.0,
+          0.18
+        ],
+        "sampleCpuMs": 6593.75,
+        "exportCpuMs": 114781.25,
+        "rgbaBytes": 85344,
+        "rgb565Bytes": 59566,
+        "withinDefaultBudget": true,
+        "cycleTravel": [
+          0,
+          0,
+          0
+        ],
+        "ankleTargetSamples": 4
+      }
+    }
+  },
+  "partMaterialTopologyPreserved": true,
+  "coordinateSpace": "exported in-place mesh",
+  "supportSchedule": "candidate full contacts, applied to both variants"
+}
