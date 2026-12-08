@@ -45,6 +45,82 @@
           }
         ]
       }
+    ],
+    "no-ring-local-fx": [
+      {
+        "path": "src/render/creatures/shared/regionalFrame.ts",
+        "sha": "58b0cfd1ffe3ae5d08154c32939376384e6df301",
+        "edits": [
+          {
+            "from": "if((creature.casting??0)>0){",
+            "to": "if(false){"
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/shared/wave2Frame.ts",
+        "sha": "2ed7a82a6b45e8a1b0febd986d5bb043610ebe21",
+        "edits": [
+          {
+            "from": "if((actor.casting??0)>0){",
+            "to": "if(false){"
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/shared/creatureOverlays.ts",
+        "sha": "3f9d0b2ed9d2a82bfd31adc8496f3d66e5f8fbc0",
+        "edits": [
+          {
+            "from": "if (casting <= 0) return;",
+            "to": "return;"
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/south/hydras/mireHydra.ts",
+        "sha": "8abb041a0f26e13cc7540c9c4895941a0455dc66",
+        "edits": [
+          {
+            "from": "if(attack>.01){",
+            "to": "if(false){"
+          },
+          {
+            "from": "if(cast>.02){",
+            "to": "if(false){"
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/south/goblins/sandGoblin.ts",
+        "sha": "54a9e0de70535c34312464efdf06b54f2da7266d",
+        "edits": [
+          {
+            "from": "  sandCloud(ctx,actor.casting??0,time);",
+            "to": "  // Diagnostic: omit only the cast sand cloud."
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/south/orcs/desertOrc.ts",
+        "sha": "b21a28be011f7831ff218133ac090ce803882e32",
+        "edits": [
+          {
+            "from": "  warCry(ctx,actor.casting??0,time);",
+            "to": "  // Diagnostic: omit only the war cry."
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/south/rats/duneRat.ts",
+        "sha": "18cc802370ed02f9d0598422f75d1a447dc3fa37",
+        "edits": [
+          {
+            "from": "  infection(ctx,actor.casting??0,time);",
+            "to": "  if((actor.casting??0)<=.02) infection(ctx,actor.casting??0,time);"
+          }
+        ]
+      }
     ]
   }
 }
