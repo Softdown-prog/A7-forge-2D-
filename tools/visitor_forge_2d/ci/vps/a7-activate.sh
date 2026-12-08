@@ -19,7 +19,7 @@ install|stage)
     if [[ ! -d $release ]]; then
         tmp=$(mktemp -d "$root/.stage.XXXXXX")
         trap 'rm -rf -- "$tmp"' EXIT
-        git -C "$src" archive "HEAD:tools/visitor_forge_2d/ci/vps" | tar -x -C "$tmp"
+        git -C "$(git -C "$src" rev-parse --show-toplevel)" archive "HEAD:tools/visitor_forge_2d/ci/vps" | tar -x -C "$tmp"
         A7_BUILD_TAG="a7-ci-release:$sha" "$tmp/a7-build-worker.sh" "$base"
         id=$(docker image inspect --format '{{.Id}}' "a7-ci-release:$sha")
         [[ $id =~ ^sha256:[0-9a-f]{64}$ ]]
