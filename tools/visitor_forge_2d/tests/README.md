@@ -33,6 +33,7 @@ Testes de contrato, geometria, referências, projetos, efeitos e compatibilidade
 - [test_reference_guided.py](test_reference_guided.py)
 - [test_reference_knight.py](test_reference_knight.py)
 - [test_reference_knight_blockout.py](test_reference_knight_blockout.py)
+- [test_reference_knowledge.py](test_reference_knowledge.py)
 - [test_reference_layers.py](test_reference_layers.py)
 - [test_reference_material_texture.py](test_reference_material_texture.py)
 - [test_reference_materials.py](test_reference_materials.py)
