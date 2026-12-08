@@ -75,3 +75,31 @@ baseline IoU 0.4587112172, best 0.4736098021 (robe_skirt 1.1), elapsed
 1.708 seconds on GitHub Actions. This is single-view silhouette overlap,
 not visual fidelity or a measured VPS benchmark. The chained pilot emits
 A7_WIZARD_ITERATIVE_METRICS with its own timing and measured scores.
+
+
+## Multi-reference static fitting
+
+Add `--additional-indices 1 2 3 4 5` to the idle frame 0 command with
+`--detail projects/terrania/wizard/reference.detail.idle.json --rounds 3`.
+This compares each static candidate to up to six frames from the same
+reference action and caller-selected view. All references are normalized
+independently using the existing aspect-preserving method. No extra
+rasterization per reference: the candidate silhouette is reused.
+
+The objective is equal-weight mean IoU. A trial is ineligible if any
+reference frame loses more than 0.01 absolute IoU compared to the
+original baseline; the existing height, bounds and minimum-gain gates
+remain. This is deliberately conservative. The primary frame's
+missing/excess pixels and bands are retained for compatibility; per-frame
+IoUs and counts are in referenceScores, and primaryIou identifies the
+primary frame. Without additional indices the original objective is
+unchanged. Missing/duplicate frames fail; no silent fallback.
+
+This is an aggregate static-shape proxy, not a motion or rig test.
+All frames may have different poses; matching the same static model to
+them can favor a compromise silhouette rather than correct anatomy.
+The source segmentation and assumed south view remain limitations.
+The regression logs A7_WIZARD_MULTI_REFERENCE_METRICS. Prior PR #167
+measured single-frame IoU 0.4587112172 -> 0.4865740741, 16 evaluations,
+6.708 seconds, 326 tests passed. These single-frame values are not
+directly comparable to the new mean across six references.
