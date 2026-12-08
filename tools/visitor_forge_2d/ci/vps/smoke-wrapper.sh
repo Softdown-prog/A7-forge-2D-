@@ -18,11 +18,14 @@ case "$1" in
  image)
   if [[ $* == *panel-dev-toolbox:browser ]]; then
    printf 'sha256:%064d\n' 1
+  elif [[ $* == *io.softdown.a7-ci.parallel-unit-tests* ]]; then
+   printf '%s\n' "${FAKE_PARALLEL_IMAGE:-1}"
   else
    printf 'sha256:%064d\n' "${FAKE_WORKER_BASE:-1}"
   fi;;
  inspect) exit 1;;
  compose)
+  [[ ${A7_CI_JOB_MEMORY:-} == "${EXPECTED_MEMORY:-3g}" && ${A7_UNIT_WORKERS:-} == "${EXPECTED_WORKERS:-4}" ]]
   printf 'local simulated test output\n' >&2
   cat "$FAKE_ARTIFACT"
   exit "${FAKE_CODE:-0}";;
@@ -59,4 +62,12 @@ rc=0; FAKE_MEMORY=1000 bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run" || rc=
 [[ $rc == 75 ]]
 rc=0; FAKE_WORKER_BASE=2 bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run" || rc=$?
 [[ $rc == 75 ]]
-echo 'SMOKE OK: artifacts, exits, resources and refusal of a different browser base'
+rc=0; FAKE_PARALLEL_IMAGE=0 bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run" || rc=$?
+[[ $rc == 75 ]]
+FAKE_MEMORY=2500000 EXPECTED_MEMORY=2g EXPECTED_WORKERS=2 FAKE_ARTIFACT="$tmp/safe.tar" bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run"
+grep -q '"memoryLimit":"2g","unitWorkers":2' "$tmp/run/resource-profile.json"
+A7_UNIT_WORKERS=1 EXPECTED_WORKERS=1 FAKE_ARTIFACT="$tmp/safe.tar" bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run"
+grep -q '"memoryLimit":"3g","unitWorkers":1' "$tmp/run/resource-profile.json"
+rc=0; A7_UNIT_WORKERS=0 bash "$runner" "$tmp/cache" "$sha" '' 5 "$tmp/run" || rc=$?
+[[ $rc == 2 ]]
+echo 'SMOKE OK: artifacts, exits, adaptive profiles and approved image gates'

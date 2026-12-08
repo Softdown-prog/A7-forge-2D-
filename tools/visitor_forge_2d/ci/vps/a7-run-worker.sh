@@ -11,6 +11,9 @@ attempt=${5:?trusted run path}
 [[ $sha =~ ^[0-9a-f]{40}$ && ( -z $base || $base =~ ^[0-9a-f]{40}$ ) ]]
 [[ $seconds =~ ^[1-9][0-9]{0,5}$ && -d $repo/objects && -d $attempt ]]
 # A busy host is not a failing commit. Defer without deduping this SHA.
+# The maximum profile is 3 GiB; retain the former 2 GiB profile when busy.
+requested_workers=${A7_UNIT_WORKERS:-4}
+[[ $requested_workers =~ ^[1-4]$ ]] || { echo 'A7_UNIT_WORKERS must be 1..4' >&2; exit 2; }
 available=$(awk '$1=="MemAvailable:" {print $2}' /proc/meminfo)
 free=$(df -Pk "$attempt" | awk 'NR==2{print $4}')
 if (( available < 2202010 || free < 6291456 )); then
@@ -28,10 +31,31 @@ if [[ ! $base_id =~ ^sha256:[0-9a-f]{64}$ || $base_id != "$worker_base" ]]; then
   echo 'A7 CI deferred: worker not built from the current locally approved browser base; will not pull' >&2
   exit 75
 fi
+parallel_image=$(timeout 10 docker image inspect --format '{{index .Config.Labels "io.softdown.a7-ci.parallel-unit-tests"}}' \
+  a7-independent-ci:local 2>/dev/null || true)
+if [[ $parallel_image != 1 ]]; then
+  echo 'A7 CI deferred: approved worker image must be rebuilt for parallel tests' >&2
+  exit 75
+fi
 # Production and candidate smoke share one actual Docker worker.
 worker_lock=${A7_CI_WORKER_LOCK:-/var/lib/a7-independent-ci/worker.lock}
 exec 8>"$worker_lock"
 flock -n 8 || { echo 'A7 CI deferred: another Docker worker holds the lock' >&2; exit 75; }
+# Recheck after obtaining the shared worker lock; no other A7 job can start.
+available=$(awk '$1=="MemAvailable:" {print $2}' /proc/meminfo)
+if (( available < 2202010 )); then
+  echo 'A7 CI deferred: available RAM below 2.1 GiB after locking' >&2
+  exit 75
+fi
+export A7_CI_JOB_MEMORY=3g A7_UNIT_WORKERS="$requested_workers"
+if (( available < 3250586 )); then
+  export A7_CI_JOB_MEMORY=2g
+  if (( A7_UNIT_WORKERS > 2 )); then export A7_UNIT_WORKERS=2; fi
+fi
+printf 'A7 CI resource profile: cpu=4 memory=%s unitWorkers=%s availableKiB=%s\n' \
+  "$A7_CI_JOB_MEMORY" "$A7_UNIT_WORKERS" "$available" >&2
+printf '{"cpuLimit":4,"memoryLimit":"%s","unitWorkers":%s,"availableKiB":%s}\n' \
+  "$A7_CI_JOB_MEMORY" "$A7_UNIT_WORKERS" "$available" > "$attempt/resource-profile.json"
 export A7_CI_REPOSITORY="$repo"
 name=a7-independent-ci-worker
 cleanup() {

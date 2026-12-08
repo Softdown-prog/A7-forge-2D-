@@ -17,9 +17,11 @@ workflow do GitHub permanece complementar e este CI não altera suas proteções
   produção ou diretório de resultados do host. O clone e a saída ficam em
   tmpfs limitada. Git lê um cache completo, permite diff com o último verde e
   recusa retrocesso inesperado da main. Não recebe branches ou forks pelo timer.
-- Inicialmente: 2 CPUs, 2 GiB RAM sem swap, 256 MiB shm, 384 PIDs, três horas
-  por tentativa. Uma trava global impede que teste manual e timer disputem o
-  mesmo worker. Se faltarem 2,1 GiB de RAM disponível ou 6 GiB de disco livre,
+- Até 4 vCPUs, 3 GiB RAM sem swap, 256 MiB shm, 384 PIDs, três horas
+  por tentativa. Quatro processos pytest-xdist por padrão; com menos de 3,1 GiB
+  disponíveis, reduz para 2 GiB e no máximo dois processos. Uma trava global
+  impede que teste manual e timer disputem o mesmo worker. Se faltarem
+  2,1 GiB de RAM disponível ou 6 GiB de disco livre,
   ou se a imagem/daemon estiver indisponível, registra `deferred` e o timer
   pode tentar o mesmo SHA de novo. Não parar, recriar ou ajustar serviços de
   produção para liberar recursos.
@@ -136,3 +138,26 @@ Na VPS o script de checagem faz parte da imagem do worker. Depois de
 mesclar, aplique na próxima janela o procedimento documentado de build e
 homologação da imagem, reaproveitando o Chromium já instalado. Não
 substitua a imagem durante uma rodada ativa.
+
+### Paralelismo dos testes unitários
+
+A imagem aprovada inclui pytest-xdist 3.8.0 e execnet 2.1.1. O worker usa
+`--dist loadfile --max-worker-restart=0`, sem repetir silenciosamente falhas de
+processo. O limite de CPU é compartilhado, não reserva exclusiva do host.
+O coordenador registra o perfil escolhido em `resource-profile.json` e o
+log; as durações unitárias ficam em `out/unit-review/pytest-durations.xml`.
+Chromium, wheel e compatibilidade seguem sequenciais. O limite de 3 GiB
+inclui tmpfs e outros processos do contêiner; o perfil reduzido preserva a
+admissão anterior, sem liberar memória parando outros serviços.
+
+Após homologar e instalar os arquivos desta revisão aprovada, refazer a
+imagem via a7-build-worker.sh usando o ID local previamente aprovado.
+O wrapper recusa imagem antiga sem a marca de paralelismo. Não é necessário
+baixar outro Chromium. A aplicação no host exige janela sem worker ativo.
+Para comparar a mesma revisão cacheada e suíte completa, usar a homologação
+com o mesmo SHA e `sudo env A7_UNIT_WORKERS=1 ...`, depois 2 e 4. A opção
+manual aceita somente 1..4, com teto de dois no perfil de memória reduzido.
+Registrar duração, CPU acumulada e pico RAM de cada tentativa e conferir o
+perfil escolhido; não comparar resultados com seleção ou perfil diferentes.
+Não alterar o último verde de produção durante o benchmark de candidato.
+Nenhuma aceleração é garantida sem medição na VPS.
