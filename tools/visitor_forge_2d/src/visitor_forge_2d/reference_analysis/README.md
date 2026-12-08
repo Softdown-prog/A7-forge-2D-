@@ -32,6 +32,9 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 - [`reference_temporal.py`](reference_temporal.py) — importação pública `visitor_forge_2d.reference_temporal`.
 - [`reference_topology.py`](reference_topology.py) — importação pública `visitor_forge_2d.reference_topology`.
 
+- [`semantic_knowledge.py`](semantic_knowledge.py) — importação pública `visitor_forge_2d.semantic_knowledge`.
+- [`semantic_knowledge.sql`](semantic_knowledge.sql) — migração explícita PostgreSQL/pgvector.
+
 ## Documentação relacionada
 
 - [A7_REFERENCE_EXTRACT.md](../../../docs/A7_REFERENCE_EXTRACT.md)
@@ -39,3 +42,7 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 - [A7_REFERENCE_STATIC.md](../../../docs/A7_REFERENCE_STATIC.md)
 
 Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).
+
+## Banco de conhecimento visual
+
+`visitor_forge_2d.semantic_knowledge`: índice de evidências e busca lexical vetorial opcional com PostgreSQL/pgvector. Veja [contrato e implantação](../../../docs/A7_VISUAL_KNOWLEDGE.md). Não é um extrator geométrico nem substitui o catálogo de receitas.

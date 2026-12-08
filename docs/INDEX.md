@@ -18,6 +18,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 | Áudio | [a7_audio_lab](../tools/a7_audio_lab/README.md) | README da ferramenta |
 | Análise MCP do LHS | [lhs-mcp](../tools/lhs-mcp/README.md) | README da ferramenta |
 | Infraestrutura e CI | [scripts/ci](../scripts/ci/README.md), [CI do Forge](../tools/visitor_forge_2d/ci/README.md), [workflows](../.github/workflows/README.md) | [VPS](../tools/visitor_forge_2d/ci/vps/README.md) |
+| Banco de conhecimento visual (opt-in PostgreSQL) | [reference_analysis](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md) | [Conhecimento visual](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md) |
 
 ## Dados, testes e arte
 
