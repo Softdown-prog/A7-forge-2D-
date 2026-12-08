@@ -24,6 +24,7 @@ def one(source, output, kind):
     from visitor_forge_2d.reference_shape import analyze
     from visitor_forge_2d.reference_topology import analyze as topology_analyze
     from visitor_forge_2d.reference_regions import analyze as regions_analyze
+    from visitor_forge_2d.reference_region_tracks import analyze as region_tracks_analyze
     from visitor_forge_2d.reference_temporal import analyze as temporal_analyze
     from visitor_forge_2d.reference_appearance import pack as appearance_pack, unpack_appearance
 
@@ -48,6 +49,9 @@ def one(source, output, kind):
         stage = 'regions'
         regions = regions_analyze(output, report, topology)
         write(output/'regions.json', regions)
+        stage = 'region_tracks'
+        tracks = region_tracks_analyze(regions, aligned=True)
+        write(output/'region-tracks.json', tracks)
         stage = 'temporal'
         temporal = temporal_analyze(output, report, baseline_actions=('idle','walk'),
                                     target_action='attack', aligned=True, source=image)
@@ -69,6 +73,9 @@ def one(source, output, kind):
                   'mainTerminalCandidates':[len(f['components'][0]['terminalCandidates']) for f in regions['frames']],
                   'coreCandidates':[sum(len(c['coreCandidates']) for c in f['components']) for f in regions['frames']],
                   'detachedComponents':[len(f['components'])-1 for f in regions['frames']],
+                  'regionMatchedTransitions':tracks['matchedTransitions'],
+                  'regionEligiblePreviousCandidates':tracks['eligiblePreviousCandidates'],
+                  'regionTracksStarted':tracks['tracksStarted'],
                   'temporalAttackFrames':len(temporal['frames']),
                   'temporalNovelRegions':sum(len(f['regions']) for f in temporal['frames']),
                   'temporalDetachedNovelRegions':sum(r['kind']=='detached-novel' for f in temporal['frames'] for r in f['regions']),

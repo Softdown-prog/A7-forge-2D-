@@ -29,7 +29,7 @@ An improvement in one view does not guarantee better art. Review all four
 directions and the original image, then update the authored form and mask
 spec consistently if accepting a proposal. Rigged recipes are rejected:
 joint pivots/attachments cannot safely be modified by this static tool.
-No automated chained search or runtime promotion. Next: full-resolution
+No runtime promotion. Next: full-resolution
 reference and semantic region scoring, validated constraints for attachments,
 and measured timing. No speedup claim until measured.
 
@@ -53,3 +53,25 @@ explicit south hypothesis. Its regression test emits A7_WIZARD_FIT_METRICS
 with measured baseline, proposed change, candidate scores, attempt count,
 hashes and wall time. Timing is runner-dependent, not a deterministic
 field or a measurement of human productivity.
+
+
+## Bounded chained search
+
+Optional `--rounds 3` runs up to three rounds. Default remains one round.
+Each round evaluates the adjacent ±10 percentage-point scale steps for
+each explicit group, using the best accepted combination as its starting
+point. All factors refer to the original recipe and stay within 0.8–1.2;
+every candidate uses the original fixed camera and pixel scale. Repeated
+states reuse their cached score, including rejected states. Stop if no
+candidate gains at least 0.01 IoU over the current best. At most 25 distinct
+evaluation attempts (19 for the three-group wizard). The report records
+accepted changes, per-round scores and final group factors. renderAttempts
+counts distinct evaluation attempts, which may reject before rasterization.
+bestChange means the last accepted change, not the entire combination.
+The state map in each trial uses integer tenths (10 = original scale).
+
+Evidence from PR #165, corrected commit fc2ed0b: seven evaluations,
+baseline IoU 0.4587112172, best 0.4736098021 (robe_skirt 1.1), elapsed
+1.708 seconds on GitHub Actions. This is single-view silhouette overlap,
+not visual fidelity or a measured VPS benchmark. The chained pilot emits
+A7_WIZARD_ITERATIVE_METRICS with its own timing and measured scores.

@@ -116,3 +116,46 @@ def test_wizard_detailed_fit_measurement(capsys):
             "inputRecipeSha256":result["inputRecipeSha256"],
             "proposedRecipeSha256":result["proposedRecipeSha256"]
         },sort_keys=True),flush=True)
+
+
+def test_iterative_wizard_fit_bounded_and_monotone(capsys):
+    from time import perf_counter
+    recipe=json.loads((PROJECTS/"wizard_v01.recipe.json").read_text())
+    original=copy.deepcopy(recipe)
+    report=json.loads((PROJECTS/"reference.summary.json").read_text())
+    detail=json.loads((PROJECTS/"reference.detail.idle.json").read_text())
+    groups=json.loads((PROJECTS/"reference.fit-groups.json").read_text())
+    single=fit(recipe,report,"idle",0,"south",groups,96,detail=detail)
+    start=perf_counter()
+    result=fit(recipe,report,"idle",0,"south",groups,96,detail=detail,rounds=3)
+    elapsed=perf_counter()-start
+    assert recipe==original
+    assert result["fixedCamera"]==single["fixedCamera"]
+    assert result["frameSize"]==single["frameSize"]
+    assert result["bestIou"]>=single["bestIou"]>=result["baseline"]["iou"]
+    assert result["baseline"]==single["baseline"]
+    assert result["acceptedChanges"][:1]==single["acceptedChanges"]
+    assert 1<=result["roundsCompleted"]<=3
+    assert 1<=result["renderAttempts"]<=19
+    assert result["renderAttempts"]==1+sum(not t["cached"] for t in result["trials"])
+    assert all(.8<=v<=1.2 for v in result["finalGroupFactors"].values())
+    expected=recipe
+    for group in groups:
+        factor=result["finalGroupFactors"][group["name"]]
+        if factor!=1:
+            expected=scaled(expected,group,factor)
+    assert result["proposedRecipe"]==expected
+    assert not result["artApproved"] and not result["runtimePromotion"]
+    assert all(a["iou"]+.009999<=b["iou"] for a,b in zip(result["acceptedChanges"],result["acceptedChanges"][1:]))
+    with capsys.disabled():
+        print("A7_WIZARD_ITERATIVE_METRICS "+json.dumps({
+            "baselineIou":result["baseline"]["iou"],"singleRoundIou":single["bestIou"],
+            "bestIou":result["bestIou"],"factors":result["finalGroupFactors"],
+            "roundHistory":result["roundHistory"],"renderAttempts":result["renderAttempts"],
+            "elapsedSeconds":round(elapsed,3)},sort_keys=True),flush=True)
+
+
+@pytest.mark.parametrize("rounds",[0,4,True,1.5])
+def test_reject_unbounded_round_count(rounds):
+    with pytest.raises(ValueError,match="1..3 fit rounds"):
+        fit(fixture(),{},"idle",0,"south",[],rounds=rounds)
