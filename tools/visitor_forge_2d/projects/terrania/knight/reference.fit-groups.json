@@ -1,0 +1,66 @@
+[
+  {
+    "name": "helmet",
+    "parts": [
+      "face",
+      "nose",
+      "neck",
+      "helm_shell",
+      "helm_brow",
+      "helm_cheek_l",
+      "helm_cheek_r",
+      "helm_ridge",
+      "plume"
+    ],
+    "pivot": [
+      0,
+      0,
+      2.37
+    ]
+  },
+  {
+    "name": "torso",
+    "parts": [
+      "undersuit",
+      "breastplate",
+      "backplate",
+      "breast_rim",
+      "waist",
+      "buckle"
+    ],
+    "pivot": [
+      0,
+      0,
+      1.67
+    ]
+  },
+  {
+    "name": "shield",
+    "parts": [
+      "shield_rim",
+      "shield_wood",
+      "shield_boss",
+      "shield_boss_highlight"
+    ],
+    "pivot": [
+      0.58,
+      -0.28,
+      1.91
+    ]
+  },
+  {
+    "name": "sword",
+    "parts": [
+      "sword_grip",
+      "sword_pommel",
+      "sword_guard",
+      "sword_blade",
+      "sword_tip"
+    ],
+    "pivot": [
+      -0.55,
+      -0.23,
+      1.52
+    ]
+  }
+]
