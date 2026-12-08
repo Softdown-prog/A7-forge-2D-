@@ -1,0 +1,91 @@
+"""Inspect source geometry contracts without rendering or discarding parameters."""
+from collections import Counter
+from .volume_validation import validate_recipe
+
+CONTRACT = "A7_SOURCE_OPERATIONS_V1"
+# Source semantics, not merely names of visually similar native primitives.
+GEOMETRY_GAPS = {
+    "sphere": ("ico_sphere_subdivision", "smooth_vertex_normals"),
+    "cone": ("native_cone_frustum",),
+    "cyl": ("native_cylinder_scale_segments", "smooth_vertex_normals"),
+    "tube": ("bezier_auto_handles_variable_radius", "curve_resolution_bevel_caps"),
+    "poly": ("polygon_solidify", "smooth_vertex_normals"),
+    "grid": ("deformed_grid_solidify_subdivision", "smooth_vertex_normals"),
+    "torus": ("smooth_vertex_normals",),
+}
+
+
+def inspect_source(recipe):
+    if set(recipe) != {"contract", "assetId", "source", "palette", "materials",
+                       "operations", "orientationDegrees", "studio", "framing"}:
+        raise ValueError("Invalid source recipe envelope")
+    if recipe["contract"] != CONTRACT:
+        raise ValueError("Unknown source recipe")
+    ops, materials = recipe["operations"], recipe["materials"]
+    if not isinstance(ops, list) or not ops or not isinstance(materials, dict):
+        raise ValueError("Missing source operations or materials")
+    gaps = Counter()
+    occurrences = []
+    names = Counter()
+    for index, op in enumerate(ops):
+        kind, args = op["kind"], op["parameters"]
+        name, material = args["name"], args["m"]
+        names[name] += 1
+        if material not in materials:
+            raise ValueError("Unknown source material")
+        features = set(GEOMETRY_GAPS.get(kind, ("unsupported_source_operation:" + kind,)))
+        if kind == "sphere" and args.get("disp"):
+            features.add("deterministic_mesh_displacement")
+        if kind == "sphere" and args.get("ss"):
+            features.add("mesh_subdivision_modifier")
+        if kind == "cone" and not args.get("flat", True):
+            features.add("smooth_vertex_normals")
+        if kind == "cone" and args.get("bevel"):
+            features.add("mesh_bevel_modifier")
+        if args.get("parent") is not None:
+            features.add("source_parent_transform")
+        if kind == "torus":
+            # Validate actual native torus parameters independently of source shading.
+            # RGB is a validation placeholder ONLY; never a converted source material.
+            import math
+            part = {"id": "band", "kind": "torus", "material": "probe",
+                    "center": args["location"], "majorRadius": args["major_radius"],
+                    "minorRadius": args["minor_radius"],
+                    "majorSegments": args["major_segments"],
+                    "minorSegments": args["minor_segments"],
+                    "rotation": [math.degrees(x) for x in args["rotation"]]}
+            try:
+                validate_recipe({"contract": "A7_VOLUMETRIC_V1",
+                                 "materials": {"probe": [0, 0, 0]},
+                                 "camera": {"elevation": 28, "span": 2, "target": [0, 0, 0]},
+                                 "parts": [part]})
+            except ValueError:
+                features.add("native_torus_parameter_incompatibility")
+        mat = materials[material]
+        features.add("linear_rgb_material_input")
+        if mat.get("trans"):
+            features.add("material_transmission_ior")
+        if mat.get("sss"):
+            features.add("material_subsurface")
+        if mat.get("emit") is not None:
+            features.add("material_independent_emission_rgb_strength")
+        if mat.get("bump"):
+            features.add("material_noise_bump")
+        if mat.get("spec") != .5:
+            features.add("material_specular_ior_level")
+        if mat.get("sheen") or mat.get("coat"):
+            features.add("material_sheen_coat")
+        gaps.update(features)
+        occurrences.append({"index": index, "name": name, "kind": kind,
+                            "material": material, "gaps": sorted(features)})
+    global_gaps = ["source_multi_light_world_studio", "source_icon_root_framing"]
+    if any(n > 1 for n in names.values()) or any(not n.isidentifier() for n in names):
+        global_gaps.append("source_part_identity_normalization")
+    gaps.update(global_gaps)
+    return {"contract": "A7_SOURCE_INSPECTION_RESULT_V1", "operation": "inspect",
+            "assetId": recipe["assetId"], "source": recipe["source"],
+            "operationCount": len(ops), "kindCounts": dict(sorted(Counter(
+                op["kind"] for op in ops).items())),
+            "compatible": not gaps, "gaps": dict(sorted(gaps.items())),
+            "globalGaps": global_gaps, "operations": occurrences,
+            "rendered": False, "artApproved": False, "runtimePromotion": False}

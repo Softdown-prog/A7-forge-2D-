@@ -17,6 +17,8 @@ def capabilities():
                 "render": {"output": "four CPU previews, mesh, materials and manifest", "writes": True},
             },
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
+            "sourceInspection": {"contract": "A7_SOURCE_OPERATIONS_V1", "operation": "inspect",
+                                 "renders": False, "compatibilityIsNotApproval": True},
             "heterogeneousBatch": {"contract": "A7_WORKER_BATCH_V1", "maxJobs": 256,
                                    "maxWorkers": 4, "memoryLimit": "external container/cgroup",
                                    "operations": ["inspect", "render"]},
@@ -112,6 +114,11 @@ def execute(request, output=None):
     if type(supersample) is not int or supersample not in (1, 2):
         raise ValueError("Invalid worker supersample")
     fingerprint = digest(request)
+    if recipe.get("contract") == "A7_SOURCE_OPERATIONS_V1":
+        if operation != "inspect":
+            raise ValueError("Source operation recipes are inspect-only")
+        from .volume_source_inspection import inspect_source
+        return {**inspect_source(recipe), "requestSha256": fingerprint}
     triangles = mesh(recipe)
     summary = {"contract": "A7_WORKER_RESULT_V1", "operation": operation,
                "requestSha256": fingerprint, "triangles": len(triangles),
