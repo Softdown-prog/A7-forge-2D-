@@ -69,3 +69,7 @@ Testes offline: pytest tools/visitor_forge_2d/tests/test_semantic_knowledge.py.
 Teste real opcional: A7_KNOWLEDGE_TEST_DSN deve apontar para banco descartável
 com vector instalado; executar o mesmo pytest. A transação é revertida.
 Não usar banco de produção. A VPS não foi modificada por este lote.
+
+## Evidência geométrica complementar
+
+O módulo [`reference_knowledge`](A7_REFERENCE_KNOWLEDGE.md) extrai caminhos exatos de máscaras 24×24 e possui tabelas próprias no mesmo schema. A busca lexical por fonte não certifica rótulos por região nem substitui a revisão de evidência geométrica. Inicialize cada módulo explicitamente com a role de migração; sem segundo banco. A integração com armazenamento R2 permanece futura.
