@@ -1,12 +1,19 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta utilizar, leia [INDEX.md](INDEX.md). Atualize este inventário quando adicionar, mover ou remover arquivos; dados gerados durante execução não entram aqui.
+Mapa dos arquivos versionados após a reorganização e sincronização com a main. Para decidir qual ferramenta utilizar, leia [INDEX.md](INDEX.md). Atualize este inventário quando adicionar, mover ou remover arquivos; dados gerados durante execução não entram aqui.
+
+## Raiz
+
+- [.gitignore](../.gitignore)
+- [AGENTS.md](../AGENTS.md)
+- [README.md](../README.md)
 
 ## .github/workflows
 
 - [README.md](../.github/workflows/README.md)
 - [a7-audio-lab-smoke.yml](../.github/workflows/a7-audio-lab-smoke.yml)
 - [a7-forge-2d-windows.yml](../.github/workflows/a7-forge-2d-windows.yml)
+- [a7-terrania-inventory-inspect.yml](../.github/workflows/a7-terrania-inventory-inspect.yml)
 - [a7-terrania-south-batch.yml](../.github/workflows/a7-terrania-south-batch.yml)
 - [a7-volumetric-browser.yml](../.github/workflows/a7-volumetric-browser.yml)
 - [a7-vps-parallel-validation.yml](../.github/workflows/a7-vps-parallel-validation.yml)
@@ -15,17 +22,12 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [lhs-runner-route.yml](../.github/workflows/lhs-runner-route.yml)
 - [lhs-runner-validation.yml](../.github/workflows/lhs-runner-validation.yml)
 
-## Raiz
-
-- [.gitignore](../.gitignore)
-- [AGENTS.md](../AGENTS.md)
-- [README.md](../README.md)
-
 ## docs
 
 - [A7_DRAW_ENGINE_V1.md](A7_DRAW_ENGINE_V1.md)
 - [A7_FLOWERING_REFERENCE.md](A7_FLOWERING_REFERENCE.md)
 - [A7_HETEROGENEOUS_BATCH.md](A7_HETEROGENEOUS_BATCH.md)
+- [A7_INVENTORY_REFERENCE_LAYERS.md](A7_INVENTORY_REFERENCE_LAYERS.md)
 - [A7_QUALITY_IMPROVEMENTS.md](A7_QUALITY_IMPROVEMENTS.md)
 - [A7_VOLUMETRIC_MIGRATION.md](A7_VOLUMETRIC_MIGRATION.md)
 - [A7_WOOD_AND_REPAIR.md](A7_WOOD_AND_REPAIR.md)
@@ -131,6 +133,14 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 
 - [README.md](../tools/visitor_forge_2d/art/README.md)
 
+## tools/visitor_forge_2d/art/concepts
+
+- [visitor_male_01_directional_walk_preview.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_directional_walk_preview.png)
+- [visitor_male_01_east_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_east_master.png)
+- [visitor_male_01_north_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_north_master.png)
+- [visitor_male_01_south_concept.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_south_concept.png)
+- [visitor_male_01_south_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_south_master.png)
+
 ## tools/visitor_forge_2d/art/concepts/defined_leaves_v5
 
 - [defined_leaves_four_views.png](../tools/visitor_forge_2d/art/concepts/defined_leaves_v5/defined_leaves_four_views.png)
@@ -183,14 +193,6 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [pine_tall_v1_isometric_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_tall_v1_isometric_review.png)
 - [pine_tall_v1_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_tall_v1_review.png)
 
-## tools/visitor_forge_2d/art/concepts
-
-- [visitor_male_01_directional_walk_preview.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_directional_walk_preview.png)
-- [visitor_male_01_east_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_east_master.png)
-- [visitor_male_01_north_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_north_master.png)
-- [visitor_male_01_south_concept.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_south_concept.png)
-- [visitor_male_01_south_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_south_master.png)
-
 ## tools/visitor_forge_2d/art/sources/mango_tree_v1
 
 - [east_foliage.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/east_foliage.png)
@@ -222,17 +224,22 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 
 - [Dockerfile](../tools/visitor_forge_2d/ci/vps/Dockerfile)
 - [README.md](../tools/visitor_forge_2d/ci/vps/README.md)
+- [a7-activate.sh](../tools/visitor_forge_2d/ci/vps/a7-activate.sh)
 - [a7-browser-check.py](../tools/visitor_forge_2d/ci/vps/a7-browser-check.py)
 - [a7-build-worker.sh](../tools/visitor_forge_2d/ci/vps/a7-build-worker.sh)
 - [a7-check.sh](../tools/visitor_forge_2d/ci/vps/a7-check.sh)
+- [a7-image.sh](../tools/visitor_forge_2d/ci/vps/a7-image.sh)
 - [a7-independent-ci.service](../tools/visitor_forge_2d/ci/vps/a7-independent-ci.service)
 - [a7-independent-ci.timer](../tools/visitor_forge_2d/ci/vps/a7-independent-ci.timer)
 - [a7-run-worker.sh](../tools/visitor_forge_2d/ci/vps/a7-run-worker.sh)
 - [a7-verify-candidate.sh](../tools/visitor_forge_2d/ci/vps/a7-verify-candidate.sh)
 - [a7-vps-ci.sh](../tools/visitor_forge_2d/ci/vps/a7-vps-ci.sh)
 - [a7-worker.sh](../tools/visitor_forge_2d/ci/vps/a7-worker.sh)
+- [a7_browser_workspace.py](../tools/visitor_forge_2d/ci/vps/a7_browser_workspace.py)
 - [compose.yaml](../tools/visitor_forge_2d/ci/vps/compose.yaml)
+- [smoke-browser-plugin.sh](../tools/visitor_forge_2d/ci/vps/smoke-browser-plugin.sh)
 - [smoke-builder.sh](../tools/visitor_forge_2d/ci/vps/smoke-builder.sh)
+- [smoke-image.sh](../tools/visitor_forge_2d/ci/vps/smoke-image.sh)
 - [smoke-poller.sh](../tools/visitor_forge_2d/ci/vps/smoke-poller.sh)
 - [smoke-wrapper.sh](../tools/visitor_forge_2d/ci/vps/smoke-wrapper.sh)
 
@@ -246,6 +253,8 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [README.md](../tools/visitor_forge_2d/diagnostics/README.md)
 - [capture_south.mjs](../tools/visitor_forge_2d/diagnostics/capture_south.mjs)
 - [compare_south_layers.py](../tools/visitor_forge_2d/diagnostics/compare_south_layers.py)
+- [inventory_layers.py](../tools/visitor_forge_2d/diagnostics/inventory_layers.py)
+- [inventory_source.py](../tools/visitor_forge_2d/diagnostics/inventory_source.py)
 - [source_layers.mjs](../tools/visitor_forge_2d/diagnostics/source_layers.mjs)
 - [source_layers.test.mjs](../tools/visitor_forge_2d/diagnostics/source_layers.test.mjs)
 - [south-source-layers.json](../tools/visitor_forge_2d/diagnostics/south-source-layers.json)
@@ -302,13 +311,6 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [run.png](../tools/visitor_forge_2d/docs/ik-review/run.png)
 - [shield.png](../tools/visitor_forge_2d/docs/ik-review/shield.png)
 - [walk.png](../tools/visitor_forge_2d/docs/ik-review/walk.png)
-
-## tools/visitor_forge_2d/examples/Ipê_amarelo
-
-- [file_00000000a020820eb84754a936d70bf5.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/file_00000000a020820eb84754a936d70bf5.png)
-- [park_tree_ipe_amarelo_01_east.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/park_tree_ipe_amarelo_01_east.png)
-- [park_tree_ipe_amarelo_01_south.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/park_tree_ipe_amarelo_01_south.png)
-- [park_tree_ipe_amarelo_01_west.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/park_tree_ipe_amarelo_01_west.png)
 
 ## tools/visitor_forge_2d/examples
 
@@ -385,6 +387,13 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [volumetric_skeleton_pirate_03.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.json)
 - [volumetric_skeleton_pirate_03.masks.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.masks.json)
 
+## tools/visitor_forge_2d/examples/Ipê_amarelo
+
+- [file_00000000a020820eb84754a936d70bf5.png](../tools/visitor_forge_2d/examples/Ipê_amarelo/file_00000000a020820eb84754a936d70bf5.png)
+- [park_tree_ipe_amarelo_01_east.png](../tools/visitor_forge_2d/examples/Ipê_amarelo/park_tree_ipe_amarelo_01_east.png)
+- [park_tree_ipe_amarelo_01_south.png](../tools/visitor_forge_2d/examples/Ipê_amarelo/park_tree_ipe_amarelo_01_south.png)
+- [park_tree_ipe_amarelo_01_west.png](../tools/visitor_forge_2d/examples/Ipê_amarelo/park_tree_ipe_amarelo_01_west.png)
+
 ## tools/visitor_forge_2d/examples/briefs
 
 - [flower_bed_daisy_profile_v2.json](../tools/visitor_forge_2d/examples/briefs/flower_bed_daisy_profile_v2.json)
@@ -450,8 +459,25 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 
 ## tools/visitor_forge_2d/projects/terrania
 
+- [SPELL_REFERENCE_DATASETS.md](../tools/visitor_forge_2d/projects/terrania/SPELL_REFERENCE_DATASETS.md)
 - [handoff.json](../tools/visitor_forge_2d/projects/terrania/handoff.json)
 - [project.json](../tools/visitor_forge_2d/projects/terrania/project.json)
+
+## tools/visitor_forge_2d/projects/terrania/east-coastal
+
+- [batch.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/batch.json)
+- [coral-reefs-01.blockout.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/coral-reefs-01.blockout.json)
+- [coral-reefs-01.branch-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/coral-reefs-01.branch-form.json)
+- [coral-reefs-03.organic-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/coral-reefs-03.organic-form.json)
+- [coral-reefs-06.organic-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/coral-reefs-06.organic-form.json)
+- [large-boulders-01.blockout.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/large-boulders-01.blockout.json)
+- [large-boulders-01.moss-study.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/large-boulders-01.moss-study.json)
+- [reference.evidence.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/reference.evidence.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/reference.layout.json)
+- [wreck-debris-01.timber-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/wreck-debris-01.timber-form.json)
+- [wreck-debris-02.nautical-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/wreck-debris-02.nautical-form.json)
+- [wreck-debris-03.timber-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/wreck-debris-03.timber-form.json)
+- [wreck-debris-06.nautical-form.json](../tools/visitor_forge_2d/projects/terrania/east-coastal/wreck-debris-06.nautical-form.json)
 
 ## tools/visitor_forge_2d/projects/terrania/hydra
 
@@ -485,21 +511,101 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/knight/reference.summary.json)
 - [source.webp](../tools/visitor_forge_2d/projects/terrania/knight/source.webp)
 
+## tools/visitor_forge_2d/projects/terrania/references/legacy
+
+- [README.md](../tools/visitor_forge_2d/projects/terrania/references/legacy/README.md)
+- [catalog.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/catalog.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/creatures/woodland_beast
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/creatures/woodland_beast/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/mounts/mountain_griffin
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/mounts/mountain_griffin/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/mounts/royal_horse
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/mounts/royal_horse/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/objects/chests
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/objects/chests/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/scenes/swamp_composition
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/scenes/swamp_composition/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/cemetery
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/cemetery/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/forest_mixed
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/forest_mixed/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/grass_snow_gradients
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/grass_snow_gradients/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/mud
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/mud/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/paths_and_ground
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/paths_and_ground/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/peat
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/peat/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/seasonal_tiles
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/seasonal_tiles/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/shallow_water
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/shallow_water/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/swamp
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/terrain/swamp/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/vegetation/tree_variants
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/vegetation/tree_variants/evidence.json)
+
+## tools/visitor_forge_2d/projects/terrania/references/legacy/vegetation/winter_objects
+
+- [evidence.json](../tools/visitor_forge_2d/projects/terrania/references/legacy/vegetation/winter_objects/evidence.json)
+
 ## tools/visitor_forge_2d/projects/terrania/shipwreck
 
+- [reference.checker-evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.checker-evidence.json)
+- [reference.checker-policy.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.checker-policy.json)
 - [reference.evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.evidence.json)
 - [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.layout.json)
+- [reference.material-evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.material-evidence.json)
+- [reference.material-policy.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.material-policy.json)
+- [reference.material-texture-audit.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.material-texture-audit.json)
+- [reference.structure-evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.structure-evidence.json)
+- [reference.structure-layout.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.structure-layout.json)
 
 ## tools/visitor_forge_2d/projects/terrania/wizard
 
+- [CAST_V03.md](../tools/visitor_forge_2d/projects/terrania/wizard/CAST_V03.md)
 - [IK_IDLE_V02.md](../tools/visitor_forge_2d/projects/terrania/wizard/IK_IDLE_V02.md)
 - [README.md](../tools/visitor_forge_2d/projects/terrania/wizard/README.md)
 - [REVISION_V02.md](../tools/visitor_forge_2d/projects/terrania/wizard/REVISION_V02.md)
+- [REVISION_V03.md](../tools/visitor_forge_2d/projects/terrania/wizard/REVISION_V03.md)
+- [WALK_V03.md](../tools/visitor_forge_2d/projects/terrania/wizard/WALK_V03.md)
 - [reference.color-draft.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.color-draft.json)
 - [reference.detail.idle.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.detail.idle.json)
 - [reference.fit-groups.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.fit-groups.json)
 - [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.layout.json)
 - [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.summary.json)
+- [wizard_arcane_orb.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_arcane_orb.json)
 - [wizard_v01.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v01.form.json)
 - [wizard_v01.masks.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v01.masks.json)
 - [wizard_v01.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v01.recipe.json)
@@ -509,6 +615,57 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [wizard_v02.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.recipe.json)
 - [wizard_v02.rigged.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.rigged.form.json)
 - [wizard_v02.rigged.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.rigged.recipe.json)
+- [wizard_v03.attack.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.attack.json)
+- [wizard_v03.cast-event.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.cast-event.json)
+- [wizard_v03.clips.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.clips.json)
+- [wizard_v03.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.form.json)
+- [wizard_v03.masks.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.masks.json)
+- [wizard_v03.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.recipe.json)
+- [wizard_v03.rigged.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.rigged.form.json)
+- [wizard_v03.rigged.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.rigged.recipe.json)
+- [wizard_v03.walk.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v03.walk.json)
+
+## tools/visitor_forge_2d/projects/terrania/wizard_fire_area
+
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_area/reference.detail.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_area/reference.layout.json)
+- [reference.review-notes.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_area/reference.review-notes.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_area/reference.summary.json)
+- [source.webp](../tools/visitor_forge_2d/projects/terrania/wizard_fire_area/source.webp)
+
+## tools/visitor_forge_2d/projects/terrania/wizard_fire_reference
+
+- [README.md](../tools/visitor_forge_2d/projects/terrania/wizard_fire_reference/README.md)
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_reference/reference.detail.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_reference/reference.layout.json)
+- [reference.review-notes.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_reference/reference.review-notes.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard_fire_reference/reference.summary.json)
+- [source.webp](../tools/visitor_forge_2d/projects/terrania/wizard_fire_reference/source.webp)
+
+## tools/visitor_forge_2d/projects/terrania/wizard_gold
+
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/wizard_gold/reference.detail.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard_gold/reference.layout.json)
+- [reference.review-notes.json](../tools/visitor_forge_2d/projects/terrania/wizard_gold/reference.review-notes.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard_gold/reference.summary.json)
+- [source.webp](../tools/visitor_forge_2d/projects/terrania/wizard_gold/source.webp)
+
+## tools/visitor_forge_2d/projects/terrania/wizard_green
+
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/wizard_green/reference.detail.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard_green/reference.layout.json)
+- [reference.review-notes.json](../tools/visitor_forge_2d/projects/terrania/wizard_green/reference.review-notes.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard_green/reference.summary.json)
+- [source.webp](../tools/visitor_forge_2d/projects/terrania/wizard_green/source.webp)
+
+## tools/visitor_forge_2d/projects/terrania/wizard_griffin
+
+- [README.md](../tools/visitor_forge_2d/projects/terrania/wizard_griffin/README.md)
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/wizard_griffin/reference.detail.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard_griffin/reference.layout.json)
+- [reference.review-notes.json](../tools/visitor_forge_2d/projects/terrania/wizard_griffin/reference.review-notes.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard_griffin/reference.summary.json)
+- [source.webp](../tools/visitor_forge_2d/projects/terrania/wizard_griffin/source.webp)
 
 ## tools/visitor_forge_2d/review
 
@@ -561,9 +718,16 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 ## tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume
 
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/README.md)
+- [volume_branching.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_branching.py)
+- [volume_curved_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_curved_geometry.py)
 - [volume_design_form.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_design_form.py)
+- [volume_faceted.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_faceted.py)
 - [volume_game_scale.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_game_scale.py)
 - [volume_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_geometry.py)
+- [volume_nautical.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_nautical.py)
+- [volume_organic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_organic.py)
+- [volume_polygon_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_polygon_geometry.py)
+- [volume_timber.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_timber.py)
 - [volume_types.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_types.py)
 - [volume_validation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_validation.py)
 - [volumetric.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volumetric.py)
@@ -576,6 +740,7 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [volume_color_qa.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_color_qa.py)
 - [volume_masks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_masks.py)
 - [volume_materials.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_materials.py)
+- [volume_stone.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_stone.py)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig
 
@@ -586,6 +751,7 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [volume_animation_diagnostics.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_diagnostics.py)
 - [volume_animation_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_preview.py)
 - [volume_animation_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_review.py)
+- [volume_cast_event.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_cast_event.py)
 - [volume_foot_contact.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_foot_contact.py)
 - [volume_foot_ik.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_foot_ik.py)
 - [volume_ik.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_ik.py)
@@ -613,22 +779,29 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md)
 - [reference_anchors.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_anchors.py)
 - [reference_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_appearance.py)
+- [reference_catalog.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_catalog.py)
+- [reference_checker.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_checker.py)
 - [reference_deform.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_deform.py)
 - [reference_detail.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_detail.py)
 - [reference_effect_evidence.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_effect_evidence.py)
 - [reference_extract.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_extract.py)
 - [reference_fit.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_fit.py)
 - [reference_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_graph.py)
+- [reference_grid.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_grid.py)
 - [reference_guided.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_guided.py)
 - [reference_landmarks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_landmarks.py)
 - [reference_layers.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_layers.py)
 - [reference_match.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_match.py)
+- [reference_material_texture.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_material_texture.py)
+- [reference_materials.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_materials.py)
+- [reference_pixel_layers.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_pixel_layers.py)
 - [reference_region_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_region_appearance.py)
 - [reference_region_tracks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_region_tracks.py)
 - [reference_regions.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_regions.py)
 - [reference_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_review.py)
 - [reference_shape.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_shape.py)
 - [reference_static.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_static.py)
+- [reference_static_structure.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_static_structure.py)
 - [reference_temporal.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_temporal.py)
 - [reference_topology.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_topology.py)
 
@@ -638,6 +811,7 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [volume_batch.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_batch.py)
 - [volume_recipe_catalog.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_recipe_catalog.py)
 - [volume_rig_catalog.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_rig_catalog.py)
+- [volume_source_inspection.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_source_inspection.py)
 - [volume_worker.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_worker.py)
 
 ## tools/visitor_forge_2d/tests
@@ -645,39 +819,55 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [README.md](../tools/visitor_forge_2d/tests/README.md)
 - [test_animation.py](../tools/visitor_forge_2d/tests/test_animation.py)
 - [test_ci_selection.py](../tools/visitor_forge_2d/tests/test_ci_selection.py)
+- [test_coral_blockout.py](../tools/visitor_forge_2d/tests/test_coral_blockout.py)
 - [test_effect_area_spells.py](../tools/visitor_forge_2d/tests/test_effect_area_spells.py)
 - [test_effect_canvas_detail_contract.py](../tools/visitor_forge_2d/tests/test_effect_canvas_detail_contract.py)
 - [test_effect_projectiles.py](../tools/visitor_forge_2d/tests/test_effect_projectiles.py)
 - [test_effect_sword_trails.py](../tools/visitor_forge_2d/tests/test_effect_sword_trails.py)
+- [test_faceted_geometry.py](../tools/visitor_forge_2d/tests/test_faceted_geometry.py)
 - [test_knight_ik_pilot.py](../tools/visitor_forge_2d/tests/test_knight_ik_pilot.py)
+- [test_nautical_blockout.py](../tools/visitor_forge_2d/tests/test_nautical_blockout.py)
+- [test_organic_blockout.py](../tools/visitor_forge_2d/tests/test_organic_blockout.py)
 - [test_project_animation.py](../tools/visitor_forge_2d/tests/test_project_animation.py)
 - [test_project_delivery.py](../tools/visitor_forge_2d/tests/test_project_delivery.py)
 - [test_project_hydra_draft.py](../tools/visitor_forge_2d/tests/test_project_hydra_draft.py)
 - [test_project_render.py](../tools/visitor_forge_2d/tests/test_project_render.py)
 - [test_project_workspace.py](../tools/visitor_forge_2d/tests/test_project_workspace.py)
 - [test_reference_appearance.py](../tools/visitor_forge_2d/tests/test_reference_appearance.py)
+- [test_reference_catalog.py](../tools/visitor_forge_2d/tests/test_reference_catalog.py)
+- [test_reference_checker.py](../tools/visitor_forge_2d/tests/test_reference_checker.py)
 - [test_reference_deform.py](../tools/visitor_forge_2d/tests/test_reference_deform.py)
 - [test_reference_detail.py](../tools/visitor_forge_2d/tests/test_reference_detail.py)
 - [test_reference_effect_evidence.py](../tools/visitor_forge_2d/tests/test_reference_effect_evidence.py)
 - [test_reference_extract.py](../tools/visitor_forge_2d/tests/test_reference_extract.py)
 - [test_reference_fit.py](../tools/visitor_forge_2d/tests/test_reference_fit.py)
 - [test_reference_graph.py](../tools/visitor_forge_2d/tests/test_reference_graph.py)
+- [test_reference_grid.py](../tools/visitor_forge_2d/tests/test_reference_grid.py)
 - [test_reference_guided.py](../tools/visitor_forge_2d/tests/test_reference_guided.py)
 - [test_reference_knight.py](../tools/visitor_forge_2d/tests/test_reference_knight.py)
 - [test_reference_knight_blockout.py](../tools/visitor_forge_2d/tests/test_reference_knight_blockout.py)
 - [test_reference_layers.py](../tools/visitor_forge_2d/tests/test_reference_layers.py)
+- [test_reference_material_texture.py](../tools/visitor_forge_2d/tests/test_reference_material_texture.py)
+- [test_reference_materials.py](../tools/visitor_forge_2d/tests/test_reference_materials.py)
+- [test_reference_pixel_layers.py](../tools/visitor_forge_2d/tests/test_reference_pixel_layers.py)
 - [test_reference_recovery.py](../tools/visitor_forge_2d/tests/test_reference_recovery.py)
 - [test_reference_region_appearance.py](../tools/visitor_forge_2d/tests/test_reference_region_appearance.py)
 - [test_reference_region_tracks.py](../tools/visitor_forge_2d/tests/test_reference_region_tracks.py)
 - [test_reference_regions.py](../tools/visitor_forge_2d/tests/test_reference_regions.py)
 - [test_reference_revision_review.py](../tools/visitor_forge_2d/tests/test_reference_revision_review.py)
 - [test_reference_shape.py](../tools/visitor_forge_2d/tests/test_reference_shape.py)
+- [test_reference_spell_variants.py](../tools/visitor_forge_2d/tests/test_reference_spell_variants.py)
 - [test_reference_static.py](../tools/visitor_forge_2d/tests/test_reference_static.py)
+- [test_reference_static_structure.py](../tools/visitor_forge_2d/tests/test_reference_static_structure.py)
 - [test_reference_temporal.py](../tools/visitor_forge_2d/tests/test_reference_temporal.py)
 - [test_reference_topology.py](../tools/visitor_forge_2d/tests/test_reference_topology.py)
+- [test_reference_wizard_fire.py](../tools/visitor_forge_2d/tests/test_reference_wizard_fire.py)
+- [test_reference_wizard_griffin.py](../tools/visitor_forge_2d/tests/test_reference_wizard_griffin.py)
 - [test_repository_layout.py](../tools/visitor_forge_2d/tests/test_repository_layout.py)
 - [test_shape_recipe.py](../tools/visitor_forge_2d/tests/test_shape_recipe.py)
 - [test_source_layer_scope.py](../tools/visitor_forge_2d/tests/test_source_layer_scope.py)
+- [test_stone_surface.py](../tools/visitor_forge_2d/tests/test_stone_surface.py)
+- [test_timber_blockout.py](../tools/visitor_forge_2d/tests/test_timber_blockout.py)
 - [test_volume_abyssal_anatomy.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_anatomy.py)
 - [test_volume_abyssal_animation.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_animation.py)
 - [test_volume_abyssal_detail.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_detail.py)
@@ -686,9 +876,12 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [test_volume_animated_batch.py](../tools/visitor_forge_2d/tests/test_volume_animated_batch.py)
 - [test_volume_animation.py](../tools/visitor_forge_2d/tests/test_volume_animation.py)
 - [test_volume_animation_diagnostics.py](../tools/visitor_forge_2d/tests/test_volume_animation_diagnostics.py)
+- [test_volume_branching.py](../tools/visitor_forge_2d/tests/test_volume_branching.py)
 - [test_volume_color_batch.py](../tools/visitor_forge_2d/tests/test_volume_color_batch.py)
 - [test_volume_color_depth.py](../tools/visitor_forge_2d/tests/test_volume_color_depth.py)
+- [test_volume_curved_geometry.py](../tools/visitor_forge_2d/tests/test_volume_curved_geometry.py)
 - [test_volume_design_form.py](../tools/visitor_forge_2d/tests/test_volume_design_form.py)
+- [test_volume_faceted.py](../tools/visitor_forge_2d/tests/test_volume_faceted.py)
 - [test_volume_foot_contact.py](../tools/visitor_forge_2d/tests/test_volume_foot_contact.py)
 - [test_volume_foot_ik.py](../tools/visitor_forge_2d/tests/test_volume_foot_ik.py)
 - [test_volume_game_scale.py](../tools/visitor_forge_2d/tests/test_volume_game_scale.py)
@@ -698,17 +891,27 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [test_volume_ik_integration.py](../tools/visitor_forge_2d/tests/test_volume_ik_integration.py)
 - [test_volume_masks.py](../tools/visitor_forge_2d/tests/test_volume_masks.py)
 - [test_volume_mesh_ground.py](../tools/visitor_forge_2d/tests/test_volume_mesh_ground.py)
+- [test_volume_nautical.py](../tools/visitor_forge_2d/tests/test_volume_nautical.py)
+- [test_volume_organic.py](../tools/visitor_forge_2d/tests/test_volume_organic.py)
 - [test_volume_palette.py](../tools/visitor_forge_2d/tests/test_volume_palette.py)
 - [test_volume_pirate_detail.py](../tools/visitor_forge_2d/tests/test_volume_pirate_detail.py)
+- [test_volume_polygon_geometry.py](../tools/visitor_forge_2d/tests/test_volume_polygon_geometry.py)
+- [test_volume_radial.py](../tools/visitor_forge_2d/tests/test_volume_radial.py)
 - [test_volume_recipe_catalog.py](../tools/visitor_forge_2d/tests/test_volume_recipe_catalog.py)
 - [test_volume_rig.py](../tools/visitor_forge_2d/tests/test_volume_rig.py)
 - [test_volume_rig_spec.py](../tools/visitor_forge_2d/tests/test_volume_rig_spec.py)
 - [test_volume_skin.py](../tools/visitor_forge_2d/tests/test_volume_skin.py)
+- [test_volume_source_inspection.py](../tools/visitor_forge_2d/tests/test_volume_source_inspection.py)
+- [test_volume_stone.py](../tools/visitor_forge_2d/tests/test_volume_stone.py)
+- [test_volume_timber.py](../tools/visitor_forge_2d/tests/test_volume_timber.py)
 - [test_volume_torus.py](../tools/visitor_forge_2d/tests/test_volume_torus.py)
 - [test_volume_validation.py](../tools/visitor_forge_2d/tests/test_volume_validation.py)
 - [test_volume_workers.py](../tools/visitor_forge_2d/tests/test_volume_workers.py)
 - [test_volumetric.py](../tools/visitor_forge_2d/tests/test_volumetric.py)
+- [test_wizard_cast_event.py](../tools/visitor_forge_2d/tests/test_wizard_cast_event.py)
 - [test_wizard_idle_ik.py](../tools/visitor_forge_2d/tests/test_wizard_idle_ik.py)
+- [test_wizard_v03_detail_ik.py](../tools/visitor_forge_2d/tests/test_wizard_v03_detail_ik.py)
+- [test_wizard_walk_ik.py](../tools/visitor_forge_2d/tests/test_wizard_walk_ik.py)
 - [wheel_smoke.py](../tools/visitor_forge_2d/tests/wheel_smoke.py)
 
 ## tools/visitor_forge_2d/tests_browser
@@ -731,8 +934,12 @@ Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta ut
 - [test_volume_palette_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_palette_review.py)
 - [test_volume_walk_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_walk_review.py)
 - [test_volumetric_review.py](../tools/visitor_forge_2d/tests_browser/test_volumetric_review.py)
+- [test_wizard_cast_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_cast_review.py)
 - [test_wizard_idle_ik_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_idle_ik_review.py)
 - [test_wizard_revision_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_revision_review.py)
+- [test_wizard_v03_detail_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_v03_detail_review.py)
+- [test_wizard_v03_idle_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_v03_idle_review.py)
+- [test_wizard_walk_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_walk_review.py)
 
 ## tools/visitor_forge_2d/third_party
 

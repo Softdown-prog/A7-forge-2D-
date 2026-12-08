@@ -17,6 +17,14 @@ def capabilities():
                 "render": {"output": "four CPU previews, mesh, materials and manifest", "writes": True},
             },
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
+            "nativePrimitives": ["box", "ellipsoid", "tube", "torus", "faceted", "cylinder", "frustum", "icosphere", "bezierTube", "polygonSolid"],
+            "staticNauticalForm": {"contract": "A7_STATIC_NAUTICAL_FORM_V1", "module": "visitor_forge_2d.volume_nautical", "maxChains": 8, "maxCoils": 16, "maxLinksPerChain": 32, "nativeOutput": "A7_VOLUMETRIC_V1"},
+            "staticTimberForm": {"contract": "A7_STATIC_TIMBER_FORM_V1", "module": "visitor_forge_2d.volume_timber", "maxTimbers": 32, "maxSplintersPerTimber": 8, "nativeOutput": "A7_VOLUMETRIC_V1"},
+            "staticOrganicForm": {"contract": "A7_STATIC_ORGANIC_FORM_V1", "module": "visitor_forge_2d.volume_organic", "maxFans": 8, "maxPlates": 32, "nativeOutput": "A7_VOLUMETRIC_V1"},
+            "staticBranchForm": {"contract": "A7_STATIC_BRANCH_FORM_V1", "module": "visitor_forge_2d.volume_branching", "maxTrees": 8, "maxBranchesPerTree": 32, "nativeOutput": "A7_VOLUMETRIC_V1"},
+            "facetedLimits": {"rings": [2, 8], "radialSamples": [3, 16], "maxTrianglesPerPart": 256},
+            "sourceInspection": {"contract": "A7_SOURCE_OPERATIONS_V1", "operation": "inspect",
+                                 "renders": False, "compatibilityIsNotApproval": True},
             "heterogeneousBatch": {"contract": "A7_WORKER_BATCH_V1", "maxJobs": 256,
                                    "maxWorkers": 4, "memoryLimit": "external container/cgroup",
                                    "operations": ["inspect", "render"]},
@@ -112,6 +120,11 @@ def execute(request, output=None):
     if type(supersample) is not int or supersample not in (1, 2):
         raise ValueError("Invalid worker supersample")
     fingerprint = digest(request)
+    if recipe.get("contract") == "A7_SOURCE_OPERATIONS_V1":
+        if operation != "inspect":
+            raise ValueError("Source operation recipes are inspect-only")
+        from .volume_source_inspection import inspect_source
+        return {**inspect_source(recipe), "requestSha256": fingerprint}
     triangles = mesh(recipe)
     summary = {"contract": "A7_WORKER_RESULT_V1", "operation": operation,
                "requestSha256": fingerprint, "triangles": len(triangles),

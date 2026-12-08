@@ -9,6 +9,7 @@ Materiais, cores, máscaras e QA cromática do motor volumétrico.
 - [`volume_color_qa.py`](volume_color_qa.py) — importação pública `visitor_forge_2d.volume_color_qa`.
 - [`volume_masks.py`](volume_masks.py) — importação pública `visitor_forge_2d.volume_masks`.
 - [`volume_materials.py`](volume_materials.py) — importação pública `visitor_forge_2d.volume_materials`.
+- [`volume_stone.py`](volume_stone.py) — importação pública `visitor_forge_2d.volume_stone`.
 
 ## Documentação relacionada
 

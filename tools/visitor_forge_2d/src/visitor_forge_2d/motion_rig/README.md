@@ -10,6 +10,7 @@ Rig, cinemática inversa, contato dos pés, skinning e animações volumétricas
 - [`volume_animation_diagnostics.py`](volume_animation_diagnostics.py) — importação pública `visitor_forge_2d.volume_animation_diagnostics`.
 - [`volume_animation_preview.py`](volume_animation_preview.py) — importação pública `visitor_forge_2d.volume_animation_preview`.
 - [`volume_animation_review.py`](volume_animation_review.py) — importação pública `visitor_forge_2d.volume_animation_review`.
+- [`volume_cast_event.py`](volume_cast_event.py) — importação pública `visitor_forge_2d.volume_cast_event`.
 - [`volume_foot_contact.py`](volume_foot_contact.py) — importação pública `visitor_forge_2d.volume_foot_contact`.
 - [`volume_foot_ik.py`](volume_foot_ik.py) — importação pública `visitor_forge_2d.volume_foot_ik`.
 - [`volume_ik.py`](volume_ik.py) — importação pública `visitor_forge_2d.volume_ik`.

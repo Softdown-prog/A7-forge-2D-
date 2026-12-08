@@ -1,0 +1,304 @@
+{
+  "contract": "A7_STATIC_TIMBER_FORM_V1",
+  "recipe": {
+    "contract": "A7_VOLUMETRIC_V1",
+    "assetId": "east-coastal-crossed-timbers-v01",
+    "camera": {
+      "elevation": 35,
+      "span": 4.4,
+      "target": [
+        0,
+        0,
+        0.6
+      ]
+    },
+    "materials": {
+      "rock": [
+        91,
+        110,
+        106
+      ],
+      "wood_old": [
+        119,
+        91,
+        67
+      ],
+      "wood_dark": [
+        84,
+        70,
+        56
+      ],
+      "wood_light": [
+        147,
+        115,
+        83
+      ]
+    },
+    "materialProfiles": {
+      "rock": {
+        "texture": "stone",
+        "frequency": 10,
+        "contrast": 0.16,
+        "roughness": 0.95
+      },
+      "wood_old": {
+        "texture": "grain",
+        "frequency": 12,
+        "contrast": 0.23,
+        "roughness": 0.94
+      },
+      "wood_dark": {
+        "texture": "grain",
+        "frequency": 14,
+        "contrast": 0.24,
+        "roughness": 0.96
+      },
+      "wood_light": {
+        "texture": "grain",
+        "frequency": 10,
+        "contrast": 0.19,
+        "roughness": 0.9
+      }
+    },
+    "parts": [
+      {
+        "id": "base_left",
+        "kind": "faceted",
+        "material": "rock",
+        "center": [
+          -0.65,
+          0,
+          0.22
+        ],
+        "radii": [
+          0.57,
+          0.43,
+          0.22
+        ],
+        "rings": [
+          {
+            "z": -1,
+            "radial": [
+              0.78,
+              0.8,
+              0.65,
+              0.92,
+              0.72,
+              0.85
+            ]
+          },
+          {
+            "z": -0.25,
+            "radial": [
+              0.95,
+              0.9,
+              1,
+              0.84,
+              0.85,
+              0.96
+            ]
+          },
+          {
+            "z": 1,
+            "radial": [
+              0.32,
+              0.55,
+              0.4,
+              0.48,
+              0.43,
+              0.5
+            ]
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "base_middle",
+        "kind": "faceted",
+        "material": "rock",
+        "center": [
+          0,
+          0.06,
+          0.26
+        ],
+        "radii": [
+          0.65,
+          0.48,
+          0.26
+        ],
+        "rings": [
+          {
+            "z": -1,
+            "radial": [
+              0.85,
+              0.8,
+              0.92,
+              0.7,
+              0.8,
+              0.75
+            ]
+          },
+          {
+            "z": -0.25,
+            "radial": [
+              0.92,
+              0.84,
+              0.76,
+              1,
+              0.82,
+              0.9
+            ]
+          },
+          {
+            "z": 1,
+            "radial": [
+              0.42,
+              0.33,
+              0.53,
+              0.48,
+              0.45,
+              0.39
+            ]
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          20
+        ]
+      },
+      {
+        "id": "base_right",
+        "kind": "faceted",
+        "material": "rock",
+        "center": [
+          0.65,
+          -0.05,
+          0.2
+        ],
+        "radii": [
+          0.54,
+          0.42,
+          0.2
+        ],
+        "rings": [
+          {
+            "z": -1,
+            "radial": [
+              0.75,
+              0.91,
+              0.73,
+              0.82,
+              0.88,
+              0.77
+            ]
+          },
+          {
+            "z": -0.25,
+            "radial": [
+              0.9,
+              0.8,
+              0.96,
+              0.86,
+              0.82,
+              1
+            ]
+          },
+          {
+            "z": 1,
+            "radial": [
+              0.28,
+              0.51,
+              0.44,
+              0.33,
+              0.47,
+              0.34
+            ]
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          40
+        ]
+      }
+    ]
+  },
+  "timbers": [
+    {
+      "id": "lower_beam",
+      "material": "wood_dark",
+      "center": [
+        0,
+        -0.05,
+        0.4
+      ],
+      "length": 2.2,
+      "width": 0.31,
+      "thickness": 0.14,
+      "heading": 28,
+      "tilt": 6,
+      "splinters": [
+        {
+          "end": 1,
+          "offset": -0.5,
+          "width": 0.27,
+          "length": 0.18
+        },
+        {
+          "end": -1,
+          "offset": 0.4,
+          "width": 0.4,
+          "length": 0.12
+        }
+      ]
+    },
+    {
+      "id": "cross_beam",
+      "material": "wood_old",
+      "center": [
+        -0.06,
+        0.02,
+        0.6
+      ],
+      "length": 2,
+      "width": 0.36,
+      "thickness": 0.16,
+      "heading": -36,
+      "tilt": -9,
+      "splinters": [
+        {
+          "end": 1,
+          "offset": -0.55,
+          "width": 0.29,
+          "length": 0.23
+        },
+        {
+          "end": 1,
+          "offset": 0.48,
+          "width": 0.34,
+          "length": 0.11
+        }
+      ]
+    },
+    {
+      "id": "small_board",
+      "material": "wood_light",
+      "center": [
+        0.22,
+        -0.48,
+        0.18
+      ],
+      "length": 1.15,
+      "width": 0.24,
+      "thickness": 0.095,
+      "heading": 12,
+      "tilt": 0,
+      "splinters": []
+    }
+  ]
+}

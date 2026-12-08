@@ -24,9 +24,10 @@ fi
 alias="localhost/a7-ci-browser-base:${expected#sha256:}"
 docker image tag "$expected" "$alias"
 [[ $(docker image inspect --format '{{.Id}}' "$alias") == "$expected" ]]
-docker build --pull=false --tag a7-independent-ci:local \
+tag=${A7_BUILD_TAG:-a7-independent-ci:local}
+docker build --pull=false --tag "$tag" \
   --build-arg A7_BROWSER_BASE="$alias" \
   --build-arg A7_BROWSER_BASE_ID="$expected" "$here"
 [[ $(docker image inspect --format '{{index .Config.Labels "io.softdown.a7-ci.chromium-base-id"}}' \
-  a7-independent-ci:local) == "$expected" ]]
+  "$tag") == "$expected" ]]
 echo "A7 worker reuses the existing browser base: $expected"

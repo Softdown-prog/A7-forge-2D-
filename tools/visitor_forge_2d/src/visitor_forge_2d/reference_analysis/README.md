@@ -6,22 +6,29 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 
 - [`reference_anchors.py`](reference_anchors.py) — importação pública `visitor_forge_2d.reference_anchors`.
 - [`reference_appearance.py`](reference_appearance.py) — importação pública `visitor_forge_2d.reference_appearance`.
+- [`reference_catalog.py`](reference_catalog.py) — importação pública `visitor_forge_2d.reference_catalog`.
+- [`reference_checker.py`](reference_checker.py) — importação pública `visitor_forge_2d.reference_checker`.
 - [`reference_deform.py`](reference_deform.py) — importação pública `visitor_forge_2d.reference_deform`.
 - [`reference_detail.py`](reference_detail.py) — importação pública `visitor_forge_2d.reference_detail`.
 - [`reference_effect_evidence.py`](reference_effect_evidence.py) — importação pública `visitor_forge_2d.reference_effect_evidence`.
 - [`reference_extract.py`](reference_extract.py) — importação pública `visitor_forge_2d.reference_extract`.
 - [`reference_fit.py`](reference_fit.py) — importação pública `visitor_forge_2d.reference_fit`.
 - [`reference_graph.py`](reference_graph.py) — importação pública `visitor_forge_2d.reference_graph`.
+- [`reference_grid.py`](reference_grid.py) — importação pública `visitor_forge_2d.reference_grid`.
 - [`reference_guided.py`](reference_guided.py) — importação pública `visitor_forge_2d.reference_guided`.
 - [`reference_landmarks.py`](reference_landmarks.py) — importação pública `visitor_forge_2d.reference_landmarks`.
 - [`reference_layers.py`](reference_layers.py) — importação pública `visitor_forge_2d.reference_layers`.
 - [`reference_match.py`](reference_match.py) — importação pública `visitor_forge_2d.reference_match`.
+- [`reference_material_texture.py`](reference_material_texture.py) — importação pública `visitor_forge_2d.reference_material_texture`.
+- [`reference_materials.py`](reference_materials.py) — importação pública `visitor_forge_2d.reference_materials`.
+- [`reference_pixel_layers.py`](reference_pixel_layers.py) — importação pública `visitor_forge_2d.reference_pixel_layers`.
 - [`reference_region_appearance.py`](reference_region_appearance.py) — importação pública `visitor_forge_2d.reference_region_appearance`.
 - [`reference_region_tracks.py`](reference_region_tracks.py) — importação pública `visitor_forge_2d.reference_region_tracks`.
 - [`reference_regions.py`](reference_regions.py) — importação pública `visitor_forge_2d.reference_regions`.
 - [`reference_review.py`](reference_review.py) — importação pública `visitor_forge_2d.reference_review`.
 - [`reference_shape.py`](reference_shape.py) — importação pública `visitor_forge_2d.reference_shape`.
 - [`reference_static.py`](reference_static.py) — importação pública `visitor_forge_2d.reference_static`.
+- [`reference_static_structure.py`](reference_static_structure.py) — importação pública `visitor_forge_2d.reference_static_structure`.
 - [`reference_temporal.py`](reference_temporal.py) — importação pública `visitor_forge_2d.reference_temporal`.
 - [`reference_topology.py`](reference_topology.py) — importação pública `visitor_forge_2d.reference_topology`.
 

@@ -1,0 +1,221 @@
+{
+  "contract": "A7_STATIC_MATERIAL_EVIDENCE_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "paletteIds": {
+    "cloth": 2,
+    "metal": 3,
+    "rope": 4,
+    "sea-growth": 5,
+    "wood": 6
+  },
+  "prototypes": {
+    "cloth": [
+      [
+        103,
+        102,
+        87
+      ],
+      [
+        109,
+        109,
+        93
+      ]
+    ],
+    "metal": [
+      [
+        64,
+        86,
+        90
+      ],
+      [
+        99,
+        84,
+        66
+      ]
+    ],
+    "rope": [
+      [
+        55,
+        49,
+        44
+      ],
+      [
+        67,
+        64,
+        61
+      ]
+    ],
+    "sea-growth": [
+      [
+        54,
+        70,
+        74
+      ],
+      [
+        101,
+        139,
+        135
+      ]
+    ],
+    "wood": [
+      [
+        55,
+        58,
+        55
+      ],
+      [
+        77,
+        70,
+        62
+      ]
+    ]
+  },
+  "validation": {
+    "cloth": {
+      "cloth": 16,
+      "unknown": 36,
+      "wood": 4
+    },
+    "metal": {
+      "metal": 5,
+      "sea-growth": 3,
+      "unknown": 40
+    },
+    "rope": {
+      "cloth": 6,
+      "rope": 6,
+      "unknown": 14,
+      "wood": 2
+    },
+    "sea-growth": {
+      "metal": 8,
+      "sea-growth": 8,
+      "unknown": 32,
+      "wood": 1
+    },
+    "wood": {
+      "rope": 5,
+      "unknown": 11,
+      "wood": 1
+    }
+  },
+  "enabledLabels": [],
+  "parts": [
+    {
+      "id": "stern",
+      "candidatePixels": 141255,
+      "counts": {
+        "unknown": 141255
+      }
+    },
+    {
+      "id": "bow",
+      "candidatePixels": 77325,
+      "counts": {
+        "unknown": 77325
+      }
+    },
+    {
+      "id": "deck-cannon",
+      "candidatePixels": 3523,
+      "counts": {
+        "unknown": 3523
+      }
+    },
+    {
+      "id": "torn-sail",
+      "candidatePixels": 5338,
+      "counts": {
+        "unknown": 5338
+      }
+    },
+    {
+      "id": "rope-coil-upper",
+      "candidatePixels": 2271,
+      "counts": {
+        "unknown": 2271
+      }
+    },
+    {
+      "id": "rope-coil-small",
+      "candidatePixels": 551,
+      "counts": {
+        "unknown": 551
+      }
+    },
+    {
+      "id": "rope-coil-large",
+      "candidatePixels": 835,
+      "counts": {
+        "unknown": 835
+      }
+    },
+    {
+      "id": "cannon",
+      "candidatePixels": 4492,
+      "counts": {
+        "unknown": 4492
+      }
+    },
+    {
+      "id": "crate-stack",
+      "candidatePixels": 4931,
+      "counts": {
+        "unknown": 4931
+      }
+    },
+    {
+      "id": "bell",
+      "candidatePixels": 2021,
+      "counts": {
+        "unknown": 2021
+      }
+    },
+    {
+      "id": "chest",
+      "candidatePixels": 3201,
+      "counts": {
+        "unknown": 3201
+      }
+    },
+    {
+      "id": "chain-pile",
+      "candidatePixels": 7931,
+      "counts": {
+        "unknown": 7931
+      }
+    },
+    {
+      "id": "plank-short",
+      "candidatePixels": 946,
+      "counts": {
+        "unknown": 946
+      }
+    },
+    {
+      "id": "plank-long",
+      "candidatePixels": 3716,
+      "counts": {
+        "unknown": 3716
+      }
+    },
+    {
+      "id": "plank-stack",
+      "candidatePixels": 2219,
+      "counts": {
+        "unknown": 2219
+      }
+    },
+    {
+      "id": "plank-diagonal",
+      "candidatePixels": 2182,
+      "counts": {
+        "unknown": 2182
+      }
+    }
+  ],
+  "maskMeaning": "0=outside-evidence,1=unknown,2+=color-candidate",
+  "materialConfirmed": false,
+  "alphaRestored": false,
+  "artApproved": false
+}

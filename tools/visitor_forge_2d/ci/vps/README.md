@@ -44,22 +44,15 @@ não encontrar Chromium 141.0.7390.37/r1194, o build ou o worker recusa; não
 há fallback para outro navegador.
 
 ```bash
-sudo install -d -m 0755 /opt/a7-independent-ci
-sudo install -d -m 0750 /var/lib/a7-independent-ci
-sudo install -m 0644 Dockerfile compose.yaml a7-browser-check.py /opt/a7-independent-ci/
-sudo install -m 0755 a7-build-worker.sh a7-check.sh a7-worker.sh a7-run-worker.sh \
-  a7-vps-ci.sh a7-verify-candidate.sh /opt/a7-independent-ci/
-sudo docker image inspect --format '{{.Id}}' panel-dev-toolbox:browser
-# Conferir com o ID previamente aprovado para esta máquina, não aprovar
-# automaticamente qualquer imagem que esteja com a tag.
-sudo /opt/a7-independent-ci/a7-build-worker.sh sha256:<ID_LOCAL_APROVADO>
+# Em um checkout revisado, a partir de tools/visitor_forge_2d/ci/vps:
+sudo ./a7-activate.sh stage sha256:<ID_LOCAL_APROVADO>
 ```
 
 Antes de habilitar o timer ou aprovar o merge, executar o SHA exato revisado de
 `refs/pull/<PR>/merge` (preferível, se GitHub o oferece) ou `head`:
 
 ```bash
-sudo /opt/a7-independent-ci/a7-verify-candidate.sh <PR> merge <SHA_COMPLETO>
+sudo /opt/a7-ci-releases/<RELEASE_PREPARADA>/a7-verify-candidate.sh <PR> merge <SHA_COMPLETO>
 ```
 
 Se o ref mudar, o comando recusa antes de rodar os testes. O teste sempre tem
@@ -76,10 +69,9 @@ Depois do teste de promoção, a instalação pode rodar a main atual uma vez e
 posteriormente instalar o timer; só habilitar se autorizado:
 
 ```bash
-sudo /opt/a7-independent-ci/a7-vps-ci.sh --once
-sudo install -m 0644 a7-independent-ci.service a7-independent-ci.timer /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now a7-independent-ci.timer
+sudo ./a7-activate.sh select <RELEASE_PREPARADA>
+systemctl is-enabled a7-independent-ci.timer
+systemctl is-active a7-independent-ci.timer
 ```
 
 O timer consulta main a cada dois minutos após a última execução. Não repete
@@ -94,7 +86,7 @@ sudo journalctl -u a7-independent-ci.service -n 60 --no-pager
 sudo cat /var/lib/a7-independent-ci/status.json
 sudo cat /var/lib/a7-independent-ci/last-green
 sudo ls -lt /var/lib/a7-independent-ci/runs | head
-sudo /opt/a7-independent-ci/a7-vps-ci.sh --offline
+sudo /opt/a7-ci-releases/current/a7-vps-ci.sh --offline
 ```
 
 O painel pode mostrar os mesmos comandos de leitura. O recibo do último
@@ -161,3 +153,22 @@ Registrar duração, CPU acumulada e pico RAM de cada tentativa e conferir o
 perfil escolhido; não comparar resultados com seleção ou perfil diferentes.
 Não alterar o último verde de produção durante o benchmark de candidato.
 Nenhuma aceleração é garantida sem medição na VPS.
+
+### Retenção e reversão
+
+Cada release em `/opt/a7-ci-releases` guarda os scripts revisados, o ID da imagem
+e um arquivo Docker com SHA-256. A instalação usa a trava global e a do worker.
+Repetir a instalação do mesmo commit e base seleciona a release existente.
+Quando o ID falta, o próximo job valida e carrega o arquivo sob a trava, sem
+acessar o registro. A falta de uma imagem válida adia o SHA (75). Consulte
+`runs/<sha>.<tentativa>/test.log` e `status.json` mesmo se o painel estiver fora.
+
+Use `sudo ./a7-activate.sh select NOME_DA_RELEASE_ANTERIOR` para reverter.
+Na primeira migração os arquivos de unidade anteriores ficam em
+`/opt/a7-ci-releases/legacy` e os scripts antigos em `/opt/a7-independent-ci`.
+Para retornar à instalação antiga, com o CI ocioso, restaure os dois arquivos
+de unidade de legacy para /etc/systemd/system e execute systemctl daemon-reload.
+Confira a imagem da instalação anterior antes de reativá-la.
+No perfil de navegador, dois processos compartilham o mesmo cgroup e gravam
+saídas distintas por worker. Para execução serial, configure
+`Environment=A7_BROWSER_WORKERS=1` em um drop-in da unidade.

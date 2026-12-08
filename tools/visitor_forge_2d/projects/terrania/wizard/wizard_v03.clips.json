@@ -1,0 +1,83 @@
+[
+  {
+    "contract": "A7_VOLUME_CLIP_V1",
+    "id": "idle",
+    "loop": true,
+    "frameCount": 6,
+    "frameDurationMs": 160,
+    "groundParts": [
+      "boot_l",
+      "boot_r"
+    ],
+    "keyframes": [
+      {
+        "time": 0,
+        "rotations": {}
+      },
+      {
+        "time": 0.5,
+        "rotations": {
+          "chest": [
+            0,
+            2,
+            2
+          ],
+          "head_joint": [
+            0,
+            -2,
+            -2
+          ],
+          "shoulder_l": [
+            3,
+            0,
+            0
+          ],
+          "elbow_l": [
+            -3,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "time": 1,
+        "rotations": {}
+      }
+    ],
+    "footIK": {
+      "contacts": [
+        {
+          "chain": "leg_l",
+          "part": "boot_l",
+          "start": 0,
+          "end": 1,
+          "anchor": 0.5,
+          "blend": 0,
+          "orientation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "chain": "leg_r",
+          "part": "boot_r",
+          "start": 0,
+          "end": 1,
+          "anchor": 0.5,
+          "blend": 0,
+          "orientation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "maxPelvisHeight": 0,
+      "maxPelvisShift": 0
+    },
+    "equipmentContacts": {
+      "staff_grip": 1
+    }
+  }
+]

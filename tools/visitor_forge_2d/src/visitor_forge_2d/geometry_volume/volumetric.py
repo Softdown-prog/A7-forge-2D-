@@ -6,7 +6,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from .volume_geometry import rotate_xyz, tube, torus
+from .volume_geometry import rotate_xyz, tube, torus, frustum
+from .volume_curved_geometry import icosphere, bezier_tube
+from .volume_polygon_geometry import polygon_solid
+from .volume_faceted import faceted
 from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
@@ -67,6 +70,22 @@ def mesh(recipe):
             vertices, faces = tube(points, part["radii"], part.get("sides",12))
             triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
             continue
+        if part["kind"] == "polygonSolid":
+            vertices, faces = polygon_solid(part["points"], part["thickness"],
+                                            part.get("offset", 0))
+            angles = part.get("rotation", [0, 0, 0])
+            center = part.get("center", [0, 0, 0])
+            vertices = [tuple(c+t for c,t in zip(center,rotate_xyz(v,angles)))
+                        for v in vertices]
+            triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
+            continue
+        if part["kind"] == "bezierTube":
+            vertices, faces = bezier_tube(part["points"], part["radii"],
+                part["resolution"], part["bevelResolution"],
+                fill_caps=part.get("fillCaps", True),
+                left=part.get("leftHandles"), right=part.get("rightHandles"))
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
+            continue
         if part["kind"] == "torus":
             vertices, faces = torus(part["majorRadius"], part["minorRadius"],
                                     part.get("majorSegments", 32), part.get("minorSegments", 12))
@@ -74,6 +93,18 @@ def mesh(recipe):
             angles = part.get("rotation", [0, 0, 0])
             vertices = [tuple(c + t for c, t in zip(center, rotate_xyz(v, angles)))
                         for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
+            continue
+        if part["kind"] in ("cylinder", "frustum"):
+            bottom = part["radius"] if part["kind"] == "cylinder" else part["bottomRadius"]
+            top = part["radius"] if part["kind"] == "cylinder" else part["topRadius"]
+            vertices, faces = frustum(bottom, top, part["height"], part["sides"],
+                                      part.get("phase", 0))
+            scale = part.get("scale", [1, 1, 1])
+            angles = part.get("rotation", [0, 0, 0])
+            center = part["center"]
+            vertices = [tuple(c + t for c, t in zip(center, rotate_xyz(
+                tuple(x * s for x, s in zip(v, scale)), angles))) for v in vertices]
             triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
             continue
         center = vector(part["center"],3)
@@ -84,13 +115,21 @@ def mesh(recipe):
         def transform(v):
             rotated=rotate_xyz(tuple(v[i]*radii[i] for i in range(3)),angles)
             return tuple(c+t for c,t in zip(center,rotated))
-        if part["kind"] == "box":
+        if part["kind"] == "faceted":
+            vertices, faces = faceted(part["rings"])
+            vertices = [transform(v) for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
+        elif part["kind"] == "box":
             vertices=[transform(v) for v in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
                                             (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
             faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
             for a,b,c,d in faces:
                 triangles.extend([(name,mat,(vertices[a],vertices[b],vertices[c])),
                                   (name,mat,(vertices[a],vertices[c],vertices[d]))])
+        elif part["kind"] == "icosphere":
+            vertices, faces = icosphere(part["subdivisions"])
+            vertices = [transform(v) for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
         elif part["kind"] == "ellipsoid":
             def point(i,j):
                 t=math.pi*i/12
@@ -150,7 +189,7 @@ def render(recipe, triangles, direction, size=144, *, supersample=1, shadow_map=
         rgb=colors[mat]
         profile=profiles.get(mat,{})
         a,b,c=map(project,verts)
-        textured=profile.get("texture","plain")!="plain" and profile.get("contrast",0)>0
+        textured=profile.get("texture","plain")!="plain" and (profile.get("contrast",0)>0 or profile.get("mossCoverage",0)>0)
         constant=shade(rgb,profile,(0,0,0),n,light,toward,ambient,diffuse,specular,1)
         for x,y,u,v,w in samples(a,b,c,size):
             z=u*a[2]+v*b[2]+w*c[2]

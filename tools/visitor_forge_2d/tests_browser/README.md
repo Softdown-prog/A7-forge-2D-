@@ -21,7 +21,11 @@ Testes Playwright e prévias visuais. Preservar Chromium e critérios de homolog
 - [test_volume_palette_review.py](test_volume_palette_review.py)
 - [test_volume_walk_review.py](test_volume_walk_review.py)
 - [test_volumetric_review.py](test_volumetric_review.py)
+- [test_wizard_cast_review.py](test_wizard_cast_review.py)
 - [test_wizard_idle_ik_review.py](test_wizard_idle_ik_review.py)
 - [test_wizard_revision_review.py](test_wizard_revision_review.py)
+- [test_wizard_v03_detail_review.py](test_wizard_v03_detail_review.py)
+- [test_wizard_v03_idle_review.py](test_wizard_v03_idle_review.py)
+- [test_wizard_walk_review.py](test_wizard_walk_review.py)
 
 [Índice geral por responsabilidade](../../../docs/INDEX.md) · [Inventário completo de arquivos](../../../docs/FILE_INDEX.md)

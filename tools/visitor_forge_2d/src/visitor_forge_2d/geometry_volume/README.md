@@ -4,9 +4,16 @@ Geometria e prévia volumétrica opcionais: não confundir com o desenhador proc
 
 ## Módulos desta pasta
 
+- [`volume_branching.py`](volume_branching.py) — importação pública `visitor_forge_2d.volume_branching`.
+- [`volume_curved_geometry.py`](volume_curved_geometry.py) — importação pública `visitor_forge_2d.volume_curved_geometry`.
 - [`volume_design_form.py`](volume_design_form.py) — importação pública `visitor_forge_2d.volume_design_form`.
+- [`volume_faceted.py`](volume_faceted.py) — importação pública `visitor_forge_2d.volume_faceted`.
 - [`volume_game_scale.py`](volume_game_scale.py) — importação pública `visitor_forge_2d.volume_game_scale`.
 - [`volume_geometry.py`](volume_geometry.py) — importação pública `visitor_forge_2d.volume_geometry`.
+- [`volume_nautical.py`](volume_nautical.py) — importação pública `visitor_forge_2d.volume_nautical`.
+- [`volume_organic.py`](volume_organic.py) — importação pública `visitor_forge_2d.volume_organic`.
+- [`volume_polygon_geometry.py`](volume_polygon_geometry.py) — importação pública `visitor_forge_2d.volume_polygon_geometry`.
+- [`volume_timber.py`](volume_timber.py) — importação pública `visitor_forge_2d.volume_timber`.
 - [`volume_types.py`](volume_types.py) — importação pública `visitor_forge_2d.volume_types`.
 - [`volume_validation.py`](volume_validation.py) — importação pública `visitor_forge_2d.volume_validation`.
 - [`volumetric.py`](volumetric.py) — importação pública `visitor_forge_2d.volumetric`.
