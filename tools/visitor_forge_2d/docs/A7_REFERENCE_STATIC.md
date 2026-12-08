@@ -40,3 +40,38 @@ can be regenerated with the matching source and layout. No 3D reconstruction,
 runtime asset, collision geometry or visual approval is claimed. Next:
 improve flattened-background extraction and reviewed material region masks;
 validate with a real RGBA reference before procedural geometry authoring.
+
+## Checkerboard-aware review evidence
+
+The optional `reference_checker` module is a separate diagnostic for opaque
+flattened sources. An explicit SHA-bound policy declares approximate tile
+periods, origin, boundary exclusion margin, and disjoint known-empty calibration
+and validation boxes. The two background colors are estimated by per-parity RGB
+medians; tolerance is the training 95th percentile max-channel residual plus
+six, with a floor of 12 and rejection above 32. Low contrast and less than 90%
+nearest-palette agreement in either validation parity are rejected. Because
+flattened checker patterns can change phase, classification uses distance to
+both background colors, never parity alone. Approximate tile boundaries remain
+unresolved for neutral pixels. The previous chromatic evidence is unchanged;
+neutral interior deviations are additional review candidates, not confirmed
+foreground. Colors matching the background may still belong to the object.
+The module does not generate final alpha, infer materials, or approve art.
+
+```bash
+python -m visitor_forge_2d.reference_checker --image source.jpg --layout reference.layout.json --policy reference.checker-policy.json --output report.json --review review.png
+```
+
+Review colors: green = prior chromatic evidence; amber = extra neutral
+candidates; dark gray = palette-compatible; gray = unresolved boundary;
+black = outside authored regions. On the shipwreck pilot, calibrated colors
+were RGB 75 and 2, tolerance 12. Independent selected background regions
+agreed with the nearest palette at 98.80% and 97.81% by expected parity,
+but phase-specific agreement was only 0.55% and 0.50%. Global phase cannot
+be trusted. Across 16 authored regions: 186,774 existing chromatic pixels,
+75,963 additional neutral candidates, 50,769 compatible pixels and 343,252
+unresolved boundary pixels. These counts are not segmentation accuracy;
+JPEG edges and visible background artifacts can still cause false positives.
+Four local synthetic tests passed, including phase inversion, neutral detail,
+background contamination and source/region validation. The original source
+is not committed. Next use explicit reviewed material/foreground annotations
+or a genuine alpha source, then build static geometry without inferred depth.
