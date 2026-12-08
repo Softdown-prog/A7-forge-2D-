@@ -18,7 +18,8 @@ REVISION = "e203f2700075f1686ee5f3e3a37659b94cccb364"
 FILES = {"item_icons.py": "8055acd3cf05e9f6daf2d9f0ffe7744172515edb",
          "kit.py": "d3d4b8c13aee6d78fdd1da26c82211b808fa9100",
          "loot_icons.py": "fcc4b7e386d6225490b5264c2222534638c2b46f",
-         "items/palettes.json": "d64bc9b2c06dcef210d03bb7ce55a11367476466"}
+         "items/palettes.json": "d64bc9b2c06dcef210d03bb7ce55a11367476466",
+         "studio/terrania_creature_studio_v1.json": "1f31b396a86cdcdf6b8d3815ffe469fa441709b5"}
 
 
 def read_source(root, path):
@@ -146,8 +147,10 @@ def main():
     jobs = capture(args.source)
     batch = {"contract": "A7_WORKER_BATCH_V1", "workers": args.workers, "jobs": jobs}
     args.output.mkdir(parents=True, exist_ok=False)
-    (args.output / "source-batch.json").write_text(json.dumps(batch, indent=2, allow_nan=False))
-    result = execute(batch, args.output / "worker")
+    batch_path = args.output / "source-batch.json"
+    batch_path.write_text(json.dumps(batch, indent=2, allow_nan=False), encoding="utf-8")
+    # The actual ingress is JSON: round-trip tuples into arrays before validation.
+    result = execute(json.loads(batch_path.read_text(encoding="utf-8")), args.output / "worker")
     inspected = [item["result"] for item in result["items"] if item["status"] == "ok"]
     gaps = Counter(gap for item in inspected for gap in item["gaps"])
     summary = {"submitted": result["submitted"], "inspected": len(inspected),
