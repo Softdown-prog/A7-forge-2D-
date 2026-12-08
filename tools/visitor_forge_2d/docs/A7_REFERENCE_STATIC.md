@@ -132,3 +132,31 @@ and deterministic end-to-end comparison. Source JPEG is not committed.
 The next experiment should use explicitly annotated spatial subregions and
 additional independent samples, with geometry and material roles kept distinct.
 Do not infer wood grain, rope cross-section or hidden depth from these scores.
+
+## Explicit structural paths and surfaces
+
+`reference_static_structure` measures SHA-bound authored polylines and
+polygonal surface patches against the checkerboard-aware evidence. Paths
+carry an explicit review-strip width, not an inferred diameter; lengths
+are projected image pixels, not world dimensions. Every rasterized feature
+must lie within its declared parent part. Features may overlap within a part
+because structural relationships are not a disjoint material segmentation;
+do not sum their pixels as unique coverage. The report counts chromatic,
+additional neutral and unresolved pixels, preserving the previous evidence.
+An optional preview draws yellow paths and cyan surface outlines over a copy
+of the source. The original image and previous masks are unchanged.
+
+```bash
+python -m visitor_forge_2d.reference_static_structure --image source.jpg --layout reference.layout.json --checker reference.checker-policy.json --annotations reference.structure-layout.json --output structure.json --preview review.png
+```
+
+Shipwreck pilot: 12 manually annotated features (eight paths and four
+surfaces). Mast projected lengths: 388.17 and 305.61 px. Rigging strips have
+36.88% and 26.87% candidate evidence; the two plank strips have 100% and
+74.47%. These fractions measure agreement with the existing provisional
+foreground evidence, not accuracy or confirmed material identity. Hull
+patches are visible surface samples, not complete hull silhouettes.
+Seven local tests passed: three new structural tests and four checker tests.
+No material labels, depth, physical thickness or final geometry are inferred.
+Next: define explicitly authored depth and cross-sections for static procedural
+blockouts, keep projection validation separate, and review before export.
