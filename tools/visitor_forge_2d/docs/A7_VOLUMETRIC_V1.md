@@ -47,3 +47,15 @@ python -m pytest -q tools/visitor_forge_2d/tests_browser
 ```
 
 Para revisão manual, gere a saída com o comando volumétrico acima, copie `tools/visitor_forge_2d/review/volumetric.html` como `out/pirate/index.html` e execute `python -m http.server 8000 --bind 127.0.0.1 --directory out/pirate`. Abra http://127.0.0.1:8000 no navegador. Não exige Node nem servidor de produção. O visualizador ainda não edita receitas ou reproduz animações; isso depende das etapas de rig e timeline.
+
+## Native torus (inventory compatibility)
+
+A part with `kind: "torus"` accepts `center`, `majorRadius`, `minorRadius`,
+optional `majorSegments` (3–64, default 32), `minorSegments` (3–32,
+default 12) and optional XYZ Euler `rotation` in degrees. The ring lies
+in XY before rotation. Both radii must be positive, minor strictly smaller
+than major, and their sum at most 10. The closed indexed mesh preserves the
+hole, transforms and material and uses the existing CPU renderer and OBJ
+export. Example provenance: Terrania inventory ring band (major .55,
+minor .12, 32 × 12 segments, rotation X 75°). This is not yet a complete
+ring recipe or artistic compatibility approval. See issue #177.
