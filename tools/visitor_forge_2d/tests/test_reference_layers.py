@@ -19,7 +19,7 @@ def test_exact_alpha_holes_and_dark_cues():
     for y in range(1,6):
         for x in range(1,6):
             if (x,y) != (3,3):
-                image.putpixel((x,y),(30,30,30,255) if x==1 else (200,200,200,255))
+                image.putpixel((x,y),(30,30,30,255) if x==1 or (x,y)==(2,1) else (200,200,200,255))
     image.putpixel((0,0),(100,90,80,1))
     layers = extract_layers(image)
     assert unpack(layers["rgba"]) == image.tobytes()
@@ -28,7 +28,7 @@ def test_exact_alpha_holes_and_dark_cues():
     assert layers["supportShape"]["pixelCount"] == 25
     assert layers["shape"]["holes"] == [{"pixels":1,"bounds":[3,3,4,4]}]
     assert layers["shape"]["perimeterGridUnits"] == 24
-    assert layers["tonal"]["darkPixels"] == 5
+    assert layers["tonal"]["darkPixels"] == 6
     assert not layers["tonal"]["physicalShadowIdentified"]
     assert not layers["semanticPixelMasksIdentified"]
     assert not layers["rendered"]
