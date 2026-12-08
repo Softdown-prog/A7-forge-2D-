@@ -1,0 +1,18 @@
+{
+  "job": "b74cb494.volumetric_skeleton_pirate_03.idle.kl1NcB",
+  "source": "b74cb49449d69d9fee9a3a150bba49d08e6d4b3d",
+  "recipe": "volumetric_skeleton_pirate_03",
+  "clip": "idle",
+  "directions": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "frames": 8,
+  "width": 384,
+  "height": 192,
+  "seconds": 86,
+  "pngSha256": "5e26b0e060a9335d096bb19d2faa5a14031a6499bc2f220592a2aec985ea736a",
+  "pngBytes": 15399
+}
