@@ -70,10 +70,14 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     elif kind == "torus":
         fields(part, path, common | {"center", "majorRadius", "minorRadius"},
                {"rotation", "majorSegments", "minorSegments"})
+    elif kind in ("cylinder", "frustum"):
+        radial = {"radius"} if kind == "cylinder" else {"bottomRadius", "topRadius"}
+        fields(part, path, common | {"center", "height", "sides"} | radial,
+               {"scale", "rotation", "phase"})
     elif kind in ("box", "ellipsoid"):
         fields(part, path, common | {"center", "radii"}, {"rotation"})
     else:
-        fail(path + ".kind", "Expected box, ellipsoid, tube or torus")
+        fail(path + ".kind", "Expected box, ellipsoid, tube, torus, cylinder or frustum")
     identifier(part["id"], path + ".id")
     identifier(part["material"], path + ".material")
     if part["material"] not in materials:
@@ -100,6 +104,26 @@ def validate_part(value: object, path: str, materials: dict) -> None:
                 number(part[key], path + "." + key, 3, maximum, integer=True)
         if "rotation" in part:
             vector(part["rotation"], path + ".rotation")
+    elif kind in ("cylinder", "frustum"):
+        vector(part["center"], path + ".center", -20, 20)
+        number(part["height"], path + ".height", 0, 20, exclusive_low=True)
+        number(part["sides"], path + ".sides", 3, 128, integer=True)
+        if kind == "cylinder":
+            number(part["radius"], path + ".radius", 0, 10, exclusive_low=True)
+        else:
+            for key in ("bottomRadius", "topRadius"):
+                number(part[key], path + "." + key, 0, 10)
+            if not max(part["bottomRadius"], part["topRadius"]):
+                fail(path, "At least one end radius must be positive")
+        scale = part.get("scale", [1, 1, 1])
+        vector(scale, path + ".scale", 0, 20, positive=True)
+        radius = part["radius"] if kind == "cylinder" else max(part["bottomRadius"], part["topRadius"])
+        if radius * max(scale[:2]) > 10 or part["height"] * scale[2] > 20:
+            fail(path + ".scale", "Scaled extents exceed native bounds")
+        if "rotation" in part:
+            vector(part["rotation"], path + ".rotation")
+        if "phase" in part:
+            number(part["phase"], path + ".phase", -360, 360)
     else:
         vector(part["center"], path + ".center", -20, 20)
         vector(part["radii"], path + ".radii", 0, 10, positive=True)

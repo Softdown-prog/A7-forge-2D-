@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .volume_geometry import rotate_xyz, tube, torus
+from .volume_geometry import rotate_xyz, tube, torus, frustum
 from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
@@ -74,6 +74,18 @@ def mesh(recipe):
             angles = part.get("rotation", [0, 0, 0])
             vertices = [tuple(c + t for c, t in zip(center, rotate_xyz(v, angles)))
                         for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
+            continue
+        if part["kind"] in ("cylinder", "frustum"):
+            bottom = part["radius"] if part["kind"] == "cylinder" else part["bottomRadius"]
+            top = part["radius"] if part["kind"] == "cylinder" else part["topRadius"]
+            vertices, faces = frustum(bottom, top, part["height"], part["sides"],
+                                      part.get("phase", 0))
+            scale = part.get("scale", [1, 1, 1])
+            angles = part.get("rotation", [0, 0, 0])
+            center = part["center"]
+            vertices = [tuple(c + t for c, t in zip(center, rotate_xyz(
+                tuple(x * s for x, s in zip(v, scale)), angles))) for v in vertices]
             triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
             continue
         center = vector(part["center"],3)

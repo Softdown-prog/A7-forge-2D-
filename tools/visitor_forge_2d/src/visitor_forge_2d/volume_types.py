@@ -66,7 +66,34 @@ class TorusPart(TypedDict):
     rotation: NotRequired[Vec3]
 
 
-Part: TypeAlias = SolidPart | TubePart | TorusPart
+class CylinderPart(TypedDict):
+    id: str
+    kind: Literal["cylinder"]
+    material: str
+    center: Vec3
+    radius: Number
+    height: Number
+    sides: int
+    scale: NotRequired[Vec3]
+    rotation: NotRequired[Vec3]
+    phase: NotRequired[Number]
+
+
+class FrustumPart(TypedDict):
+    id: str
+    kind: Literal["frustum"]
+    material: str
+    center: Vec3
+    bottomRadius: Number
+    topRadius: Number
+    height: Number
+    sides: int
+    scale: NotRequired[Vec3]
+    rotation: NotRequired[Vec3]
+    phase: NotRequired[Number]
+
+
+Part: TypeAlias = SolidPart | TubePart | TorusPart | CylinderPart | FrustumPart
 
 
 class RigJoint(TypedDict):

@@ -1,18 +1,38 @@
 """Inspect source geometry contracts without rendering or discarding parameters."""
 from collections import Counter
 from .volume_validation import validate_recipe
+from .volumetric import mesh
+import math
 
 CONTRACT = "A7_SOURCE_OPERATIONS_V1"
 # Source semantics, not merely names of visually similar native primitives.
 GEOMETRY_GAPS = {
     "sphere": ("ico_sphere_subdivision", "smooth_vertex_normals"),
-    "cone": ("native_cone_frustum",),
-    "cyl": ("native_cylinder_scale_segments", "smooth_vertex_normals"),
+    "cone": (),
+    "cyl": ("smooth_vertex_normals",),
     "tube": ("bezier_auto_handles_variable_radius", "curve_resolution_bevel_caps"),
     "poly": ("polygon_solidify", "smooth_vertex_normals"),
     "grid": ("deformed_grid_solidify_subdivision", "smooth_vertex_normals"),
     "torus": ("smooth_vertex_normals",),
 }
+
+
+def probe_radial(kind, args):
+    """Exercise the real native mesh path, not a static capability whitelist."""
+    part = {"id": "probe", "material": "probe", "center": args["loc"],
+            "height": args["h"], "sides": args["verts"],
+            "rotation": [math.degrees(x) for x in args["rot"]]}
+    if kind == "cyl":
+        part.update(kind="cylinder", radius=args["r"], scale=args["scale"])
+    else:
+        part.update(kind="frustum", bottomRadius=args["r1"], topRadius=args["r2"])
+    triangles = mesh({"contract": "A7_VOLUMETRIC_V1",
+                      "materials": {"probe": [0, 0, 0]},
+                      "camera": {"elevation": 28, "span": 2, "target": [0, 0, 0]},
+                      "parts": [part]})
+    if not triangles:
+        raise ValueError("Native radial mesh is empty")
+    return len(triangles)
 
 
 def inspect_source(recipe):
@@ -34,6 +54,16 @@ def inspect_source(recipe):
         if material not in materials:
             raise ValueError("Unknown source material")
         features = set(GEOMETRY_GAPS.get(kind, ("unsupported_source_operation:" + kind,)))
+        geometry_probe = None
+        if kind in ("cyl", "cone"):
+            # Native geometry works independently of material or source shading.
+            # Angular registration against Blender is still an explicit gap.
+            features.add("radial_source_phase_parity")
+            try:
+                geometry_probe = {"triangles": probe_radial(kind, args)}
+            except (ValueError, KeyError, TypeError) as error:
+                features.add("native_radial_parameter_incompatibility")
+                geometry_probe = {"error": str(error)}
         if kind == "sphere" and args.get("disp"):
             features.add("deterministic_mesh_displacement")
         if kind == "sphere" and args.get("ss"):
@@ -47,7 +77,6 @@ def inspect_source(recipe):
         if kind == "torus":
             # Validate actual native torus parameters independently of source shading.
             # RGB is a validation placeholder ONLY; never a converted source material.
-            import math
             part = {"id": "band", "kind": "torus", "material": "probe",
                     "center": args["location"], "majorRadius": args["major_radius"],
                     "minorRadius": args["minor_radius"],
@@ -77,7 +106,8 @@ def inspect_source(recipe):
             features.add("material_sheen_coat")
         gaps.update(features)
         occurrences.append({"index": index, "name": name, "kind": kind,
-                            "material": material, "gaps": sorted(features)})
+                            "material": material, "gaps": sorted(features),
+                            "nativeGeometryProbe": geometry_probe})
     global_gaps = ["source_multi_light_world_studio", "source_icon_root_framing"]
     if any(n > 1 for n in names.values()) or any(not n.isidentifier() for n in names):
         global_gaps.append("source_part_identity_normalization")

@@ -59,3 +59,17 @@ hole, transforms and material and uses the existing CPU renderer and OBJ
 export. Example provenance: Terrania inventory ring band (major .55,
 minor .12, 32 × 12 segments, rotation X 75°). This is not yet a complete
 ring recipe or artistic compatibility approval. See issue #177.
+
+
+## Native cylinder and frustum (issue #177)
+
+`cylinder` accepts radius; `frustum` accepts bottomRadius and topRadius
+(one may be exactly zero). Both require center, height, sides (3–128),
+and material; optional local scale XYZ, Euler rotation XYZ in degrees,
+and polygon phase in degrees from +X. The mesh uses closed caps and
+single tip vertices, with no degenerate triangles or radius substitution.
+Local scale precedes rotation. Native extents are bounded by the existing
+volume dimensions. The source inspection probes each actual radial operation
+via mesh(), retaining all original parameters in the source batch JSON.
+Smooth shading and exact Blender angular registration remain explicit gaps;
+the geometry upgrade is not a complete material or visual compatibility claim.
