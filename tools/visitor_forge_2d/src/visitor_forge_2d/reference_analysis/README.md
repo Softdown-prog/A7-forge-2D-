@@ -39,3 +39,7 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 - [A7_REFERENCE_STATIC.md](../../../docs/A7_REFERENCE_STATIC.md)
 
 Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).
+
+## Banco de conhecimento visual
+
+`visitor_forge_2d.semantic_knowledge`: índice de evidências e busca lexical vetorial opcional com PostgreSQL/pgvector. Veja [contrato e implantação](../../../docs/A7_VISUAL_KNOWLEDGE.md). Não é um extrator geométrico nem substitui o catálogo de receitas.
