@@ -6,13 +6,11 @@ on:
       - 'tools/visitor_forge_2d/**'
       - '.github/workflows/draw_engine_v1.yml'
       - '.github/workflows/lhs-runner-route.yml'
-      - 'games/lan_house_simulator/authoring/recipes/vending_machine_study.json'
   pull_request:
     paths:
       - 'tools/visitor_forge_2d/**'
       - '.github/workflows/draw_engine_v1.yml'
       - '.github/workflows/lhs-runner-route.yml'
-      - 'games/lan_house_simulator/authoring/recipes/vending_machine_study.json'
   workflow_dispatch:
   schedule:
     - cron: '17 4 * * 0'
@@ -60,13 +58,13 @@ jobs:
           python tools/visitor_forge_2d/tests/wheel_smoke.py \
             --wheel-dir out/a7-wheel \
             --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json \
-            --lhs-recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json \
+            --lhs-recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json \
             --output out/a7-package-smoke
-      - name: Verify active Lan House authoring compatibility
+      - name: Verify legacy recipe compatibility
         if: steps.scope.outputs.mode == 'full'
         run: |
-          python -m visitor_forge_2d draw-recipe --recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json --output out/lhs-forge/vending
-      - name: Upload portable package and LHS compatibility smoke
+          python -m visitor_forge_2d draw-recipe --recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json --output out/lhs-forge/vending
+      - name: Upload portable package and recipe compatibility smoke
         if: steps.scope.outputs.mode == 'full'
         uses: actions/upload-artifact@v4
         with:
