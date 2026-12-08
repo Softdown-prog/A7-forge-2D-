@@ -1,0 +1,18 @@
+{
+  "contract": "A7_PROJECTILE_V1",
+  "assetId": "terrania_wizard_arcane_orb",
+  "kind": "orb",
+  "size": 32,
+  "frameCount": 8,
+  "frameDurationMs": 80,
+  "baseColor": [
+    42,
+    156,
+    196
+  ],
+  "accentColor": [
+    214,
+    253,
+    255
+  ]
+}
