@@ -209,7 +209,9 @@
       "layout": "reference.layout.json",
       "objectId": "wreck-debris-02-anchor-chain",
       "category": "wreck-debris",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-02.nautical-form.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "wreck-debris-03-broken-timbers",
@@ -239,7 +241,9 @@
       "layout": "reference.layout.json",
       "objectId": "wreck-debris-06-rigging-timbers",
       "category": "wreck-debris",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-06.nautical-form.json",
+      "blockoutReview": "pending"
     }
   ],
   "artApproved": false,

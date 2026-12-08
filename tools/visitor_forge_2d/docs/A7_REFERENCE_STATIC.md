@@ -305,3 +305,31 @@ unit tests passed; native four-view integration and ground support checks
 are included for CI. Geometry, material colors and dimensions are artistic
 estimates, not recovered depth. No final sprite, art approval or runtime
 promotion. These are reusable building blocks for a later shipwreck assembly.
+
+## Static nautical accessories
+
+The timber pilot CI 47991951907 passed. The new `volume_nautical.compile_form`
+compiles `A7_STATIC_NAUTICAL_FORM_V1` to the existing native torus and tube
+parts. A chain has a start, heading, 2..32 links, major radius and wire radius
+(maximum 16% of the major radius). Adjacent circular rings alternate between
+horizontal and vertical planes; centers are 1.5 major radii apart. This is
+an authored straight chain layout, not a physics simulation or a mesh
+collision/interlocking guarantee. A rope coil has a center, heading, 1..3
+turns, initial radius, radial pitch and wire radius. Pitch and initial radius
+must be at least four wire radii. The planar spiral uses 16 steps per turn
+and a single closed native tube, with no inferred twist or knots. Both
+preserve source forms, validate bounded centers/points, material names and
+unique part IDs, and respect the 256 native part limit. Up to eight chains
+and 16 coils per form. Output still needs the native mesh validator.
+
+Two coastal references now have initial forms: wreck-debris-02 (three rocks,
+a manually assembled anchor with shank, arms, eye and two flukes, and five
+chain links: 13 parts, 1,740 expected triangles), and wreck-debris-06 (three
+rocks, two native box timbers and a two-turn rope coil: six parts, 656 expected
+triangles). Ten local compiler tests passed; integration checks native mesh,
+four independent rendered views, determinism and no below-ground vertices.
+The anchor geometry and all placements/dimensions/colors are authored
+estimates. The straight chain and coil are not simulated ropes, their
+intersections with the scene are not checked, and no anchor-eye interlock or
+artistic match is certified. The models remain review-only with no runtime
+promotion. Eight of 32 references now have authored initial forms or recipes.
