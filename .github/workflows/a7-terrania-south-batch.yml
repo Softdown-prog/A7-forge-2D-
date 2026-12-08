@@ -45,8 +45,12 @@ jobs:
         run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-no-ring no-cast-ring
       - name: Capture without soft shadows
         run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-no-shadow no-shadow
+      - name: Capture without ring and selected local attack effects
+        run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-no-local-fx no-ring-local-fx
       - name: Compare source layer interventions
-        run: python tools/visitor_forge_2d/diagnostics/compare_south_layers.py out/south-capture out/south-no-ring out/south-no-shadow out/south-report/layer-comparison.json
+        run: python tools/visitor_forge_2d/diagnostics/compare_south_layers.py out/south-capture out/south-no-ring out/south-no-shadow out/south-report/layer-comparison.json --no-local-fx out/south-no-local-fx
+      - name: Run Forge diagnostics on reduced-overlay capture
+        run: python tools/visitor_forge_2d/diagnostics/south_batch.py out/south-no-local-fx out/south-reduced-report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,4 +60,6 @@ jobs:
             out/south-report/
             out/south-no-ring/
             out/south-no-shadow/
+            out/south-no-local-fx/
+            out/south-reduced-report/
           if-no-files-found: warn
