@@ -1,0 +1,724 @@
+{
+  "contract": "A7_REFERENCE_REVIEW_NOTES_V1",
+  "sourceSha256": "130f5bfbf4f0fb00aca529673e5c0e8c8fcb38d907914a938e0197a780c8baf2",
+  "indexBase": 0,
+  "attackType": "projectile",
+  "semanticMasksApproved": false,
+  "geometryFitExcludedActions": [
+    "attack",
+    "get_hit",
+    "death"
+  ],
+  "idleContainsVfx": true,
+  "observations": [
+    "attack 0–2: raised free hand and charged staff",
+    "attack 3–5: directional projectile",
+    "attack 6–7: return to guard",
+    "death 2–3: detached hat",
+    "death 5: ash replaces character",
+    "color and emission changes are correlated; do not infer semantic labels from color alone"
+  ],
+  "componentDiagnostics": [
+    {
+      "action": "idle",
+      "index": 0,
+      "components": [
+        {
+          "pixels": 9272,
+          "bounds": [
+            40,
+            7,
+            141,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 1,
+      "components": [
+        {
+          "pixels": 9178,
+          "bounds": [
+            39,
+            7,
+            141,
+            151
+          ]
+        },
+        {
+          "pixels": 9,
+          "bounds": [
+            40,
+            143,
+            44,
+            147
+          ]
+        },
+        {
+          "pixels": 8,
+          "bounds": [
+            80,
+            148,
+            88,
+            149
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 2,
+      "components": [
+        {
+          "pixels": 9360,
+          "bounds": [
+            38,
+            7,
+            140,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 3,
+      "components": [
+        {
+          "pixels": 9218,
+          "bounds": [
+            40,
+            7,
+            140,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 4,
+      "components": [
+        {
+          "pixels": 9230,
+          "bounds": [
+            40,
+            7,
+            141,
+            151
+          ]
+        },
+        {
+          "pixels": 18,
+          "bounds": [
+            40,
+            143,
+            46,
+            148
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 5,
+      "components": [
+        {
+          "pixels": 9316,
+          "bounds": [
+            40,
+            7,
+            142,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 0,
+      "components": [
+        {
+          "pixels": 9989,
+          "bounds": [
+            19,
+            7,
+            142,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 1,
+      "components": [
+        {
+          "pixels": 10067,
+          "bounds": [
+            18,
+            7,
+            140,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 2,
+      "components": [
+        {
+          "pixels": 9957,
+          "bounds": [
+            18,
+            7,
+            140,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 3,
+      "components": [
+        {
+          "pixels": 10011,
+          "bounds": [
+            18,
+            7,
+            141,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 4,
+      "components": [
+        {
+          "pixels": 9823,
+          "bounds": [
+            19,
+            7,
+            141,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 5,
+      "components": [
+        {
+          "pixels": 9746,
+          "bounds": [
+            19,
+            7,
+            140,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 6,
+      "components": [
+        {
+          "pixels": 9750,
+          "bounds": [
+            20,
+            7,
+            142,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 7,
+      "components": [
+        {
+          "pixels": 10025,
+          "bounds": [
+            20,
+            7,
+            144,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 0,
+      "components": [
+        {
+          "pixels": 10686,
+          "bounds": [
+            17,
+            6,
+            143,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 1,
+      "components": [
+        {
+          "pixels": 11150,
+          "bounds": [
+            16,
+            5,
+            147,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 2,
+      "components": [
+        {
+          "pixels": 11327,
+          "bounds": [
+            14,
+            6,
+            150,
+            151
+          ]
+        },
+        {
+          "pixels": 11,
+          "bounds": [
+            38,
+            143,
+            41,
+            148
+          ]
+        },
+        {
+          "pixels": 9,
+          "bounds": [
+            34,
+            144,
+            38,
+            147
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 3,
+      "components": [
+        {
+          "pixels": 10194,
+          "bounds": [
+            8,
+            16,
+            157,
+            150
+          ]
+        },
+        {
+          "pixels": 11,
+          "bounds": [
+            57,
+            149,
+            68,
+            150
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "attack",
+      "index": 4,
+      "components": [
+        {
+          "pixels": 10124,
+          "bounds": [
+            7,
+            17,
+            157,
+            150
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "attack",
+      "index": 5,
+      "components": [
+        {
+          "pixels": 9916,
+          "bounds": [
+            6,
+            17,
+            157,
+            150
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "attack",
+      "index": 6,
+      "components": [
+        {
+          "pixels": 9898,
+          "bounds": [
+            18,
+            10,
+            141,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 7,
+      "components": [
+        {
+          "pixels": 9852,
+          "bounds": [
+            17,
+            10,
+            142,
+            151
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "get_hit",
+      "index": 0,
+      "components": [
+        {
+          "pixels": 10076,
+          "bounds": [
+            23,
+            12,
+            135,
+            149
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "get_hit",
+      "index": 1,
+      "components": [
+        {
+          "pixels": 9980,
+          "bounds": [
+            24,
+            12,
+            134,
+            150
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "get_hit",
+      "index": 2,
+      "components": [
+        {
+          "pixels": 10029,
+          "bounds": [
+            21,
+            19,
+            140,
+            149
+          ]
+        },
+        {
+          "pixels": 14,
+          "bounds": [
+            47,
+            142,
+            50,
+            148
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "get_hit",
+      "index": 3,
+      "components": [
+        {
+          "pixels": 9949,
+          "bounds": [
+            22,
+            16,
+            140,
+            149
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "death",
+      "index": 0,
+      "components": [
+        {
+          "pixels": 7566,
+          "bounds": [
+            17,
+            36,
+            145,
+            138
+          ]
+        }
+      ],
+      "touchesInset": false
+    },
+    {
+      "action": "death",
+      "index": 1,
+      "components": [
+        {
+          "pixels": 8567,
+          "bounds": [
+            8,
+            38,
+            147,
+            153
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "death",
+      "index": 2,
+      "components": [
+        {
+          "pixels": 8075,
+          "bounds": [
+            7,
+            47,
+            146,
+            153
+          ]
+        },
+        {
+          "pixels": 1809,
+          "bounds": [
+            92,
+            27,
+            151,
+            74
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "death",
+      "index": 3,
+      "components": [
+        {
+          "pixels": 8934,
+          "bounds": [
+            6,
+            37,
+            150,
+            153
+          ]
+        },
+        {
+          "pixels": 10,
+          "bounds": [
+            76,
+            67,
+            79,
+            71
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "death",
+      "index": 4,
+      "components": [
+        {
+          "pixels": 6678,
+          "bounds": [
+            9,
+            71,
+            148,
+            153
+          ]
+        },
+        {
+          "pixels": 46,
+          "bounds": [
+            114,
+            55,
+            121,
+            67
+          ]
+        },
+        {
+          "pixels": 15,
+          "bounds": [
+            104,
+            47,
+            108,
+            51
+          ]
+        },
+        {
+          "pixels": 13,
+          "bounds": [
+            76,
+            67,
+            79,
+            72
+          ]
+        },
+        {
+          "pixels": 11,
+          "bounds": [
+            112,
+            82,
+            116,
+            86
+          ]
+        }
+      ],
+      "touchesInset": true
+    },
+    {
+      "action": "death",
+      "index": 5,
+      "components": [
+        {
+          "pixels": 3976,
+          "bounds": [
+            19,
+            75,
+            147,
+            136
+          ]
+        },
+        {
+          "pixels": 57,
+          "bounds": [
+            41,
+            72,
+            48,
+            83
+          ]
+        },
+        {
+          "pixels": 17,
+          "bounds": [
+            129,
+            86,
+            134,
+            91
+          ]
+        },
+        {
+          "pixels": 14,
+          "bounds": [
+            48,
+            133,
+            55,
+            136
+          ]
+        },
+        {
+          "pixels": 12,
+          "bounds": [
+            105,
+            67,
+            109,
+            70
+          ]
+        },
+        {
+          "pixels": 10,
+          "bounds": [
+            68,
+            128,
+            73,
+            130
+          ]
+        },
+        {
+          "pixels": 9,
+          "bounds": [
+            18,
+            120,
+            23,
+            122
+          ]
+        },
+        {
+          "pixels": 9,
+          "bounds": [
+            76,
+            37,
+            79,
+            40
+          ]
+        },
+        {
+          "pixels": 8,
+          "bounds": [
+            35,
+            95,
+            38,
+            101
+          ]
+        }
+      ],
+      "touchesInset": false
+    }
+  ]
+}
