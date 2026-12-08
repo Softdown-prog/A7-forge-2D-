@@ -1,0 +1,304 @@
+{
+  "contract": "A7_REFERENCE_REVIEW_NOTES_V1",
+  "sourceSha256": "4ed8bf9838cc0d731cb14d4d940508f59255528b3614bef5c6a26025a55343bd",
+  "indexBase": 0,
+  "semanticMasksApproved": false,
+  "view": "right-facing oblique only",
+  "mountedMotionCandidateActions": [
+    "idle",
+    "walk",
+    "run"
+  ],
+  "geometryFitExcludedActions": [
+    "attack",
+    "get_hit",
+    "death"
+  ],
+  "idleContainsVfx": true,
+  "observations": [
+    {
+      "action": "idle",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "rider seated, wings folded, staff flame"
+    },
+    {
+      "action": "walk",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "note": "four-leg locomotion with rider and folded wings"
+    },
+    {
+      "action": "run",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "note": "extended wings and galloping poses; no flight established"
+    },
+    {
+      "action": "attack",
+      "indices": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "note": "griffin alone, not mounted attack"
+    },
+    {
+      "action": "attack",
+      "indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "wizard alone with fire arc, not mounted attack"
+    },
+    {
+      "action": "get_hit",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "griffin visible, rider absent or not discernible; inconsistent mounted label"
+    },
+    {
+      "action": "death",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "body/accessory composition changes, ending in remains; not continuous mounted body tracking"
+    }
+  ],
+  "diagnostics": [
+    {
+      "action": "idle",
+      "index": 0,
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 1,
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 2,
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 3,
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 4,
+      "touchesInset": false
+    },
+    {
+      "action": "idle",
+      "index": 5,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 0,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 1,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 2,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 3,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 4,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 5,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 6,
+      "touchesInset": false
+    },
+    {
+      "action": "walk",
+      "index": 7,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 0,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 1,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 2,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 3,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 4,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 5,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 6,
+      "touchesInset": false
+    },
+    {
+      "action": "run",
+      "index": 7,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 0,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 1,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 2,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 3,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 4,
+      "touchesInset": true
+    },
+    {
+      "action": "attack",
+      "index": 5,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 6,
+      "touchesInset": false
+    },
+    {
+      "action": "attack",
+      "index": 7,
+      "touchesInset": false
+    },
+    {
+      "action": "get_hit",
+      "index": 0,
+      "touchesInset": true
+    },
+    {
+      "action": "get_hit",
+      "index": 1,
+      "touchesInset": true
+    },
+    {
+      "action": "get_hit",
+      "index": 2,
+      "touchesInset": true
+    },
+    {
+      "action": "get_hit",
+      "index": 3,
+      "touchesInset": true
+    },
+    {
+      "action": "death",
+      "index": 0,
+      "touchesInset": false
+    },
+    {
+      "action": "death",
+      "index": 1,
+      "touchesInset": true
+    },
+    {
+      "action": "death",
+      "index": 2,
+      "touchesInset": false
+    },
+    {
+      "action": "death",
+      "index": 3,
+      "touchesInset": false
+    },
+    {
+      "action": "death",
+      "index": 4,
+      "touchesInset": false
+    },
+    {
+      "action": "death",
+      "index": 5,
+      "touchesInset": false
+    }
+  ]
+}
