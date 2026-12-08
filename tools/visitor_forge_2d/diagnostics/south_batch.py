@@ -25,6 +25,7 @@ def one(source, output, kind):
     from visitor_forge_2d.reference_topology import analyze as topology_analyze
     from visitor_forge_2d.reference_regions import analyze as regions_analyze
     from visitor_forge_2d.reference_region_tracks import analyze as region_tracks_analyze
+    from visitor_forge_2d.reference_region_appearance import analyze as region_appearance_analyze
     from visitor_forge_2d.reference_temporal import analyze as temporal_analyze
     from visitor_forge_2d.reference_appearance import pack as appearance_pack, unpack_appearance
 
@@ -52,6 +53,9 @@ def one(source, output, kind):
         stage = 'region_tracks'
         tracks = region_tracks_analyze(regions, aligned=True)
         write(output/'region-tracks.json', tracks)
+        stage = 'region_appearance'
+        region_appearance = region_appearance_analyze(image, output, report, regions, aligned=True)
+        write(output/'region-appearance.json', region_appearance)
         stage = 'temporal'
         temporal = temporal_analyze(output, report, baseline_actions=('idle','walk'),
                                     target_action='attack', aligned=True, source=image)
@@ -76,6 +80,8 @@ def one(source, output, kind):
                   'regionMatchedTransitions':tracks['matchedTransitions'],
                   'regionEligiblePreviousCandidates':tracks['eligiblePreviousCandidates'],
                   'regionTracksStarted':tracks['tracksStarted'],
+                  'regionAppearanceRecoveredCandidates':region_appearance['recoveredCandidates'],
+                  'regionAppearanceMissingDescriptors':region_appearance['missingDescriptors'],
                   'temporalAttackFrames':len(temporal['frames']),
                   'temporalNovelRegions':sum(len(f['regions']) for f in temporal['frames']),
                   'temporalDetachedNovelRegions':sum(r['kind']=='detached-novel' for f in temporal['frames'] for r in f['regions']),
