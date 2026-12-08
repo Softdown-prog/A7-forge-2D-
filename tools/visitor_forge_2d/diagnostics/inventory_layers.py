@@ -27,7 +27,7 @@ def run(source, batch_path, output):
     raw = pinned(source, "public/loot/item-icons.png")
     index = pinned(source, "src/app/item-icon-atlas.ts").decode("utf-8")
     match = re.search(r"ids:\s*(\[.*?\])\s*as readonly", index, re.S)
-    ids = json.loads(match.group(1))
+    ids = json.loads(re.sub(r",\s*\]$", "]", match.group(1)))
     cell, cols, rows = (int(re.search(r"\b"+k+r":\s*(\d+)", index).group(1))
                         for k in ("cell", "cols", "rows"))
     batch = json.loads(Path(batch_path).read_text(encoding="utf-8"))
