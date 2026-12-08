@@ -2,7 +2,7 @@
   "contract": "A7_STATIC_DECOR_BATCH_V1",
   "project": "terrania",
   "region": "east",
-  "status": "reference-only",
+  "status": "reference-and-blockout",
   "entries": [
     {
       "id": "shipwreck",
@@ -15,7 +15,9 @@
       "layout": "reference.layout.json",
       "objectId": "large-boulders-01-spire-water",
       "category": "large-boulders",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-blockout-authored",
+      "blockout": "large-boulders-01.blockout.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "large-boulders-02-barnacle-cluster",

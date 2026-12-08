@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from .volume_geometry import rotate_xyz, tube, torus
+from .volume_faceted import faceted
 from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
@@ -84,7 +85,11 @@ def mesh(recipe):
         def transform(v):
             rotated=rotate_xyz(tuple(v[i]*radii[i] for i in range(3)),angles)
             return tuple(c+t for c,t in zip(center,rotated))
-        if part["kind"] == "box":
+        if part["kind"] == "faceted":
+            vertices, faces = faceted(part["rings"])
+            vertices = [transform(v) for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
+        elif part["kind"] == "box":
             vertices=[transform(v) for v in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
                                             (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
             faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]

@@ -197,3 +197,20 @@ annotations; the new sheet broadens the static test corpus rather than
 replacing the ship or changing Terrania. Next: author explicit solid shapes
 and dimensions, assess faceted rock geometry and compare projections. Do not
 promote to runtime or treat missing chroma candidates as holes in a mesh.
+
+## Faceted coastal blockout pilot
+
+The previous grid ingestion CI (47982778013) passed. The first authored
+volumetric draft is `east-coastal/large-boulders-01.blockout.json` for the
+spire-water reference. Five native faceted parts define the main spire,
+two side pillars and two foreground stones. The profile and depth values,
+scale, placement, palette and camera are deliberately authored estimates,
+not extracted 3D dimensions. The draft contains 180 triangles by topology;
+water rings, fine chips, moss and material texture are not yet authored.
+The manifest links the draft without marking it art-approved or runtime-ready.
+Seven local geometry tests passed (closed directed edges, nondegenerate
+triangles, positive signed volume, determinism, invalid profiles). Native
+worker and four-view render integration tests are committed for CI; no
+visual or projection match has been established. Other 30 coastal reference
+objects and the shipwreck remain queued. This generic primitive can support
+later rock clusters, irregular masonry and shaped structural solids.

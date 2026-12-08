@@ -66,7 +66,22 @@ class TorusPart(TypedDict):
     rotation: NotRequired[Vec3]
 
 
-Part: TypeAlias = SolidPart | TubePart | TorusPart
+class FacetedRing(TypedDict):
+    z: Number
+    radial: list[Number]
+
+
+class FacetedPart(TypedDict):
+    id: str
+    kind: Literal["faceted"]
+    material: str
+    center: Vec3
+    radii: Vec3
+    rings: list[FacetedRing]
+    rotation: NotRequired[Vec3]
+
+
+Part: TypeAlias = SolidPart | TubePart | TorusPart | FacetedPart
 
 
 class RigJoint(TypedDict):

@@ -3,6 +3,7 @@ import math
 from typing import cast
 
 from .volume_types import VolumeRecipe
+from .volume_faceted import validate_rings
 
 
 def fail(path: str, message: str) -> None:
@@ -70,10 +71,16 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     elif kind == "torus":
         fields(part, path, common | {"center", "majorRadius", "minorRadius"},
                {"rotation", "majorSegments", "minorSegments"})
+    elif kind == "faceted":
+        fields(part, path, common | {"center", "radii", "rings"}, {"rotation"})
+        try:
+            validate_rings(part["rings"])
+        except ValueError as error:
+            fail(path + ".rings", str(error))
     elif kind in ("box", "ellipsoid"):
         fields(part, path, common | {"center", "radii"}, {"rotation"})
     else:
-        fail(path + ".kind", "Expected box, ellipsoid, tube or torus")
+        fail(path + ".kind", "Expected box, ellipsoid, tube, torus or faceted")
     identifier(part["id"], path + ".id")
     identifier(part["material"], path + ".material")
     if part["material"] not in materials:

@@ -17,6 +17,8 @@ def capabilities():
                 "render": {"output": "four CPU previews, mesh, materials and manifest", "writes": True},
             },
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
+            "nativePrimitives": ["box", "ellipsoid", "tube", "torus", "faceted"],
+            "facetedLimits": {"rings": [2, 8], "radialSamples": [3, 16], "maxTrianglesPerPart": 256},
             "heterogeneousBatch": {"contract": "A7_WORKER_BATCH_V1", "maxJobs": 256,
                                    "maxWorkers": 4, "memoryLimit": "external container/cgroup",
                                    "operations": ["inspect", "render"]},
