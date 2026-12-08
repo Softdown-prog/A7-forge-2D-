@@ -8,13 +8,13 @@ from PIL import Image
 from .volume_animation import clip_frames, validate_clip
 from .volume_materials import ShadowMap, settings
 from .volume_rig_catalog import rig_for_recipe
-from .volumetric import DIRECTIONS, mesh, render
+from .volumetric import DIRECTIONS, MAX_FRAME_SIZE, mesh, render
 
 
 def export_clip(recipe, triangles, rig, clip, output, size=112):
     validate_clip(clip, rig)
-    if type(size) is not int or not 32 <= size <= 256:
-        raise ValueError("Expected size 32..256")
+    if type(size) is not int or not 32 <= size <= MAX_FRAME_SIZE:
+        raise ValueError(f"Expected size 32..{MAX_FRAME_SIZE}")
     output = Path(output)
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Expected empty output directory")
@@ -24,10 +24,11 @@ def export_clip(recipe, triangles, rig, clip, output, size=112):
     views = {d: [] for d in DIRECTIONS}
     sheet = Image.new("RGBA", (size*count, size*4))
     reviews = []
+    review_size = min(size, 256)
     _, light, _, _, _, shadows = settings(recipe)
     for index, posed in enumerate(clip_frames(triangles, rig, clip)):
         shadow = ShadowMap(posed, light) if shadows else None
-        board = Image.new("RGB", (size*2, size*2), (82, 100, 84))
+        board = Image.new("RGB", (review_size*2, review_size*2), (82, 100, 84))
         for row, direction in enumerate(DIRECTIONS):
             image = render(recipe, posed, direction, size, shadow_map=shadow)
             if not image.getbbox():
@@ -36,8 +37,10 @@ def export_clip(recipe, triangles, rig, clip, output, size=112):
             image.save(output/name)
             views[direction].append(name)
             sheet.paste(image, (index*size, row*size))
-            board.paste(image, ((row%2)*size, (row//2)*size), image)
-        reviews.append(board.resize((size*6,size*6), Image.Resampling.NEAREST))
+            tile = image if review_size == size else image.resize(
+                (review_size, review_size), Image.Resampling.NEAREST)
+            board.paste(tile, ((row % 2) * review_size, (row // 2) * review_size), tile)
+        reviews.append(board.resize((review_size*6,review_size*6), Image.Resampling.NEAREST))
     sheet.save(output/"spritesheet.png")
     options = {"loop": 0} if clip["loop"] else {}
     reviews[0].save(output/"overview.gif", save_all=True, append_images=reviews[1:],
