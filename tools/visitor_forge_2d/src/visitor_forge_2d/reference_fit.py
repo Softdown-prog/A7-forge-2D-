@@ -17,6 +17,8 @@ CONTRACT = "A7_REFERENCE_FIT_V1"
 HEIGHT = 64
 MAX_GROUPS = 4
 FACTORS = (.9, 1.1)
+MAX_ROUNDS = 3
+MIN_GAIN = .01
 
 
 def reference_mask(report, action, index, *, detail=None):
@@ -116,8 +118,10 @@ def scaled(recipe, group, factor):
     return result
 
 
-def fit(recipe, report, action, index, direction, groups, height=96, *, detail=None):
-    """One baseline + at most eight single-group trials on a fixed camera."""
+def fit(recipe, report, action, index, direction, groups, height=96, *, detail=None, rounds=1):
+    """Bounded coordinate search on a fixed camera; factors relative to input."""
+    if type(rounds) is not int or not 1 <= rounds <= MAX_ROUNDS:
+        raise ValueError("Expected 1..3 fit rounds")
     if direction not in DIRECTIONS or type(height) is not int or not 32 <= height <= 128:
         raise ValueError("Explicit direction and comparison height 32..128 required")
     validate_groups(recipe,groups)
@@ -149,24 +153,52 @@ def fit(recipe, report, action, index, direction, groups, height=96, *, detail=N
             return result
     baseline = measure(recipe)
     best, best_score, best_change = recipe, baseline["iou"], None
-    trials = []
-    for group in groups:
-        for factor in FACTORS:
-            candidate = scaled(recipe,group,factor)
-            change = {"group":group["name"],"factor":factor}
-            try:
-                score = measure(candidate)
-            except ValueError as exc:
-                trials.append({**change,"rejected":str(exc)})
-                continue
-            # Retain intended global reference height; do not win by enlarging
-            # or shrinking the whole character. Require a measurable gain.
-            eligible = abs(score["visibleHeightPx"]-height) <= max(2,round(height*.05))
-            trials.append({**change,**score,"eligible":eligible})
-            if eligible and score["iou"] > best_score:
-                best,best_score,best_change = candidate,score["iou"],change
-    if best_score-baseline["iou"] < .01:
-        best,best_score,best_change = recipe,baseline["iou"],None
+    # Integer tenths avoid cumulative rounding and keep each authored group
+    # within 80..120% of its original size, even across accepted rounds.
+    steps = tuple(10 for _ in groups)
+    cache = {steps: baseline}
+    trials, accepted, history = [], [], []
+    def compose(state):
+        result = recipe
+        for group, step in zip(groups,state,strict=True):
+            if step != 10:
+                result = scaled(result,group,step/10)
+        return result
+    for round_index in range(1,rounds+1):
+        winner = None
+        round_score = best_score
+        for i,group in enumerate(groups):
+            for offset in (-1,1):
+                step = steps[i]+offset
+                if not 8 <= step <= 12:
+                    continue
+                state = steps[:i]+(step,)+steps[i+1:]
+                change = {"group":group["name"],"factor":step/10}
+                reused = state in cache
+                if not reused:
+                    try:
+                        cache[state] = measure(compose(state))
+                    except ValueError as exc:
+                        cache[state] = {"rejected":str(exc)}
+                score = cache[state]
+                trial = {**change,**score,"round":round_index,"cached":reused,
+                         "state":dict(zip((g["name"] for g in groups),state,strict=True))}
+                if "rejected" in score:
+                    trials.append(trial)
+                    continue
+                eligible = abs(score["visibleHeightPx"]-height) <= max(2,round(height*.05))
+                trials.append({**trial,"eligible":eligible})
+                if eligible and score["iou"] > round_score:
+                    winner = (state,change)
+                    round_score = score["iou"]
+        if winner is None or round_score-best_score < MIN_GAIN:
+            history.append({"round":round_index,"accepted":False,"iou":best_score})
+            break
+        steps,best_change = winner
+        best = compose(steps)
+        best_score = round_score
+        accepted.append({**best_change,"round":round_index,"iou":best_score})
+        history.append({"round":round_index,"accepted":True,"iou":best_score})
     return {"contract":CONTRACT,"sourceSha256":report["sourceSha256"],
             "referenceReportSha256":fingerprint(report),"inputRecipeSha256":fingerprint(recipe),
             "frame":{"action":action,"index":index,"direction":direction},
@@ -174,7 +206,10 @@ def fit(recipe, report, action, index, direction, groups, height=96, *, detail=N
             "referenceDetailSha256":fingerprint(detail) if detail is not None else None,
             "comparisonHeightPx":height,
             "fixedCamera":camera,"frameSize":size,"groups":deepcopy(groups),
-            "baseline":baseline,"trials":trials,"renderAttempts":1+len(trials),
+            "baseline":baseline,"trials":trials,"renderAttempts":len(cache),
+            "requestedRounds":rounds,"roundsCompleted":len(history),"roundHistory":history,
+            "acceptedChanges":accepted,
+            "finalGroupFactors":{g["name"]:step/10 for g,step in zip(groups,steps,strict=True)},
             "bestChange":best_change,"bestIou":best_score,
             "proposedRecipe":deepcopy(best),"proposedRecipeSha256":fingerprint(best),
             "artApproved":False,"runtimePromotion":False}
@@ -189,6 +224,7 @@ def main():
     parser.add_argument("--index",required=True,type=int)
     parser.add_argument("--direction",required=True,choices=tuple(DIRECTIONS))
     parser.add_argument("--height",type=int,default=96)
+    parser.add_argument("--rounds",type=int,default=1,choices=range(1,MAX_ROUNDS+1))
     args = parser.parse_args()
     read = lambda path: json.loads(path.read_text(encoding="utf-8"))
     try:
@@ -196,7 +232,7 @@ def main():
             raise FileExistsError("Output already exists")
         result = fit(read(args.recipe),read(args.report),args.action,args.index,
                      args.direction,read(args.groups),args.height,
-                     detail=read(args.detail) if args.detail else None)
+                     detail=read(args.detail) if args.detail else None,rounds=args.rounds)
         with args.output.open("x",encoding="utf-8") as stream:
             json.dump(result,stream,indent=2,allow_nan=False)
             stream.write("\n")
