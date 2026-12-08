@@ -53,7 +53,8 @@ Com a role de aplicação:
 check é leitura: valida pgvector, vetor 256, permissões e HeadBucket.
 smoke é opt-in: grava e lê um pequeno objeto em v1/probes/, testa
 insert/search vetorial e registro SQL, faz rollback no banco e solicita
-exclusão do próprio objeto de teste. Nunca usa credenciais de produção em PR.
+exclusão do próprio objeto de teste e verifica ausência com HeadObject (404).
+Nunca usa credenciais de produção em PR.
 Não retorna DSN, tokens ou detalhes de exceções de drivers. Se houver
 falha de rede durante PUT/DELETE, pode restar um objeto de diagnóstico;
 o operador pode inspecionar exclusivamente v1/probes/ e removê-lo.

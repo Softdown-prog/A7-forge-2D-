@@ -107,3 +107,37 @@ def test_registry_conflict():
     svc.register(conn,"terrania","a"*64,"mask","b"*64,12,"bucket-one")
     with pytest.raises(ValueError):
         svc.register(conn,"terrania","a"*64,"mask","b"*64,12,"bucket-two")
+
+
+class Missing(Exception):
+    response={"ResponseMetadata":{"HTTPStatusCode":404}}
+
+
+class ProbeR2(R2):
+    def delete_object(self,Bucket,Key):
+        assert Key.startswith("v1/probes/")
+        self.objects.pop((Bucket,Key),None)
+    def head_object(self,Bucket,Key):
+        if (Bucket,Key) not in self.objects:
+            raise Missing()
+        return {}
+
+
+@pytest.mark.parametrize("fail", [False,True])
+def test_smoke_rolls_back_and_removes_probe(monkeypatch,fail):
+    conn,client=DB(),ProbeR2()
+    rollback=[]
+    conn.rollback=lambda: (conn.rows.clear(),rollback.append(True))
+    monkeypatch.setattr(svc,"check_db",lambda conn: {"dimensions":256})
+    monkeypatch.setattr(svc.semantic,"store",lambda conn,payload:"revision")
+    monkeypatch.setattr(svc.semantic,"search_db",
+                        lambda *args: [] if fail else [{"revision":"revision"}])
+    # Existing real object must remain untouched.
+    client.objects[("bucket","v1/terrania/sha256/aa/"+"a"*64)]=b"existing"
+    if fail:
+        with pytest.raises(ValueError):
+            svc.smoke(conn,client,"bucket")
+    else:
+        assert svc.smoke(conn,client,"bucket")["probeCleanupVerified"]
+    assert rollback==[True] and conn.rows=={}
+    assert len(client.objects)==1 and list(client.objects.values())==[b"existing"]

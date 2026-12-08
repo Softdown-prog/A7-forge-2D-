@@ -211,7 +211,8 @@ def smoke(conn,client,bucket):
         client.put_object(Bucket=bucket,Key=key,Body=data,
                           ContentType="application/octet-stream",IfNoneMatch="*")
         created=True
-        assert download(client,bucket,key,sha,len(data)) == data
+        if download(client,bucket,key,sha,len(data)) != data:
+            raise ValueError("R2 probe roundtrip failed")
         payload={"contract":semantic.CONTRACT,"projectId":project,"knowledgeId":"probe",
                  "category":"objects","label":"probe hat","tags":["hat"],
                  "sourceSha256":sha,"evidence":{"probe":True},"geometry":None,"reviewStatus":"observed"}
@@ -227,7 +228,14 @@ def smoke(conn,client,bucket):
         finally:
             if created:
                 client.delete_object(Bucket=bucket,Key=key)
-    return {**status,"r2Roundtrip":True,"databaseRoundtrip":True,"probeCleanupRequested":True}
+                try:
+                    client.head_object(Bucket=bucket,Key=key)
+                except Exception as exc:
+                    if getattr(exc,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode") != 404:
+                        raise
+                else:
+                    raise ValueError("Probe object still exists after deletion")
+    return {**status,"r2Roundtrip":True,"databaseRoundtrip":True,"probeCleanupVerified":True}
 
 
 def main():
