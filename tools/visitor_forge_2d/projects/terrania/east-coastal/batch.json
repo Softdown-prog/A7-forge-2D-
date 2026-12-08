@@ -151,7 +151,10 @@
       "layout": "reference.layout.json",
       "objectId": "coral-reefs-01-branching",
       "category": "coral-reefs",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-blockout-authored",
+      "blockout": "coral-reefs-01.blockout.json",
+      "blockoutForm": "coral-reefs-01.branch-form.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "coral-reefs-02-brain-and-fan",

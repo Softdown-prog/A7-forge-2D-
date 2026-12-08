@@ -224,3 +224,33 @@ variant, not a second reconstructed reference. Three local surface-function
 tests passed. Integration tests check unchanged mesh and alpha, deterministic
 output, visible changes and strict profile validation in CI. No visual match,
 physical fractures, material segmentation or production approval is claimed.
+
+## Static branching form and coral pilot
+
+The reusable `volume_branching.compile_form` compiles `A7_STATIC_BRANCH_FORM_V1`
+to an ordinary native volumetric recipe. A tree has a material, 6..16 tube
+sides and 1..32 ordered branches. Child paths start exactly at a declared
+node of an earlier parent, taper monotonically and cannot exceed the parent
+radius there. Each branch has 2..32 points in bounded world coordinates.
+A form supports up to eight trees and 256 total native parts, rejecting
+unknown materials and duplicate part IDs. The input is preserved. Output
+must still pass the ordinary mesh validator; the compiler is not a mesh
+boolean or a topology union. Branch tubes are separate closed shells that
+can intersect at connections. It does not guarantee a watertight union or
+collision-free geometry, and does not infer a skeleton or depth from art.
+
+```python
+import json
+from visitor_forge_2d.volume_branching import compile_form
+from pathlib import Path
+form = json.loads(Path("coral-reefs-01.branch-form.json").read_text())
+recipe = compile_form(form)
+```
+
+East coral pilot: three colored trees, twelve tapered branch paths and three
+faceted stones, 15 native parts, 636 expected triangles. Positions, depth,
+radii, camera and colors are authored estimates from the reference category,
+not measurements of hidden geometry. The form and compiled blockout are
+both persisted; an integration test checks exact compilation, four real
+views and determinism. Seven local compiler tests passed. Native render
+integration is pending CI. No art approval or Terrania runtime change.
