@@ -20,6 +20,9 @@ parallel=()
 if (( workers > 1 )); then
     parallel=(-n "$workers" --dist loadfile --max-worker-restart=0)
 fi
+if [[ ${A7_BROWSER_WORKERS:-2} == 2 ]]; then
+    /usr/local/bin/a7-smoke-browser-plugin
+fi
 mkdir -p out/unit-review
 # File-level scheduling preserves intra-file order and module-scoped fixtures.
 # Keep browser and compatibility stages sequential; do not hide worker crashes.
@@ -42,4 +45,4 @@ case ${A7_BROWSER_WORKERS:-2} in
   2) browser_parallel=(-p a7_browser_workspace -n 2 --dist loadfile --max-worker-restart=0) ;;
   *) echo "A7_BROWSER_WORKERS must be 1 or 2" >&2; exit 2 ;;
 esac
-PYTHONPATH="/usr/local/lib/a7:$PYTHONPATH" python -m pytest -q "${browser_parallel[@]}" --durations=10 --junitxml=out/browser-review/pytest-durations.xml "${browser[@]}"
+python -m pytest -q "${browser_parallel[@]}" --durations=10 --junitxml=out/browser-review/pytest-durations.xml "${browser[@]}"
