@@ -18,6 +18,7 @@ def capabilities():
             },
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
             "nativePrimitives": ["box", "ellipsoid", "tube", "torus", "faceted"],
+            "staticTimberForm": {"contract": "A7_STATIC_TIMBER_FORM_V1", "module": "visitor_forge_2d.volume_timber", "maxTimbers": 32, "maxSplintersPerTimber": 8, "nativeOutput": "A7_VOLUMETRIC_V1"},
             "staticOrganicForm": {"contract": "A7_STATIC_ORGANIC_FORM_V1", "module": "visitor_forge_2d.volume_organic", "maxFans": 8, "maxPlates": 32, "nativeOutput": "A7_VOLUMETRIC_V1"},
             "staticBranchForm": {"contract": "A7_STATIC_BRANCH_FORM_V1", "module": "visitor_forge_2d.volume_branching", "maxTrees": 8, "maxBranchesPerTree": 32, "nativeOutput": "A7_VOLUMETRIC_V1"},
             "facetedLimits": {"rings": [2, 8], "radialSamples": [3, 16], "maxTrianglesPerPart": 256},

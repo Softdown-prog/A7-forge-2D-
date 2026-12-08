@@ -280,3 +280,28 @@ checks all four real views, deterministic rendering and triangle counts in CI.
 Colors, size, bend and depth are authored artistic estimates. Plate surfaces
 are not concave dishes, and tube junctions are overlapping shells, not a
 watertight union. No art approval or runtime promotion.
+
+## Static timber form and coastal debris pilots
+
+The reusable `volume_timber.compile_form` expands `A7_STATIC_TIMBER_FORM_V1`
+into native faceted solids. Each timber specifies center, length, width,
+thickness, heading, tilt, material and up to eight optional splinters. The
+intact body has a rectangular cross-section represented by eight radial
+samples. Splinters extend from either end, with normalized width and length
+fractions and lateral offsets. Roots overlap the intact body by 20% of the
+extension; their lateral intervals on the same end cannot overlap. Tapered
+ends create visible geometric chips without cutting the original solid.
+All pieces use the same heading and tilt. At most 32 timbers and 256 total
+native parts; output still requires native validation. The shells overlap,
+not a Boolean union, and no structural strength or collision is inferred.
+The existing grain material provides authored weathered color variation;
+it is world-space shading, not physically accurate longitudinal wood fibers.
+
+Two review-only references are registered: wreck-debris-01 crossed timbers
+(three rocks, three beams and four splinters: ten parts, 332 expected
+triangles), and wreck-debris-03 broken timbers (three rocks, three beams and
+five splinters: eleven parts, 364 expected triangles). Eight local compiler
+unit tests passed; native four-view integration and ground support checks
+are included for CI. Geometry, material colors and dimensions are artistic
+estimates, not recovered depth. No final sprite, art approval or runtime
+promotion. These are reusable building blocks for a later shipwreck assembly.

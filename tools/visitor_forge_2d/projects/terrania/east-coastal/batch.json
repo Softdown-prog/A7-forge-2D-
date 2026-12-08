@@ -200,7 +200,9 @@
       "layout": "reference.layout.json",
       "objectId": "wreck-debris-01-crossed-timbers",
       "category": "wreck-debris",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-01.timber-form.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "wreck-debris-02-anchor-chain",
@@ -214,7 +216,9 @@
       "layout": "reference.layout.json",
       "objectId": "wreck-debris-03-broken-timbers",
       "category": "wreck-debris",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-03.timber-form.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "wreck-debris-04-diagonal-timber",
