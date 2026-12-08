@@ -7,7 +7,7 @@ grafos, rig 2D, galeria, cercas e pixel-character foram retirados do pacote
 ativo. O alias ch-fence-2d e comandos correspondentes não existem mais.
 
 ```sh
-python -m visitor_forge_2d draw-recipe --recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json --output out/lhs-forge/vending
+python -m visitor_forge_2d draw-recipe --recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json --output out/lhs-forge/vending
 python -m visitor_forge_2d pack-animation --recipe caminho/animation.json --output out/animation
 ```
 

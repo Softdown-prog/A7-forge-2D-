@@ -38,14 +38,9 @@ python -m playwright install chromium
 python -m pytest -q tools/visitor_forge_2d/tests_browser
 ```
 
-## Projeto preservado
+## Lan House Simulator
 
-[Lan House Simulator](games/lan_house_simulator/README.md) permanece intacto.
-Seu worker de arte ainda executa `draw-recipe` com a receita da máquina de
-refrigerantes. Somente o renderizador de formas necessário a esse fluxo e o empacotador
-independente de frames permanecem no pacote. A autoria vetorial ampla foi
-retirada da main; fontes antigas podem ser recuperadas no Git. Não adicionar
-novos pilotos de autoria vetorial.
+O jogo agora é mantido no [repositório independente](https://github.com/Softdown-prog/Lan-House-Simulator). O A7 mantém apenas um exemplo independente para testar a compatibilidade do renderizador legado. O espelho de publicação antigo não é alterado por esta separação.
 
 ## Documentação
 
@@ -53,4 +48,4 @@ novos pilotos de autoria vetorial.
 - [Ficha de autoria e tipagem](tools/visitor_forge_2d/docs/A7_DESIGN_FORM.md)
 - [Workers e catálogo](docs/A7_WORKERS.md)
 - [Migração e limpeza](docs/A7_VOLUMETRIC_MIGRATION.md)
-- [Compatibilidade restrita ao LHS](tools/visitor_forge_2d/README.md)
+- [Compatibilidade do renderizador legado](tools/visitor_forge_2d/README.md)

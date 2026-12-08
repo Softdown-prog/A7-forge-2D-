@@ -19,10 +19,10 @@ if [[ $mode == full ]]; then
     python tools/visitor_forge_2d/tests/wheel_smoke.py \
       --wheel-dir out/a7-wheel \
       --recipe tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json \
-      --lhs-recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json \
+      --lhs-recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json \
       --output out/a7-package-smoke
     python -m visitor_forge_2d draw-recipe \
-      --recipe games/lan_house_simulator/authoring/recipes/vending_machine_study.json \
+      --recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json \
       --output out/lhs-forge/vending
 fi
 python -m pytest -q "${browser[@]}"
