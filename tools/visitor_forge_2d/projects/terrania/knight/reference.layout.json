@@ -1,0 +1,328 @@
+{
+  "contract": "A7_REFERENCE_LAYOUT_V1",
+  "threshold": 22,
+  "minArea": 8,
+  "inset": 3,
+  "frames": [
+    {
+      "action": "idle",
+      "index": 0,
+      "box": [
+        173,
+        66,
+        340,
+        221
+      ]
+    },
+    {
+      "action": "idle",
+      "index": 1,
+      "box": [
+        340,
+        66,
+        507,
+        221
+      ]
+    },
+    {
+      "action": "idle",
+      "index": 2,
+      "box": [
+        507,
+        66,
+        674,
+        221
+      ]
+    },
+    {
+      "action": "idle",
+      "index": 3,
+      "box": [
+        674,
+        66,
+        841,
+        221
+      ]
+    },
+    {
+      "action": "idle",
+      "index": 4,
+      "box": [
+        841,
+        66,
+        1008,
+        221
+      ]
+    },
+    {
+      "action": "idle",
+      "index": 5,
+      "box": [
+        1008,
+        66,
+        1175,
+        221
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 0,
+      "box": [
+        173,
+        221,
+        340,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 1,
+      "box": [
+        340,
+        221,
+        507,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 2,
+      "box": [
+        507,
+        221,
+        674,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 3,
+      "box": [
+        674,
+        221,
+        841,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 4,
+      "box": [
+        841,
+        221,
+        1008,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 5,
+      "box": [
+        1008,
+        221,
+        1175,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 6,
+      "box": [
+        1175,
+        221,
+        1342,
+        376
+      ]
+    },
+    {
+      "action": "walk",
+      "index": 7,
+      "box": [
+        1342,
+        221,
+        1509,
+        376
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 0,
+      "box": [
+        173,
+        376,
+        340,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 1,
+      "box": [
+        340,
+        376,
+        507,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 2,
+      "box": [
+        507,
+        376,
+        674,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 3,
+      "box": [
+        674,
+        376,
+        841,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 4,
+      "box": [
+        841,
+        376,
+        1008,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 5,
+      "box": [
+        1008,
+        376,
+        1175,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 6,
+      "box": [
+        1175,
+        376,
+        1342,
+        532
+      ]
+    },
+    {
+      "action": "attack",
+      "index": 7,
+      "box": [
+        1342,
+        376,
+        1509,
+        532
+      ]
+    },
+    {
+      "action": "get_hit",
+      "index": 0,
+      "box": [
+        173,
+        532,
+        340,
+        686
+      ]
+    },
+    {
+      "action": "get_hit",
+      "index": 1,
+      "box": [
+        340,
+        532,
+        507,
+        686
+      ]
+    },
+    {
+      "action": "get_hit",
+      "index": 2,
+      "box": [
+        507,
+        532,
+        674,
+        686
+      ]
+    },
+    {
+      "action": "get_hit",
+      "index": 3,
+      "box": [
+        674,
+        532,
+        841,
+        686
+      ]
+    },
+    {
+      "action": "death",
+      "index": 0,
+      "box": [
+        173,
+        686,
+        340,
+        841
+      ]
+    },
+    {
+      "action": "death",
+      "index": 1,
+      "box": [
+        340,
+        686,
+        507,
+        841
+      ]
+    },
+    {
+      "action": "death",
+      "index": 2,
+      "box": [
+        507,
+        686,
+        674,
+        841
+      ]
+    },
+    {
+      "action": "death",
+      "index": 3,
+      "box": [
+        674,
+        686,
+        841,
+        841
+      ]
+    },
+    {
+      "action": "death",
+      "index": 4,
+      "box": [
+        841,
+        686,
+        1008,
+        841
+      ]
+    },
+    {
+      "action": "death",
+      "index": 5,
+      "box": [
+        1008,
+        686,
+        1175,
+        841
+      ]
+    }
+  ]
+}
