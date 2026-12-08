@@ -159,3 +159,68 @@ def test_iterative_wizard_fit_bounded_and_monotone(capsys):
 def test_reject_unbounded_round_count(rounds):
     with pytest.raises(ValueError,match="1..3 fit rounds"):
         fit(fixture(),{},"idle",0,"south",[],rounds=rounds)
+
+
+def test_multi_reference_score_rejects_tradeoff():
+    from visitor_forge_2d.reference_fit import score_targets, frame_regressions
+    targets=[(0,{(0,0)}),(1,{(0,0),(1,0),(2,0),(3,0)})]
+    baseline=score_targets(targets,{(0,0),(1,0)})
+    candidate=score_targets(targets,{(0,0)})
+    assert candidate["iou"]>baseline["iou"]
+    assert candidate["primaryIou"]==1
+    assert frame_regressions(baseline,candidate)==[1]
+    assert frame_regressions(baseline,baseline)==[]
+
+
+def test_reference_target_selection_is_strict():
+    from visitor_forge_2d.reference_fit import reference_targets
+    report=json.loads((PROJECTS/"reference.summary.json").read_text())
+    detail=json.loads((PROJECTS/"reference.detail.idle.json").read_text())
+    with pytest.raises(ValueError,match="Duplicate"):
+        reference_targets(report,"idle",0,detail,[0])
+    with pytest.raises(ValueError,match="at most five"):
+        reference_targets(report,"idle",0,detail,[1,2,3,4,5,6])
+    with pytest.raises(ValueError,match="Reference frame not found"):
+        reference_targets(report,"idle",0,detail,[7])
+    with pytest.raises(ValueError,match="integer"):
+        reference_targets(report,"idle",0,detail,[True])
+
+
+def test_wizard_six_reference_frames(capsys):
+    from time import perf_counter
+    recipe=json.loads((PROJECTS/"wizard_v01.recipe.json").read_text())
+    original=copy.deepcopy(recipe)
+    report=json.loads((PROJECTS/"reference.summary.json").read_text())
+    detail=json.loads((PROJECTS/"reference.detail.idle.json").read_text())
+    groups=json.loads((PROJECTS/"reference.fit-groups.json").read_text())
+    start=perf_counter()
+    result=fit(recipe,report,"idle",0,"south",groups,96,detail=detail,rounds=3,
+               additional_indices=[1,2,3,4,5])
+    elapsed=perf_counter()-start
+    assert recipe==original
+    assert result["referenceIndices"]==list(range(6))
+    assert result["objective"]=="mean-reference-iou"
+    assert result["renderAttempts"]<=19
+    assert result["bestIou"]>=result["baseline"]["iou"]
+    assert not result["artApproved"] and not result["runtimePromotion"]
+    before=result["baseline"]
+    assert before["iou"]==pytest.approx(sum(x["iou"] for x in before["referenceScores"])/6)
+    eligible=[x for x in result["trials"] if x.get("eligible")]
+    for trial in eligible:
+        assert not trial["regressedReferenceIndices"]
+        assert all(a["iou"]>=b["iou"]-.010000000001
+                   for a,b in zip(trial["referenceScores"],before["referenceScores"],strict=True))
+    best=result["baseline"]
+    if result["acceptedChanges"]:
+        last=result["acceptedChanges"][-1]
+        best=next(x for x in eligible if x["round"]==last["round"]
+                  and x["group"]==last["group"] and x["factor"]==last["factor"]
+                  and x["iou"]==last["iou"])
+    assert best["iou"]==result["bestIou"]
+    with capsys.disabled():
+        print("A7_WIZARD_MULTI_REFERENCE_METRICS "+json.dumps({
+            "baselineIou":before["iou"],"bestIou":best["iou"],
+            "baselineFrames":before["referenceScores"],"bestFrames":best["referenceScores"],
+            "factors":result["finalGroupFactors"],"roundHistory":result["roundHistory"],
+            "renderAttempts":result["renderAttempts"],"elapsedSeconds":round(elapsed,3)
+        },sort_keys=True),flush=True)

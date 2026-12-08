@@ -19,6 +19,8 @@ MAX_GROUPS = 4
 FACTORS = (.9, 1.1)
 MAX_ROUNDS = 3
 MIN_GAIN = .01
+MAX_REFERENCE_FRAMES = 6
+MAX_FRAME_REGRESSION = .01
 
 
 def reference_mask(report, action, index, *, detail=None):
@@ -118,18 +120,56 @@ def scaled(recipe, group, factor):
     return result
 
 
-def fit(recipe, report, action, index, direction, groups, height=96, *, detail=None, rounds=1):
+def reference_targets(report, action, index, detail, additional_indices):
+    if (not isinstance(additional_indices,(list,tuple))
+            or len(additional_indices) >= MAX_REFERENCE_FRAMES
+            or type(index) is not int
+            or any(type(i) is not int for i in additional_indices)):
+        raise ValueError("Expected at most five additional integer reference indices")
+    indices = [index,*additional_indices]
+    if len(set(indices)) != len(indices):
+        raise ValueError("Duplicate reference frame")
+    targets = []
+    for i in indices:
+        with reference_mask(report,action,i,detail=detail) as ref:
+            bounds = ref.getbbox()
+            if not bounds:
+                raise ValueError("Empty reference silhouette")
+            targets.append((i,normalized(ref,HEIGHT/(bounds[3]-bounds[1]))))
+    return targets
+
+
+def score_targets(targets, candidate):
+    scores = [metrics(target,candidate) for _,target in targets]
+    primary = scores[0]
+    if len(scores) == 1:
+        return primary
+    return {**primary,"primaryIou":primary["iou"],
+            "iou":sum(s["iou"] for s in scores)/len(scores),
+            "referenceScores":[{"index":i,"iou":s["iou"],
+                                "missingPixels":s["missingPixels"],
+                                "excessPixels":s["excessPixels"]}
+                               for (i,_),s in zip(targets,scores,strict=True)]}
+
+
+def frame_regressions(baseline, score):
+    before = baseline.get("referenceScores",[])
+    after = score.get("referenceScores",[])
+    if [s["index"] for s in before] != [s["index"] for s in after]:
+        raise ValueError("Comparison frame mismatch")
+    return [a["index"] for a,b in zip(after,before,strict=True)
+            if b["iou"]-a["iou"] > MAX_FRAME_REGRESSION+1e-12]
+
+
+def fit(recipe, report, action, index, direction, groups, height=96, *,
+        detail=None, rounds=1, additional_indices=()):
     """Bounded coordinate search on a fixed camera; factors relative to input."""
     if type(rounds) is not int or not 1 <= rounds <= MAX_ROUNDS:
         raise ValueError("Expected 1..3 fit rounds")
     if direction not in DIRECTIONS or type(height) is not int or not 32 <= height <= 128:
         raise ValueError("Explicit direction and comparison height 32..128 required")
     validate_groups(recipe,groups)
-    ref = reference_mask(report,action,index,detail=detail)
-    bounds = ref.getbbox()
-    if not bounds:
-        raise ValueError("Empty reference silhouette")
-    target = normalized(ref, HEIGHT/(bounds[3]-bounds[1]))
+    targets = reference_targets(report,action,index,detail,additional_indices)
     triangles = mesh(recipe)
     plan = plan_scale(recipe["camera"],triangles,[],height,reference_direction=direction,
                       padding=12,max_size=256)
@@ -148,7 +188,7 @@ def fit(recipe, report, action, index, direction, groups, height=96, *, detail=N
             if not box or min(box[0],box[1],size-box[2],size-box[3])<1:
                 raise ValueError("Empty or clipped render")
             actual_height = box[3]-box[1]
-            result = metrics(target,normalized(alpha,HEIGHT/height))
+            result = score_targets(targets,normalized(alpha,HEIGHT/height))
             result["visibleHeightPx"] = actual_height
             return result
     baseline = measure(recipe)
@@ -186,8 +226,10 @@ def fit(recipe, report, action, index, direction, groups, height=96, *, detail=N
                 if "rejected" in score:
                     trials.append(trial)
                     continue
-                eligible = abs(score["visibleHeightPx"]-height) <= max(2,round(height*.05))
-                trials.append({**trial,"eligible":eligible})
+                regressions = frame_regressions(baseline,score)
+                eligible = (abs(score["visibleHeightPx"]-height) <= max(2,round(height*.05))
+                            and not regressions)
+                trials.append({**trial,"eligible":eligible,"regressedReferenceIndices":regressions})
                 if eligible and score["iou"] > round_score:
                     winner = (state,change)
                     round_score = score["iou"]
@@ -202,6 +244,9 @@ def fit(recipe, report, action, index, direction, groups, height=96, *, detail=N
     return {"contract":CONTRACT,"sourceSha256":report["sourceSha256"],
             "referenceReportSha256":fingerprint(report),"inputRecipeSha256":fingerprint(recipe),
             "frame":{"action":action,"index":index,"direction":direction},
+            "referenceIndices":[i for i,_ in targets],
+            "objective":"mean-reference-iou" if len(targets)>1 else "single-reference-iou",
+            "maxReferenceRegression":MAX_FRAME_REGRESSION if len(targets)>1 else None,
             "referenceResolution":"detail64" if detail is not None else "mask24Hex",
             "referenceDetailSha256":fingerprint(detail) if detail is not None else None,
             "comparisonHeightPx":height,
@@ -222,6 +267,8 @@ def main():
     parser.add_argument("--detail",type=Path,help="Optional verified A7_REFERENCE_DETAIL_V1 mask")
     parser.add_argument("--action",required=True)
     parser.add_argument("--index",required=True,type=int)
+    parser.add_argument("--additional-indices",type=int,nargs="+",default=[],
+                        help="Up to five further frames of the same action and view")
     parser.add_argument("--direction",required=True,choices=tuple(DIRECTIONS))
     parser.add_argument("--height",type=int,default=96)
     parser.add_argument("--rounds",type=int,default=1,choices=range(1,MAX_ROUNDS+1))
@@ -232,7 +279,8 @@ def main():
             raise FileExistsError("Output already exists")
         result = fit(read(args.recipe),read(args.report),args.action,args.index,
                      args.direction,read(args.groups),args.height,
-                     detail=read(args.detail) if args.detail else None,rounds=args.rounds)
+                     detail=read(args.detail) if args.detail else None,rounds=args.rounds,
+                     additional_indices=args.additional_indices)
         with args.output.open("x",encoding="utf-8") as stream:
             json.dump(result,stream,indent=2,allow_nan=False)
             stream.write("\n")
