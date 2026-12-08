@@ -1,50 +1,35 @@
-import base64
-import hashlib
-import zlib
-
-from PIL import Image
 import pytest
-from visitor_forge_2d.reference_layers import extract_layers
+from PIL import Image, ImageDraw
+from visitor_forge_2d.reference_layers import compare
 
 
-def unpack(record):
-    data = zlib.decompress(base64.b64decode(record["data"]))
-    assert len(data) == record["length"]
-    assert hashlib.sha256(data).hexdigest() == record["sha256"]
-    return data
+def test_paired_overlay_preserves_body_and_input():
+    body=Image.new('RGBA',(64,64)); d=ImageDraw.Draw(body)
+    d.rectangle((16,18,36,38),fill=(30,150,50,255))
+    full=body.copy(); d=ImageDraw.Draw(full)
+    d.rectangle((42,15,46,22),fill=(30,150,50,255))
+    before=full.tobytes(),body.tobytes()
+    result=compare(full,body,(0,0,64,64))
+    assert result['removedForegroundPixels']==40
+    assert result['addedForegroundPixels']==0
+    assert result['changedRgbaPixels']==40
+    assert result['variantGeometry']['skeletonCells']>0
+    assert before==(full.tobytes(),body.tobytes())
 
 
-def test_exact_alpha_holes_and_dark_cues():
-    image = Image.new("RGBA",(7,7))
-    for y in range(1,6):
-        for x in range(1,6):
-            if (x,y) != (3,3):
-                image.putpixel((x,y),(30,30,30,255) if x==1 or (x,y)==(2,1) else (200,200,200,255))
-    image.putpixel((0,0),(100,90,80,1))
-    layers = extract_layers(image)
-    assert unpack(layers["rgba"]) == image.tobytes()
-    assert unpack(layers["alphaMask"]) == image.getchannel("A").tobytes()
-    assert layers["shape"]["pixelCount"] == 24
-    assert layers["supportShape"]["pixelCount"] == 25
-    assert layers["shape"]["holes"] == [{"pixels":1,"bounds":[3,3,4,4]}]
-    assert layers["shape"]["perimeterGridUnits"] == 24
-    assert layers["tonal"]["darkPixels"] == 6
-    assert not layers["tonal"]["physicalShadowIdentified"]
-    assert not layers["semanticPixelMasksIdentified"]
-    assert not layers["rendered"]
+def test_overlap_changes_color_without_foreground_loss():
+    body=Image.new('RGBA',(64,64)); d=ImageDraw.Draw(body)
+    d.rectangle((16,18,36,38),fill=(30,150,50,255))
+    full=body.copy(); full.putpixel((20,20),(255,0,0,255))
+    result=compare(full,body,(0,0,64,64))
+    assert result['removedForegroundPixels']==result['addedForegroundPixels']==0
+    assert result['changedRgbaPixels']==1
 
 
-def test_thin_and_disconnected_regions_are_not_removed():
-    image = Image.new("RGBA",(8,8))
-    image.putpixel((0,0),(20,20,20,255))
-    image.putpixel((6,6),(20,20,20,255))
-    result = extract_layers(image)
-    assert len(result["shape"]["components"]) == 2
-    assert result["shape"]["pixelCount"] == 2
-    assert result["tonal"]["darkPixels"] == 0
-    assert sum(unpack(result["silhouetteMask"])) == 510
-
-
-def test_requires_rgba():
-    with pytest.raises(ValueError):
-        extract_layers(Image.new("RGB",(8,8)))
+def test_empty_variant_and_size_mismatch():
+    body=Image.new('RGBA',(64,64)); d=ImageDraw.Draw(body)
+    d.rectangle((16,18,36,38),fill=(30,150,50,255))
+    result=compare(body,Image.new('RGBA',body.size),(0,0,64,64))
+    assert result['variantGeometry']['skeletonCells']==0
+    with pytest.raises(ValueError,match='dimensions'):
+        compare(body,Image.new('RGBA',(32,32)),(0,0,32,32))

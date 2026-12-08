@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from PIL import Image
-from visitor_forge_2d.reference_layers import extract_layers
+from visitor_forge_2d.reference_pixel_layers import extract_layers, verify_layers
 
 REVISION = "e203f2700075f1686ee5f3e3a37659b94cccb364"
 BLOBS = {"public/loot/item-icons.png": "0dd278019cc41574d65fc46cd82a0bf33be42cb8",
@@ -60,7 +60,9 @@ def run(source, batch_path, output):
             filename = iid + ".json"
             (output/filename).write_text(json.dumps(layers, separators=(",", ":")),
                                          encoding="utf-8")
-            entries.append({"id":iid,"file":filename,
+            stored = json.loads((output/filename).read_text(encoding="utf-8"))
+            proof = verify_layers(stored)
+            entries.append({"id":iid,"file":filename,"verified":proof["verified"],
                             "shapePixels":layers["shape"]["pixelCount"],
                             "holes":len(layers["shape"]["holes"]),
                             "components":len(layers["shape"]["components"]),
@@ -68,7 +70,8 @@ def run(source, batch_path, output):
                             "sourceMaterialGroups":len(groups)})
     summary = {"contract":"A7_INVENTORY_REFERENCE_BATCH_V1","revision":REVISION,
                "atlasSha256":hashlib.sha256(raw).hexdigest(),"cell":cell,
-               "extracted":len(entries),"alphaMasks":len(entries),
+               "extracted":len(entries),"verified":sum(e["verified"] for e in entries),
+               "alphaMasks":len(entries),
                "silhouetteMasks":len(entries),"tonalMaps":len(entries),
                "itemsWithHoles":sum(e["holes"]>0 for e in entries),
                "itemsWithDarkCandidates":sum(e["darkPixels"]>0 for e in entries),

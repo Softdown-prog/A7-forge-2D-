@@ -18,3 +18,12 @@ or an explicitly approved geometry/visibility computation. Do not invent them.
 The batch joins every atlas ID to the original captured source recipe and
 checks pinned Git blob hashes. Each asset JSON is suitable for future
 reference-comparison upgrades; it does not promote art or modify Terrania.
+
+
+The lossless extractor is `reference_pixel_layers`, separate from the existing
+`reference_layers.compare` paired-capture API. Both regression suites run in
+the inventory workflow. `verify_layers` uses bounded decompression, checks
+hashes and recomputes mask, boundary, topology and tonal data from the stored
+original RGBA. Every serialized asset is reopened and verified before it
+counts as a completed extraction. Verification does not infer physical
+shadows or compare new rendered artwork.
