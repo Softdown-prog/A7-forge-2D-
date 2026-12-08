@@ -1,0 +1,58 @@
+{
+  "contract": "A7_STATIC_MATERIAL_TEXTURE_AUDIT_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "trainingSamples": 10,
+  "missingDescriptors": {},
+  "validationSamples": 5,
+  "rows": [
+    {
+      "sample": 2,
+      "expected": "wood",
+      "descriptorAvailable": true,
+      "colorOnly": "unknown",
+      "colorTexture": "unknown"
+    },
+    {
+      "sample": 5,
+      "expected": "metal",
+      "descriptorAvailable": true,
+      "colorOnly": "unknown",
+      "colorTexture": "unknown"
+    },
+    {
+      "sample": 8,
+      "expected": "cloth",
+      "descriptorAvailable": true,
+      "colorOnly": "cloth",
+      "colorTexture": "cloth"
+    },
+    {
+      "sample": 11,
+      "expected": "rope",
+      "descriptorAvailable": true,
+      "colorOnly": "unknown",
+      "colorTexture": "unknown"
+    },
+    {
+      "sample": 14,
+      "expected": "sea-growth",
+      "descriptorAvailable": true,
+      "colorOnly": "unknown",
+      "colorTexture": "unknown"
+    }
+  ],
+  "colorOnly": {
+    "correct": 1,
+    "unknown": 4,
+    "wrong": 0
+  },
+  "colorTexture": {
+    "correct": 1,
+    "unknown": 4,
+    "wrong": 0
+  },
+  "candidatePixels": 262737,
+  "materialMasksChanged": false,
+  "materialConfirmed": false,
+  "artApproved": false
+}

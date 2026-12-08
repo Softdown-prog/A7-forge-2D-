@@ -103,3 +103,32 @@ not a successful semantic segmentation. Sample rectangles are provisional
 and pixel counts are not independent observations. Texture, shape and reviewed
 spatial regions are needed before labeling the real wreck. Preserve the
 failure as a regression fixture; do not lower thresholds to force a result.
+
+## Sample-level texture and directional edge audit
+
+The optional reference_material_texture module reuses the existing source-bound
+material samples and validation. Each rectangle is a single descriptor, not
+an independent label for each pixel. It measures normalized average RGB,
+luminance standard deviation, and mean absolute horizontal and vertical
+luminance differences between adjacent foreground-evidence pixels within that
+rectangle. Missing directional support causes abstention. A fixed 60/40
+color/texture distance is compared with color-only distance, using the same
+training and held-out samples, radius 0.22 and margin 0.04. No validation
+rectangle contributes to prototypes. These are 2D directional cues, not
+inferred cylindrical geometry or semantic material masks.
+
+```bash
+python -m visitor_forge_2d.reference_material_texture --image source.jpg --layout reference.layout.json --checker reference.checker-policy.json --policy reference.material-policy.json --output texture-audit.json
+```
+
+Shipwreck replay: 10 training rectangles and five held-out rectangles;
+all descriptors available. Both methods classify the cloth sample correctly,
+leave the other four unknown and produce zero wrong labels. No measurable
+improvement on these five samples. This sample-level comparison is not directly
+comparable to the previous pixel-level percentages. The 262,737 candidate
+pixels retain their prior unknown material status. Three local synthetic
+tests passed, including equal-color orthogonal stripes, missing support,
+and deterministic end-to-end comparison. Source JPEG is not committed.
+The next experiment should use explicitly annotated spatial subregions and
+additional independent samples, with geometry and material roles kept distinct.
+Do not infer wood grain, rope cross-section or hidden depth from these scores.
