@@ -123,3 +123,16 @@ O primeiro usa Git descartável e um runner local simulado (via
 Docker, verificando limite, artefato e estado sem criar contêiner algum.
 O terceiro simula o build com recusa para imagem ausente, trocada ou com volumes.
 Nenhum smoke substitui a execução real na VPS.
+
+### Tempos dos testes de navegador
+
+A suíte de navegador registra as fases mais lentas no `test.log` e a
+duração de cada caso em `out/browser-review/pytest-durations.xml`, dentro
+do artefato da mesma tentativa. O XML também fica no artefato
+`a7-browser-review` no GitHub. Compare o mesmo SHA, a mesma seleção e o
+mesmo ambiente para avaliar ganho de desempenho.
+
+Na VPS o script de checagem faz parte da imagem do worker. Depois de
+mesclar, aplique na próxima janela o procedimento documentado de build e
+homologação da imagem, reaproveitando o Chromium já instalado. Não
+substitua a imagem durante uma rodada ativa.

@@ -25,4 +25,4 @@ if [[ $mode == full ]]; then
       --recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json \
       --output out/lhs-forge/vending
 fi
-python -m pytest -q "${browser[@]}"
+python -m pytest -q --durations=10 --junitxml=out/browser-review/pytest-durations.xml "${browser[@]}"
