@@ -6,6 +6,9 @@ Workflows GitHub Actions para motor, browser, áudio e runner. Preserve os contr
 
 - [a7-audio-lab-smoke.yml](a7-audio-lab-smoke.yml)
 - [a7-forge-2d-windows.yml](a7-forge-2d-windows.yml)
+- [a7-runtime-release.yml](a7-runtime-release.yml)
+- [a7-runtime-request.yml](a7-runtime-request.yml)
+- [a7-runtime-validation.yml](a7-runtime-validation.yml)
 - [a7-terrania-south-batch.yml](a7-terrania-south-batch.yml)
 - [a7-volumetric-browser.yml](a7-volumetric-browser.yml)
 - [a7-vps-parallel-validation.yml](a7-vps-parallel-validation.yml)

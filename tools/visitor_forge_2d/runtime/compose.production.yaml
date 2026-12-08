@@ -1,0 +1,51 @@
+services:
+  runtime:
+    environment:
+      A7_RUNTIME_REQUIRE_SERVICES: "1"
+      A7_RUNTIME_STATUS: /run/a7-panel/status.json
+      A7_RUNTIME_SOCKET: /run/a7-inbox/submit.sock
+    secrets: [A7_KNOWLEDGE_DSN, A7_R2_ENDPOINT, A7_R2_ACCESS_KEY_ID, A7_R2_SECRET_ACCESS_KEY]
+    networks: [default, knowledge]
+    volumes:
+      - type: bind
+        source: ${A7_RUNTIME_PANEL_DIR:?Set the dedicated host status directory}
+        target: /run/a7-panel
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${A7_RUNTIME_INBOX_DIR:?Set the dedicated host socket directory}
+        target: /run/a7-inbox
+        bind:
+          create_host_path: false
+  migrate:
+    profiles: [migration]
+    image: ${A7_RUNTIME_IMAGE:?Use the verified runtime image}
+    command: [migrate]
+    restart: "no"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: "0.50"
+    mem_limit: 256m
+    memswap_limit: 256m
+    pids_limit: 24
+    networks: [knowledge]
+    secrets: [A7_KNOWLEDGE_MIGRATION_DSN]
+
+networks:
+  knowledge:
+    external: true
+    name: ${A7_RUNTIME_DB_NETWORK:?Use the existing PostgreSQL network}
+
+secrets:
+  A7_KNOWLEDGE_DSN:
+    file: ${A7_RUNTIME_SECRETS_DIR:?Use the protected secrets directory}/A7_KNOWLEDGE_DSN
+  A7_KNOWLEDGE_MIGRATION_DSN:
+    file: ${A7_RUNTIME_SECRETS_DIR:?Use the protected secrets directory}/A7_KNOWLEDGE_MIGRATION_DSN
+  A7_R2_ENDPOINT:
+    file: ${A7_RUNTIME_SECRETS_DIR:?Use the protected secrets directory}/A7_R2_ENDPOINT
+  A7_R2_ACCESS_KEY_ID:
+    file: ${A7_RUNTIME_SECRETS_DIR:?Use the protected secrets directory}/A7_R2_ACCESS_KEY_ID
+  A7_R2_SECRET_ACCESS_KEY:
+    file: ${A7_RUNTIME_SECRETS_DIR:?Use the protected secrets directory}/A7_R2_SECRET_ACCESS_KEY

@@ -1,0 +1,50 @@
+name: A7 approved runtime release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: a7-runtime-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        working-directory: tools/visitor_forge_2d/runtime
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Verify the exact release build without service secrets
+        run: |
+          python3 -m unittest discover -s tests -v
+          docker build --platform linux/amd64 -f Dockerfile --build-arg "A7_RUNTIME_SHA=$GITHUB_SHA" -t a7-runtime:release ..
+          bash tests/smoke.sh a7-runtime:release
+      - name: Publish tested image and record its digest
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image=ghcr.io/softdown-prog/a7-forge-2d-runtime
+          export DOCKER_CONFIG
+          DOCKER_CONFIG=$(mktemp -d)
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag a7-runtime:release "$image:$GITHUB_SHA"
+          docker push "$image:$GITHUB_SHA"
+          export A7_IMAGE_DIGEST
+          A7_IMAGE_DIGEST=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$image:$GITHUB_SHA" | awk -F@ -v repo="$image" '$1==repo {print $2}')
+          python3 -m a7_runtime.artifact release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: a7-runtime-release
+          path: tools/visitor_forge_2d/runtime/release.json
+          if-no-files-found: error
+          retention-days: 90

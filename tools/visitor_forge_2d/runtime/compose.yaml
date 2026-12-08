@@ -1,0 +1,38 @@
+name: a7-forge-runtime
+
+services:
+  runtime:
+    image: ${A7_RUNTIME_IMAGE:?Use the verified runtime image}
+    container_name: ${A7_RUNTIME_CONTAINER:-a7-forge-runtime}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: ${A7_RUNTIME_CPUS:-0.75}
+    mem_limit: ${A7_RUNTIME_MEMORY:-640m}
+    memswap_limit: ${A7_RUNTIME_MEMORY:-640m}
+    pids_limit: ${A7_RUNTIME_PIDS:-48}
+    stop_grace_period: 330s
+    tmpfs:
+      - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
+    environment:
+      A7_RUNTIME_TASK_TIMEOUT: ${A7_RUNTIME_TASK_TIMEOUT:-120}
+      A7_RUNTIME_MAX_PENDING: ${A7_RUNTIME_MAX_PENDING:-24}
+      A7_RUNTIME_MAX_RECORDS: ${A7_RUNTIME_MAX_RECORDS:-128}
+    volumes:
+      - queue:/var/lib/a7-runtime
+    healthcheck:
+      test: [CMD, python, -m, a7_runtime, health]
+      interval: 5s
+      timeout: 4s
+      start_period: 45s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+volumes:
+  queue:
