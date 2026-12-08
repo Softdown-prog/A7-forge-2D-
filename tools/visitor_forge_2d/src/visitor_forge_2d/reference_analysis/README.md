@@ -61,3 +61,8 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [`knowledge_import.py`](knowledge_import.py) — plano offline, importação explícita por fonte e recibos.
 - [Contrato e operação](../../../docs/A7_KNOWLEDGE_IMPORT.md)
+
+## Reconhecimento visual por exemplares
+
+- [`reference_recognition.py`](reference_recognition.py) — medidas 2D, descritor visual versionado, classificação candidata com validação por família e opção de indexar no pgvector.
+- [Contrato e testes](../../../docs/A7_REFERENCE_RECOGNITION.md)
