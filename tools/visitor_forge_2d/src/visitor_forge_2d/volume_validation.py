@@ -71,6 +71,17 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     elif kind == "torus":
         fields(part, path, common | {"center", "majorRadius", "minorRadius"},
                {"rotation", "majorSegments", "minorSegments"})
+    elif kind in ("cylinder", "frustum"):
+        radial = {"radius"} if kind == "cylinder" else {"bottomRadius", "topRadius"}
+        fields(part, path, common | {"center", "height", "sides"} | radial,
+               {"scale", "rotation", "phase"})
+    elif kind == "polygonSolid":
+        fields(part, path, common | {"points", "thickness"}, {"offset", "center", "rotation"})
+    elif kind == "icosphere":
+        fields(part, path, common | {"center", "radii", "subdivisions"}, {"rotation"})
+    elif kind == "bezierTube":
+        fields(part, path, common | {"points", "radii", "resolution", "bevelResolution"},
+               {"fillCaps", "leftHandles", "rightHandles"})
     elif kind == "faceted":
         fields(part, path, common | {"center", "radii", "rings"}, {"rotation"})
         try:
@@ -80,12 +91,12 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     elif kind in ("box", "ellipsoid"):
         fields(part, path, common | {"center", "radii"}, {"rotation"})
     else:
-        fail(path + ".kind", "Expected box, ellipsoid, tube, torus or faceted")
+        fail(path + ".kind", "Expected box, ellipsoid, tube, torus, cylinder, frustum, icosphere, bezierTube, polygonSolid or faceted")
     identifier(part["id"], path + ".id")
     identifier(part["material"], path + ".material")
     if part["material"] not in materials:
         fail(path + ".material", "Unknown material")
-    if kind == "tube":
+    if kind in ("tube", "bezierTube"):
         points = array(part["points"], path + ".points", 2, 64)
         for i, point in enumerate(points):
             vector(point, f"{path}.points[{i}]", -20, 20)
@@ -94,6 +105,24 @@ def validate_part(value: object, path: str, materials: dict) -> None:
             number(radius, f"{path}.radii[{i}]", 0, 10, exclusive_low=True)
         if "sides" in part:
             number(part["sides"], path + ".sides", 6, 32, integer=True)
+        if kind == "bezierTube":
+            number(part["resolution"], path + ".resolution", 1, 32, integer=True)
+            number(part["bevelResolution"], path + ".bevelResolution", 0, 7, integer=True)
+            if "fillCaps" in part and type(part["fillCaps"]) is not bool:
+                fail(path + ".fillCaps", "Expected boolean")
+            if ("leftHandles" in part) != ("rightHandles" in part):
+                fail(path, "Explicit Bezier handles must be supplied in pairs")
+            for key in ("leftHandles", "rightHandles"):
+                if key in part:
+                    for i, handle in enumerate(array(part[key], path + "." + key, len(points), len(points))):
+                        vector(handle, f"{path}.{key}[{i}]", -40, 40)
+    elif kind == "polygonSolid":
+        for i, point in enumerate(array(part["points"], path + ".points", 3, 128)):
+            vector(point, f"{path}.points[{i}]", -20, 20)
+        number(part["thickness"], path + ".thickness", 0, 10, exclusive_low=True)
+        number(part.get("offset", 0), path + ".offset", -1, 1)
+        vector(part.get("center", [0, 0, 0]), path + ".center", -20, 20)
+        vector(part.get("rotation", [0, 0, 0]), path + ".rotation")
     elif kind == "torus":
         vector(part["center"], path + ".center", -20, 20)
         number(part["majorRadius"], path + ".majorRadius", 0, 10, exclusive_low=True)
@@ -107,9 +136,31 @@ def validate_part(value: object, path: str, materials: dict) -> None:
                 number(part[key], path + "." + key, 3, maximum, integer=True)
         if "rotation" in part:
             vector(part["rotation"], path + ".rotation")
+    elif kind in ("cylinder", "frustum"):
+        vector(part["center"], path + ".center", -20, 20)
+        number(part["height"], path + ".height", 0, 20, exclusive_low=True)
+        number(part["sides"], path + ".sides", 3, 128, integer=True)
+        if kind == "cylinder":
+            number(part["radius"], path + ".radius", 0, 10, exclusive_low=True)
+        else:
+            for key in ("bottomRadius", "topRadius"):
+                number(part[key], path + "." + key, 0, 10)
+            if not max(part["bottomRadius"], part["topRadius"]):
+                fail(path, "At least one end radius must be positive")
+        scale = part.get("scale", [1, 1, 1])
+        vector(scale, path + ".scale", 0, 20, positive=True)
+        radius = part["radius"] if kind == "cylinder" else max(part["bottomRadius"], part["topRadius"])
+        if radius * max(scale[:2]) > 10 or part["height"] * scale[2] > 20:
+            fail(path + ".scale", "Scaled extents exceed native bounds")
+        if "rotation" in part:
+            vector(part["rotation"], path + ".rotation")
+        if "phase" in part:
+            number(part["phase"], path + ".phase", -360, 360)
     else:
         vector(part["center"], path + ".center", -20, 20)
         vector(part["radii"], path + ".radii", 0, 10, positive=True)
+        if kind == "icosphere":
+            number(part["subdivisions"], path + ".subdivisions", 1, 5, integer=True)
         if "rotation" in part:
             vector(part["rotation"], path + ".rotation")
 
@@ -180,12 +231,22 @@ def validate_recipe(value: object) -> VolumeRecipe:
     materials = validate_metadata({k: v for k, v in data.items() if k != "parts"})
     parts = array(data.get("parts"), "recipe.parts", 1, 256)
     ids: set[str] = set()
+    new_triangles = 0
     for i, part in enumerate(parts):
         p = f"recipe.parts[{i}]"
         validate_part(part, p, materials)
         if part["id"] in ids:
             fail(p + ".id", "Duplicate part ID")
         ids.add(part["id"])
+        if part["kind"] == "icosphere":
+            new_triangles += 20 * 4 ** (part["subdivisions"] - 1)
+        elif part["kind"] == "bezierTube":
+            sides = 4 * (part["bevelResolution"] + 1)
+            new_triangles += 2 * (len(part["points"]) - 1) * part["resolution"] * sides
+            if part.get("fillCaps", True):
+                new_triangles += 2 * (sides - 2)
+        if new_triangles > 300_000:
+            fail("recipe.parts", "New curved geometry exceeds 300000 triangles; no resolution is reduced")
     if "rig" in data:
         from .volume_rig_spec import compile_rig
         compile_rig(data["rig"], ids)

@@ -85,3 +85,54 @@ Moss tint uses a lower-frequency patch field and favors upward-facing
 preview normals. The material uses existing lighting, with unchanged mesh
 and alpha; moss works even at zero contrast. MTL still exports base RGB
 and approximate scalar properties, not the CPU pattern or moss tint.
+
+
+## Native cylinder and frustum (issue #177)
+
+`cylinder` accepts radius; `frustum` accepts bottomRadius and topRadius
+(one may be exactly zero). Both require center, height, sides (3–128),
+and material; optional local scale XYZ, Euler rotation XYZ in degrees,
+and polygon phase in degrees from +X. The mesh uses closed caps and
+single tip vertices, with no degenerate triangles or radius substitution.
+Local scale precedes rotation. Native extents are bounded by the existing
+volume dimensions. The source inspection probes each actual radial operation
+via mesh(), retaining all original parameters in the source batch JSON.
+Smooth shading and exact Blender angular registration remain explicit gaps;
+the geometry upgrade is not a complete material or visual compatibility claim.
+
+
+## Native icosphere and cubic Bezier tube (issue #177)
+
+`icosphere` requires center, radii, subdivisions (1–5; 20 × 4^(level−1)
+triangles) and accepts XYZ rotation. Edge midpoints are shared and normalized.
+`bezierTube` requires points, matching positive radii, resolution (1–32 samples
+per segment) and bevelResolution (0–7; native ring sides = 4 × (level+1)).
+Optional fillCaps defaults true; optional paired leftHandles/rightHandles
+specify absolute cubic controls. Without controls, native automatic handles use
+the incident chord bisector and one-third chord lengths. Radius interpolation
+is linear per segment. The shared sweep maintains ring frames along the sampled
+path. A cusp requires explicit handles; degenerate paths are rejected, not
+simplified. A combined budget of 300000 triangles for these new primitives
+rejects oversized requests instead of reducing geometry settings.
+Source inspections exercise the actual native mesh for every captured sphere
+and tube, preserving original source parameters in JSON. Blender-specific
+icosphere orientation, AUTO handles, radius interpolation, bevel tessellation
+and frames remain explicit parity gaps, as do displacement and smooth shading.
+No inventory image is rendered by these inspections.
+
+
+## Native polygonSolid (issue #177)
+
+A simple planar polygon of 3–128 XYZ points is triangulated with concave
+ear clipping and extruded into a closed mesh. Specify thickness, optional
+offset [-1,1] (default 0, centered), optional center translation and XYZ
+Euler rotation. Original vertex coordinates and winding are retained.
+Self-intersection, nonplanarity and numerical degeneracy are rejected,
+not flattened, approximated, or repaired. These remain explicit source
+compatibility gaps, as do source solidify triangulation parity and smooth
+normals. The inspection probes each source polygon through the native mesh
+path, without rasterization. It does not fill arbitrary holes or infer 3D
+geometry from an atlas silhouette.
+
+
+These inventory-derived volumetric experiments are optional diagnostics, not the procedural 2D authoring engine and not a prerequisite for it. No artistic equivalence with the original 2D recipes is asserted.

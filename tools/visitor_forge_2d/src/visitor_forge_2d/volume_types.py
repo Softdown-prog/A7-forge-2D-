@@ -83,7 +83,69 @@ class FacetedPart(TypedDict):
     rotation: NotRequired[Vec3]
 
 
-Part: TypeAlias = SolidPart | TubePart | TorusPart | FacetedPart
+class CylinderPart(TypedDict):
+    id: str
+    kind: Literal["cylinder"]
+    material: str
+    center: Vec3
+    radius: Number
+    height: Number
+    sides: int
+    scale: NotRequired[Vec3]
+    rotation: NotRequired[Vec3]
+    phase: NotRequired[Number]
+
+
+class FrustumPart(TypedDict):
+    id: str
+    kind: Literal["frustum"]
+    material: str
+    center: Vec3
+    bottomRadius: Number
+    topRadius: Number
+    height: Number
+    sides: int
+    scale: NotRequired[Vec3]
+    rotation: NotRequired[Vec3]
+    phase: NotRequired[Number]
+
+
+class IcospherePart(TypedDict):
+    id: str
+    kind: Literal["icosphere"]
+    material: str
+    center: Vec3
+    radii: Vec3
+    subdivisions: int
+    rotation: NotRequired[Vec3]
+
+
+class BezierTubePart(TypedDict):
+    id: str
+    kind: Literal["bezierTube"]
+    material: str
+    points: list[Vec3]
+    radii: list[Number]
+    resolution: int
+    bevelResolution: int
+    fillCaps: NotRequired[bool]
+    leftHandles: NotRequired[list[Vec3]]
+    rightHandles: NotRequired[list[Vec3]]
+
+
+class PolygonPart(TypedDict):
+    id: str
+    kind: Literal["polygonSolid"]
+    material: str
+    points: list[Vec3]
+    thickness: Number
+    offset: NotRequired[Number]
+    center: NotRequired[Vec3]
+    rotation: NotRequired[Vec3]
+
+
+Part: TypeAlias = (SolidPart | TubePart | TorusPart | CylinderPart | FrustumPart
+                   | IcospherePart | BezierTubePart | PolygonPart | FacetedPart)
 
 
 class RigJoint(TypedDict):
