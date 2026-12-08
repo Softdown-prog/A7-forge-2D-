@@ -7,7 +7,7 @@ are composed after child transforms. No renderer or game-specific state.
 from dataclasses import dataclass
 import math
 
-from .volume_geometry import rotate_xyz
+from .volume_ik_rig import PoseState
 from .volume_skin import SkinChain
 
 
@@ -25,7 +25,8 @@ def vec(value):
 
 
 class Rig:
-    def __init__(self, joints, bindings, *, skin_chains=None):
+    def __init__(self, joints, bindings, *, skin_chains=None, ik_chains=None,
+                 equipment_contacts=None):
         self.joints = {}
         for joint in joints:
             if not isinstance(joint.name, str) or not joint.name or joint.name in self.joints:
@@ -51,9 +52,50 @@ class Rig:
             if part not in self.bindings:
                 raise ValueError("Unknown skin part")
             self.skin_chains[part] = SkinChain(names, self.joints, self.bindings[part])
+        self.ik_chains = dict(ik_chains or {})
+        self.equipment_contacts = dict(equipment_contacts or {})
+        drivers = {}
+        for name, chain in self.ik_chains.items():
+            for joint in chain.joints:
+                if joint not in self.joints or joint in drivers:
+                    raise ValueError("IK chains must use known, independent joints")
+                drivers[joint] = name
+            for a, b in zip(chain.joints, chain.joints[1:]):
+                if self.joints[b].parent != a:
+                    raise ValueError("IK chain must follow direct parent links")
+                if math.dist(self.joints[a].pivot, self.joints[b].pivot) < 1e-8:
+                    raise ValueError("Degenerate IK segment")
+        self.ik_dependencies = {
+            name: {drivers[joint] for joint in self.chains[chain.joints[0]][1:]
+                   if joint in drivers}
+            for name, chain in self.ik_chains.items()
+        }
+        for item in self.equipment_contacts.values():
+            if item.part not in self.bindings or item.part in self.skin_chains:
+                raise ValueError("Equipment socket must be on a rigid mesh part")
+            if item.joint not in self.joints:
+                raise ValueError("Unknown equipment effector joint")
+            if item.chain is not None:
+                if (item.chain not in self.ik_chains
+                        or item.joint != self.ik_chains[item.chain].joints[-1]):
+                    raise ValueError("Equipment effector must be the chain terminal")
+                owner = self.bindings[item.part]
+                self.ik_dependencies[item.chain].update(drivers[joint]
+                                                        for joint in self.chains[owner]
+                                                        if joint in drivers)
+        pending = self.ik_dependencies.copy()
+        order = []
+        while pending:
+            ready = sorted(name for name, dependencies in pending.items()
+                           if not dependencies & pending.keys())
+            if not ready:
+                raise ValueError("Cyclic equipment or IK dependencies")
+            for name in ready:
+                del pending[name]
+            order.extend(ready)
+        self.ik_order = tuple(order)
 
-    def pose(self, triangles, rotations=None, translation=(0, 0, 0)):
-        """Return new triangles; retain part/material identity and mesh topology."""
+    def pose_state(self, rotations=None):
         rotations = dict(rotations or {})
         if rotations.keys() - self.joints.keys():
             raise ValueError("Unknown animated joint")
@@ -61,31 +103,29 @@ class Rig:
         # An explicit zero rotation must be exactly the same as omission.
         # Avoid subtracting and re-adding a pivot, which introduces roundoff.
         rotations = {name: v for name, v in rotations.items() if any(v)}
+        return PoseState(self, rotations)
+
+    def pose(self, triangles, rotations=None, translation=(0, 0, 0), *, state=None):
+        """Return new triangles; retain part/material identity and mesh topology."""
+        if state is None:
+            state = self.pose_state(rotations)
+        elif state.rig is not self or rotations is not None:
+            raise ValueError("Use one pose state from this rig or supply rotations")
         offset = vec(translation)
         triangles = list(triangles)
         if {name for name, _, _ in triangles} != self.bindings.keys():
             raise ValueError("Every mesh part must have exactly one binding")
         cache = {}
 
-        def joint_transform(joint, point):
-            p = point
-            for name in self.chains[joint]:
-                if name not in rotations:
-                    continue
-                pivot = self.joints[name].pivot
-                local = tuple(x-y for x, y in zip(p, pivot))
-                p = tuple(x+y for x, y in zip(rotate_xyz(local, rotations[name]), pivot))
-            return p
-
         def transform(part, point):
             key = (part, point)
             if key in cache:
                 return cache[key]
             skin = self.skin_chains.get(part)
-            if skin is None or not rotations:
-                p = joint_transform(self.bindings[part], point)
+            if skin is None or not (state.rotations or state.overrides):
+                p = state.point(self.bindings[part], point)
             else:
-                weighted = [(joint_transform(joint, point), weight)
+                weighted = [(state.point(joint, point), weight)
                             for joint, weight in skin.weights(point)]
                 first = weighted[0][0]
                 # Preserve exact rigid/neutral poses, including shared parent motion.
