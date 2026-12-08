@@ -280,6 +280,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [A7_REFERENCE_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_KNOWLEDGE.md)
 - [A7_VISUAL_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md)
 - [A7_KNOWLEDGE_SERVICES.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_SERVICES.md)
+- [A7_KNOWLEDGE_IMPORT.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_IMPORT.md)
 - [A7_REFERENCE_FIT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_FIT.md)
 - [A7_REFERENCE_STATIC.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_STATIC.md)
 - [A7_SELECTIVE_CI.md](../tools/visitor_forge_2d/docs/A7_SELECTIVE_CI.md)
@@ -810,6 +811,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [reference_topology.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_topology.py)
 - [semantic_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.py)
 - [knowledge_services.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.py)
+- [knowledge_import.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_import.py)
 - [knowledge_services.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.sql)
 - [semantic_knowledge.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.sql)
 
@@ -845,6 +847,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_reference_catalog.py](../tools/visitor_forge_2d/tests/test_reference_catalog.py)
 - [test_semantic_knowledge.py](../tools/visitor_forge_2d/tests/test_semantic_knowledge.py)
 - [test_knowledge_services.py](../tools/visitor_forge_2d/tests/test_knowledge_services.py)
+- [test_knowledge_import.py](../tools/visitor_forge_2d/tests/test_knowledge_import.py)
 - [test_reference_checker.py](../tools/visitor_forge_2d/tests/test_reference_checker.py)
 - [test_reference_deform.py](../tools/visitor_forge_2d/tests/test_reference_deform.py)
 - [test_reference_detail.py](../tools/visitor_forge_2d/tests/test_reference_detail.py)

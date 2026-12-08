@@ -56,3 +56,8 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [`knowledge_services.py`](knowledge_services.py) — cliente R2, metadados SQL e diagnóstico.
 - [`knowledge_services.sql`](knowledge_services.sql) — tabela de referências de objetos.
 - [Operação e implantação](../../../docs/A7_KNOWLEDGE_SERVICES.md)
+
+## Importação do acervo
+
+- [`knowledge_import.py`](knowledge_import.py) — plano offline, importação explícita por fonte e recibos.
+- [Contrato e operação](../../../docs/A7_KNOWLEDGE_IMPORT.md)

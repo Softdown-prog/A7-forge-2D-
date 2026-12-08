@@ -37,6 +37,8 @@ for group in visitor_forge_2d._TOOL_DIRECTORIES:
     for module in modules:
         spec = importlib.util.find_spec("visitor_forge_2d." + module.stem)
         assert spec and Path(spec.origin).resolve() == module.resolve(), module
+from visitor_forge_2d.knowledge_import import CONTRACT as IMPORT_CONTRACT
+assert IMPORT_CONTRACT == 'A7_KNOWLEDGE_IMPORT_V1'
 from visitor_forge_2d.knowledge_services import object_key
 assert object_key('terrania','a'*64).endswith('/aa/'+'a'*64)
 from visitor_forge_2d.semantic_knowledge import vector, DIM
