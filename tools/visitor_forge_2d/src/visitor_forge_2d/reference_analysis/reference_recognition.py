@@ -6,6 +6,7 @@ No inference from sheet filenames, no GPU or external service is required.
 import argparse
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -152,16 +153,24 @@ def examples(manifest, reports):
     return result
 
 
+@lru_cache(maxsize=8192)
+def _vector(signature):
+    measured=descriptor(signature)
+    return tuple(measured['vector']) if measured is not None else None
+
+
 def _rank(signature, training, excluded_source=None, excluded_family=None):
-    query=descriptor(signature)
+    query=_vector(signature)
     if query is None:
         return []
     scores={}
     for item in training:
         if item.split!="train" or item.source==excluded_source or item.family==excluded_family:
             continue
-        vector=descriptor(item.signature)["vector"]
-        score=cosine(query["vector"],vector)
+        vector=_vector(item.signature)
+        if vector is None:
+            continue
+        score=cosine(query,vector)
         # Rank per label rather than rewarding labels with many similar frames.
         best=scores.get(item.label)
         evidence=(score,item.source,item.family)
