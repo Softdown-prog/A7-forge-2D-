@@ -1,5 +1,9 @@
 # A7 Asset Forge
 
+**Agentes:** comece pelo [AGENTS.md](AGENTS.md) e pelo [índice de ferramentas](docs/INDEX.md).
+
+**Direção do produto:** autoria procedural 2D antes do CH Blender. O texto abaixo descreve o estado implementado da revisão atual (motor volumétrico ativo e desenho 2D legado). A recuperação da autoria 2D genérica é uma tarefa separada; não confundir a prévia volumétrica com o objetivo do desenhador 2D.
+
 Ferramenta de autoria procedural volumétrica para assets estáticos e animados
 de jogos. A geometria, os materiais e as animações são definidos em receitas;
 a prévia CPU produz quatro vistas, sem depender do Blender. O CH Blender é

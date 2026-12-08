@@ -1,0 +1,34 @@
+# Asset Forge — índice de navegação para agentes
+
+Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivamente existente; não confunda documentos históricos com ferramentas instaladas.
+
+## Qual ferramenta usar
+
+| Tarefa | Entrada de código | Documentação |
+|---|---|---|
+| Desenho 2D procedural original, antes do Blender | [Histórico 770d692](https://github.com/Softdown-prog/A7-forge-2D-/tree/770d692498606cfeae6c708d6248893ec2505e3b/tools/visitor_forge_2d/src/visitor_forge_2d) — o motor genérico foi retirado da main atual | [Estado e escopo 2D](../AGENTS.md) |
+| Formas 2D existentes e exportação | [core](../tools/visitor_forge_2d/src/visitor_forge_2d/core/README.md), [drawing_2d](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/README.md) | [Compatibilidade](../tools/visitor_forge_2d/README.md) |
+| Efeitos 2D | [effects](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/README.md) | [Magias](../tools/visitor_forge_2d/docs/A7_AREA_SPELLS.md), [projéteis](../tools/visitor_forge_2d/docs/A7_PROJECTILES.md), [Canvas](../tools/visitor_forge_2d/docs/A7_CANVAS_DETAIL.md) |
+| Formas, máscaras e silhuetas de referência | [reference_analysis](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md) | [Extração](../tools/visitor_forge_2d/docs/A7_REFERENCE_EXTRACT.md), [referência estática](../tools/visitor_forge_2d/docs/A7_REFERENCE_STATIC.md) |
+| Geometria e prévia volumétrica | [geometry_volume](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/README.md) | [Volumetria](../tools/visitor_forge_2d/docs/A7_VOLUMETRIC_V1.md) |
+| Materiais, máscaras volumétricas e cores | [materials_masks](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/README.md) | [Máscaras](../tools/visitor_forge_2d/docs/A7_VOLUME_MASKS.md), [QA](../tools/visitor_forge_2d/docs/A7_COLOR_QA.md) |
+| Rig e animação | [motion_rig](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/README.md) | [IK](../tools/visitor_forge_2d/docs/A7_VOLUME_IK.md), [Animação](../tools/visitor_forge_2d/docs/A7_VOLUME_ANIMATION.md) |
+| Projetos e entrega | [project_tools](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/README.md) | [Projetos](../tools/visitor_forge_2d/projects/README.md), [entrega](../tools/visitor_forge_2d/docs/A7_ASSET_DELIVERY.md) |
+| Lotes e catálogos | [worker_tools](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/README.md) | [Workers](A7_WORKERS.md), [lote heterogêneo](A7_HETEROGENEOUS_BATCH.md) |
+| Áudio | [a7_audio_lab](../tools/a7_audio_lab/README.md) | README da ferramenta |
+| Análise MCP do LHS | [lhs-mcp](../tools/lhs-mcp/README.md) | README da ferramenta |
+| Infraestrutura e CI | [scripts/ci](../scripts/ci/README.md), [CI do Forge](../tools/visitor_forge_2d/ci/README.md), [workflows](../.github/workflows/README.md) | [VPS](../tools/visitor_forge_2d/ci/vps/README.md) |
+
+## Dados, testes e arte
+
+- [Mapa de módulos](../tools/visitor_forge_2d/src/visitor_forge_2d/README.md)
+- [Exemplos](../tools/visitor_forge_2d/examples/README.md), [arte](../tools/visitor_forge_2d/art/README.md), [projetos](../tools/visitor_forge_2d/projects/README.md), [poses](../tools/visitor_forge_2d/poses/README.md), [definições](../tools/visitor_forge_2d/definitions/README.md)
+- [Diagnósticos](../tools/visitor_forge_2d/diagnostics/README.md), [testes unitários](../tools/visitor_forge_2d/tests/README.md), [browser](../tools/visitor_forge_2d/tests_browser/README.md), [revisão](../tools/visitor_forge_2d/review/README.md)
+- [Inventário completo de arquivos](FILE_INDEX.md) — caminhos exatos, agrupados por diretório. Não substitui a documentação de contrato.
+
+## Fluxo
+
+1. Identifique a ferramenta e a fase (2D antes do Blender, referência 2D, ou volumetria auxiliar).
+2. Leia o README local e o contrato correspondente. Verifique se a capacidade está ativa antes de reutilizar uma receita histórica.
+3. Procure testes no inventário e execute a seleção aplicável; alterações de layout exigem regressão completa e smoke do wheel.
+4. Atualize este índice e os READMEs quando criar/mover ferramentas. Não altere paths de fixtures, serviços ou workflows sem revisar seus consumidores.
