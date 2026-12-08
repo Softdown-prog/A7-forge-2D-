@@ -1,0 +1,19 @@
+[Unit]
+Description=Collect approved A7 runtime requests from GitHub Actions
+
+[Service]
+Type=oneshot
+User=a7-runtime-intake
+SupplementaryGroups=a7-runtime-socket
+WorkingDirectory=/opt/a7-runtime
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m a7_runtime.intake
+StateDirectory=a7-runtime-intake
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStartSec=120

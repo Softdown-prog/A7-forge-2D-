@@ -18,3 +18,6 @@ O segundo empacota frames já renderizados, independentemente de sua origem.
 A antiga versão completa, inclusive seus testes, receitas e documentação, está
 na [revisão histórica 770d692](https://github.com/Softdown-prog/A7-forge-2D-/tree/770d692498606cfeae6c708d6248893ec2505e3b/tools/visitor_forge_2d/).
 A consulta a referências de arte antigas não exige reativar o motor vetorial.
+
+O [runbook do runtime permanente](runtime/README.md) cobre a fila de tarefas,
+a atualização por release e a homologação da VPS.

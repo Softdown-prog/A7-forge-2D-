@@ -1,0 +1,28 @@
+name: A7 runtime validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: tools/visitor_forge_2d/runtime
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Validate provenance, queue and updater
+        run: python3 -m unittest discover -s tests -v
+      - name: Build and test the installed runtime
+        run: |
+          docker build --platform linux/amd64 -f Dockerfile --build-arg "A7_RUNTIME_SHA=$GITHUB_SHA" -t a7-runtime:ci ..
+          bash tests/smoke.sh a7-runtime:ci

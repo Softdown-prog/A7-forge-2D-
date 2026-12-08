@@ -14,6 +14,9 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [a7-audio-lab-smoke.yml](../.github/workflows/a7-audio-lab-smoke.yml)
 - [a7-forge-2d-windows.yml](../.github/workflows/a7-forge-2d-windows.yml)
 - [a7-terrania-inventory-inspect.yml](../.github/workflows/a7-terrania-inventory-inspect.yml)
+- [a7-runtime-release.yml](../.github/workflows/a7-runtime-release.yml)
+- [a7-runtime-request.yml](../.github/workflows/a7-runtime-request.yml)
+- [a7-runtime-validation.yml](../.github/workflows/a7-runtime-validation.yml)
 - [a7-terrania-south-batch.yml](../.github/workflows/a7-terrania-south-batch.yml)
 - [a7-volumetric-browser.yml](../.github/workflows/a7-volumetric-browser.yml)
 - [a7-vps-parallel-validation.yml](../.github/workflows/a7-vps-parallel-validation.yml)
@@ -685,6 +688,31 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [visitor_male_01_full_pose_east_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_full_pose_east_candidate.json)
 - [visitor_male_01_south_front_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_south_front_candidate.json)
 - [visitor_male_01_structural_gait_v2_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_structural_gait_v2_candidate.json)
+
+## tools/visitor_forge_2d/runtime
+
+- [Dockerfile](../tools/visitor_forge_2d/runtime/Dockerfile)
+- [Dockerfile.dockerignore](../tools/visitor_forge_2d/runtime/Dockerfile.dockerignore)
+- [README.md](../tools/visitor_forge_2d/runtime/README.md)
+- [a7-runtime-intake.service](../tools/visitor_forge_2d/runtime/a7-runtime-intake.service)
+- [a7-runtime-intake.timer](../tools/visitor_forge_2d/runtime/a7-runtime-intake.timer)
+- [a7_runtime/__init__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__init__.py)
+- [a7_runtime/__main__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__main__.py)
+- [a7_runtime/artifact.py](../tools/visitor_forge_2d/runtime/a7_runtime/artifact.py)
+- [a7_runtime/contract.py](../tools/visitor_forge_2d/runtime/a7_runtime/contract.py)
+- [a7_runtime/github.py](../tools/visitor_forge_2d/runtime/a7_runtime/github.py)
+- [a7_runtime/intake.py](../tools/visitor_forge_2d/runtime/a7_runtime/intake.py)
+- [a7_runtime/panel.py](../tools/visitor_forge_2d/runtime/a7_runtime/panel.py)
+- [a7_runtime/queue.py](../tools/visitor_forge_2d/runtime/a7_runtime/queue.py)
+- [a7_runtime/tasks.py](../tools/visitor_forge_2d/runtime/a7_runtime/tasks.py)
+- [a7_runtime/update.py](../tools/visitor_forge_2d/runtime/a7_runtime/update.py)
+- [a7_runtime/worker.py](../tools/visitor_forge_2d/runtime/a7_runtime/worker.py)
+- [compose.production.yaml](../tools/visitor_forge_2d/runtime/compose.production.yaml)
+- [compose.yaml](../tools/visitor_forge_2d/runtime/compose.yaml)
+- [runtime.env.example](../tools/visitor_forge_2d/runtime/runtime.env.example)
+- [tests/service_probe.py](../tools/visitor_forge_2d/runtime/tests/service_probe.py)
+- [tests/smoke.sh](../tools/visitor_forge_2d/runtime/tests/smoke.sh)
+- [tests/test_runtime.py](../tools/visitor_forge_2d/runtime/tests/test_runtime.py)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d
 

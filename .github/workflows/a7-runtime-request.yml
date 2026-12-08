@@ -1,0 +1,54 @@
+name: A7 runtime request
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Operação permitida
+        required: true
+        type: choice
+        options: [generate, spritesheet, masks, vectorize, import-plan, search]
+      preset:
+        description: Preset da operação, conforme o runbook
+        required: true
+        type: choice
+        options: [lhs-vending, orb, pirate, knight, terrania, terrania-local, terrania-db]
+      key:
+        description: Chave de idempotência da tarefa
+        required: true
+        type: string
+      query:
+        description: Termos da busca, apenas para search
+        type: string
+      limit:
+        description: Limite opcional da busca, 1 a 20
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  request:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: a7-runtime-request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Validate typed request without forwarding inputs to shell
+        working-directory: tools/visitor_forge_2d/runtime
+        env:
+          A7_OPERATION: ${{ inputs.operation }}
+          A7_PRESET: ${{ inputs.preset }}
+          A7_KEY: ${{ inputs.key }}
+          A7_QUERY: ${{ inputs.query }}
+          A7_LIMIT: ${{ inputs.limit }}
+        run: python3 -m a7_runtime.artifact request
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: a7-runtime-request
+          path: tools/visitor_forge_2d/runtime/request.json
+          if-no-files-found: error
+          retention-days: 7

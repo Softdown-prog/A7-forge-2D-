@@ -23,6 +23,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 | Integração PostgreSQL/R2 e diagnóstico | [knowledge_services.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.py) | [Serviços de conhecimento](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_SERVICES.md) |
 | Importação do acervo de conhecimento | [knowledge_import.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_import.py) | [Importação em lote](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_IMPORT.md) |
 | Reconhecimento visual por exemplares revisados | [reference_recognition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_recognition.py) | [Descritores e validação](../tools/visitor_forge_2d/docs/A7_REFERENCE_RECOGNITION.md) |
+| Runtime permanente e fila de tarefas | [Runtime do Asset Forge](../tools/visitor_forge_2d/runtime/README.md) | [Instalação e homologação](../tools/visitor_forge_2d/runtime/README.md#bootstrap-na-vps-depois-da-aprovação-do-pr) |
 
 ## Dados, testes e arte
 
