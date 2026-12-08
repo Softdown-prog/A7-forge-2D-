@@ -35,10 +35,18 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: terrania-source
       - run: python -m pip install -e tools/visitor_forge_2d
+      - name: Test source-layer instrumentation
+        run: node --test tools/visitor_forge_2d/diagnostics/source_layers.test.mjs
       - name: Capture original procedural art
         run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-capture
       - name: Run isolated Forge diagnostics
         run: python tools/visitor_forge_2d/diagnostics/south_batch.py out/south-capture out/south-report
+      - name: Capture without shared cast rings
+        run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-no-ring no-cast-ring
+      - name: Capture without soft shadows
+        run: node tools/visitor_forge_2d/diagnostics/capture_south.mjs terrania-source out/south-no-shadow no-shadow
+      - name: Compare source layer interventions
+        run: python tools/visitor_forge_2d/diagnostics/compare_south_layers.py out/south-capture out/south-no-ring out/south-no-shadow out/south-report/layer-comparison.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,4 +54,6 @@ jobs:
           path: |
             out/south-capture/
             out/south-report/
+            out/south-no-ring/
+            out/south-no-shadow/
           if-no-files-found: warn

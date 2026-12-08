@@ -23,6 +23,8 @@ def one(source, output, kind):
     from visitor_forge_2d.reference_detail import pack, unpack
     from visitor_forge_2d.reference_shape import analyze
     from visitor_forge_2d.reference_topology import analyze as topology_analyze
+    from visitor_forge_2d.reference_regions import analyze as regions_analyze
+    from visitor_forge_2d.reference_temporal import analyze as temporal_analyze
     from visitor_forge_2d.reference_appearance import pack as appearance_pack, unpack_appearance
 
     started = time.monotonic()
@@ -43,6 +45,13 @@ def one(source, output, kind):
         write(output/'topology.json', topology)
         if any(not f['skeleton'] for f in topology['frames']):
             raise ValueError('Empty adaptive skeleton')
+        stage = 'regions'
+        regions = regions_analyze(output, report, topology)
+        write(output/'regions.json', regions)
+        stage = 'temporal'
+        temporal = temporal_analyze(output, report, baseline_actions=('idle','walk'),
+                                    target_action='attack', aligned=True, source=image)
+        write(output/'temporal.json', temporal)
         stage = 'appearance'
         appearance = appearance_pack(image, report, detail)
         colors = unpack_appearance(appearance, detail)
@@ -56,7 +65,16 @@ def one(source, output, kind):
                   'foregroundPixels':[f['pixels'] for f in report['frames']],
                   'skeletonEndpoints':[len(f['endpoints']) for f in shapes['frames']],
                   'adaptiveEndpoints':[len(f['endpoints']) for f in topology['frames']],
-                  'adaptiveSkeletonCells':[len(f['skeleton']) for f in topology['frames']]}
+                  'adaptiveSkeletonCells':[len(f['skeleton']) for f in topology['frames']],
+                  'mainTerminalCandidates':[len(f['components'][0]['terminalCandidates']) for f in regions['frames']],
+                  'coreCandidates':[sum(len(c['coreCandidates']) for c in f['components']) for f in regions['frames']],
+                  'detachedComponents':[len(f['components'])-1 for f in regions['frames']],
+                  'temporalAttackFrames':len(temporal['frames']),
+                  'temporalNovelRegions':sum(len(f['regions']) for f in temporal['frames']),
+                  'temporalDetachedNovelRegions':sum(r['kind']=='detached-novel' for f in temporal['frames'] for r in f['regions']),
+                  'effectReviewPriority':sum(r['colorEvidence']['reviewHint']=='priority-effect-review' for f in temporal['frames'] for r in f['regions']),
+                  'colorNovelReview':sum(r['colorEvidence']['reviewHint']=='color-novel-review' for f in temporal['frames'] for r in f['regions']),
+                  'ambiguousNovelRegions':sum(r['colorEvidence']['reviewHint']=='ambiguous' for f in temporal['frames'] for r in f['regions'])}
     except Exception as error:
         result = {'status':'failed','stage':stage,'error':f'{type(error).__name__}: {error}'[:1000]}
     usage = resource.getrusage(resource.RUSAGE_SELF)
