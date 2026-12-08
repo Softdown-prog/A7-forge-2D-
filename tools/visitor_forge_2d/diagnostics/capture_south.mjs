@@ -1,16 +1,22 @@
 // Capture the pinned Terrania procedural renderer, never a pre-rendered sprite.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { performance } from 'node:perf_hooks';
 
-const [sourceArg, outputArg] = process.argv.slice(2);
+import { sourceLayerPlugin } from './source_layers.mjs';
+
+const [sourceArg, outputArg, mode='original'] = process.argv.slice(2);
 if (!sourceArg || !outputArg) throw Error('Usage: node capture_south.mjs TERRANIA OUTPUT');
 const source = resolve(sourceArg), output = resolve(outputArg);
 const require = createRequire(resolve(source, 'package.json'));
 const { build } = require('esbuild');
 const { chromium } = require('@playwright/test');
+const manifest = JSON.parse(await readFile(new URL('./south-source-layers.json',import.meta.url),'utf8'));
+if (manifest.contract !== 'A7_SOURCE_LAYER_RULES_V1' || (mode !== 'original' && !Object.hasOwn(manifest.variants,mode))) throw Error('Invalid capture mode');
+const plugins = mode === 'original' ? [] : [await sourceLayerPlugin(source,manifest.variants[mode])];
 const bundle = await build({
+  plugins,
   stdin: { contents: [
     "import { renderRegionalCreature } from './src/render/regionalCreatures.ts';",
     "import { SOUTH_MONSTERS } from './src/monsters/south/index.ts';",
@@ -74,6 +80,6 @@ try {
     } catch(error) {
       results.push({id:kind,status:'failed',error:String(error).slice(0,1000),ms:Math.round(performance.now()-started)});
     }
-    await writeFile(resolve(output,'capture.json'),JSON.stringify({expected,results},null,2)+'\n');
+    await writeFile(resolve(output,'capture.json'),JSON.stringify({expected,results,captureMode:mode,sourceCommit:manifest.sourceCommit},null,2)+'\n');
   }
 } finally { await browser.close(); }

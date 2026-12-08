@@ -1,0 +1,50 @@
+{
+  "contract": "A7_SOURCE_LAYER_RULES_V1",
+  "sourceCommit": "e203f2700075f1686ee5f3e3a37659b94cccb364",
+  "variants": {
+    "no-cast-ring": [
+      {
+        "path": "src/render/creatures/shared/regionalFrame.ts",
+        "sha": "58b0cfd1ffe3ae5d08154c32939376384e6df301",
+        "edits": [
+          {
+            "from": "if((creature.casting??0)>0){",
+            "to": "if(false){"
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/shared/wave2Frame.ts",
+        "sha": "2ed7a82a6b45e8a1b0febd986d5bb043610ebe21",
+        "edits": [
+          {
+            "from": "if((actor.casting??0)>0){",
+            "to": "if(false){"
+          }
+        ]
+      },
+      {
+        "path": "src/render/creatures/shared/creatureOverlays.ts",
+        "sha": "3f9d0b2ed9d2a82bfd31adc8496f3d66e5f8fbc0",
+        "edits": [
+          {
+            "from": "if (casting <= 0) return;",
+            "to": "return;"
+          }
+        ]
+      }
+    ],
+    "no-shadow": [
+      {
+        "path": "src/render/draw.ts",
+        "sha": "5e6c19f03a1f6256cc7875442039eaab760bb6b4",
+        "edits": [
+          {
+            "from": "alpha = 0.34,\n): void {\n  ctx.save();",
+            "to": "alpha = 0.34,\n): void {\n  return;\n  ctx.save();"
+          }
+        ]
+      }
+    ]
+  }
+}
