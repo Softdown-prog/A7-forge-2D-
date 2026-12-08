@@ -160,3 +160,40 @@ Seven local tests passed: three new structural tests and four checker tests.
 No material labels, depth, physical thickness or final geometry are inferred.
 Next: define explicitly authored depth and cross-sections for static procedural
 blockouts, keep projection validation separate, and review before export.
+
+## East coastal grid-sheet ingestion
+
+`reference_grid` ingests explicitly authored, nonoverlapping rectangular cells
+with mixed row lengths. A whole cluster remains one reference object even
+when its components are disconnected. Background calibration uses the median
+of (R-G, B-G), a brightness-independent color-difference model. Tolerance
+is the training 99th percentile maximum-channel difference plus two, with a
+floor of five and rejection above twenty. At least 95% of the independently
+selected background validation pixels must agree. This model suits a tinted
+grid whose lines vary in brightness, not arbitrary backgrounds. Candidate
+pixels differ from the calibrated chroma; pixels matching it are unresolved,
+not proven transparent. In particular water rings, blue-gray rock faces and
+corals may disappear from the evidence, as the review preview demonstrates.
+No semantic classification, recovered alpha, world scale, depth or collision
+geometry is inferred. Layout cells, categories and placement anchors are
+manual annotations; anchors are provisional, not world pivots.
+
+```bash
+python -m visitor_forge_2d.reference_grid --image source.jpg --layout reference.layout.json --output report.json --preview review.png
+```
+
+East coastal pilot: 31 objects (5 large boulders, 6 medium shoreline clusters,
+8 small-stone clusters, 6 coral reefs, 6 wreck-debris clusters), 1536x864 JPEG.
+All cells yielded nonempty evidence, 345,534 candidate pixels, no candidate
+bounds touching a cell edge, background chroma [-10,8], tolerance 7, and
+99.2534% held-out background agreement. Four local synthetic tests passed.
+These counts do not establish foreground recall or accuracy. Compact
+source-bound evidence retains each candidate bound, count and 32x32 shape
+signature; full palettes and report are reproducible with the matching source.
+The original JPEG is not committed. The East decoration manifest links these
+31 references and the existing shipwreck assembly. They are queued for
+procedural blockout, not runtime assets. Preserve the shipwreck structural
+annotations; the new sheet broadens the static test corpus rather than
+replacing the ship or changing Terrania. Next: author explicit solid shapes
+and dimensions, assess faceted rock geometry and compare projections. Do not
+promote to runtime or treat missing chroma candidates as holes in a mesh.
