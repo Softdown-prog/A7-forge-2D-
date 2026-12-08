@@ -55,8 +55,17 @@ def test_wizard_cast_pose_and_event(pilot,capsys):
     grip=max(s.equipment_contacts["staff_grip"] for s in samples)
     feet=max(v for s in samples for v in s.foot_residuals.values())
     assert grip<1e-6 and feet<1e-6
-    for sample in samples:
-        assert set(sample.foot_contacts)=={"boot_l","boot_r"}
+    for i,sample in enumerate(samples):
+        # The non-looping clip must blend in/out. Endpoints are the
+        # grounded bind pose; all six interior frames have full support.
+        if i in (0,7):
+            assert not sample.foot_contacts
+        else:
+            assert set(sample.foot_contacts)=={"boot_l","boot_r"}
+            assert all(v==1 for v in sample.foot_contacts.values())
+        for part in attack["groundParts"]:
+            bottom=min(v[2] for n,_,vs in sample.triangles if n==part for v in vs)
+            assert abs(bottom)<1e-6
         # All parts of the staff remain rigid, including V3 ornamentation.
         for a,b in zip(samples[0].triangles,sample.triangles,strict=True):
             if a[0].startswith("staff_"):

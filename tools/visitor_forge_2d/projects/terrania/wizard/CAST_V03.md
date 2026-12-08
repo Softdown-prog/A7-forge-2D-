@@ -23,3 +23,11 @@ O efeito tem 8 direções, personagem 4. Dano, mana, colisão, alvo,
 alcance e tempo de voo definitivo pertencem ao Terrania e não foram
 implementados. Sem aprovação visual ou promoção. O CI gera pacote
 terrania-wizard-cast com atlas, máscaras, orbe, evento e capturas.
+
+## Transição de apoio
+
+O clip não cíclico usa blend 0.0625 nas duas janelas de apoio.
+O primeiro e último quadros são a pose neutra apoiada geometricamente,
+sem driver IK de pé; os seis quadros internos têm apoio completo.
+O teste exige os dois pés no chão inclusive nos extremos, em vez de
+ignorar o contato por não haver driver ativo. O grip permanece ativo.
