@@ -17,6 +17,9 @@ def capabilities():
                 "render": {"output": "four CPU previews, mesh, materials and manifest", "writes": True},
             },
             "limits": {"size": [32, 256], "supersample": [1, 2], "parts": 256},
+            "heterogeneousBatch": {"contract": "A7_WORKER_BATCH_V1", "maxJobs": 256,
+                                   "maxWorkers": 4, "memoryLimit": "external container/cgroup",
+                                   "operations": ["inspect", "render"]},
             "projectWorkspace": {"module":"visitor_forge_2d.project_workspace",
                                  "contract":"A7_PROJECT_V1",
                                  "commands":["list","create","resume","revise","checkpoint","render","animate"],
@@ -90,6 +93,9 @@ def digest(value):
 
 
 def execute(request, output=None):
+    if isinstance(request, dict) and request.get("contract") == "A7_WORKER_BATCH_V1":
+        from .volume_batch import execute_batch
+        return execute_batch(request, output)
     if not isinstance(request, dict) or request.get("contract") != CONTRACT:
         raise ValueError("Unsupported worker request")
     if set(request) - {"contract", "operation", "recipe", "size", "supersample"}:
@@ -142,7 +148,7 @@ def main():
         print(json.dumps({"contract": "A7_WORKER_ERROR_V1", "error": str(error)[:300]}))
         return 2
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))
-    return 0
+    return 1 if result.get("failed", 0) else 0
 
 
 if __name__ == "__main__":
