@@ -94,3 +94,7 @@ https://developers.cloudflare.com/r2/api/s3/conditional-operations/
 
 Testes offline simulam R2 e registro SQL; não precisam de boto3/psycopg.
 O smoke na VPS é o teste real obrigatório antes de importar acervo.
+
+## Importação em lote
+
+A fase 3 adiciona o importador explícito [A7_KNOWLEDGE_IMPORT.md](A7_KNOWLEDGE_IMPORT.md), reutilizando estes serviços sem mudar a infraestrutura. O plano offline é obrigatório antes da carga.
