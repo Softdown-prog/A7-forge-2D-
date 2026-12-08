@@ -1,0 +1,392 @@
+{
+  "contract": "A7_STATIC_GRID_EVIDENCE_V1",
+  "sourceSha256": "46ee8925fd00403871b664a25986f5f0afa13effad917495a7c316b277b7f7fe",
+  "size": [
+    1536,
+    864
+  ],
+  "backgroundChroma": [
+    -10,
+    8
+  ],
+  "tolerance": 7,
+  "validationAgreement": 0.992534,
+  "maskMeaning": "background-chroma-deviation-only",
+  "alphaRestored": false,
+  "depthInferred": false,
+  "artApproved": false,
+  "objects": [
+    {
+      "id": "large-boulders-01-spire-water",
+      "candidateBounds": [
+        216,
+        50,
+        440,
+        252
+      ],
+      "candidatePixels": 19821,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000003e000000fe000001fe000003fe000007fe000007fe00000ffe00000fff00001fff80001fff80001fff80003fff86003fff0603bfff0603bff78403fff78407fff77e07ffff780ffffff20fffffff0fffffbf0fffffc00fffffe0007ffff0007ffff0007f9ff000081fe000081bc0000001e000000000000000000"
+    },
+    {
+      "id": "large-boulders-02-barnacle-cluster",
+      "candidateBounds": [
+        479,
+        78,
+        696,
+        246
+      ],
+      "candidatePixels": 22739,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000001c0000007fc00001ffc00007ffc0000fffe0001fffe0007ffff001fffff001fffff003fffffa03ffffff87ffffffc7ffffffc7ffffffcfffffffefffffffefffffffffffffffffffffffefffffffe0fffffe003ffffe00023ffc00000fe000000f80000000000000000000000000000000000"
+    },
+    {
+      "id": "large-boulders-03-moss-cluster",
+      "candidateBounds": [
+        738,
+        70,
+        960,
+        242
+      ],
+      "candidatePixels": 25212,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000fe000007ff00001fff0000ffff0001ffff0003ffff8007ffffc007ffffc007fffff80ffffff80ffffff01ffffff03ffffff87ffffff07ffffff87ffffff8fffffff8fffffffcfffffffefffffffe3fffffff0fffffff0ffbffc80083ffc000007e0000000000000000000000000000000000"
+    },
+    {
+      "id": "large-boulders-04-root-cluster",
+      "candidateBounds": [
+        1002,
+        72,
+        1227,
+        240
+      ],
+      "candidatePixels": 24602,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000007c000003fc000007fe00003ffe00007ffe0000fffe0001ffff0001ffff8003ffffe00ffffff01ffffff83ffffffc3ffffffc3ffffffc7ffffffc7ffffffefffffffefffffffefffffffe3ffffffe07fffffe3ffffffc1ffffcb80e21f80800000000000000000000000000000000"
+    },
+    {
+      "id": "large-boulders-05-terrace",
+      "candidateBounds": [
+        1266,
+        101,
+        1493,
+        238
+      ],
+      "candidatePixels": 20558,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000000000000000000003f000003ff800007ff8000ffffc000ffffc001ffffe00ffffff83ffffffc3ffffffc3ffffffc7ffffffefffffffffffffffffffffffe1ffffff03ffffff839fffe1800ffff800039ff8000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "medium-shoreline-01-rounded-water",
+      "candidateBounds": [
+        222,
+        294,
+        377,
+        403
+      ],
+      "candidatePixels": 9744,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000001c000000ff800003ff800007ffc0000fff80007fff80007fff80017fff0003ffff0003ffffff83fcffffe7fdffffefffffffcffffffe7ffffffffffffffffffffffff4fffffff3fffffcb33e3ffc00303ff800007ffc00000ff800000000000000000000000000000000000000000"
+    },
+    {
+      "id": "medium-shoreline-02-flat-water",
+      "candidateBounds": [
+        439,
+        309,
+        603,
+        402
+      ],
+      "candidatePixels": 10650,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000000000000000000000000000007f8003ffffe00ffffff01ffffff07ffffff0fffffff0fffffffcffffffffffffffffffffffffffffffffdffffffe4ffffff81ffffff01ffffff002e3ffe001207fc00000380000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "medium-shoreline-03-seaweed-cluster",
+      "candidateBounds": [
+        656,
+        289,
+        834,
+        415
+      ],
+      "candidatePixels": 14400,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000007e000001ff80000fff80007fff8001ffff8001ffff8001ffff8001fffff007fffffe1ffffffe3ffffffe7ffffffe7ffffffc7ffffffffffffffffffffffffffffffc1fffffff1fffffff3ffff81f1f1ffc001e07e000000380000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "medium-shoreline-04-slanted-water",
+      "candidateBounds": [
+        888,
+        298,
+        1031,
+        404
+      ],
+      "candidatePixels": 6990,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000003c0000007c0000007c00000ffc00001ff8000037fc0001b7fc0003fffc0083fffc07d9fff007cffff007dffff007dffff047fffff641ffffcff3ffffdff3fffffff3fffffff7ffffe1f01fffc0c01f7f8000001f0000001f0000000e00000000000000000000000000000000000"
+    },
+    {
+      "id": "medium-shoreline-05-jagged-cluster",
+      "candidateBounds": [
+        1101,
+        301,
+        1269,
+        405
+      ],
+      "candidatePixels": 11858,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000000000000000000fe000001ff000007fff00007fffc0007fffe0007ffff0007ffff801ffffff03ffffff87ffffffc7ffffffc7ffffffefffffffffffffffffffffffffffffffc3ffffffc1ffffffc079ffff0000ffc40000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "medium-shoreline-06-flat-cluster",
+      "candidateBounds": [
+        1316,
+        301,
+        1486,
+        405
+      ],
+      "candidatePixels": 11235,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000000000000000000000007800000ffe00003fff00007ffe000e7ffe003fffff00ffffff01ffffff81ffffffc1ffffffe3ffffffe7ffffffefffffffffffffffffffffffe3ffffffc0fffff0007ffff0001e7fe000001fc00000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-01-rounded-water",
+      "candidateBounds": [
+        224,
+        460,
+        328,
+        526
+      ],
+      "candidatePixels": 3015,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000000000000000000000f0000007fe000007ffc0001fffc060ffffc021ffffc001ffffc001ffffc001ffff8601fff81f07fff00e7fe3e01efff00000fff03c00fff07fc07fc0ffe06181ffe00001ffe00001ffe000007f80000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-02-barnacle-cluster",
+      "candidateBounds": [
+        377,
+        448,
+        507,
+        531
+      ],
+      "candidatePixels": 6380,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000000000000000000000038000001ff000007ff00000fff80001fff8001ffff8007ffff801fffffc01ffffff83ffffffc7ffffffe7ffffffe7ffffffefffffffeffffffff0ffffffc0fffff001f03ff000f03ff000401ff00000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-03-angular-cluster",
+      "candidateBounds": [
+        549,
+        451,
+        666,
+        531
+      ],
+      "candidatePixels": 5487,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000000000000fc000001fe000001ffc00003ffe00003fffc0007fffc0007fffc003ffffe00fffffe01ffffff83ffffffe7ffffffefffffffefffffffffffffffffffffffefffffffc3ffff1701ffff830000ffc00000ff8000001f8000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-04-upright-cluster",
+      "candidateBounds": [
+        724,
+        453,
+        829,
+        532
+      ],
+      "candidatePixels": 4825,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000000fc000003fc00001ffe00003fff00007fff0000ffff0007ffff000fffff001fffff803fffff803ffffff87ffffffc7ffffffffffffffffffffffffffffffffffffffcfffffffc7fffff8047fe7f8001f07f8000007f8000003f800000380000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-05-scattered-water",
+      "candidateBounds": [
+        889,
+        462,
+        993,
+        524
+      ],
+      "candidatePixels": 2370,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000000000000000000000070000003fd00078ffe00071fff00007fff00007fff0000ffff0000ffff0000fffc1c38fffffef80ff7fff80067ff780007ff000007fe003c00f8007e0040007e0000007e0000007c000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-06-pebble-water",
+      "candidateBounds": [
+        1049,
+        464,
+        1158,
+        525
+      ],
+      "candidatePixels": 3073,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000000000000000000000000000003c00001bfe00701fff00fe1fff80fe3fffc4fe7fff863c7fff8e00ffff8400ffffe800fffffe0d5fffff0fefcfff1fc00fff1fc00ffe1f801ffe000c03e0001c0000001c000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-07-layered-slab",
+      "candidateBounds": [
+        1209,
+        458,
+        1328,
+        529
+      ],
+      "candidatePixels": 5262,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000000000000000000000ffc00003ffe00807ffe03f8fffe03f9ffff03fbffff03ffffff803fffff807fffff00ffffff07ffffff07ffffff87fffff3e7ffff81effffffe97fffffe00ffe3fc00ff01fc003000f8000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "small-stones-08-broken-slab",
+      "candidateBounds": [
+        1379,
+        462,
+        1484,
+        527
+      ],
+      "candidatePixels": 4034,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000000000000000000000fc000003fe07f01fff07fc1fff8fffffff8fffffff8ffffffe077fffff001ffffe00ffffffe1fffffff3fffffff7fffd07fffff003cfffe1f00fff87fc07ff07fc03f00ffc00c007fe000001f80000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "coral-reefs-01-branching",
+      "candidateBounds": [
+        227,
+        568,
+        377,
+        676
+      ],
+      "candidatePixels": 10770,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000001c7800003f7c20007ffc300c7ffef01f7ffff01f3ffff81f3ffffb7f5fffff7fffffffffffffffffffffdff7ffffff7fffffff3fffdffc1fff7ff80ffffffc7ffffffcffbffffcfff7fff87feffff00ffff8e007fff00001dfe0000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "coral-reefs-02-brain-and-fan",
+      "candidateBounds": [
+        440,
+        560,
+        600,
+        680
+      ],
+      "candidatePixels": 11816,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000c0000000f007001ffb87001ff386001fff9e301fffde703ffffee07fffffc1dfffffc7fffe3fc7fffffff7fffffffffff7fff7ffffffe7ffffff83ffffffc1ffffffe1ffffffe1fff7ffe1ff8ffff07f1fffc0181fff80001fc000000600000000000000000000000000000000000"
+    },
+    {
+      "id": "coral-reefs-03-plate-and-branch",
+      "candidateBounds": [
+        664,
+        567,
+        832,
+        680
+      ],
+      "candidatePixels": 12181,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000000000000000c0000003c01807e3ee181ffffe1b1ffffe1ffff7fc3ffbdffcffff3ffedfffff3e7f9ffffcbfffeffe7ffe3ffe3ffffffe3ffffffc3ffbfff87ff7ffff7ffffffe7ffffffe1ffffff81ffffff0003ffe00000fe0000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "coral-reefs-04-barnacle-rock",
+      "candidateBounds": [
+        892,
+        568,
+        1046,
+        677
+      ],
+      "candidatePixels": 11922,
+      "touchesCellEdge": false,
+      "mask32Hex": "0000000000000000000000000000000000003f8000007fe00c00ffe00f0ffff01f9ffff03ffffff03ffffff03fffffe87fffffcc7fffffbe3ffffffe3ffffefe3ffffffe7ffffffefffffffefffffffeffffffffffffffffffffffff3fffffff1fffffe003f0ffc000000f800000000000000000000000000000000000000000"
+    },
+    {
+      "id": "coral-reefs-05-mixed-coral",
+      "candidateBounds": [
+        1114,
+        565,
+        1256,
+        678
+      ],
+      "candidatePixels": 8446,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000470000007f8000007f800000ffc09c81fff1fffdfff1fffcffe1fffd7fe1fffc3fe0fffdffe0ffffffc0fffffdc7ffbffee7f5bffeffffe3fff7fff1ff17ffe4ffc7fe3f7fd7fcff9c107cffe0007effe0803c7fe080007fe000003fc000003e80000000000000000000000000000000000"
+    },
+    {
+      "id": "coral-reefs-06-sea-fan",
+      "candidateBounds": [
+        1328,
+        563,
+        1480,
+        678
+      ],
+      "candidatePixels": 11968,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000078008000f807e004f83ff00ffe3ffc0fff7ffc0ffffffc0ffffffc0ffffffe3fffffff7ffffffffffffffffffffffffffffffefffffffc7ffffff8fffffff07fffffe07fffffc03fffff803fffff383ffffe1807ffff0003efff000007fe0000000000000000000000000000000000"
+    },
+    {
+      "id": "wreck-debris-01-crossed-timbers",
+      "candidateBounds": [
+        222,
+        715,
+        384,
+        823
+      ],
+      "candidatePixels": 12391,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000000000001f8103803fc78fe07fe7dfe07fffffe07fffff80ffffff80ffffff81fffffb83ffffff87ffffffc7ffffffcfffffffefffffffffffffffe7ffffff81ffffffc1ffffffe1ffffffe079ff878059fc00001060000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "wreck-debris-02-anchor-chain",
+      "candidateBounds": [
+        448,
+        716,
+        586,
+        826
+      ],
+      "candidatePixels": 9787,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000001ff000007ff00001fff80001ffff0003ffffc003fffff807fffff807fffffc0ffffffc1ffffffc3ffffffe3ffffffe3fffffff3fffffff7fffffff7fffffff7fffffff7ffffffefffffffcbffffff88ffffffb30ffffc3007ffc700007c0200000000000040010000000000000000000000000"
+    },
+    {
+      "id": "wreck-debris-03-broken-timbers",
+      "candidateBounds": [
+        666,
+        717,
+        828,
+        815
+      ],
+      "candidatePixels": 11381,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000000000000000000001fc00180ffc00387ffc021efffe07fffffe03fffffe07ffffff67ffffffe1ffffffe1ffffffe3fffffff7ffffffffffffffffffffffffffffffe1ffffffc07fffffc03f83ff0000018c000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "wreck-debris-04-diagonal-timber",
+      "candidateBounds": [
+        892,
+        710,
+        1034,
+        816
+      ],
+      "candidatePixels": 9795,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000000001c0000003c2004003df03fe03bf03ff87fe07fffffc03fffff007fffff007fffffc3ffffffe3fffffff7fffffff7ffffffffffffffe7ffffffe7ffffffe1ffffffc1ffffffc3ffffffe3ffffffe3fe0fffe3fc067ec0f801b800380000000000000000000000000000000000000"
+    },
+    {
+      "id": "wreck-debris-05-seaweed-rock",
+      "candidateBounds": [
+        1096,
+        712,
+        1268,
+        826
+      ],
+      "candidatePixels": 12298,
+      "touchesCellEdge": false,
+      "mask32Hex": "000000000000000000000000000000000000000000003e000007ffc0100fffc01e3fffc00f7fffc00fffffc00fffffc00dffffc00fffffc007ffffe007ffffc03ffffff07ffffffcfffffffc4ffffffc3ffffff87ffffffe7fffff1f1ff3fff81fcffff0000f80f0000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "wreck-debris-06-rigging-timbers",
+      "candidateBounds": [
+        1330,
+        711,
+        1484,
+        821
+      ],
+      "candidatePixels": 10524,
+      "touchesCellEdge": false,
+      "mask32Hex": "00000000000000000000000000000000780002807f0007c01f800fc00fe00fc00ff78fc00fffff800fffff0006ffff8001ffff8007fffff03ffffff03ffffff87ffffff07ffffff0fffffffcfffffffdfffffffc7fffffe07ffffffe7f9ffff07c1ffffc7c03ff980001f0000000000000000000000000000000000000000000"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "contract": "A7_STATIC_DECOR_BATCH_V1",
+  "project": "terrania",
+  "region": "east",
+  "status": "reference-and-blockout",
+  "entries": [
+    {
+      "id": "shipwreck",
+      "layout": "../shipwreck/reference.layout.json",
+      "objectId": "shipwreck",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "large-boulders-01-spire-water",
+      "layout": "reference.layout.json",
+      "objectId": "large-boulders-01-spire-water",
+      "category": "large-boulders",
+      "status": "procedural-blockout-authored",
+      "blockout": "large-boulders-01.blockout.json",
+      "blockoutReview": "pending",
+      "materialStudy": "large-boulders-01.moss-study.json"
+    },
+    {
+      "id": "large-boulders-02-barnacle-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "large-boulders-02-barnacle-cluster",
+      "category": "large-boulders",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "large-boulders-03-moss-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "large-boulders-03-moss-cluster",
+      "category": "large-boulders",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "large-boulders-04-root-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "large-boulders-04-root-cluster",
+      "category": "large-boulders",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "large-boulders-05-terrace",
+      "layout": "reference.layout.json",
+      "objectId": "large-boulders-05-terrace",
+      "category": "large-boulders",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "medium-shoreline-01-rounded-water",
+      "layout": "reference.layout.json",
+      "objectId": "medium-shoreline-01-rounded-water",
+      "category": "medium-shoreline",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "medium-shoreline-02-flat-water",
+      "layout": "reference.layout.json",
+      "objectId": "medium-shoreline-02-flat-water",
+      "category": "medium-shoreline",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "medium-shoreline-03-seaweed-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "medium-shoreline-03-seaweed-cluster",
+      "category": "medium-shoreline",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "medium-shoreline-04-slanted-water",
+      "layout": "reference.layout.json",
+      "objectId": "medium-shoreline-04-slanted-water",
+      "category": "medium-shoreline",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "medium-shoreline-05-jagged-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "medium-shoreline-05-jagged-cluster",
+      "category": "medium-shoreline",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "medium-shoreline-06-flat-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "medium-shoreline-06-flat-cluster",
+      "category": "medium-shoreline",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-01-rounded-water",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-01-rounded-water",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-02-barnacle-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-02-barnacle-cluster",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-03-angular-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-03-angular-cluster",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-04-upright-cluster",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-04-upright-cluster",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-05-scattered-water",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-05-scattered-water",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-06-pebble-water",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-06-pebble-water",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-07-layered-slab",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-07-layered-slab",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "small-stones-08-broken-slab",
+      "layout": "reference.layout.json",
+      "objectId": "small-stones-08-broken-slab",
+      "category": "small-stones",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "coral-reefs-01-branching",
+      "layout": "reference.layout.json",
+      "objectId": "coral-reefs-01-branching",
+      "category": "coral-reefs",
+      "status": "procedural-blockout-authored",
+      "blockout": "coral-reefs-01.blockout.json",
+      "blockoutForm": "coral-reefs-01.branch-form.json",
+      "blockoutReview": "pending"
+    },
+    {
+      "id": "coral-reefs-02-brain-and-fan",
+      "layout": "reference.layout.json",
+      "objectId": "coral-reefs-02-brain-and-fan",
+      "category": "coral-reefs",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "coral-reefs-03-plate-and-branch",
+      "layout": "reference.layout.json",
+      "objectId": "coral-reefs-03-plate-and-branch",
+      "category": "coral-reefs",
+      "status": "procedural-form-authored",
+      "blockoutForm": "coral-reefs-03.organic-form.json",
+      "blockoutReview": "pending"
+    },
+    {
+      "id": "coral-reefs-04-barnacle-rock",
+      "layout": "reference.layout.json",
+      "objectId": "coral-reefs-04-barnacle-rock",
+      "category": "coral-reefs",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "coral-reefs-05-mixed-coral",
+      "layout": "reference.layout.json",
+      "objectId": "coral-reefs-05-mixed-coral",
+      "category": "coral-reefs",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "coral-reefs-06-sea-fan",
+      "layout": "reference.layout.json",
+      "objectId": "coral-reefs-06-sea-fan",
+      "category": "coral-reefs",
+      "status": "procedural-form-authored",
+      "blockoutForm": "coral-reefs-06.organic-form.json",
+      "blockoutReview": "pending"
+    },
+    {
+      "id": "wreck-debris-01-crossed-timbers",
+      "layout": "reference.layout.json",
+      "objectId": "wreck-debris-01-crossed-timbers",
+      "category": "wreck-debris",
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-01.timber-form.json",
+      "blockoutReview": "pending"
+    },
+    {
+      "id": "wreck-debris-02-anchor-chain",
+      "layout": "reference.layout.json",
+      "objectId": "wreck-debris-02-anchor-chain",
+      "category": "wreck-debris",
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-02.nautical-form.json",
+      "blockoutReview": "pending"
+    },
+    {
+      "id": "wreck-debris-03-broken-timbers",
+      "layout": "reference.layout.json",
+      "objectId": "wreck-debris-03-broken-timbers",
+      "category": "wreck-debris",
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-03.timber-form.json",
+      "blockoutReview": "pending"
+    },
+    {
+      "id": "wreck-debris-04-diagonal-timber",
+      "layout": "reference.layout.json",
+      "objectId": "wreck-debris-04-diagonal-timber",
+      "category": "wreck-debris",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "wreck-debris-05-seaweed-rock",
+      "layout": "reference.layout.json",
+      "objectId": "wreck-debris-05-seaweed-rock",
+      "category": "wreck-debris",
+      "status": "awaiting-procedural-blockout"
+    },
+    {
+      "id": "wreck-debris-06-rigging-timbers",
+      "layout": "reference.layout.json",
+      "objectId": "wreck-debris-06-rigging-timbers",
+      "category": "wreck-debris",
+      "status": "procedural-form-authored",
+      "blockoutForm": "wreck-debris-06.nautical-form.json",
+      "blockoutReview": "pending"
+    }
+  ],
+  "artApproved": false,
+  "runtimePromotion": false
+}

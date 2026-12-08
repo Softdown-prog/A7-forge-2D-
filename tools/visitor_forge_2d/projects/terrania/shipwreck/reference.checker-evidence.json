@@ -1,0 +1,158 @@
+{
+  "contract": "A7_STATIC_CHECKER_EVIDENCE_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "colors": [
+    [
+      75,
+      75,
+      75
+    ],
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "tolerance": 12,
+  "validationAgreement": [
+    0.988,
+    0.9781
+  ],
+  "phaseAgreement": [
+    0.0055,
+    0.005
+  ],
+  "parts": [
+    {
+      "id": "stern",
+      "regionPixels": 322678,
+      "chromaticPixels": 102985,
+      "additionalNeutralCandidates": 38270,
+      "checkerCompatiblePixels": 20893,
+      "unresolvedBoundaryPixels": 160530
+    },
+    {
+      "id": "bow",
+      "regionPixels": 208225,
+      "chromaticPixels": 50738,
+      "additionalNeutralCandidates": 26587,
+      "checkerCompatiblePixels": 16092,
+      "unresolvedBoundaryPixels": 114808
+    },
+    {
+      "id": "deck-cannon",
+      "regionPixels": 10353,
+      "chromaticPixels": 2502,
+      "additionalNeutralCandidates": 1021,
+      "checkerCompatiblePixels": 1076,
+      "unresolvedBoundaryPixels": 5754
+    },
+    {
+      "id": "torn-sail",
+      "regionPixels": 15416,
+      "chromaticPixels": 3794,
+      "additionalNeutralCandidates": 1544,
+      "checkerCompatiblePixels": 1465,
+      "unresolvedBoundaryPixels": 8613
+    },
+    {
+      "id": "rope-coil-upper",
+      "regionPixels": 7138,
+      "chromaticPixels": 1698,
+      "additionalNeutralCandidates": 573,
+      "checkerCompatiblePixels": 776,
+      "unresolvedBoundaryPixels": 4091
+    },
+    {
+      "id": "rope-coil-small",
+      "regionPixels": 2856,
+      "chromaticPixels": 26,
+      "additionalNeutralCandidates": 525,
+      "checkerCompatiblePixels": 335,
+      "unresolvedBoundaryPixels": 1970
+    },
+    {
+      "id": "rope-coil-large",
+      "regionPixels": 4440,
+      "chromaticPixels": 287,
+      "additionalNeutralCandidates": 548,
+      "checkerCompatiblePixels": 555,
+      "unresolvedBoundaryPixels": 3050
+    },
+    {
+      "id": "cannon",
+      "regionPixels": 13152,
+      "chromaticPixels": 3624,
+      "additionalNeutralCandidates": 868,
+      "checkerCompatiblePixels": 1690,
+      "unresolvedBoundaryPixels": 6970
+    },
+    {
+      "id": "crate-stack",
+      "regionPixels": 14900,
+      "chromaticPixels": 2887,
+      "additionalNeutralCandidates": 2044,
+      "checkerCompatiblePixels": 1106,
+      "unresolvedBoundaryPixels": 8863
+    },
+    {
+      "id": "bell",
+      "regionPixels": 5460,
+      "chromaticPixels": 1672,
+      "additionalNeutralCandidates": 349,
+      "checkerCompatiblePixels": 545,
+      "unresolvedBoundaryPixels": 2894
+    },
+    {
+      "id": "chest",
+      "regionPixels": 11988,
+      "chromaticPixels": 1787,
+      "additionalNeutralCandidates": 1414,
+      "checkerCompatiblePixels": 1509,
+      "unresolvedBoundaryPixels": 7278
+    },
+    {
+      "id": "chain-pile",
+      "regionPixels": 14592,
+      "chromaticPixels": 7509,
+      "additionalNeutralCandidates": 422,
+      "checkerCompatiblePixels": 1398,
+      "unresolvedBoundaryPixels": 5263
+    },
+    {
+      "id": "plank-short",
+      "regionPixels": 3204,
+      "chromaticPixels": 685,
+      "additionalNeutralCandidates": 261,
+      "checkerCompatiblePixels": 429,
+      "unresolvedBoundaryPixels": 1829
+    },
+    {
+      "id": "plank-long",
+      "regionPixels": 10074,
+      "chromaticPixels": 3031,
+      "additionalNeutralCandidates": 685,
+      "checkerCompatiblePixels": 1186,
+      "unresolvedBoundaryPixels": 5172
+    },
+    {
+      "id": "plank-stack",
+      "regionPixels": 6762,
+      "chromaticPixels": 1831,
+      "additionalNeutralCandidates": 388,
+      "checkerCompatiblePixels": 929,
+      "unresolvedBoundaryPixels": 3614
+    },
+    {
+      "id": "plank-diagonal",
+      "regionPixels": 5520,
+      "chromaticPixels": 1718,
+      "additionalNeutralCandidates": 464,
+      "checkerCompatiblePixels": 785,
+      "unresolvedBoundaryPixels": 2553
+    }
+  ],
+  "alphaRestored": false,
+  "artApproved": false,
+  "depthInferred": false
+}

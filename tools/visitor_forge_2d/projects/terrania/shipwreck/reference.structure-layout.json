@@ -1,0 +1,302 @@
+{
+  "contract": "A7_STATIC_STRUCTURE_LAYOUT_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "features": [
+    {
+      "id": "stern-mast",
+      "part": "stern",
+      "kind": "path",
+      "role": "mast",
+      "points": [
+        [
+          486,
+          59
+        ],
+        [
+          489,
+          211
+        ],
+        [
+          497,
+          447
+        ]
+      ],
+      "width": 9
+    },
+    {
+      "id": "stern-yard",
+      "part": "stern",
+      "kind": "path",
+      "role": "yard",
+      "points": [
+        [
+          359,
+          205
+        ],
+        [
+          461,
+          132
+        ],
+        [
+          548,
+          107
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "stern-rigging",
+      "part": "stern",
+      "kind": "path",
+      "role": "rigging",
+      "points": [
+        [
+          471,
+          127
+        ],
+        [
+          431,
+          246
+        ],
+        [
+          391,
+          387
+        ],
+        [
+          368,
+          474
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "id": "bow-mast",
+      "part": "bow",
+      "kind": "path",
+      "role": "mast",
+      "points": [
+        [
+          1118,
+          191
+        ],
+        [
+          1114,
+          316
+        ],
+        [
+          1100,
+          496
+        ]
+      ],
+      "width": 9
+    },
+    {
+      "id": "bow-rigging",
+      "part": "bow",
+      "kind": "path",
+      "role": "rigging",
+      "points": [
+        [
+          1105,
+          270
+        ],
+        [
+          1068,
+          343
+        ],
+        [
+          1034,
+          407
+        ],
+        [
+          1011,
+          452
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "id": "bow-bowsprit",
+      "part": "bow",
+      "kind": "path",
+      "role": "spar",
+      "points": [
+        [
+          1300,
+          472
+        ],
+        [
+          1396,
+          433
+        ],
+        [
+          1494,
+          409
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "stern-hull",
+      "part": "stern",
+      "kind": "surface",
+      "role": "hull-panel",
+      "points": [
+        [
+          172,
+          538
+        ],
+        [
+          440,
+          588
+        ],
+        [
+          674,
+          652
+        ],
+        [
+          626,
+          676
+        ],
+        [
+          226,
+          627
+        ]
+      ]
+    },
+    {
+      "id": "bow-hull",
+      "part": "bow",
+      "kind": "surface",
+      "role": "hull-panel",
+      "points": [
+        [
+          899,
+          615
+        ],
+        [
+          1022,
+          624
+        ],
+        [
+          1208,
+          598
+        ],
+        [
+          1156,
+          645
+        ],
+        [
+          1024,
+          662
+        ],
+        [
+          888,
+          651
+        ]
+      ]
+    },
+    {
+      "id": "plank-long-axis",
+      "part": "plank-long",
+      "kind": "path",
+      "role": "plank",
+      "points": [
+        [
+          1269,
+          731
+        ],
+        [
+          1332,
+          710
+        ],
+        [
+          1388,
+          690
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "plank-diagonal-axis",
+      "part": "plank-diagonal",
+      "kind": "path",
+      "role": "plank",
+      "points": [
+        [
+          1310,
+          780
+        ],
+        [
+          1360,
+          766
+        ],
+        [
+          1398,
+          756
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "sail-cloth",
+      "part": "torn-sail",
+      "kind": "surface",
+      "role": "sail-panel",
+      "points": [
+        [
+          780,
+          351
+        ],
+        [
+          866,
+          332
+        ],
+        [
+          868,
+          385
+        ],
+        [
+          809,
+          389
+        ],
+        [
+          787,
+          373
+        ]
+      ]
+    },
+    {
+      "id": "chain-pile-surface",
+      "part": "chain-pile",
+      "kind": "surface",
+      "role": "chain-pile",
+      "points": [
+        [
+          994,
+          759
+        ],
+        [
+          1034,
+          735
+        ],
+        [
+          1069,
+          759
+        ],
+        [
+          1082,
+          789
+        ],
+        [
+          993,
+          798
+        ],
+        [
+          975,
+          785
+        ]
+      ]
+    }
+  ]
+}

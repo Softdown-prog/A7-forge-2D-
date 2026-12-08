@@ -59,3 +59,29 @@ hole, transforms and material and uses the existing CPU renderer and OBJ
 export. Example provenance: Terrania inventory ring band (major .55,
 minor .12, 32 × 12 segments, rotation X 75°). This is not yet a complete
 ring recipe or artistic compatibility approval. See issue #177.
+
+## Native faceted radial-profile solid
+
+`kind: "faceted"` uses the normal solid center, positive XYZ radii and
+optional Euler rotation, plus `rings`: 2..8 records with normalized z in
+[-1,1] (strictly increasing by at least .02) and 3..16 positive radial
+samples in [.05,1], with the same count on each ring. Angular rays are
+uniform and shared by all rings. The primitive closes both ends with a
+triangle fan; adjacent rings use deterministic side triangles. Maximum
+256 triangles per part. This is a bounded radial-profile solid, not an
+arbitrary mesh or automatic reconstruction. It shares the normal native
+mesh, material, preview and OBJ export path. Example: the east-coastal
+spire blockout combines five independently positioned faceted solids.
+
+## Stone surface preview
+
+Optional material profile texture `stone` uses bounded deterministic
+world-space mineral variation and two warped seam patterns. Existing
+frequency and contrast control scale and intensity. This is a shading
+pattern, not physical fractures, displacement or erosion. Optional
+`mossCoverage` (0..1 artistic tint strength, not measured surface coverage)
+and `mossColor` (RGB8) must be provided together and require stone texture.
+Moss tint uses a lower-frequency patch field and favors upward-facing
+preview normals. The material uses existing lighting, with unchanged mesh
+and alpha; moss works even at zero contrast. MTL still exports base RGB
+and approximate scalar properties, not the CPU pattern or moss tint.

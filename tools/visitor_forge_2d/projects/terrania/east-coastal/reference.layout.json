@@ -1,0 +1,466 @@
+{
+  "contract": "A7_STATIC_GRID_LAYOUT_V1",
+  "sourceSha256": "46ee8925fd00403871b664a25986f5f0afa13effad917495a7c316b277b7f7fe",
+  "size": [
+    1536,
+    864
+  ],
+  "calibrationBoxes": [
+    [
+      20,
+      20,
+      190,
+      100
+    ],
+    [
+      20,
+      266,
+      190,
+      275
+    ]
+  ],
+  "validationBoxes": [
+    [
+      20,
+      438,
+      190,
+      464
+    ]
+  ],
+  "objects": [
+    {
+      "id": "large-boulders-01-spire-water",
+      "category": "large-boulders",
+      "box": [
+        195,
+        27,
+        451,
+        266
+      ],
+      "anchor": [
+        323,
+        258
+      ]
+    },
+    {
+      "id": "large-boulders-02-barnacle-cluster",
+      "category": "large-boulders",
+      "box": [
+        455,
+        27,
+        715,
+        266
+      ],
+      "anchor": [
+        585,
+        258
+      ]
+    },
+    {
+      "id": "large-boulders-03-moss-cluster",
+      "category": "large-boulders",
+      "box": [
+        719,
+        27,
+        980,
+        266
+      ],
+      "anchor": [
+        849,
+        258
+      ]
+    },
+    {
+      "id": "large-boulders-04-root-cluster",
+      "category": "large-boulders",
+      "box": [
+        984,
+        27,
+        1245,
+        266
+      ],
+      "anchor": [
+        1114,
+        258
+      ]
+    },
+    {
+      "id": "large-boulders-05-terrace",
+      "category": "large-boulders",
+      "box": [
+        1249,
+        27,
+        1509,
+        266
+      ],
+      "anchor": [
+        1379,
+        258
+      ]
+    },
+    {
+      "id": "medium-shoreline-01-rounded-water",
+      "category": "medium-shoreline",
+      "box": [
+        195,
+        270,
+        411,
+        430
+      ],
+      "anchor": [
+        303,
+        422
+      ]
+    },
+    {
+      "id": "medium-shoreline-02-flat-water",
+      "category": "medium-shoreline",
+      "box": [
+        415,
+        270,
+        632,
+        430
+      ],
+      "anchor": [
+        523,
+        422
+      ]
+    },
+    {
+      "id": "medium-shoreline-03-seaweed-cluster",
+      "category": "medium-shoreline",
+      "box": [
+        636,
+        270,
+        858,
+        430
+      ],
+      "anchor": [
+        747,
+        422
+      ]
+    },
+    {
+      "id": "medium-shoreline-04-slanted-water",
+      "category": "medium-shoreline",
+      "box": [
+        862,
+        270,
+        1075,
+        430
+      ],
+      "anchor": [
+        968,
+        422
+      ]
+    },
+    {
+      "id": "medium-shoreline-05-jagged-cluster",
+      "category": "medium-shoreline",
+      "box": [
+        1079,
+        270,
+        1292,
+        430
+      ],
+      "anchor": [
+        1185,
+        422
+      ]
+    },
+    {
+      "id": "medium-shoreline-06-flat-cluster",
+      "category": "medium-shoreline",
+      "box": [
+        1296,
+        270,
+        1509,
+        430
+      ],
+      "anchor": [
+        1402,
+        422
+      ]
+    },
+    {
+      "id": "small-stones-01-rounded-water",
+      "category": "small-stones",
+      "box": [
+        195,
+        434,
+        356,
+        547
+      ],
+      "anchor": [
+        275,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-02-barnacle-cluster",
+      "category": "small-stones",
+      "box": [
+        360,
+        434,
+        523,
+        547
+      ],
+      "anchor": [
+        441,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-03-angular-cluster",
+      "category": "small-stones",
+      "box": [
+        527,
+        434,
+        689,
+        547
+      ],
+      "anchor": [
+        608,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-04-upright-cluster",
+      "category": "small-stones",
+      "box": [
+        693,
+        434,
+        858,
+        547
+      ],
+      "anchor": [
+        775,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-05-scattered-water",
+      "category": "small-stones",
+      "box": [
+        862,
+        434,
+        1000,
+        547
+      ],
+      "anchor": [
+        931,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-06-pebble-water",
+      "category": "small-stones",
+      "box": [
+        1004,
+        434,
+        1168,
+        547
+      ],
+      "anchor": [
+        1086,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-07-layered-slab",
+      "category": "small-stones",
+      "box": [
+        1172,
+        434,
+        1333,
+        547
+      ],
+      "anchor": [
+        1252,
+        539
+      ]
+    },
+    {
+      "id": "small-stones-08-broken-slab",
+      "category": "small-stones",
+      "box": [
+        1337,
+        434,
+        1509,
+        547
+      ],
+      "anchor": [
+        1423,
+        539
+      ]
+    },
+    {
+      "id": "coral-reefs-01-branching",
+      "category": "coral-reefs",
+      "box": [
+        195,
+        550,
+        411,
+        689
+      ],
+      "anchor": [
+        303,
+        681
+      ]
+    },
+    {
+      "id": "coral-reefs-02-brain-and-fan",
+      "category": "coral-reefs",
+      "box": [
+        415,
+        550,
+        632,
+        689
+      ],
+      "anchor": [
+        523,
+        681
+      ]
+    },
+    {
+      "id": "coral-reefs-03-plate-and-branch",
+      "category": "coral-reefs",
+      "box": [
+        636,
+        550,
+        858,
+        689
+      ],
+      "anchor": [
+        747,
+        681
+      ]
+    },
+    {
+      "id": "coral-reefs-04-barnacle-rock",
+      "category": "coral-reefs",
+      "box": [
+        862,
+        550,
+        1075,
+        689
+      ],
+      "anchor": [
+        968,
+        681
+      ]
+    },
+    {
+      "id": "coral-reefs-05-mixed-coral",
+      "category": "coral-reefs",
+      "box": [
+        1079,
+        550,
+        1292,
+        689
+      ],
+      "anchor": [
+        1185,
+        681
+      ]
+    },
+    {
+      "id": "coral-reefs-06-sea-fan",
+      "category": "coral-reefs",
+      "box": [
+        1296,
+        550,
+        1509,
+        689
+      ],
+      "anchor": [
+        1402,
+        681
+      ]
+    },
+    {
+      "id": "wreck-debris-01-crossed-timbers",
+      "category": "wreck-debris",
+      "box": [
+        195,
+        693,
+        411,
+        839
+      ],
+      "anchor": [
+        303,
+        831
+      ]
+    },
+    {
+      "id": "wreck-debris-02-anchor-chain",
+      "category": "wreck-debris",
+      "box": [
+        415,
+        693,
+        632,
+        839
+      ],
+      "anchor": [
+        523,
+        831
+      ]
+    },
+    {
+      "id": "wreck-debris-03-broken-timbers",
+      "category": "wreck-debris",
+      "box": [
+        636,
+        693,
+        858,
+        839
+      ],
+      "anchor": [
+        747,
+        831
+      ]
+    },
+    {
+      "id": "wreck-debris-04-diagonal-timber",
+      "category": "wreck-debris",
+      "box": [
+        862,
+        693,
+        1075,
+        839
+      ],
+      "anchor": [
+        968,
+        831
+      ]
+    },
+    {
+      "id": "wreck-debris-05-seaweed-rock",
+      "category": "wreck-debris",
+      "box": [
+        1079,
+        693,
+        1292,
+        839
+      ],
+      "anchor": [
+        1185,
+        831
+      ]
+    },
+    {
+      "id": "wreck-debris-06-rigging-timbers",
+      "category": "wreck-debris",
+      "box": [
+        1296,
+        693,
+        1509,
+        839
+      ],
+      "anchor": [
+        1402,
+        831
+      ]
+    }
+  ]
+}
