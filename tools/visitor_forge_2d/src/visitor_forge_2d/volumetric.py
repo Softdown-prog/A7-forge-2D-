@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .volume_geometry import rotate_xyz, tube
+from .volume_geometry import rotate_xyz, tube, torus
 from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
@@ -66,6 +66,15 @@ def mesh(recipe):
                 raise ValueError("Tube coordinate outside bounds")
             vertices, faces = tube(points, part["radii"], part.get("sides",12))
             triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
+            continue
+        if part["kind"] == "torus":
+            vertices, faces = torus(part["majorRadius"], part["minorRadius"],
+                                    part.get("majorSegments", 32), part.get("minorSegments", 12))
+            center = part["center"]
+            angles = part.get("rotation", [0, 0, 0])
+            vertices = [tuple(c + t for c, t in zip(center, rotate_xyz(v, angles)))
+                        for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
             continue
         center = vector(part["center"],3)
         radii = vector(part["radii"],3)

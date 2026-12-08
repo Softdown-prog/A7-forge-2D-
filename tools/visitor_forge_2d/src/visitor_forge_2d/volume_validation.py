@@ -67,10 +67,13 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     kind = part.get("kind")
     if kind == "tube":
         fields(part, path, common | {"points", "radii"}, {"sides"})
+    elif kind == "torus":
+        fields(part, path, common | {"center", "majorRadius", "minorRadius"},
+               {"rotation", "majorSegments", "minorSegments"})
     elif kind in ("box", "ellipsoid"):
         fields(part, path, common | {"center", "radii"}, {"rotation"})
     else:
-        fail(path + ".kind", "Expected box, ellipsoid or tube")
+        fail(path + ".kind", "Expected box, ellipsoid, tube or torus")
     identifier(part["id"], path + ".id")
     identifier(part["material"], path + ".material")
     if part["material"] not in materials:
@@ -84,6 +87,19 @@ def validate_part(value: object, path: str, materials: dict) -> None:
             number(radius, f"{path}.radii[{i}]", 0, 10, exclusive_low=True)
         if "sides" in part:
             number(part["sides"], path + ".sides", 6, 32, integer=True)
+    elif kind == "torus":
+        vector(part["center"], path + ".center", -20, 20)
+        number(part["majorRadius"], path + ".majorRadius", 0, 10, exclusive_low=True)
+        number(part["minorRadius"], path + ".minorRadius", 0, 10, exclusive_low=True)
+        if part["minorRadius"] >= part["majorRadius"]:
+            fail(path + ".minorRadius", "Must be smaller than majorRadius")
+        if part["majorRadius"] + part["minorRadius"] > 10:
+            fail(path + ".majorRadius", "Outer radius must not exceed 10")
+        for key, maximum in (("majorSegments", 64), ("minorSegments", 32)):
+            if key in part:
+                number(part[key], path + "." + key, 3, maximum, integer=True)
+        if "rotation" in part:
+            vector(part["rotation"], path + ".rotation")
     else:
         vector(part["center"], path + ".center", -20, 20)
         vector(part["radii"], path + ".radii", 0, 10, positive=True)
