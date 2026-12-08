@@ -1,0 +1,750 @@
+{
+  "contract": "A7_STATIC_REFERENCE_LAYOUT_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "size": [
+    1536,
+    838
+  ],
+  "background": "opaque-chroma-review",
+  "parts": [
+    {
+      "id": "stern",
+      "polygon": [
+        [
+          0,
+          113
+        ],
+        [
+          170,
+          187
+        ],
+        [
+          340,
+          242
+        ],
+        [
+          344,
+          196
+        ],
+        [
+          455,
+          91
+        ],
+        [
+          468,
+          42
+        ],
+        [
+          510,
+          42
+        ],
+        [
+          513,
+          91
+        ],
+        [
+          563,
+          90
+        ],
+        [
+          567,
+          315
+        ],
+        [
+          572,
+          406
+        ],
+        [
+          694,
+          431
+        ],
+        [
+          776,
+          478
+        ],
+        [
+          786,
+          604
+        ],
+        [
+          768,
+          698
+        ],
+        [
+          674,
+          711
+        ],
+        [
+          110,
+          680
+        ],
+        [
+          91,
+          625
+        ],
+        [
+          73,
+          367
+        ],
+        [
+          77,
+          221
+        ],
+        [
+          0,
+          142
+        ]
+      ],
+      "anchor": [
+        400,
+        645
+      ],
+      "materials": [
+        "weathered-wood",
+        "rope",
+        "metal",
+        "sea-growth"
+      ]
+    },
+    {
+      "id": "bow",
+      "polygon": [
+        [
+          798,
+          471
+        ],
+        [
+          930,
+          431
+        ],
+        [
+          1003,
+          407
+        ],
+        [
+          1020,
+          344
+        ],
+        [
+          1098,
+          174
+        ],
+        [
+          1141,
+          174
+        ],
+        [
+          1148,
+          238
+        ],
+        [
+          1248,
+          310
+        ],
+        [
+          1361,
+          360
+        ],
+        [
+          1535,
+          385
+        ],
+        [
+          1535,
+          432
+        ],
+        [
+          1415,
+          492
+        ],
+        [
+          1375,
+          565
+        ],
+        [
+          1274,
+          634
+        ],
+        [
+          1112,
+          693
+        ],
+        [
+          788,
+          696
+        ],
+        [
+          787,
+          673
+        ],
+        [
+          790,
+          630
+        ],
+        [
+          800,
+          575
+        ]
+      ],
+      "anchor": [
+        1050,
+        645
+      ],
+      "materials": [
+        "weathered-wood",
+        "rope",
+        "metal",
+        "sea-growth"
+      ]
+    },
+    {
+      "id": "deck-cannon",
+      "polygon": [
+        [
+          579,
+          319
+        ],
+        [
+          697,
+          319
+        ],
+        [
+          697,
+          405
+        ],
+        [
+          579,
+          405
+        ]
+      ],
+      "anchor": [
+        645,
+        390
+      ],
+      "materials": [
+        "metal",
+        "wood"
+      ]
+    },
+    {
+      "id": "torn-sail",
+      "polygon": [
+        [
+          735,
+          310
+        ],
+        [
+          898,
+          310
+        ],
+        [
+          898,
+          403
+        ],
+        [
+          735,
+          403
+        ]
+      ],
+      "anchor": [
+        805,
+        377
+      ],
+      "materials": [
+        "cloth",
+        "wood"
+      ]
+    },
+    {
+      "id": "rope-coil-upper",
+      "polygon": [
+        [
+          906,
+          318
+        ],
+        [
+          988,
+          318
+        ],
+        [
+          988,
+          403
+        ],
+        [
+          906,
+          403
+        ]
+      ],
+      "anchor": [
+        947,
+        382
+      ],
+      "materials": [
+        "rope"
+      ]
+    },
+    {
+      "id": "rope-coil-small",
+      "polygon": [
+        [
+          104,
+          738
+        ],
+        [
+          154,
+          738
+        ],
+        [
+          154,
+          793
+        ],
+        [
+          104,
+          793
+        ]
+      ],
+      "anchor": [
+        129,
+        770
+      ],
+      "materials": [
+        "rope"
+      ]
+    },
+    {
+      "id": "rope-coil-large",
+      "polygon": [
+        [
+          191,
+          715
+        ],
+        [
+          250,
+          715
+        ],
+        [
+          250,
+          788
+        ],
+        [
+          191,
+          788
+        ]
+      ],
+      "anchor": [
+        219,
+        762
+      ],
+      "materials": [
+        "rope"
+      ]
+    },
+    {
+      "id": "cannon",
+      "polygon": [
+        [
+          275,
+          715
+        ],
+        [
+          411,
+          715
+        ],
+        [
+          411,
+          810
+        ],
+        [
+          275,
+          810
+        ]
+      ],
+      "anchor": [
+        350,
+        785
+      ],
+      "materials": [
+        "metal",
+        "wood"
+      ]
+    },
+    {
+      "id": "crate-stack",
+      "polygon": [
+        [
+          457,
+          713
+        ],
+        [
+          605,
+          713
+        ],
+        [
+          605,
+          812
+        ],
+        [
+          457,
+          812
+        ]
+      ],
+      "anchor": [
+        532,
+        788
+      ],
+      "materials": [
+        "wood"
+      ]
+    },
+    {
+      "id": "bell",
+      "polygon": [
+        [
+          677,
+          719
+        ],
+        [
+          741,
+          719
+        ],
+        [
+          741,
+          802
+        ],
+        [
+          677,
+          802
+        ]
+      ],
+      "anchor": [
+        710,
+        777
+      ],
+      "materials": [
+        "metal"
+      ]
+    },
+    {
+      "id": "chest",
+      "polygon": [
+        [
+          786,
+          714
+        ],
+        [
+          893,
+          714
+        ],
+        [
+          893,
+          824
+        ],
+        [
+          786,
+          824
+        ]
+      ],
+      "anchor": [
+        840,
+        801
+      ],
+      "materials": [
+        "wood",
+        "metal"
+      ]
+    },
+    {
+      "id": "chain-pile",
+      "polygon": [
+        [
+          952,
+          716
+        ],
+        [
+          1103,
+          716
+        ],
+        [
+          1103,
+          811
+        ],
+        [
+          952,
+          811
+        ]
+      ],
+      "anchor": [
+        1030,
+        785
+      ],
+      "materials": [
+        "metal"
+      ]
+    },
+    {
+      "id": "plank-short",
+      "polygon": [
+        [
+          1134,
+          701
+        ],
+        [
+          1222,
+          701
+        ],
+        [
+          1222,
+          736
+        ],
+        [
+          1134,
+          736
+        ]
+      ],
+      "anchor": [
+        1180,
+        720
+      ],
+      "materials": [
+        "wood"
+      ]
+    },
+    {
+      "id": "plank-long",
+      "polygon": [
+        [
+          1257,
+          678
+        ],
+        [
+          1402,
+          678
+        ],
+        [
+          1402,
+          746
+        ],
+        [
+          1257,
+          746
+        ]
+      ],
+      "anchor": [
+        1325,
+        712
+      ],
+      "materials": [
+        "wood"
+      ]
+    },
+    {
+      "id": "plank-stack",
+      "polygon": [
+        [
+          1119,
+          747
+        ],
+        [
+          1256,
+          747
+        ],
+        [
+          1256,
+          795
+        ],
+        [
+          1119,
+          795
+        ]
+      ],
+      "anchor": [
+        1188,
+        774
+      ],
+      "materials": [
+        "wood"
+      ]
+    },
+    {
+      "id": "plank-diagonal",
+      "polygon": [
+        [
+          1296,
+          750
+        ],
+        [
+          1415,
+          750
+        ],
+        [
+          1415,
+          795
+        ],
+        [
+          1296,
+          795
+        ]
+      ],
+      "anchor": [
+        1355,
+        777
+      ],
+      "materials": [
+        "wood"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "shipwreck",
+      "parts": [
+        "stern",
+        "bow"
+      ],
+      "anchor": [
+        765,
+        680
+      ]
+    },
+    {
+      "id": "deck-cannon",
+      "parts": [
+        "deck-cannon"
+      ],
+      "anchor": [
+        645,
+        390
+      ]
+    },
+    {
+      "id": "torn-sail",
+      "parts": [
+        "torn-sail"
+      ],
+      "anchor": [
+        805,
+        377
+      ]
+    },
+    {
+      "id": "rope-coil-upper",
+      "parts": [
+        "rope-coil-upper"
+      ],
+      "anchor": [
+        947,
+        382
+      ]
+    },
+    {
+      "id": "rope-coil-small",
+      "parts": [
+        "rope-coil-small"
+      ],
+      "anchor": [
+        129,
+        770
+      ]
+    },
+    {
+      "id": "rope-coil-large",
+      "parts": [
+        "rope-coil-large"
+      ],
+      "anchor": [
+        219,
+        762
+      ]
+    },
+    {
+      "id": "cannon",
+      "parts": [
+        "cannon"
+      ],
+      "anchor": [
+        350,
+        785
+      ]
+    },
+    {
+      "id": "crate-stack",
+      "parts": [
+        "crate-stack"
+      ],
+      "anchor": [
+        532,
+        788
+      ]
+    },
+    {
+      "id": "bell",
+      "parts": [
+        "bell"
+      ],
+      "anchor": [
+        710,
+        777
+      ]
+    },
+    {
+      "id": "chest",
+      "parts": [
+        "chest"
+      ],
+      "anchor": [
+        840,
+        801
+      ]
+    },
+    {
+      "id": "chain-pile",
+      "parts": [
+        "chain-pile"
+      ],
+      "anchor": [
+        1030,
+        785
+      ]
+    },
+    {
+      "id": "plank-short",
+      "parts": [
+        "plank-short"
+      ],
+      "anchor": [
+        1180,
+        720
+      ]
+    },
+    {
+      "id": "plank-long",
+      "parts": [
+        "plank-long"
+      ],
+      "anchor": [
+        1325,
+        712
+      ]
+    },
+    {
+      "id": "plank-stack",
+      "parts": [
+        "plank-stack"
+      ],
+      "anchor": [
+        1188,
+        774
+      ]
+    },
+    {
+      "id": "plank-diagonal",
+      "parts": [
+        "plank-diagonal"
+      ],
+      "anchor": [
+        1355,
+        777
+      ]
+    }
+  ]
+}
