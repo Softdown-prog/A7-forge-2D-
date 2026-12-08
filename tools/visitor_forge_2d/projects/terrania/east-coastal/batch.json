@@ -17,7 +17,8 @@
       "category": "large-boulders",
       "status": "procedural-blockout-authored",
       "blockout": "large-boulders-01.blockout.json",
-      "blockoutReview": "pending"
+      "blockoutReview": "pending",
+      "materialStudy": "large-boulders-01.moss-study.json"
     },
     {
       "id": "large-boulders-02-barnacle-cluster",

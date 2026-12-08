@@ -144,14 +144,19 @@ def validate_metadata(value: object, path: str = "recipe", *, draft: bool = Fals
         p = f"{path}.materialProfiles.{name}"
         if name not in materials:
             fail(p, "Unknown material profile")
-        profile = fields(profile, p, set(), set(bounds) | {"texture", "toneSteps"})
+        profile = fields(profile, p, set(), set(bounds) | {"texture", "toneSteps", "mossCoverage", "mossColor"})
         for key, (lo, hi) in bounds.items():
             if key in profile:
                 number(profile[key], p + "." + key, lo, hi)
         if "toneSteps" in profile:
             number(profile["toneSteps"], p + ".toneSteps", 2, 16, integer=True)
-        if "texture" in profile and profile["texture"] not in ("plain", "grain", "weave", "marble"):
+        if "texture" in profile and profile["texture"] not in ("plain", "grain", "weave", "marble", "stone"):
             fail(p + ".texture", "Unknown texture")
+        if "mossCoverage" in profile or "mossColor" in profile:
+            if profile.get("texture") != "stone" or not {"mossCoverage", "mossColor"} <= profile.keys():
+                fail(p, "Moss requires stone texture, coverage and color")
+            number(profile["mossCoverage"], p + ".mossCoverage", 0, 1)
+            vector(profile["mossColor"], p + ".mossColor", 0, 255, integer=True)
     p = path + ".lighting"
     light = fields(data.get("lighting", {}), p, set(),
                    {"direction", "ambient", "diffuse", "specular", "shadows"})

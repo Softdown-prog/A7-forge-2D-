@@ -303,5 +303,25 @@
         }
       ]
     }
-  ]
+  ],
+  "materialProfiles": {
+    "stone_light": {
+      "texture": "stone",
+      "frequency": 9,
+      "contrast": 0.22,
+      "roughness": 0.94
+    },
+    "stone_mid": {
+      "texture": "stone",
+      "frequency": 11,
+      "contrast": 0.22,
+      "roughness": 0.94
+    },
+    "stone_dark": {
+      "texture": "stone",
+      "frequency": 13,
+      "contrast": 0.22,
+      "roughness": 0.94
+    }
+  }
 }

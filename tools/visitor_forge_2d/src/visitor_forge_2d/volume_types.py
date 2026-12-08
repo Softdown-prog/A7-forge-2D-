@@ -5,7 +5,7 @@ Number: TypeAlias = int | float
 Vec3: TypeAlias = list[Number]
 RGB: TypeAlias = list[int]
 RegionState: TypeAlias = Literal["pending", "present", "absent"]
-Texture: TypeAlias = Literal["plain", "grain", "weave", "marble"]
+Texture: TypeAlias = Literal["plain", "grain", "weave", "marble", "stone"]
 
 
 class Camera(TypedDict):
@@ -26,6 +26,8 @@ class MaterialProfile(TypedDict, total=False):
     rimPower: Number
     shadowAmbient: Number
     toneSteps: int
+    mossCoverage: Number
+    mossColor: RGB
 
 
 class Lighting(TypedDict, total=False):

@@ -214,3 +214,13 @@ worker and four-view render integration tests are committed for CI; no
 visual or projection match has been established. Other 30 coastal reference
 objects and the shipwreck remain queued. This generic primitive can support
 later rock clusters, irregular masonry and shaped structural solids.
+
+## Stone surface study
+
+The faceted pilot CI 47985048305 passed. The spire blockout now opts into
+stone shading without changing its 180 triangles. A separate moss material
+study uses identical geometry and authored green tint; it is a comparison
+variant, not a second reconstructed reference. Three local surface-function
+tests passed. Integration tests check unchanged mesh and alpha, deterministic
+output, visible changes and strict profile validation in CI. No visual match,
+physical fractures, material segmentation or production approval is claimed.
