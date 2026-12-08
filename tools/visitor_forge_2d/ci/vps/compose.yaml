@@ -1,7 +1,7 @@
 name: a7-independent-ci
 services:
   worker:
-    image: a7-independent-ci:local
+    image: ${A7_CI_IMAGE:-a7-independent-ci:local}
     pull_policy: never
     network_mode: none
     restart: "no"
@@ -12,6 +12,7 @@ services:
     mem_limit: ${A7_CI_JOB_MEMORY:-3g}
     memswap_limit: ${A7_CI_JOB_MEMORY:-3g}
     environment:
+      A7_BROWSER_WORKERS: ${A7_BROWSER_WORKERS:-2}
       A7_UNIT_WORKERS: ${A7_UNIT_WORKERS:-4}
     pids_limit: 384
     shm_size: 256m

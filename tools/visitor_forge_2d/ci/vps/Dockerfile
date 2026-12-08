@@ -14,6 +14,7 @@ RUN command -v git && command -v python3 \
     && /opt/a7-python/bin/pip install --no-cache-dir "setuptools==80.9.0" "wheel==0.45.1" \
        "pytest==8.4.2" "pytest-xdist==3.8.0" "execnet==2.1.1" "Pillow==11.3.0" "playwright==1.56.0"
 RUN mkdir -p /work /source.git
+COPY --chmod=0644 a7_browser_workspace.py /usr/local/lib/a7/a7_browser_workspace.py
 COPY --chmod=0755 a7-check.sh /usr/local/bin/a7-check
 COPY --chmod=0755 a7-worker.sh /usr/local/bin/a7-worker
 COPY --chmod=0644 a7-browser-check.py /usr/local/bin/a7-browser-check.py

@@ -6,7 +6,7 @@ export LC_ALL=C
 export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 state=${A7_CI_STATE:-/var/lib/a7-independent-ci}
 repo=${A7_CI_REPO:-https://github.com/Softdown-prog/A7-forge-2D-.git}
-runner=${A7_CI_RUNNER:-/opt/a7-independent-ci/a7-run-worker.sh}
+runner=${A7_CI_RUNNER:-$(realpath "$(dirname "$0")")/a7-run-worker.sh}
 timeout_s=${A7_CI_TIMEOUT_SECONDS:-10800}
 [[ $timeout_s =~ ^[1-9][0-9]{0,5}$ ]] || exit 2
 mode=${1:---once}
