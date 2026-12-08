@@ -1,6 +1,0 @@
-@for (action of actions; track action.id) {
-  <button type="button" class="lhs-quick-action" [attr.data-ui-shortcut]="action.id" (click)="open(action)">
-    <span aria-hidden="true" class="lhs-quick-symbol">{{ action.icon }}</span>
-    <span class="lhs-quick-copy"><strong>{{ action.label }}</strong><small>{{ action.detail }}</small></span>
-  </button>
-}

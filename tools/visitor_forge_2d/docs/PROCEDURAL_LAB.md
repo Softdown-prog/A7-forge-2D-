@@ -73,7 +73,6 @@ Lacunas (o que o Lab precisa de novo):
 
 ### 1.4 Regra "máx. 200 arquivos por pasta" — situação atual
 
-Pasta com mais arquivos diretos: `games/lan_house_simulator/tests` (**295**, fora do escopo do Lab; é do outro projeto do repositório).
 Dentro de `tools/visitor_forge_2d`, o maior diretório direto é `src/visitor_forge_2d/core` (**60**) e `tests` (**54**) — folga confortável.
 O Lab deve incluir um teste de catraca que falha acima de 200 em qualquer pasta que ele criar.
 
