@@ -6,3 +6,8 @@ build/
 dist/
 out/
 rendered_*/
+
+# Local service credentials (keep outside checkout in production)
+.env
+.env.*
+!.env.example

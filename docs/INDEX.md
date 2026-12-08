@@ -20,6 +20,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 | Infraestrutura e CI | [scripts/ci](../scripts/ci/README.md), [CI do Forge](../tools/visitor_forge_2d/ci/README.md), [workflows](../.github/workflows/README.md) | [VPS](../tools/visitor_forge_2d/ci/vps/README.md) |
 | Banco de conhecimento visual (opt-in PostgreSQL) | [reference_analysis](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md) | [Conhecimento visual](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md) |
 | Geometria vetorial de referência 2D (máscara 24×24) | [reference_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_knowledge.py) | [Evidência vetorial](../tools/visitor_forge_2d/docs/A7_REFERENCE_KNOWLEDGE.md) |
+| Integração PostgreSQL/R2 e diagnóstico | [knowledge_services.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.py) | [Serviços de conhecimento](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_SERVICES.md) |
 
 ## Dados, testes e arte
 

@@ -50,3 +50,9 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 `visitor_forge_2d.semantic_knowledge`: índice de evidências e busca lexical vetorial opcional com PostgreSQL/pgvector. Veja [contrato e implantação](../../../docs/A7_VISUAL_KNOWLEDGE.md). Não é um extrator geométrico nem substitui o catálogo de receitas.
 
 `reference_knowledge` complementa `semantic_knowledge`: geometria de máscaras 24×24 por região, revisão manual e armazenamento opcional de embeddings fornecidos externamente. Os módulos compartilham o banco e o schema `a7_knowledge`, mas usam tabelas distintas; a busca lexical não equivale à aprovação de evidência geométrica.
+
+## Integração de serviços
+
+- [`knowledge_services.py`](knowledge_services.py) — cliente R2, metadados SQL e diagnóstico.
+- [`knowledge_services.sql`](knowledge_services.sql) — tabela de referências de objetos.
+- [Operação e implantação](../../../docs/A7_KNOWLEDGE_SERVICES.md)
