@@ -8,9 +8,11 @@ services:
     read_only: true
     init: true
     user: "10001:10001"
-    cpus: 2.0
-    mem_limit: 2g
-    memswap_limit: 2g
+    cpus: 4.0
+    mem_limit: ${A7_CI_JOB_MEMORY:-3g}
+    memswap_limit: ${A7_CI_JOB_MEMORY:-3g}
+    environment:
+      A7_UNIT_WORKERS: ${A7_UNIT_WORKERS:-4}
     pids_limit: 384
     shm_size: 256m
     security_opt: [no-new-privileges:true]

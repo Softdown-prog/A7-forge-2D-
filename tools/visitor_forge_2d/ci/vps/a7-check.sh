@@ -13,7 +13,18 @@ read -r -a browser <<< "$(sed -n 's/^browser=//p' "$scope")"
 [[ $mode == full || $mode == focused ]]
 [[ ${#unit[@]} -gt 0 && ${#browser[@]} -gt 0 ]]
 export PYTHONPATH="$root/tools/visitor_forge_2d/src"
-python -m pytest -q "${unit[@]}"
+workers=${A7_UNIT_WORKERS:-4}
+[[ $workers =~ ^[1-4]$ ]] || { echo 'A7_UNIT_WORKERS must be 1..4' >&2; exit 2; }
+printf 'A7 unit test workers: %s\n' "$workers"
+parallel=()
+if (( workers > 1 )); then
+    parallel=(-n "$workers" --dist loadfile --max-worker-restart=0)
+fi
+mkdir -p out/unit-review
+# File-level scheduling preserves intra-file order and module-scoped fixtures.
+# Keep browser and compatibility stages sequential; do not hide worker crashes.
+python -m pytest -q "${parallel[@]}" --durations=10 \
+  --junitxml=out/unit-review/pytest-durations.xml "${unit[@]}"
 if [[ $mode == full ]]; then
     python -m pip wheel --no-deps --no-build-isolation tools/visitor_forge_2d -w out/a7-wheel
     python tools/visitor_forge_2d/tests/wheel_smoke.py \

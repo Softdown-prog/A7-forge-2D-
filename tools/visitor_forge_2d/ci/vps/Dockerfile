@@ -4,14 +4,15 @@ ARG A7_BROWSER_BASE=localhost/a7-ci-browser-base:required
 FROM ${A7_BROWSER_BASE}
 ARG A7_BROWSER_BASE_ID
 LABEL org.opencontainers.image.base.name="panel-dev-toolbox:browser" \
-      io.softdown.a7-ci.chromium-base-id="${A7_BROWSER_BASE_ID}"
+      io.softdown.a7-ci.chromium-base-id="${A7_BROWSER_BASE_ID}" \
+      io.softdown.a7-ci.parallel-unit-tests="1"
 USER root
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
 RUN command -v git && command -v python3 \
     && python3 -c 'import pathlib, ssl; p=ssl.get_default_verify_paths().cafile; assert p and pathlib.Path(p).is_file(), "approved base must provide a trusted CA bundle"' \
     && python3 -m venv /opt/a7-python \
     && /opt/a7-python/bin/pip install --no-cache-dir "setuptools==80.9.0" "wheel==0.45.1" \
-       "pytest==8.4.2" "Pillow==11.3.0" "playwright==1.56.0"
+       "pytest==8.4.2" "pytest-xdist==3.8.0" "execnet==2.1.1" "Pillow==11.3.0" "playwright==1.56.0"
 RUN mkdir -p /work /source.git
 COPY --chmod=0755 a7-check.sh /usr/local/bin/a7-check
 COPY --chmod=0755 a7-worker.sh /usr/local/bin/a7-worker
