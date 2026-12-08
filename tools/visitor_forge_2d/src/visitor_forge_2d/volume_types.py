@@ -93,7 +93,31 @@ class FrustumPart(TypedDict):
     phase: NotRequired[Number]
 
 
-Part: TypeAlias = SolidPart | TubePart | TorusPart | CylinderPart | FrustumPart
+class IcospherePart(TypedDict):
+    id: str
+    kind: Literal["icosphere"]
+    material: str
+    center: Vec3
+    radii: Vec3
+    subdivisions: int
+    rotation: NotRequired[Vec3]
+
+
+class BezierTubePart(TypedDict):
+    id: str
+    kind: Literal["bezierTube"]
+    material: str
+    points: list[Vec3]
+    radii: list[Number]
+    resolution: int
+    bevelResolution: int
+    fillCaps: NotRequired[bool]
+    leftHandles: NotRequired[list[Vec3]]
+    rightHandles: NotRequired[list[Vec3]]
+
+
+Part: TypeAlias = (SolidPart | TubePart | TorusPart | CylinderPart | FrustumPart
+                   | IcospherePart | BezierTubePart)
 
 
 class RigJoint(TypedDict):

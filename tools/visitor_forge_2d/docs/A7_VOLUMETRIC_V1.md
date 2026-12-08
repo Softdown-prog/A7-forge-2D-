@@ -73,3 +73,23 @@ volume dimensions. The source inspection probes each actual radial operation
 via mesh(), retaining all original parameters in the source batch JSON.
 Smooth shading and exact Blender angular registration remain explicit gaps;
 the geometry upgrade is not a complete material or visual compatibility claim.
+
+
+## Native icosphere and cubic Bezier tube (issue #177)
+
+`icosphere` requires center, radii, subdivisions (1–5; 20 × 4^(level−1)
+triangles) and accepts XYZ rotation. Edge midpoints are shared and normalized.
+`bezierTube` requires points, matching positive radii, resolution (1–32 samples
+per segment) and bevelResolution (0–7; native ring sides = 4 × (level+1)).
+Optional fillCaps defaults true; optional paired leftHandles/rightHandles
+specify absolute cubic controls. Without controls, native automatic handles use
+the incident chord bisector and one-third chord lengths. Radius interpolation
+is linear per segment. The shared sweep maintains ring frames along the sampled
+path. A cusp requires explicit handles; degenerate paths are rejected, not
+simplified. A combined budget of 300000 triangles for these new primitives
+rejects oversized requests instead of reducing geometry settings.
+Source inspections exercise the actual native mesh for every captured sphere
+and tube, preserving original source parameters in JSON. Blender-specific
+icosphere orientation, AUTO handles, radius interpolation, bevel tessellation
+and frames remain explicit parity gaps, as do displacement and smooth shading.
+No inventory image is rendered by these inspections.

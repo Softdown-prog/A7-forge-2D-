@@ -35,6 +35,11 @@ def tube(points, radii, sides=12):
         raise ValueError("Tube sides must be 6..32")
     if any(type(r) not in (int,float) or not math.isfinite(r) or not 0<r<=10 for r in radii):
         raise ValueError("Invalid tube radius")
+    return sweep_rings(points, radii, sides)
+
+
+def sweep_rings(points, radii, sides, *, fill_caps=True):
+    """Internal sweep of an already sampled path; callers validate resource bounds."""
     segments=[normalize(subtract(b,a)) for a,b in zip(points,points[1:])]
     vertices=[]
     normal=None
@@ -63,8 +68,9 @@ def tube(points, radii, sides=12):
             d=a+sides
             faces.extend([(a,b,c),(a,c,d)])
     last=(len(points)-1)*sides
-    for j in range(1,sides-1):
-        faces.extend([(0,j+1,j),(last,last+j,last+j+1)])
+    if fill_caps:
+        for j in range(1,sides-1):
+            faces.extend([(0,j+1,j),(last,last+j,last+j+1)])
     return vertices,faces
 
 def torus(major_radius, minor_radius, major_segments=32, minor_segments=12):

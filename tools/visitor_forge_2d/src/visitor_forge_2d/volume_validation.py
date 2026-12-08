@@ -74,15 +74,20 @@ def validate_part(value: object, path: str, materials: dict) -> None:
         radial = {"radius"} if kind == "cylinder" else {"bottomRadius", "topRadius"}
         fields(part, path, common | {"center", "height", "sides"} | radial,
                {"scale", "rotation", "phase"})
+    elif kind == "icosphere":
+        fields(part, path, common | {"center", "radii", "subdivisions"}, {"rotation"})
+    elif kind == "bezierTube":
+        fields(part, path, common | {"points", "radii", "resolution", "bevelResolution"},
+               {"fillCaps", "leftHandles", "rightHandles"})
     elif kind in ("box", "ellipsoid"):
         fields(part, path, common | {"center", "radii"}, {"rotation"})
     else:
-        fail(path + ".kind", "Expected box, ellipsoid, tube, torus, cylinder or frustum")
+        fail(path + ".kind", "Expected box, ellipsoid, tube, torus, cylinder, frustum, icosphere or bezierTube")
     identifier(part["id"], path + ".id")
     identifier(part["material"], path + ".material")
     if part["material"] not in materials:
         fail(path + ".material", "Unknown material")
-    if kind == "tube":
+    if kind in ("tube", "bezierTube"):
         points = array(part["points"], path + ".points", 2, 64)
         for i, point in enumerate(points):
             vector(point, f"{path}.points[{i}]", -20, 20)
@@ -91,6 +96,17 @@ def validate_part(value: object, path: str, materials: dict) -> None:
             number(radius, f"{path}.radii[{i}]", 0, 10, exclusive_low=True)
         if "sides" in part:
             number(part["sides"], path + ".sides", 6, 32, integer=True)
+        if kind == "bezierTube":
+            number(part["resolution"], path + ".resolution", 1, 32, integer=True)
+            number(part["bevelResolution"], path + ".bevelResolution", 0, 7, integer=True)
+            if "fillCaps" in part and type(part["fillCaps"]) is not bool:
+                fail(path + ".fillCaps", "Expected boolean")
+            if ("leftHandles" in part) != ("rightHandles" in part):
+                fail(path, "Explicit Bezier handles must be supplied in pairs")
+            for key in ("leftHandles", "rightHandles"):
+                if key in part:
+                    for i, handle in enumerate(array(part[key], path + "." + key, len(points), len(points))):
+                        vector(handle, f"{path}.{key}[{i}]", -40, 40)
     elif kind == "torus":
         vector(part["center"], path + ".center", -20, 20)
         number(part["majorRadius"], path + ".majorRadius", 0, 10, exclusive_low=True)
@@ -127,6 +143,8 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     else:
         vector(part["center"], path + ".center", -20, 20)
         vector(part["radii"], path + ".radii", 0, 10, positive=True)
+        if kind == "icosphere":
+            number(part["subdivisions"], path + ".subdivisions", 1, 5, integer=True)
         if "rotation" in part:
             vector(part["rotation"], path + ".rotation")
 
@@ -192,12 +210,22 @@ def validate_recipe(value: object) -> VolumeRecipe:
     materials = validate_metadata({k: v for k, v in data.items() if k != "parts"})
     parts = array(data.get("parts"), "recipe.parts", 1, 256)
     ids: set[str] = set()
+    new_triangles = 0
     for i, part in enumerate(parts):
         p = f"recipe.parts[{i}]"
         validate_part(part, p, materials)
         if part["id"] in ids:
             fail(p + ".id", "Duplicate part ID")
         ids.add(part["id"])
+        if part["kind"] == "icosphere":
+            new_triangles += 20 * 4 ** (part["subdivisions"] - 1)
+        elif part["kind"] == "bezierTube":
+            sides = 4 * (part["bevelResolution"] + 1)
+            new_triangles += 2 * (len(part["points"]) - 1) * part["resolution"] * sides
+            if part.get("fillCaps", True):
+                new_triangles += 2 * (sides - 2)
+        if new_triangles > 300_000:
+            fail("recipe.parts", "New curved geometry exceeds 300000 triangles; no resolution is reduced")
     if "rig" in data:
         from .volume_rig_spec import compile_rig
         compile_rig(data["rig"], ids)

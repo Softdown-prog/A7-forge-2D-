@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from .volume_geometry import rotate_xyz, tube, torus, frustum
+from .volume_curved_geometry import icosphere, bezier_tube
 from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
@@ -67,6 +68,13 @@ def mesh(recipe):
             vertices, faces = tube(points, part["radii"], part.get("sides",12))
             triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
             continue
+        if part["kind"] == "bezierTube":
+            vertices, faces = bezier_tube(part["points"], part["radii"],
+                part["resolution"], part["bevelResolution"],
+                fill_caps=part.get("fillCaps", True),
+                left=part.get("leftHandles"), right=part.get("rightHandles"))
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
+            continue
         if part["kind"] == "torus":
             vertices, faces = torus(part["majorRadius"], part["minorRadius"],
                                     part.get("majorSegments", 32), part.get("minorSegments", 12))
@@ -103,6 +111,10 @@ def mesh(recipe):
             for a,b,c,d in faces:
                 triangles.extend([(name,mat,(vertices[a],vertices[b],vertices[c])),
                                   (name,mat,(vertices[a],vertices[c],vertices[d]))])
+        elif part["kind"] == "icosphere":
+            vertices, faces = icosphere(part["subdivisions"])
+            vertices = [transform(v) for v in vertices]
+            triangles.extend((name, mat, tuple(vertices[i] for i in face)) for face in faces)
         elif part["kind"] == "ellipsoid":
             def point(i,j):
                 t=math.pi*i/12

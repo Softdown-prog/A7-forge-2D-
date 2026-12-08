@@ -7,10 +7,10 @@ import math
 CONTRACT = "A7_SOURCE_OPERATIONS_V1"
 # Source semantics, not merely names of visually similar native primitives.
 GEOMETRY_GAPS = {
-    "sphere": ("ico_sphere_subdivision", "smooth_vertex_normals"),
+    "sphere": ("icosphere_source_orientation_parity",),
     "cone": (),
     "cyl": ("smooth_vertex_normals",),
-    "tube": ("bezier_auto_handles_variable_radius", "curve_resolution_bevel_caps"),
+    "tube": ("bezier_source_handle_radius_frame_parity", "bezier_source_bevel_tessellation_parity", "smooth_vertex_normals"),
     "poly": ("polygon_solidify", "smooth_vertex_normals"),
     "grid": ("deformed_grid_solidify_subdivision", "smooth_vertex_normals"),
     "torus": ("smooth_vertex_normals",),
@@ -32,6 +32,26 @@ def probe_radial(kind, args):
                       "parts": [part]})
     if not triangles:
         raise ValueError("Native radial mesh is empty")
+    return len(triangles)
+
+
+def probe_curved(kind, args):
+    part = {"id": "probe", "material": "probe"}
+    if kind == "sphere":
+        part.update(kind="icosphere", center=args["loc"], radii=args["scale"],
+                    subdivisions=args["sub"], rotation=[math.degrees(x) for x in args["rot"]])
+    else:
+        if args.get("handleType") != "AUTO":
+            raise ValueError("Unmapped source handle policy")
+        part.update(kind="bezierTube", points=args["pts"], radii=args["radii"],
+                    resolution=args["res"], bevelResolution=args["bevelResolution"],
+                    fillCaps=args["fillCaps"])
+    triangles = mesh({"contract": "A7_VOLUMETRIC_V1",
+                      "materials": {"probe": [0, 0, 0]},
+                      "camera": {"elevation": 28, "span": 2, "target": [0, 0, 0]},
+                      "parts": [part]})
+    if not triangles:
+        raise ValueError("Native curved mesh is empty")
     return len(triangles)
 
 
@@ -64,6 +84,14 @@ def inspect_source(recipe):
             except (ValueError, KeyError, TypeError) as error:
                 features.add("native_radial_parameter_incompatibility")
                 geometry_probe = {"error": str(error)}
+        if kind in ("sphere", "tube"):
+            try:
+                geometry_probe = {"triangles": probe_curved(kind, args)}
+            except (ValueError, KeyError, TypeError) as error:
+                features.add("native_curved_parameter_incompatibility")
+                geometry_probe = {"error": str(error)}
+        if kind == "sphere" and not args.get("flat", False):
+            features.add("smooth_vertex_normals")
         if kind == "sphere" and args.get("disp"):
             features.add("deterministic_mesh_displacement")
         if kind == "sphere" and args.get("ss"):
