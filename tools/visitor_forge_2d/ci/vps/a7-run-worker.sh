@@ -24,23 +24,31 @@ if ! command -v python3 >/dev/null || ! timeout 10 docker info --format '{{.Serv
   echo 'A7 CI deferred: host Python or Docker unavailable' >&2
   exit 75
 fi
+# Production and candidate smoke share one actual Docker worker.
+worker_lock=${A7_CI_WORKER_LOCK:-/var/lib/a7-independent-ci/worker.lock}
+exec 8>"$worker_lock"
+flock -n 8 || { echo 'A7 CI deferred: another Docker worker holds the lock' >&2; exit 75; }
+export A7_CI_IMAGE=a7-independent-ci:local
+if [[ -e $compose_dir/worker.manifest ]]; then
+  A7_CI_IMAGE=$("$compose_dir/a7-image.sh") || {
+    echo 'A7 CI deferred: retained worker image unavailable or invalid' >&2
+    exit 75
+  }
+fi
+echo "A7 worker image=$A7_CI_IMAGE" >&2
 base_id=$(timeout 10 docker image inspect --format '{{.Id}}' panel-dev-toolbox:browser 2>/dev/null || true)
 worker_base=$(timeout 10 docker image inspect --format '{{index .Config.Labels "io.softdown.a7-ci.chromium-base-id"}}' \
-  a7-independent-ci:local 2>/dev/null || true)
+  "$A7_CI_IMAGE" 2>/dev/null || true)
 if [[ ! $base_id =~ ^sha256:[0-9a-f]{64}$ || $base_id != "$worker_base" ]]; then
   echo 'A7 CI deferred: worker not built from the current locally approved browser base; will not pull' >&2
   exit 75
 fi
 parallel_image=$(timeout 10 docker image inspect --format '{{index .Config.Labels "io.softdown.a7-ci.parallel-unit-tests"}}' \
-  a7-independent-ci:local 2>/dev/null || true)
+  "$A7_CI_IMAGE" 2>/dev/null || true)
 if [[ $parallel_image != 1 ]]; then
   echo 'A7 CI deferred: approved worker image must be rebuilt for parallel tests' >&2
   exit 75
 fi
-# Production and candidate smoke share one actual Docker worker.
-worker_lock=${A7_CI_WORKER_LOCK:-/var/lib/a7-independent-ci/worker.lock}
-exec 8>"$worker_lock"
-flock -n 8 || { echo 'A7 CI deferred: another Docker worker holds the lock' >&2; exit 75; }
 # Recheck after obtaining the shared worker lock; no other A7 job can start.
 available=$(awk '$1=="MemAvailable:" {print $2}' /proc/meminfo)
 if (( available < 2202010 )); then
