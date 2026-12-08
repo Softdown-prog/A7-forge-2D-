@@ -19,6 +19,19 @@ cleanup() {
 trap cleanup EXIT
 
 "${compose[@]}" config --quiet
+A7_RUNTIME_DB_NETWORK="$network" A7_RUNTIME_SECRETS_DIR="$scratch" \
+A7_RUNTIME_PANEL_DIR="$scratch/panel" A7_RUNTIME_INBOX_DIR="$scratch/inbox" \
+    "${compose[@]}" -f compose.production.yaml --profile migration config --format json |
+    python3 -c '
+import json, sys
+config = json.load(sys.stdin)
+runtime, migration = (config["services"][name] for name in ("runtime", "migrate"))
+assert config["networks"]["knowledge"]["external"]
+assert not runtime.get("ports") and not migration.get("ports")
+assert {secret["source"] for secret in runtime["secrets"]} == {
+    "A7_KNOWLEDGE_DSN", "A7_R2_ENDPOINT", "A7_R2_ACCESS_KEY_ID", "A7_R2_SECRET_ACCESS_KEY"}
+assert {secret["source"] for secret in migration["secrets"]} == {"A7_KNOWLEDGE_MIGRATION_DSN"}
+'
 "${compose[@]}" up --detach --wait --wait-timeout 45
 runtime() { "${compose[@]}" exec -T runtime python -m a7_runtime "$@"; }
 

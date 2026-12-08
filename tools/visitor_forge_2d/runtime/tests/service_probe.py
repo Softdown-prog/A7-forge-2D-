@@ -1,6 +1,5 @@
 """Disposable PostgreSQL with real psycopg and a stubbed S3/R2 client."""
 
-import hashlib
 import io
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -25,7 +24,7 @@ with Stubber(client) as stub, patch.object(svc, "r2_client", return_value=(clien
     stub.add_response("head_bucket", {}, {"Bucket": bucket})
     assert knowledge("check")["geometrySchema"] is True
     stub.add_response("put_object", {}, {**params, "Body": body, "ContentType": "application/octet-stream",
-                      "IfNoneMatch": "*", "Metadata": {"sha256": hashlib.sha256(body).hexdigest()}})
+                      "IfNoneMatch": "*"})
     stub.add_response("get_object", {"Body": StreamingBody(io.BytesIO(body), len(body)), "ContentLength": len(body)}, params)
     stub.add_response("delete_object", {}, params)
     stub.add_client_error("head_object", service_error_code="404", http_status_code=404, expected_params=params)
