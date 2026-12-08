@@ -168,7 +168,9 @@
       "layout": "reference.layout.json",
       "objectId": "coral-reefs-03-plate-and-branch",
       "category": "coral-reefs",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-form-authored",
+      "blockoutForm": "coral-reefs-03.organic-form.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "coral-reefs-04-barnacle-rock",
@@ -189,7 +191,9 @@
       "layout": "reference.layout.json",
       "objectId": "coral-reefs-06-sea-fan",
       "category": "coral-reefs",
-      "status": "awaiting-procedural-blockout"
+      "status": "procedural-form-authored",
+      "blockoutForm": "coral-reefs-06.organic-form.json",
+      "blockoutReview": "pending"
     },
     {
       "id": "wreck-debris-01-crossed-timbers",

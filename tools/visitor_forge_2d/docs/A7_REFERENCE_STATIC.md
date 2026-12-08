@@ -254,3 +254,29 @@ not measurements of hidden geometry. The form and compiled blockout are
 both persisted; an integration test checks exact compilation, four real
 views and determinism. Seven local compiler tests passed. Native render
 integration is pending CI. No art approval or Terrania runtime change.
+
+## Static organic form: sea fans and shallow plates
+
+The branching coral pilot CI 47988160674 passed. The optional
+`volume_organic.compile_form` consumes `A7_STATIC_ORGANIC_FORM_V1` and expands
+radial fans and shallow plates to ordinary `A7_VOLUMETRIC_V1` parts. A fan
+has a world-space base, heading, spread (30..150 degrees), stem length,
+positive radius, 3..12 authored ray lengths, bend and optional links.
+Each ray has a common stem endpoint, midpoint and tapered tip. Neighboring
+midpoints can be joined by smaller tubes. A plate has a center, XYZ radii,
+rotation and 5..16 outline samples; the thickness radius cannot exceed 35%
+of its smaller horizontal radius. Four bounded radial rings make a closed
+shallow solid. Neither fan nor plate is a fused surface, curved shell or
+inferred reconstruction; they are reusable authored approximations. Output
+must pass the native validator. Maximum eight fans, 32 plates and 256 total
+parts. Input is not mutated.
+
+Two new review-only forms are registered: coral-reefs-03 (three base stones,
+one fan without links, three shallow plates: 12 parts, 480 expected triangles)
+and coral-reefs-06 (three base stones, two connected fans: 31 parts, 836
+expected triangles). Forms compile on demand, no duplicated native JSON or
+runtime assets. Eight local compiler tests passed; native render integration
+checks all four real views, deterministic rendering and triangle counts in CI.
+Colors, size, bend and depth are authored artistic estimates. Plate surfaces
+are not concave dishes, and tube junctions are overlapping shells, not a
+watertight union. No art approval or runtime promotion.
