@@ -278,6 +278,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [A7_PROJECTILES.md](../tools/visitor_forge_2d/docs/A7_PROJECTILES.md)
 - [A7_REFERENCE_EXTRACT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_EXTRACT.md)
 - [A7_REFERENCE_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_KNOWLEDGE.md)
+- [A7_VISUAL_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md)
 - [A7_REFERENCE_FIT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_FIT.md)
 - [A7_REFERENCE_STATIC.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_STATIC.md)
 - [A7_SELECTIVE_CI.md](../tools/visitor_forge_2d/docs/A7_SELECTIVE_CI.md)
@@ -789,9 +790,9 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [reference_fit.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_fit.py)
 - [reference_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_graph.py)
 - [reference_grid.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_grid.py)
+- [reference_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_knowledge.py)
 - [reference_guided.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_guided.py)
 - [reference_landmarks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_landmarks.py)
-- [reference_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_knowledge.py)
 - [reference_layers.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_layers.py)
 - [reference_match.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_match.py)
 - [reference_material_texture.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_material_texture.py)
@@ -806,6 +807,8 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [reference_static_structure.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_static_structure.py)
 - [reference_temporal.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_temporal.py)
 - [reference_topology.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_topology.py)
+- [semantic_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.py)
+- [semantic_knowledge.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.sql)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools
 
@@ -837,6 +840,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_project_workspace.py](../tools/visitor_forge_2d/tests/test_project_workspace.py)
 - [test_reference_appearance.py](../tools/visitor_forge_2d/tests/test_reference_appearance.py)
 - [test_reference_catalog.py](../tools/visitor_forge_2d/tests/test_reference_catalog.py)
+- [test_semantic_knowledge.py](../tools/visitor_forge_2d/tests/test_semantic_knowledge.py)
 - [test_reference_checker.py](../tools/visitor_forge_2d/tests/test_reference_checker.py)
 - [test_reference_deform.py](../tools/visitor_forge_2d/tests/test_reference_deform.py)
 - [test_reference_detail.py](../tools/visitor_forge_2d/tests/test_reference_detail.py)

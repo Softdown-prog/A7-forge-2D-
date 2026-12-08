@@ -36,7 +36,7 @@ O operador configura A7_KNOWLEDGE_DSN via ambiente/secret (não commit).
 Instale o driver opcional e execute:
 
 ```sh
-python -m pip install 'psycopg[binary]>=3.2,<4'
+python -m pip install -e 'tools/visitor_forge_2d[knowledge]'
 python -m visitor_forge_2d.reference_knowledge init
 python -m visitor_forge_2d.reference_knowledge ingest report.json --category hat --tag cloth
 ```
@@ -49,3 +49,7 @@ Próximos passos: teste real com PostgreSQL/pgvector, importação de relatório
 reais, revisão rastreável de partes, extração geométrica em resolução nativa,
 modelo local de embeddings e composição procedural 2D. Nenhuma aprovação
 artística ou ganho de generalização é alegado.
+
+## Integração com o índice lexical existente
+
+O PR #195 introduziu `semantic_knowledge` ([contrato](A7_VISUAL_KNOWLEDGE.md)), com vetores lexicais de 256 dimensões e catálogo legado por fonte. Este módulo acrescenta caminhos 2D por região e embeddings explicitamente fornecidos. Não são índices equivalentes nem há sincronização automática. Ambos usam `A7_KNOWLEDGE_DSN` e schema `a7_knowledge`, em tabelas distintas (`visual_evidence` versus `evidence` e `embeddings`). A role de migração inicializa ambos os módulos; a aplicação recebe apenas os privilégios de tabelas necessários, sem DDL nem aprovação automática. Use o mesmo banco dedicado, não uma segunda instância. A extensão deve estar em `public` para compatibilidade com o índice lexical; mantenha `public` disponível no search_path da conexão deste módulo. Arquivos originais e SVG/JSON pesados serão armazenados no R2 em integração futura, não neste PR. Os caminhos pequenos 24×24 são evidências leves JSONB.

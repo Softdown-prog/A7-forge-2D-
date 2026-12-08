@@ -20,6 +20,7 @@ def main():
         names = archive.namelist()
         assert not any("/brush_library/" in n or "/component_library/" in n for n in names)
         assert any(n.endswith("third_party/libmypaint/NOTICE.txt") for n in names)
+        assert any(n.endswith("reference_analysis/semantic_knowledge.sql") for n in names)
     with tempfile.TemporaryDirectory() as directory:
         target = Path(directory) / "installed"
         subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "--target",
@@ -35,6 +36,8 @@ for group in visitor_forge_2d._TOOL_DIRECTORIES:
     for module in modules:
         spec = importlib.util.find_spec("visitor_forge_2d." + module.stem)
         assert spec and Path(spec.origin).resolve() == module.resolve(), module
+from visitor_forge_2d.semantic_knowledge import vector, DIM
+assert len(vector('chapéu dourado')) == DIM
 from visitor_forge_2d.volume_worker import CONTRACT, execute
 from visitor_forge_2d.core.shape_recipe import export_shape_recipe
 from PIL import Image

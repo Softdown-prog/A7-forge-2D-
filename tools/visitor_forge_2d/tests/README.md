@@ -52,6 +52,7 @@ Testes de contrato, geometria, referências, projetos, efeitos e compatibilidade
 - [test_reference_wizard_fire.py](test_reference_wizard_fire.py)
 - [test_reference_wizard_griffin.py](test_reference_wizard_griffin.py)
 - [test_repository_layout.py](test_repository_layout.py)
+- [test_semantic_knowledge.py](test_semantic_knowledge.py)
 - [test_shape_recipe.py](test_shape_recipe.py)
 - [test_source_layer_scope.py](test_source_layer_scope.py)
 - [test_stone_surface.py](test_stone_surface.py)
