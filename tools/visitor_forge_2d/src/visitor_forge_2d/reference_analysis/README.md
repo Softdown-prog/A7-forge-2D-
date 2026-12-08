@@ -15,6 +15,7 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 - [`reference_fit.py`](reference_fit.py) — importação pública `visitor_forge_2d.reference_fit`.
 - [`reference_graph.py`](reference_graph.py) — importação pública `visitor_forge_2d.reference_graph`.
 - [`reference_grid.py`](reference_grid.py) — importação pública `visitor_forge_2d.reference_grid`.
+- [`reference_knowledge.py`](reference_knowledge.py) — evidência vetorial 2D por região; importação pública `visitor_forge_2d.reference_knowledge`.
 - [`reference_guided.py`](reference_guided.py) — importação pública `visitor_forge_2d.reference_guided`.
 - [`reference_landmarks.py`](reference_landmarks.py) — importação pública `visitor_forge_2d.reference_landmarks`.
 - [`reference_layers.py`](reference_layers.py) — importação pública `visitor_forge_2d.reference_layers`.
@@ -38,6 +39,7 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 ## Documentação relacionada
 
 - [A7_REFERENCE_EXTRACT.md](../../../docs/A7_REFERENCE_EXTRACT.md)
+- [A7_REFERENCE_KNOWLEDGE.md](../../../docs/A7_REFERENCE_KNOWLEDGE.md)
 - [A7_REFERENCE_FIT.md](../../../docs/A7_REFERENCE_FIT.md)
 - [A7_REFERENCE_STATIC.md](../../../docs/A7_REFERENCE_STATIC.md)
 
@@ -46,3 +48,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 ## Banco de conhecimento visual
 
 `visitor_forge_2d.semantic_knowledge`: índice de evidências e busca lexical vetorial opcional com PostgreSQL/pgvector. Veja [contrato e implantação](../../../docs/A7_VISUAL_KNOWLEDGE.md). Não é um extrator geométrico nem substitui o catálogo de receitas.
+
+`reference_knowledge` complementa `semantic_knowledge`: geometria de máscaras 24×24 por região, revisão manual e armazenamento opcional de embeddings fornecidos externamente. Os módulos compartilham o banco e o schema `a7_knowledge`, mas usam tabelas distintas; a busca lexical não equivale à aprovação de evidência geométrica.
