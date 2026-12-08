@@ -32,6 +32,9 @@ Extração e comparação de referências 2D: formas, silhuetas, topologia, apar
 - [`reference_temporal.py`](reference_temporal.py) — importação pública `visitor_forge_2d.reference_temporal`.
 - [`reference_topology.py`](reference_topology.py) — importação pública `visitor_forge_2d.reference_topology`.
 
+- [`semantic_knowledge.py`](semantic_knowledge.py) — importação pública `visitor_forge_2d.semantic_knowledge`.
+- [`semantic_knowledge.sql`](semantic_knowledge.sql) — migração explícita PostgreSQL/pgvector.
+
 ## Documentação relacionada
 
 - [A7_REFERENCE_EXTRACT.md](../../../docs/A7_REFERENCE_EXTRACT.md)
