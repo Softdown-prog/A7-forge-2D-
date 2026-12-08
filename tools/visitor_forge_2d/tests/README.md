@@ -13,6 +13,7 @@ Testes de contrato, geometria, referências, projetos, efeitos e compatibilidade
 - [test_effect_sword_trails.py](test_effect_sword_trails.py)
 - [test_faceted_geometry.py](test_faceted_geometry.py)
 - [test_knight_ik_pilot.py](test_knight_ik_pilot.py)
+- [test_knowledge_services.py](test_knowledge_services.py)
 - [test_nautical_blockout.py](test_nautical_blockout.py)
 - [test_organic_blockout.py](test_organic_blockout.py)
 - [test_project_animation.py](test_project_animation.py)
