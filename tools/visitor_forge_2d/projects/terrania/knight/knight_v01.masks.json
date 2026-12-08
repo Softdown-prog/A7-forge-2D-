@@ -1,0 +1,136 @@
+{
+  "contract": "A7_VOLUME_MASK_SPEC_V1",
+  "assetId": "terrania_knight_v01",
+  "slots": {
+    "armor": [
+      "helm_shell",
+      "helm_brow",
+      "helm_cheek_l",
+      "helm_cheek_r",
+      "helm_ridge",
+      "breastplate",
+      "backplate",
+      "breast_rim",
+      "pauldron_r",
+      "pauldron_l",
+      "elbow_r",
+      "elbow_l",
+      "bracer_l",
+      "knee_r",
+      "knee_l",
+      "greave_r",
+      "greave_l",
+      "toe_r",
+      "toe_l"
+    ],
+    "cloth": [
+      "plume",
+      "tabard_front"
+    ],
+    "sword": [
+      "sword_grip",
+      "sword_pommel",
+      "sword_guard",
+      "sword_blade",
+      "sword_tip"
+    ],
+    "shield": [
+      "shield_rim",
+      "shield_wood",
+      "shield_boss",
+      "shield_boss_highlight"
+    ],
+    "fixed": [
+      "face",
+      "nose",
+      "neck",
+      "undersuit",
+      "waist",
+      "buckle",
+      "upper_r",
+      "upper_l",
+      "bracer_r",
+      "glove_r",
+      "glove_l",
+      "hip_r",
+      "hip_l",
+      "pouch",
+      "thigh_r",
+      "thigh_l",
+      "boot_r",
+      "boot_l"
+    ]
+  },
+  "regions": {
+    "face": [
+      "face",
+      "nose",
+      "neck"
+    ],
+    "helmet": [
+      "helm_shell",
+      "helm_brow",
+      "helm_cheek_l",
+      "helm_cheek_r",
+      "helm_ridge"
+    ],
+    "plume": [
+      "plume"
+    ],
+    "torso": [
+      "undersuit",
+      "breastplate",
+      "backplate",
+      "breast_rim",
+      "waist",
+      "buckle"
+    ],
+    "arms": [
+      "pauldron_r",
+      "pauldron_l",
+      "upper_r",
+      "upper_l",
+      "elbow_r",
+      "elbow_l",
+      "bracer_r",
+      "bracer_l"
+    ],
+    "hands": [
+      "glove_r",
+      "glove_l"
+    ],
+    "skirt": [
+      "tabard_front",
+      "hip_r",
+      "hip_l",
+      "pouch"
+    ],
+    "legs": [
+      "thigh_r",
+      "thigh_l",
+      "knee_r",
+      "knee_l",
+      "greave_r",
+      "greave_l"
+    ],
+    "feet": [
+      "boot_r",
+      "boot_l",
+      "toe_r",
+      "toe_l"
+    ],
+    "sword": [
+      "sword_grip",
+      "sword_pommel",
+      "sword_guard",
+      "sword_blade",
+      "sword_tip"
+    ],
+    "shield": [
+      "shield_rim",
+      "shield_wood",
+      "shield_boss",
+      "shield_boss_highlight"
+    ]
+  }
+}
