@@ -1,0 +1,28 @@
+# Instruções para agentes — Asset Forge
+
+## Objetivo e fronteiras
+
+O proprietário esclareceu em 08/12/2026: o objetivo prioritário é desenhar assets procedurais **2D antes de enviá-los ao CH Blender**. Não tratar receitas 3D do Blender como se fossem receitas 2D de entrada, nem considerar malha/polígonos volumétricos requisito do desenho 2D. A análise de atlas pré-renderizado pode orientar formas, máscaras, silhuetas e tonalidade, mas não recupera por si só autoria 2D, sombras físicas ou propriedade semântica de cada pixel.
+
+Estado desta revisão: a main anterior retirou a autoria genérica 2D do pacote ativo; veja [README do pacote](tools/visitor_forge_2d/README.md) e [revisão histórica 770d692](https://github.com/Softdown-prog/A7-forge-2D-/tree/770d692498606cfeae6c708d6248893ec2505e3b/tools/visitor_forge_2d/). Não confundir o estado implementado com o objetivo. A recuperação da capacidade 2D deve ser tarefa própria e validada. O PR #185 trata de experimentos volumétricos fora do escopo prioritário e não deve ser promovido automaticamente.
+
+## Navegação obrigatória
+
+Comece por [docs/INDEX.md](docs/INDEX.md). Ele leva à pasta da ferramenta, README local, contratos, exemplos e testes. Para achar um arquivo específico, consulte [docs/FILE_INDEX.md](docs/FILE_INDEX.md).
+
+- Código de desenho 2D preservado: core, effects e drawing_2d.
+- Análise de referências: reference_analysis.
+- Volumetria auxiliar: geometry_volume, materials_masks, motion_rig.
+- Orquestração: project_tools e worker_tools.
+- Áudio e MCP são ferramentas independentes, cada uma com sua pasta.
+
+Os módulos Python estão fisicamente agrupados, mas a API pública histórica `visitor_forge_2d.<módulo>` e os comandos `python -m visitor_forge_2d.<módulo>` continuam canônicos. Não use a pasta física como namespace de importação. Não duplique implementações.
+
+## Regras de trabalho
+
+- Quando detectar limitação real, propor upgrade genérico, não simplificar receitas nem ocultar falhas.
+- Preservar fonte e parâmetros, distinguir análise, renderização e aprovação visual. Não renderizar itens quando o pedido for apenas inspect.
+- Manter arquivos e responsabilidades agrupados, README de cada ferramenta, índice atualizado; não despejar novos módulos na raiz.
+- Não mover fixtures, arte, exemplos, docs históricos e arquivos de infraestrutura sem verificar links, imports, CI, packaging e consumidores.
+- Usar testes de contrato, seletor e smoke do wheel; nunca desativar CI para encobrir regressões. PR pode ser rascunho enquanto validação pendente; não declarar aprovação inexistente.
+- Não alterar a VPS, limites de recursos, serviços vizinhos ou promoção para jogo sem autorização explícita. Respeitar contratos existentes.

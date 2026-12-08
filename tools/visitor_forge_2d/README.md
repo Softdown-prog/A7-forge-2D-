@@ -1,5 +1,7 @@
 # Compatibilidade do A7 e Lan House Simulator
 
+Consulte o [mapa de módulos](src/visitor_forge_2d/README.md) e o [índice de ferramentas](../../docs/INDEX.md). A autoria procedural 2D antes do Blender é a direção solicitada pelo proprietário; este README registra o estado técnico atual, não uma mudança dessa direção.
+
 O motor principal é volumétrico; consulte o [README principal](../../README.md).
 O nome de pacote Python e os aliases `a7-forge-2d` e `ch-visitor-forge-2d`
 continuam para os comandos preservados. A autoria 2D genérica, pincéis,

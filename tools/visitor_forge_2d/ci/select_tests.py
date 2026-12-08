@@ -50,7 +50,8 @@ LEAVES = {
     "docs/A7_SWORD_TRAILS.md": "sword",
     "docs/A7_CANVAS_DETAIL.md": "canvas",
     "examples/volumetric_abyssal_pirate_04.clips.json": "abyssal_clips",
-    "src/visitor_forge_2d/volume_game_scale.py": "game_scale",
+    "src/visitor_forge_2d/volume_game_scale.py": "game_scale",  # historical path
+    "src/visitor_forge_2d/geometry_volume/volume_game_scale.py": "game_scale",
 }
 for group, paths in GROUPS.items():
     for path in paths:

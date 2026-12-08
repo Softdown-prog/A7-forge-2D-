@@ -28,6 +28,13 @@ def main():
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import visitor_forge_2d
+import importlib.util
+for group in visitor_forge_2d._TOOL_DIRECTORIES:
+    modules = sorted((Path(visitor_forge_2d.__file__).parent/group).glob("*.py"))
+    assert modules, group
+    for module in modules:
+        spec = importlib.util.find_spec("visitor_forge_2d." + module.stem)
+        assert spec and Path(spec.origin).resolve() == module.resolve(), module
 from visitor_forge_2d.volume_worker import CONTRACT, execute
 from visitor_forge_2d.core.shape_recipe import export_shape_recipe
 from PIL import Image

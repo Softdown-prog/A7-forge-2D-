@@ -21,9 +21,11 @@ license-files = ["third_party/libmypaint/NOTICE.txt"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+namespaces = false
 
 [project.optional-dependencies]
 canvas = ["playwright==1.56.0"]
 
 [tool.setuptools.package-data]
+"visitor_forge_2d" = ["drawing_2d/*.py", "drawing_2d/README.md", "geometry_volume/*.py", "geometry_volume/README.md", "materials_masks/*.py", "materials_masks/README.md", "motion_rig/*.py", "motion_rig/README.md", "reference_analysis/*.py", "reference_analysis/README.md", "project_tools/*.py", "project_tools/README.md", "worker_tools/*.py", "worker_tools/README.md"]
 "visitor_forge_2d.effects" = ["canvas_*.js"]

@@ -1,0 +1,34 @@
+# reference_analysis
+
+Extração e comparação de referências 2D: formas, silhuetas, topologia, aparência, regiões e evidência de efeitos.
+
+## Módulos desta pasta
+
+- [`reference_anchors.py`](reference_anchors.py) — importação pública `visitor_forge_2d.reference_anchors`.
+- [`reference_appearance.py`](reference_appearance.py) — importação pública `visitor_forge_2d.reference_appearance`.
+- [`reference_deform.py`](reference_deform.py) — importação pública `visitor_forge_2d.reference_deform`.
+- [`reference_detail.py`](reference_detail.py) — importação pública `visitor_forge_2d.reference_detail`.
+- [`reference_effect_evidence.py`](reference_effect_evidence.py) — importação pública `visitor_forge_2d.reference_effect_evidence`.
+- [`reference_extract.py`](reference_extract.py) — importação pública `visitor_forge_2d.reference_extract`.
+- [`reference_fit.py`](reference_fit.py) — importação pública `visitor_forge_2d.reference_fit`.
+- [`reference_graph.py`](reference_graph.py) — importação pública `visitor_forge_2d.reference_graph`.
+- [`reference_guided.py`](reference_guided.py) — importação pública `visitor_forge_2d.reference_guided`.
+- [`reference_landmarks.py`](reference_landmarks.py) — importação pública `visitor_forge_2d.reference_landmarks`.
+- [`reference_layers.py`](reference_layers.py) — importação pública `visitor_forge_2d.reference_layers`.
+- [`reference_match.py`](reference_match.py) — importação pública `visitor_forge_2d.reference_match`.
+- [`reference_region_appearance.py`](reference_region_appearance.py) — importação pública `visitor_forge_2d.reference_region_appearance`.
+- [`reference_region_tracks.py`](reference_region_tracks.py) — importação pública `visitor_forge_2d.reference_region_tracks`.
+- [`reference_regions.py`](reference_regions.py) — importação pública `visitor_forge_2d.reference_regions`.
+- [`reference_review.py`](reference_review.py) — importação pública `visitor_forge_2d.reference_review`.
+- [`reference_shape.py`](reference_shape.py) — importação pública `visitor_forge_2d.reference_shape`.
+- [`reference_static.py`](reference_static.py) — importação pública `visitor_forge_2d.reference_static`.
+- [`reference_temporal.py`](reference_temporal.py) — importação pública `visitor_forge_2d.reference_temporal`.
+- [`reference_topology.py`](reference_topology.py) — importação pública `visitor_forge_2d.reference_topology`.
+
+## Documentação relacionada
+
+- [A7_REFERENCE_EXTRACT.md](../../../docs/A7_REFERENCE_EXTRACT.md)
+- [A7_REFERENCE_FIT.md](../../../docs/A7_REFERENCE_FIT.md)
+- [A7_REFERENCE_STATIC.md](../../../docs/A7_REFERENCE_STATIC.md)
+
+Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).

@@ -1,0 +1,748 @@
+# Inventário de arquivos do Asset Forge
+
+Mapa de arquivos versionados na reorganização. Para decidir qual ferramenta utilizar, leia [INDEX.md](INDEX.md). Atualize este inventário quando adicionar, mover ou remover arquivos; dados gerados durante execução não entram aqui.
+
+## .github/workflows
+
+- [README.md](../.github/workflows/README.md)
+- [a7-audio-lab-smoke.yml](../.github/workflows/a7-audio-lab-smoke.yml)
+- [a7-forge-2d-windows.yml](../.github/workflows/a7-forge-2d-windows.yml)
+- [a7-terrania-south-batch.yml](../.github/workflows/a7-terrania-south-batch.yml)
+- [a7-volumetric-browser.yml](../.github/workflows/a7-volumetric-browser.yml)
+- [a7-vps-parallel-validation.yml](../.github/workflows/a7-vps-parallel-validation.yml)
+- [draw_engine_v1.yml](../.github/workflows/draw_engine_v1.yml)
+- [lhs-runner-diagnostic.yml](../.github/workflows/lhs-runner-diagnostic.yml)
+- [lhs-runner-route.yml](../.github/workflows/lhs-runner-route.yml)
+- [lhs-runner-validation.yml](../.github/workflows/lhs-runner-validation.yml)
+
+## Raiz
+
+- [.gitignore](../.gitignore)
+- [AGENTS.md](../AGENTS.md)
+- [README.md](../README.md)
+
+## docs
+
+- [A7_DRAW_ENGINE_V1.md](A7_DRAW_ENGINE_V1.md)
+- [A7_FLOWERING_REFERENCE.md](A7_FLOWERING_REFERENCE.md)
+- [A7_HETEROGENEOUS_BATCH.md](A7_HETEROGENEOUS_BATCH.md)
+- [A7_QUALITY_IMPROVEMENTS.md](A7_QUALITY_IMPROVEMENTS.md)
+- [A7_VOLUMETRIC_MIGRATION.md](A7_VOLUMETRIC_MIGRATION.md)
+- [A7_WOOD_AND_REPAIR.md](A7_WOOD_AND_REPAIR.md)
+- [A7_WORKERS.md](A7_WORKERS.md)
+- [FILE_INDEX.md](FILE_INDEX.md)
+- [INDEX.md](INDEX.md)
+- [LHS_VPS_RUNNER.md](LHS_VPS_RUNNER.md)
+- [WINDOWS_SELF_HOSTED_RUNNER.md](WINDOWS_SELF_HOSTED_RUNNER.md)
+
+## docs/quality
+
+- [ipe_comparison.json](quality/ipe_comparison.json)
+- [ipe_comparison.png](quality/ipe_comparison.png)
+- [ipe_wood_comparison.json](quality/ipe_wood_comparison.json)
+- [ipe_wood_comparison.png](quality/ipe_wood_comparison.png)
+- [lhs_characters_before_after.png](quality/lhs_characters_before_after.png)
+- [lhs_characters_cycle3_before_after.png](quality/lhs_characters_cycle3_before_after.png)
+- [lhs_counter_equipment_before_after.png](quality/lhs_counter_equipment_before_after.png)
+- [lhs_counter_scene_before_after.png](quality/lhs_counter_scene_before_after.png)
+- [lhs_graphics_before_after.png](quality/lhs_graphics_before_after.png)
+- [lhs_monitor_night_series.png](quality/lhs_monitor_night_series.png)
+
+## docs/vps-sprite-pilot
+
+- [animation.json](vps-sprite-pilot/animation.json)
+- [receipt.json](vps-sprite-pilot/receipt.json)
+- [spritesheet.png](vps-sprite-pilot/spritesheet.png)
+
+## scripts
+
+- [README.md](../scripts/README.md)
+
+## scripts/ci
+
+- [README.md](../scripts/ci/README.md)
+- [install-lhs-vps-runner.sh](../scripts/ci/install-lhs-vps-runner.sh)
+- [lhs-vps-known-hosts](../scripts/ci/lhs-vps-known-hosts)
+- [runner-admission.sh](../scripts/ci/runner-admission.sh)
+- [runner-cleanup.sh](../scripts/ci/runner-cleanup.sh)
+- [runner-entrypoint.sh](../scripts/ci/runner-entrypoint.sh)
+- [runner-policy.py](../scripts/ci/runner-policy.py)
+- [runner-policy.test.py](../scripts/ci/runner-policy.test.py)
+- [runner-status-export.sh](../scripts/ci/runner-status-export.sh)
+- [runner-status-update.py](../scripts/ci/runner-status-update.py)
+- [runner.Dockerfile](../scripts/ci/runner.Dockerfile)
+- [runner.compose.yaml](../scripts/ci/runner.compose.yaml)
+
+## tools
+
+- [README.md](../tools/README.md)
+
+## tools/a7_audio_lab
+
+- [README.md](../tools/a7_audio_lab/README.md)
+- [audio_asset_worker.py](../tools/a7_audio_lab/audio_asset_worker.py)
+- [audio_lab.py](../tools/a7_audio_lab/audio_lab.py)
+- [vending_impacts.py](../tools/a7_audio_lab/vending_impacts.py)
+
+## tools/a7_audio_lab/jobs
+
+- [smoke_ui_click.json](../tools/a7_audio_lab/jobs/smoke_ui_click.json)
+
+## tools/a7_audio_lab/providers
+
+- [stability_audio.py](../tools/a7_audio_lab/providers/stability_audio.py)
+- [stable_audio_local.py](../tools/a7_audio_lab/providers/stable_audio_local.py)
+
+## tools/lhs-mcp
+
+- [README.md](../tools/lhs-mcp/README.md)
+- [benchmark-physical.mjs](../tools/lhs-mcp/benchmark-physical.mjs)
+- [benchmark-physical.test.mjs](../tools/lhs-mcp/benchmark-physical.test.mjs)
+- [benchmark.mjs](../tools/lhs-mcp/benchmark.mjs)
+- [branch-review-cli.mjs](../tools/lhs-mcp/branch-review-cli.mjs)
+- [branch-review.mjs](../tools/lhs-mcp/branch-review.mjs)
+- [branch-review.test.mjs](../tools/lhs-mcp/branch-review.test.mjs)
+- [catalog.mjs](../tools/lhs-mcp/catalog.mjs)
+- [catalog.test.mjs](../tools/lhs-mcp/catalog.test.mjs)
+- [change-plan.mjs](../tools/lhs-mcp/change-plan.mjs)
+- [change-plan.test.mjs](../tools/lhs-mcp/change-plan.test.mjs)
+- [context-search.mjs](../tools/lhs-mcp/context-search.mjs)
+- [context-search.test.mjs](../tools/lhs-mcp/context-search.test.mjs)
+- [dependency-graph.mjs](../tools/lhs-mcp/dependency-graph.mjs)
+- [dependency-graph.test.mjs](../tools/lhs-mcp/dependency-graph.test.mjs)
+- [diff-review-cli.mjs](../tools/lhs-mcp/diff-review-cli.mjs)
+- [diff-review.mjs](../tools/lhs-mcp/diff-review.mjs)
+- [diff-review.test.mjs](../tools/lhs-mcp/diff-review.test.mjs)
+- [domain-lexicon.test.mjs](../tools/lhs-mcp/domain-lexicon.test.mjs)
+- [evaluate-real.mjs](../tools/lhs-mcp/evaluate-real.mjs)
+- [feature-trace.mjs](../tools/lhs-mcp/feature-trace.mjs)
+- [feature-trace.test.mjs](../tools/lhs-mcp/feature-trace.test.mjs)
+- [incremental.mjs](../tools/lhs-mcp/incremental.mjs)
+- [index.mjs](../tools/lhs-mcp/index.mjs)
+- [server.mjs](../tools/lhs-mcp/server.mjs)
+- [smoke.mjs](../tools/lhs-mcp/smoke.mjs)
+
+## tools/visitor_forge_2d
+
+- [README.md](../tools/visitor_forge_2d/README.md)
+- [pyproject.toml](../tools/visitor_forge_2d/pyproject.toml)
+
+## tools/visitor_forge_2d/art
+
+- [README.md](../tools/visitor_forge_2d/art/README.md)
+
+## tools/visitor_forge_2d/art/concepts/defined_leaves_v5
+
+- [defined_leaves_four_views.png](../tools/visitor_forge_2d/art/concepts/defined_leaves_v5/defined_leaves_four_views.png)
+- [v4_v5_leaf_comparison.png](../tools/visitor_forge_2d/art/concepts/defined_leaves_v5/v4_v5_leaf_comparison.png)
+
+## tools/visitor_forge_2d/art/concepts/early_autumn_broadleaf_v1
+
+- [README.md](../tools/visitor_forge_2d/art/concepts/early_autumn_broadleaf_v1/README.md)
+- [candidate.png](../tools/visitor_forge_2d/art/concepts/early_autumn_broadleaf_v1/candidate.png)
+- [review_1x_2x.png](../tools/visitor_forge_2d/art/concepts/early_autumn_broadleaf_v1/review_1x_2x.png)
+- [review_4view.png](../tools/visitor_forge_2d/art/concepts/early_autumn_broadleaf_v1/review_4view.png)
+- [review_grid.png](../tools/visitor_forge_2d/art/concepts/early_autumn_broadleaf_v1/review_grid.png)
+
+## tools/visitor_forge_2d/art/concepts/mango_tree_v1
+
+- [README.md](../tools/visitor_forge_2d/art/concepts/mango_tree_v1/README.md)
+- [four_views_1x.png](../tools/visitor_forge_2d/art/concepts/mango_tree_v1/four_views_1x.png)
+- [map_context_south.png](../tools/visitor_forge_2d/art/concepts/mango_tree_v1/map_context_south.png)
+
+## tools/visitor_forge_2d/art/concepts/oiti_authored_v6_study
+
+- [README.md](../tools/visitor_forge_2d/art/concepts/oiti_authored_v6_study/README.md)
+- [four_views_1x.png](../tools/visitor_forge_2d/art/concepts/oiti_authored_v6_study/four_views_1x.png)
+- [map_context_south.png](../tools/visitor_forge_2d/art/concepts/oiti_authored_v6_study/map_context_south.png)
+- [v5_v6_comparison_1x.png](../tools/visitor_forge_2d/art/concepts/oiti_authored_v6_study/v5_v6_comparison_1x.png)
+
+## tools/visitor_forge_2d/art/concepts/organic_species_v4
+
+- [species_forest_variants.png](../tools/visitor_forge_2d/art/concepts/organic_species_v4/species_forest_variants.png)
+- [species_four_views.png](../tools/visitor_forge_2d/art/concepts/organic_species_v4/species_four_views.png)
+
+## tools/visitor_forge_2d/art/concepts/organic_styles_v2
+
+- [organic_styles_v2_four_views.png](../tools/visitor_forge_2d/art/concepts/organic_styles_v2/organic_styles_v2_four_views.png)
+
+## tools/visitor_forge_2d/art/concepts/pine_family_v1
+
+- [README.md](../tools/visitor_forge_2d/art/concepts/pine_family_v1/README.md)
+- [pine_family_v1_comparison.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_family_v1_comparison.png)
+- [pine_robust_v1.json](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_robust_v1.json)
+- [pine_robust_v1.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_robust_v1.png)
+- [pine_robust_v1_isometric_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_robust_v1_isometric_review.png)
+- [pine_robust_v1_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_robust_v1_review.png)
+- [pine_small_v1.json](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_small_v1.json)
+- [pine_small_v1.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_small_v1.png)
+- [pine_small_v1_isometric_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_small_v1_isometric_review.png)
+- [pine_small_v1_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_small_v1_review.png)
+- [pine_tall_v1.json](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_tall_v1.json)
+- [pine_tall_v1.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_tall_v1.png)
+- [pine_tall_v1_isometric_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_tall_v1_isometric_review.png)
+- [pine_tall_v1_review.png](../tools/visitor_forge_2d/art/concepts/pine_family_v1/pine_tall_v1_review.png)
+
+## tools/visitor_forge_2d/art/concepts
+
+- [visitor_male_01_directional_walk_preview.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_directional_walk_preview.png)
+- [visitor_male_01_east_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_east_master.png)
+- [visitor_male_01_north_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_north_master.png)
+- [visitor_male_01_south_concept.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_south_concept.png)
+- [visitor_male_01_south_master.png](../tools/visitor_forge_2d/art/concepts/visitor_male_01_south_master.png)
+
+## tools/visitor_forge_2d/art/sources/mango_tree_v1
+
+- [east_foliage.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/east_foliage.png)
+- [east_wood.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/east_wood.png)
+- [north_foliage.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/north_foliage.png)
+- [north_wood.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/north_wood.png)
+- [south_foliage.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/south_foliage.png)
+- [south_wood.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/south_wood.png)
+- [west_foliage.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/west_foliage.png)
+- [west_wood.png](../tools/visitor_forge_2d/art/sources/mango_tree_v1/west_wood.png)
+
+## tools/visitor_forge_2d/art/sources/oiti_layered_v6_study
+
+- [east_foliage.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/east_foliage.png)
+- [east_wood.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/east_wood.png)
+- [north_foliage.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/north_foliage.png)
+- [north_wood.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/north_wood.png)
+- [south_foliage.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/south_foliage.png)
+- [south_wood.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/south_wood.png)
+- [west_foliage.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/west_foliage.png)
+- [west_wood.png](../tools/visitor_forge_2d/art/sources/oiti_layered_v6_study/west_wood.png)
+
+## tools/visitor_forge_2d/ci
+
+- [README.md](../tools/visitor_forge_2d/ci/README.md)
+- [select_tests.py](../tools/visitor_forge_2d/ci/select_tests.py)
+
+## tools/visitor_forge_2d/ci/vps
+
+- [Dockerfile](../tools/visitor_forge_2d/ci/vps/Dockerfile)
+- [README.md](../tools/visitor_forge_2d/ci/vps/README.md)
+- [a7-browser-check.py](../tools/visitor_forge_2d/ci/vps/a7-browser-check.py)
+- [a7-build-worker.sh](../tools/visitor_forge_2d/ci/vps/a7-build-worker.sh)
+- [a7-check.sh](../tools/visitor_forge_2d/ci/vps/a7-check.sh)
+- [a7-independent-ci.service](../tools/visitor_forge_2d/ci/vps/a7-independent-ci.service)
+- [a7-independent-ci.timer](../tools/visitor_forge_2d/ci/vps/a7-independent-ci.timer)
+- [a7-run-worker.sh](../tools/visitor_forge_2d/ci/vps/a7-run-worker.sh)
+- [a7-verify-candidate.sh](../tools/visitor_forge_2d/ci/vps/a7-verify-candidate.sh)
+- [a7-vps-ci.sh](../tools/visitor_forge_2d/ci/vps/a7-vps-ci.sh)
+- [a7-worker.sh](../tools/visitor_forge_2d/ci/vps/a7-worker.sh)
+- [compose.yaml](../tools/visitor_forge_2d/ci/vps/compose.yaml)
+- [smoke-builder.sh](../tools/visitor_forge_2d/ci/vps/smoke-builder.sh)
+- [smoke-poller.sh](../tools/visitor_forge_2d/ci/vps/smoke-poller.sh)
+- [smoke-wrapper.sh](../tools/visitor_forge_2d/ci/vps/smoke-wrapper.sh)
+
+## tools/visitor_forge_2d/definitions
+
+- [README.md](../tools/visitor_forge_2d/definitions/README.md)
+- [visitor_male_01.south.json](../tools/visitor_forge_2d/definitions/visitor_male_01.south.json)
+
+## tools/visitor_forge_2d/diagnostics
+
+- [README.md](../tools/visitor_forge_2d/diagnostics/README.md)
+- [capture_south.mjs](../tools/visitor_forge_2d/diagnostics/capture_south.mjs)
+- [compare_south_layers.py](../tools/visitor_forge_2d/diagnostics/compare_south_layers.py)
+- [source_layers.mjs](../tools/visitor_forge_2d/diagnostics/source_layers.mjs)
+- [source_layers.test.mjs](../tools/visitor_forge_2d/diagnostics/source_layers.test.mjs)
+- [south-source-layers.json](../tools/visitor_forge_2d/diagnostics/south-source-layers.json)
+- [south_batch.py](../tools/visitor_forge_2d/diagnostics/south_batch.py)
+
+## tools/visitor_forge_2d/docs
+
+- [A7_ABYSSAL_PIRATE_V4.md](../tools/visitor_forge_2d/docs/A7_ABYSSAL_PIRATE_V4.md)
+- [A7_AREA_SPELLS.md](../tools/visitor_forge_2d/docs/A7_AREA_SPELLS.md)
+- [A7_ART_PLANNER_V1.md](../tools/visitor_forge_2d/docs/A7_ART_PLANNER_V1.md)
+- [A7_ASSET_DELIVERY.md](../tools/visitor_forge_2d/docs/A7_ASSET_DELIVERY.md)
+- [A7_CANVAS_DETAIL.md](../tools/visitor_forge_2d/docs/A7_CANVAS_DETAIL.md)
+- [A7_COLOR_QA.md](../tools/visitor_forge_2d/docs/A7_COLOR_QA.md)
+- [A7_DESIGN_FORM.md](../tools/visitor_forge_2d/docs/A7_DESIGN_FORM.md)
+- [A7_DRAW_ENGINE_V2.md](../tools/visitor_forge_2d/docs/A7_DRAW_ENGINE_V2.md)
+- [A7_GENERAL_DRAWING.md](../tools/visitor_forge_2d/docs/A7_GENERAL_DRAWING.md)
+- [A7_LOCALIZED_FINISH.md](../tools/visitor_forge_2d/docs/A7_LOCALIZED_FINISH.md)
+- [A7_PIRATE_V2.md](../tools/visitor_forge_2d/docs/A7_PIRATE_V2.md)
+- [A7_PIRATE_V3.md](../tools/visitor_forge_2d/docs/A7_PIRATE_V3.md)
+- [A7_PIXEL_POLISH.md](../tools/visitor_forge_2d/docs/A7_PIXEL_POLISH.md)
+- [A7_PROJECTILES.md](../tools/visitor_forge_2d/docs/A7_PROJECTILES.md)
+- [A7_REFERENCE_EXTRACT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_EXTRACT.md)
+- [A7_REFERENCE_FIT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_FIT.md)
+- [A7_REFERENCE_STATIC.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_STATIC.md)
+- [A7_SELECTIVE_CI.md](../tools/visitor_forge_2d/docs/A7_SELECTIVE_CI.md)
+- [A7_SWORD_TRAILS.md](../tools/visitor_forge_2d/docs/A7_SWORD_TRAILS.md)
+- [A7_VOLUMETRIC_V1.md](../tools/visitor_forge_2d/docs/A7_VOLUMETRIC_V1.md)
+- [A7_VOLUME_ANIMATION.md](../tools/visitor_forge_2d/docs/A7_VOLUME_ANIMATION.md)
+- [A7_VOLUME_IK.md](../tools/visitor_forge_2d/docs/A7_VOLUME_IK.md)
+- [A7_VOLUME_MASKS.md](../tools/visitor_forge_2d/docs/A7_VOLUME_MASKS.md)
+- [ACABAMENTO_RENDER_2D.md](../tools/visitor_forge_2d/docs/ACABAMENTO_RENDER_2D.md)
+- [ANGICO_GOLDEN_V1.md](../tools/visitor_forge_2d/docs/ANGICO_GOLDEN_V1.md)
+- [ARCHITECTURE.md](../tools/visitor_forge_2d/docs/ARCHITECTURE.md)
+- [ART_AUTHOR.md](../tools/visitor_forge_2d/docs/ART_AUTHOR.md)
+- [DESENHO_2D.md](../tools/visitor_forge_2d/docs/DESENHO_2D.md)
+- [FENCE_SCENERY.md](../tools/visitor_forge_2d/docs/FENCE_SCENERY.md)
+- [FLOWER_BEDS.md](../tools/visitor_forge_2d/docs/FLOWER_BEDS.md)
+- [OPEN_SOURCE_REFERENCE_MATRIX.md](../tools/visitor_forge_2d/docs/OPEN_SOURCE_REFERENCE_MATRIX.md)
+- [OPERACAO_VISUAL.md](../tools/visitor_forge_2d/docs/OPERACAO_VISUAL.md)
+- [ORGANIC_SCENERY.md](../tools/visitor_forge_2d/docs/ORGANIC_SCENERY.md)
+- [PROCEDURAL_LAB.md](../tools/visitor_forge_2d/docs/PROCEDURAL_LAB.md)
+- [README.md](../tools/visitor_forge_2d/docs/README.md)
+- [REUSABLE_COMPONENT_GALLERY.md](../tools/visitor_forge_2d/docs/REUSABLE_COMPONENT_GALLERY.md)
+- [TREE_VISUAL_REFERENCE_V1.md](../tools/visitor_forge_2d/docs/TREE_VISUAL_REFERENCE_V1.md)
+- [WORKERS.md](../tools/visitor_forge_2d/docs/WORKERS.md)
+
+## tools/visitor_forge_2d/docs/ik-review
+
+- [README.md](../tools/visitor_forge_2d/docs/ik-review/README.md)
+- [attack.png](../tools/visitor_forge_2d/docs/ik-review/attack.png)
+- [equipment-metrics.json](../tools/visitor_forge_2d/docs/ik-review/equipment-metrics.json)
+- [equipment-playwright.json](../tools/visitor_forge_2d/docs/ik-review/equipment-playwright.json)
+- [gait-metrics.json](../tools/visitor_forge_2d/docs/ik-review/gait-metrics.json)
+- [run.png](../tools/visitor_forge_2d/docs/ik-review/run.png)
+- [shield.png](../tools/visitor_forge_2d/docs/ik-review/shield.png)
+- [walk.png](../tools/visitor_forge_2d/docs/ik-review/walk.png)
+
+## tools/visitor_forge_2d/examples/Ipê_amarelo
+
+- [file_00000000a020820eb84754a936d70bf5.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/file_00000000a020820eb84754a936d70bf5.png)
+- [park_tree_ipe_amarelo_01_east.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/park_tree_ipe_amarelo_01_east.png)
+- [park_tree_ipe_amarelo_01_south.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/park_tree_ipe_amarelo_01_south.png)
+- [park_tree_ipe_amarelo_01_west.png](../tools/visitor_forge_2d/examples/Ip%C3%AA_amarelo/park_tree_ipe_amarelo_01_west.png)
+
+## tools/visitor_forge_2d/examples
+
+- [README.md](../tools/visitor_forge_2d/examples/README.md)
+- [area_spell_arcane.json](../tools/visitor_forge_2d/examples/area_spell_arcane.json)
+- [area_spell_fire.json](../tools/visitor_forge_2d/examples/area_spell_fire.json)
+- [area_spell_frost.json](../tools/visitor_forge_2d/examples/area_spell_frost.json)
+- [draw_engine_cluster_pilot_01.json](../tools/visitor_forge_2d/examples/draw_engine_cluster_pilot_01.json)
+- [draw_engine_field_tree_pilot_01.json](../tools/visitor_forge_2d/examples/draw_engine_field_tree_pilot_01.json)
+- [flower_bed_01.json](../tools/visitor_forge_2d/examples/flower_bed_01.json)
+- [flower_bed_daisy_v2.json](../tools/visitor_forge_2d/examples/flower_bed_daisy_v2.json)
+- [flower_bed_groundcover_v2.json](../tools/visitor_forge_2d/examples/flower_bed_groundcover_v2.json)
+- [flower_bed_wildflower_v2.json](../tools/visitor_forge_2d/examples/flower_bed_wildflower_v2.json)
+- [legacy_vending_machine_study.json](../tools/visitor_forge_2d/examples/legacy_vending_machine_study.json)
+- [localized_finish_mask_demo.json](../tools/visitor_forge_2d/examples/localized_finish_mask_demo.json)
+- [park_chainlink_fence_01.json](../tools/visitor_forge_2d/examples/park_chainlink_fence_01.json)
+- [park_clock_tower_sign_01.json](../tools/visitor_forge_2d/examples/park_clock_tower_sign_01.json)
+- [park_furniture_palette.json](../tools/visitor_forge_2d/examples/park_furniture_palette.json)
+- [park_iron_fence_01.json](../tools/visitor_forge_2d/examples/park_iron_fence_01.json)
+- [park_tree_angico_leaves_v5.json](../tools/visitor_forge_2d/examples/park_tree_angico_leaves_v5.json)
+- [park_tree_angico_species_v4.json](../tools/visitor_forge_2d/examples/park_tree_angico_species_v4.json)
+- [park_tree_broadleaf_early_autumn_v1.json](../tools/visitor_forge_2d/examples/park_tree_broadleaf_early_autumn_v1.json)
+- [park_tree_brush_graph_pilot_01.json](../tools/visitor_forge_2d/examples/park_tree_brush_graph_pilot_01.json)
+- [park_tree_flowering_open_v1.json](../tools/visitor_forge_2d/examples/park_tree_flowering_open_v1.json)
+- [park_tree_green_canopy_01.json](../tools/visitor_forge_2d/examples/park_tree_green_canopy_01.json)
+- [park_tree_ipe_amarelo_01.json](../tools/visitor_forge_2d/examples/park_tree_ipe_amarelo_01.json)
+- [park_tree_mango_01.json](../tools/visitor_forge_2d/examples/park_tree_mango_01.json)
+- [park_tree_oiti_leaves_v5.json](../tools/visitor_forge_2d/examples/park_tree_oiti_leaves_v5.json)
+- [park_tree_oiti_species_v4.json](../tools/visitor_forge_2d/examples/park_tree_oiti_species_v4.json)
+- [park_tree_red_mapple_golden_v1.json](../tools/visitor_forge_2d/examples/park_tree_red_mapple_golden_v1.json)
+- [park_tree_structured_green_02.json](../tools/visitor_forge_2d/examples/park_tree_structured_green_02.json)
+- [park_wayfinding_palette_review.png](../tools/visitor_forge_2d/examples/park_wayfinding_palette_review.png)
+- [park_wayfinding_sign.json](../tools/visitor_forge_2d/examples/park_wayfinding_sign.json)
+- [park_wayfinding_sign_study.png](../tools/visitor_forge_2d/examples/park_wayfinding_sign_study.png)
+- [park_wayfinding_sign_study_review.png](../tools/visitor_forge_2d/examples/park_wayfinding_sign_study_review.png)
+- [park_wood_fence_01.json](../tools/visitor_forge_2d/examples/park_wood_fence_01.json)
+- [pine_robust_v1.json](../tools/visitor_forge_2d/examples/pine_robust_v1.json)
+- [pine_small_v1.json](../tools/visitor_forge_2d/examples/pine_small_v1.json)
+- [pine_tall_v1.json](../tools/visitor_forge_2d/examples/pine_tall_v1.json)
+- [pine_tree_organic_v1.json](../tools/visitor_forge_2d/examples/pine_tree_organic_v1.json)
+- [pixel_character_adventurer_01.json](../tools/visitor_forge_2d/examples/pixel_character_adventurer_01.json)
+- [pixel_character_wizard_mini_01.json](../tools/visitor_forge_2d/examples/pixel_character_wizard_mini_01.json)
+- [pixel_character_wizard_reference_01.json](../tools/visitor_forge_2d/examples/pixel_character_wizard_reference_01.json)
+- [plant_intent_ipe_planner_pilot_01.json](../tools/visitor_forge_2d/examples/plant_intent_ipe_planner_pilot_01.json)
+- [plant_intent_ipe_reference_01.json](../tools/visitor_forge_2d/examples/plant_intent_ipe_reference_01.json)
+- [projectile_arrow.json](../tools/visitor_forge_2d/examples/projectile_arrow.json)
+- [projectile_orb.json](../tools/visitor_forge_2d/examples/projectile_orb.json)
+- [projectile_shot.json](../tools/visitor_forge_2d/examples/projectile_shot.json)
+- [prop_component_gallery_demo_v1.json](../tools/visitor_forge_2d/examples/prop_component_gallery_demo_v1.json)
+- [prop_pier_scene_v4.json](../tools/visitor_forge_2d/examples/prop_pier_scene_v4.json)
+- [prop_rowboat_scene_v3.json](../tools/visitor_forge_2d/examples/prop_rowboat_scene_v3.json)
+- [prop_rowboat_scene_v4.json](../tools/visitor_forge_2d/examples/prop_rowboat_scene_v4.json)
+- [prop_trash_bin_green_swing_scene_v1_east.json](../tools/visitor_forge_2d/examples/prop_trash_bin_green_swing_scene_v1_east.json)
+- [prop_trash_bin_green_swing_scene_v1_north.json](../tools/visitor_forge_2d/examples/prop_trash_bin_green_swing_scene_v1_north.json)
+- [prop_trash_bin_green_swing_scene_v1_south.json](../tools/visitor_forge_2d/examples/prop_trash_bin_green_swing_scene_v1_south.json)
+- [prop_trash_bin_green_swing_scene_v1_west.json](../tools/visitor_forge_2d/examples/prop_trash_bin_green_swing_scene_v1_west.json)
+- [street_tree_dense_lanceolate_01.json](../tools/visitor_forge_2d/examples/street_tree_dense_lanceolate_01.json)
+- [sword_trail_energy.json](../tools/visitor_forge_2d/examples/sword_trail_energy.json)
+- [sword_trail_fire.json](../tools/visitor_forge_2d/examples/sword_trail_fire.json)
+- [sword_trail_steel.json](../tools/visitor_forge_2d/examples/sword_trail_steel.json)
+- [volume_ik_pilot.py](../tools/visitor_forge_2d/examples/volume_ik_pilot.py)
+- [volumetric_abyssal_pirate_04.clips.json](../tools/visitor_forge_2d/examples/volumetric_abyssal_pirate_04.clips.json)
+- [volumetric_abyssal_pirate_04.form.json](../tools/visitor_forge_2d/examples/volumetric_abyssal_pirate_04.form.json)
+- [volumetric_abyssal_pirate_04.json](../tools/visitor_forge_2d/examples/volumetric_abyssal_pirate_04.json)
+- [volumetric_abyssal_pirate_04.masks.json](../tools/visitor_forge_2d/examples/volumetric_abyssal_pirate_04.masks.json)
+- [volumetric_abyssal_pirate_04_material_study.json](../tools/visitor_forge_2d/examples/volumetric_abyssal_pirate_04_material_study.json)
+- [volumetric_skeleton_pirate_01.form.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.form.json)
+- [volumetric_skeleton_pirate_01.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_01.json)
+- [volumetric_skeleton_pirate_02.form.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_02.form.json)
+- [volumetric_skeleton_pirate_02.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_02.json)
+- [volumetric_skeleton_pirate_03.clips.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.clips.json)
+- [volumetric_skeleton_pirate_03.colors.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.colors.json)
+- [volumetric_skeleton_pirate_03.form.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.form.json)
+- [volumetric_skeleton_pirate_03.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.json)
+- [volumetric_skeleton_pirate_03.masks.json](../tools/visitor_forge_2d/examples/volumetric_skeleton_pirate_03.masks.json)
+
+## tools/visitor_forge_2d/examples/briefs
+
+- [flower_bed_daisy_profile_v2.json](../tools/visitor_forge_2d/examples/briefs/flower_bed_daisy_profile_v2.json)
+- [park_tree_angico_leaves_study_v5.json](../tools/visitor_forge_2d/examples/briefs/park_tree_angico_leaves_study_v5.json)
+- [park_tree_early_autumn.json](../tools/visitor_forge_2d/examples/briefs/park_tree_early_autumn.json)
+- [park_tree_flowering_reference_v1.json](../tools/visitor_forge_2d/examples/briefs/park_tree_flowering_reference_v1.json)
+- [park_tree_oiti_leaves_study_v5.json](../tools/visitor_forge_2d/examples/briefs/park_tree_oiti_leaves_study_v5.json)
+- [park_tree_red_mapple_01.json](../tools/visitor_forge_2d/examples/briefs/park_tree_red_mapple_01.json)
+
+## tools/visitor_forge_2d/examples/component_gallery
+
+- [reusable_components_v1.json](../tools/visitor_forge_2d/examples/component_gallery/reusable_components_v1.json)
+- [reusable_components_v2.json](../tools/visitor_forge_2d/examples/component_gallery/reusable_components_v2.json)
+
+## tools/visitor_forge_2d/examples/finish
+
+- [park_tree_broadleaf_organic_02.json](../tools/visitor_forge_2d/examples/finish/park_tree_broadleaf_organic_02.json)
+
+## tools/visitor_forge_2d/examples/palettes
+
+- [organic_canopy_v1.json](../tools/visitor_forge_2d/examples/palettes/organic_canopy_v1.json)
+- [organic_canopy_v2.json](../tools/visitor_forge_2d/examples/palettes/organic_canopy_v2.json)
+- [organic_canopy_v3.json](../tools/visitor_forge_2d/examples/palettes/organic_canopy_v3.json)
+
+## tools/visitor_forge_2d/examples/prop_briefs
+
+- [bench_park_wood_used_v1.json](../tools/visitor_forge_2d/examples/prop_briefs/bench_park_wood_used_v1.json)
+- [pier_long_weathered_v1.json](../tools/visitor_forge_2d/examples/prop_briefs/pier_long_weathered_v1.json)
+- [planter_stone_used_v1.json](../tools/visitor_forge_2d/examples/prop_briefs/planter_stone_used_v1.json)
+- [sign_metal_weathered_v1.json](../tools/visitor_forge_2d/examples/prop_briefs/sign_metal_weathered_v1.json)
+
+## tools/visitor_forge_2d/examples/reference_profiles
+
+- [flower_visual_profiles_v1.json](../tools/visitor_forge_2d/examples/reference_profiles/flower_visual_profiles_v1.json)
+- [tree_visual_profiles_v1.json](../tools/visitor_forge_2d/examples/reference_profiles/tree_visual_profiles_v1.json)
+
+## tools/visitor_forge_2d/poses
+
+- [README.md](../tools/visitor_forge_2d/poses/README.md)
+- [south_idle.json](../tools/visitor_forge_2d/poses/south_idle.json)
+- [south_walk_a.json](../tools/visitor_forge_2d/poses/south_walk_a.json)
+- [south_walk_b.json](../tools/visitor_forge_2d/poses/south_walk_b.json)
+
+## tools/visitor_forge_2d/poses/concept
+
+- [east_idle.json](../tools/visitor_forge_2d/poses/concept/east_idle.json)
+- [east_walk_a.json](../tools/visitor_forge_2d/poses/concept/east_walk_a.json)
+- [east_walk_b.json](../tools/visitor_forge_2d/poses/concept/east_walk_b.json)
+- [north_idle.json](../tools/visitor_forge_2d/poses/concept/north_idle.json)
+- [north_walk_a.json](../tools/visitor_forge_2d/poses/concept/north_walk_a.json)
+- [north_walk_b.json](../tools/visitor_forge_2d/poses/concept/north_walk_b.json)
+- [south_idle.json](../tools/visitor_forge_2d/poses/concept/south_idle.json)
+- [south_walk_a.json](../tools/visitor_forge_2d/poses/concept/south_walk_a.json)
+- [south_walk_b.json](../tools/visitor_forge_2d/poses/concept/south_walk_b.json)
+- [west_idle.json](../tools/visitor_forge_2d/poses/concept/west_idle.json)
+- [west_walk_a.json](../tools/visitor_forge_2d/poses/concept/west_walk_a.json)
+- [west_walk_b.json](../tools/visitor_forge_2d/poses/concept/west_walk_b.json)
+
+## tools/visitor_forge_2d/projects
+
+- [.gitignore](../tools/visitor_forge_2d/projects/.gitignore)
+- [README.md](../tools/visitor_forge_2d/projects/README.md)
+
+## tools/visitor_forge_2d/projects/terrania
+
+- [handoff.json](../tools/visitor_forge_2d/projects/terrania/handoff.json)
+- [project.json](../tools/visitor_forge_2d/projects/terrania/project.json)
+
+## tools/visitor_forge_2d/projects/terrania/hydra
+
+- [README.md](../tools/visitor_forge_2d/projects/terrania/hydra/README.md)
+- [hydra_v01.clips.json](../tools/visitor_forge_2d/projects/terrania/hydra/hydra_v01.clips.json)
+- [hydra_v01.form.json](../tools/visitor_forge_2d/projects/terrania/hydra/hydra_v01.form.json)
+- [reference.appearance.idle.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.appearance.idle.json)
+- [reference.appearance.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.appearance.json)
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.detail.json)
+- [reference.graph.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.graph.json)
+- [reference.landmarks.all.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.landmarks.all.json)
+- [reference.landmarks.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.landmarks.json)
+- [reference.landmarks.review.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.landmarks.review.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.layout.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/hydra/reference.summary.json)
+
+## tools/visitor_forge_2d/projects/terrania/knight
+
+- [BLOCKOUT_V01.md](../tools/visitor_forge_2d/projects/terrania/knight/BLOCKOUT_V01.md)
+- [IK_V01.md](../tools/visitor_forge_2d/projects/terrania/knight/IK_V01.md)
+- [README.md](../tools/visitor_forge_2d/projects/terrania/knight/README.md)
+- [knight_v01.clips.json](../tools/visitor_forge_2d/projects/terrania/knight/knight_v01.clips.json)
+- [knight_v01.form.json](../tools/visitor_forge_2d/projects/terrania/knight/knight_v01.form.json)
+- [knight_v01.masks.json](../tools/visitor_forge_2d/projects/terrania/knight/knight_v01.masks.json)
+- [knight_v01.recipe.json](../tools/visitor_forge_2d/projects/terrania/knight/knight_v01.recipe.json)
+- [knight_v01.rigged.form.json](../tools/visitor_forge_2d/projects/terrania/knight/knight_v01.rigged.form.json)
+- [knight_v01.rigged.recipe.json](../tools/visitor_forge_2d/projects/terrania/knight/knight_v01.rigged.recipe.json)
+- [reference.detail.json](../tools/visitor_forge_2d/projects/terrania/knight/reference.detail.json)
+- [reference.fit-groups.json](../tools/visitor_forge_2d/projects/terrania/knight/reference.fit-groups.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/knight/reference.layout.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/knight/reference.summary.json)
+- [source.webp](../tools/visitor_forge_2d/projects/terrania/knight/source.webp)
+
+## tools/visitor_forge_2d/projects/terrania/shipwreck
+
+- [reference.evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.evidence.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.layout.json)
+
+## tools/visitor_forge_2d/projects/terrania/wizard
+
+- [IK_IDLE_V02.md](../tools/visitor_forge_2d/projects/terrania/wizard/IK_IDLE_V02.md)
+- [README.md](../tools/visitor_forge_2d/projects/terrania/wizard/README.md)
+- [REVISION_V02.md](../tools/visitor_forge_2d/projects/terrania/wizard/REVISION_V02.md)
+- [reference.color-draft.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.color-draft.json)
+- [reference.detail.idle.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.detail.idle.json)
+- [reference.fit-groups.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.fit-groups.json)
+- [reference.layout.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.layout.json)
+- [reference.summary.json](../tools/visitor_forge_2d/projects/terrania/wizard/reference.summary.json)
+- [wizard_v01.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v01.form.json)
+- [wizard_v01.masks.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v01.masks.json)
+- [wizard_v01.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v01.recipe.json)
+- [wizard_v02.clips.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.clips.json)
+- [wizard_v02.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.form.json)
+- [wizard_v02.masks.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.masks.json)
+- [wizard_v02.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.recipe.json)
+- [wizard_v02.rigged.form.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.rigged.form.json)
+- [wizard_v02.rigged.recipe.json](../tools/visitor_forge_2d/projects/terrania/wizard/wizard_v02.rigged.recipe.json)
+
+## tools/visitor_forge_2d/review
+
+- [README.md](../tools/visitor_forge_2d/review/README.md)
+- [volume_walk.html](../tools/visitor_forge_2d/review/volume_walk.html)
+- [volumetric.html](../tools/visitor_forge_2d/review/volumetric.html)
+
+## tools/visitor_forge_2d/runtime_preview
+
+- [README.md](../tools/visitor_forge_2d/runtime_preview/README.md)
+- [visitor_male_01.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01.json)
+- [visitor_male_01_full_pose_east_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_full_pose_east_candidate.json)
+- [visitor_male_01_south_front_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_south_front_candidate.json)
+- [visitor_male_01_structural_gait_v2_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_structural_gait_v2_candidate.json)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/README.md)
+- [__init__.py](../tools/visitor_forge_2d/src/visitor_forge_2d/__init__.py)
+- [__main__.py](../tools/visitor_forge_2d/src/visitor_forge_2d/__main__.py)
+- [cli.py](../tools/visitor_forge_2d/src/visitor_forge_2d/cli.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/core
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/core/README.md)
+- [__init__.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/__init__.py)
+- [exporter.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/exporter.py)
+- [shape_recipe.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/shape_recipe.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/README.md)
+- [animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/animation.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/effects
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/README.md)
+- [__init__.py](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/__init__.py)
+- [area_spells.py](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/area_spells.py)
+- [canvas_arrow.js](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/canvas_arrow.js)
+- [canvas_common.js](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/canvas_common.js)
+- [canvas_detail.py](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/canvas_detail.py)
+- [canvas_frost.js](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/canvas_frost.js)
+- [canvas_orb.js](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/canvas_orb.js)
+- [canvas_shot.js](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/canvas_shot.js)
+- [export.py](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/export.py)
+- [projectiles.py](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/projectiles.py)
+- [sword_trails.py](../tools/visitor_forge_2d/src/visitor_forge_2d/effects/sword_trails.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/README.md)
+- [volume_design_form.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_design_form.py)
+- [volume_game_scale.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_game_scale.py)
+- [volume_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_geometry.py)
+- [volume_types.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_types.py)
+- [volume_validation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_validation.py)
+- [volumetric.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volumetric.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/README.md)
+- [volume_color_batch.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_color_batch.py)
+- [volume_color_depth.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_color_depth.py)
+- [volume_color_qa.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_color_qa.py)
+- [volume_masks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_masks.py)
+- [volume_materials.py](../tools/visitor_forge_2d/src/visitor_forge_2d/materials_masks/volume_materials.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/README.md)
+- [volume_abyssal_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_abyssal_rig.py)
+- [volume_air_phase.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_air_phase.py)
+- [volume_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation.py)
+- [volume_animation_diagnostics.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_diagnostics.py)
+- [volume_animation_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_preview.py)
+- [volume_animation_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_review.py)
+- [volume_foot_contact.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_foot_contact.py)
+- [volume_foot_ik.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_foot_ik.py)
+- [volume_ik.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_ik.py)
+- [volume_ik_clip.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_ik_clip.py)
+- [volume_ik_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_ik_rig.py)
+- [volume_pirate_walk.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_pirate_walk.py)
+- [volume_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_rig.py)
+- [volume_rig_spec.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_rig_spec.py)
+- [volume_skin.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_skin.py)
+- [volume_walk_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_walk_preview.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/project_tools
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/README.md)
+- [project_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_animation.py)
+- [project_context.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_context.py)
+- [project_contract.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_contract.py)
+- [project_delivery.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_delivery.py)
+- [project_render.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_render.py)
+- [project_store.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_store.py)
+- [project_workspace.py](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/project_workspace.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md)
+- [reference_anchors.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_anchors.py)
+- [reference_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_appearance.py)
+- [reference_deform.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_deform.py)
+- [reference_detail.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_detail.py)
+- [reference_effect_evidence.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_effect_evidence.py)
+- [reference_extract.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_extract.py)
+- [reference_fit.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_fit.py)
+- [reference_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_graph.py)
+- [reference_guided.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_guided.py)
+- [reference_landmarks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_landmarks.py)
+- [reference_layers.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_layers.py)
+- [reference_match.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_match.py)
+- [reference_region_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_region_appearance.py)
+- [reference_region_tracks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_region_tracks.py)
+- [reference_regions.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_regions.py)
+- [reference_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_review.py)
+- [reference_shape.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_shape.py)
+- [reference_static.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_static.py)
+- [reference_temporal.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_temporal.py)
+- [reference_topology.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_topology.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/README.md)
+- [volume_batch.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_batch.py)
+- [volume_recipe_catalog.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_recipe_catalog.py)
+- [volume_rig_catalog.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_rig_catalog.py)
+- [volume_worker.py](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/volume_worker.py)
+
+## tools/visitor_forge_2d/tests
+
+- [README.md](../tools/visitor_forge_2d/tests/README.md)
+- [test_animation.py](../tools/visitor_forge_2d/tests/test_animation.py)
+- [test_ci_selection.py](../tools/visitor_forge_2d/tests/test_ci_selection.py)
+- [test_effect_area_spells.py](../tools/visitor_forge_2d/tests/test_effect_area_spells.py)
+- [test_effect_canvas_detail_contract.py](../tools/visitor_forge_2d/tests/test_effect_canvas_detail_contract.py)
+- [test_effect_projectiles.py](../tools/visitor_forge_2d/tests/test_effect_projectiles.py)
+- [test_effect_sword_trails.py](../tools/visitor_forge_2d/tests/test_effect_sword_trails.py)
+- [test_knight_ik_pilot.py](../tools/visitor_forge_2d/tests/test_knight_ik_pilot.py)
+- [test_project_animation.py](../tools/visitor_forge_2d/tests/test_project_animation.py)
+- [test_project_delivery.py](../tools/visitor_forge_2d/tests/test_project_delivery.py)
+- [test_project_hydra_draft.py](../tools/visitor_forge_2d/tests/test_project_hydra_draft.py)
+- [test_project_render.py](../tools/visitor_forge_2d/tests/test_project_render.py)
+- [test_project_workspace.py](../tools/visitor_forge_2d/tests/test_project_workspace.py)
+- [test_reference_appearance.py](../tools/visitor_forge_2d/tests/test_reference_appearance.py)
+- [test_reference_deform.py](../tools/visitor_forge_2d/tests/test_reference_deform.py)
+- [test_reference_detail.py](../tools/visitor_forge_2d/tests/test_reference_detail.py)
+- [test_reference_effect_evidence.py](../tools/visitor_forge_2d/tests/test_reference_effect_evidence.py)
+- [test_reference_extract.py](../tools/visitor_forge_2d/tests/test_reference_extract.py)
+- [test_reference_fit.py](../tools/visitor_forge_2d/tests/test_reference_fit.py)
+- [test_reference_graph.py](../tools/visitor_forge_2d/tests/test_reference_graph.py)
+- [test_reference_guided.py](../tools/visitor_forge_2d/tests/test_reference_guided.py)
+- [test_reference_knight.py](../tools/visitor_forge_2d/tests/test_reference_knight.py)
+- [test_reference_knight_blockout.py](../tools/visitor_forge_2d/tests/test_reference_knight_blockout.py)
+- [test_reference_layers.py](../tools/visitor_forge_2d/tests/test_reference_layers.py)
+- [test_reference_recovery.py](../tools/visitor_forge_2d/tests/test_reference_recovery.py)
+- [test_reference_region_appearance.py](../tools/visitor_forge_2d/tests/test_reference_region_appearance.py)
+- [test_reference_region_tracks.py](../tools/visitor_forge_2d/tests/test_reference_region_tracks.py)
+- [test_reference_regions.py](../tools/visitor_forge_2d/tests/test_reference_regions.py)
+- [test_reference_revision_review.py](../tools/visitor_forge_2d/tests/test_reference_revision_review.py)
+- [test_reference_shape.py](../tools/visitor_forge_2d/tests/test_reference_shape.py)
+- [test_reference_static.py](../tools/visitor_forge_2d/tests/test_reference_static.py)
+- [test_reference_temporal.py](../tools/visitor_forge_2d/tests/test_reference_temporal.py)
+- [test_reference_topology.py](../tools/visitor_forge_2d/tests/test_reference_topology.py)
+- [test_repository_layout.py](../tools/visitor_forge_2d/tests/test_repository_layout.py)
+- [test_shape_recipe.py](../tools/visitor_forge_2d/tests/test_shape_recipe.py)
+- [test_source_layer_scope.py](../tools/visitor_forge_2d/tests/test_source_layer_scope.py)
+- [test_volume_abyssal_anatomy.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_anatomy.py)
+- [test_volume_abyssal_animation.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_animation.py)
+- [test_volume_abyssal_detail.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_detail.py)
+- [test_volume_abyssal_materials.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_materials.py)
+- [test_volume_abyssal_skin.py](../tools/visitor_forge_2d/tests/test_volume_abyssal_skin.py)
+- [test_volume_animated_batch.py](../tools/visitor_forge_2d/tests/test_volume_animated_batch.py)
+- [test_volume_animation.py](../tools/visitor_forge_2d/tests/test_volume_animation.py)
+- [test_volume_animation_diagnostics.py](../tools/visitor_forge_2d/tests/test_volume_animation_diagnostics.py)
+- [test_volume_color_batch.py](../tools/visitor_forge_2d/tests/test_volume_color_batch.py)
+- [test_volume_color_depth.py](../tools/visitor_forge_2d/tests/test_volume_color_depth.py)
+- [test_volume_design_form.py](../tools/visitor_forge_2d/tests/test_volume_design_form.py)
+- [test_volume_foot_contact.py](../tools/visitor_forge_2d/tests/test_volume_foot_contact.py)
+- [test_volume_foot_ik.py](../tools/visitor_forge_2d/tests/test_volume_foot_ik.py)
+- [test_volume_game_scale.py](../tools/visitor_forge_2d/tests/test_volume_game_scale.py)
+- [test_volume_generic_creatures.py](../tools/visitor_forge_2d/tests/test_volume_generic_creatures.py)
+- [test_volume_heterogeneous_batch.py](../tools/visitor_forge_2d/tests/test_volume_heterogeneous_batch.py)
+- [test_volume_ik.py](../tools/visitor_forge_2d/tests/test_volume_ik.py)
+- [test_volume_ik_integration.py](../tools/visitor_forge_2d/tests/test_volume_ik_integration.py)
+- [test_volume_masks.py](../tools/visitor_forge_2d/tests/test_volume_masks.py)
+- [test_volume_mesh_ground.py](../tools/visitor_forge_2d/tests/test_volume_mesh_ground.py)
+- [test_volume_palette.py](../tools/visitor_forge_2d/tests/test_volume_palette.py)
+- [test_volume_pirate_detail.py](../tools/visitor_forge_2d/tests/test_volume_pirate_detail.py)
+- [test_volume_recipe_catalog.py](../tools/visitor_forge_2d/tests/test_volume_recipe_catalog.py)
+- [test_volume_rig.py](../tools/visitor_forge_2d/tests/test_volume_rig.py)
+- [test_volume_rig_spec.py](../tools/visitor_forge_2d/tests/test_volume_rig_spec.py)
+- [test_volume_skin.py](../tools/visitor_forge_2d/tests/test_volume_skin.py)
+- [test_volume_torus.py](../tools/visitor_forge_2d/tests/test_volume_torus.py)
+- [test_volume_validation.py](../tools/visitor_forge_2d/tests/test_volume_validation.py)
+- [test_volume_workers.py](../tools/visitor_forge_2d/tests/test_volume_workers.py)
+- [test_volumetric.py](../tools/visitor_forge_2d/tests/test_volumetric.py)
+- [test_wizard_idle_ik.py](../tools/visitor_forge_2d/tests/test_wizard_idle_ik.py)
+- [wheel_smoke.py](../tools/visitor_forge_2d/tests/wheel_smoke.py)
+
+## tools/visitor_forge_2d/tests_browser
+
+- [README.md](../tools/visitor_forge_2d/tests_browser/README.md)
+- [test_canvas_effect_detail_review.py](../tools/visitor_forge_2d/tests_browser/test_canvas_effect_detail_review.py)
+- [test_effect_area_spells_review.py](../tools/visitor_forge_2d/tests_browser/test_effect_area_spells_review.py)
+- [test_effect_projectiles.py](../tools/visitor_forge_2d/tests_browser/test_effect_projectiles.py)
+- [test_effect_sword_trails_review.py](../tools/visitor_forge_2d/tests_browser/test_effect_sword_trails_review.py)
+- [test_knight_ik_review.py](../tools/visitor_forge_2d/tests_browser/test_knight_ik_review.py)
+- [test_volume_abyssal_actions_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_abyssal_actions_review.py)
+- [test_volume_abyssal_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_abyssal_review.py)
+- [test_volume_abyssal_skin_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_abyssal_skin_review.py)
+- [test_volume_abyssal_walk_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_abyssal_walk_review.py)
+- [test_volume_animation_export.py](../tools/visitor_forge_2d/tests_browser/test_volume_animation_export.py)
+- [test_volume_color_qa.py](../tools/visitor_forge_2d/tests_browser/test_volume_color_qa.py)
+- [test_volume_game_scale_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_game_scale_review.py)
+- [test_volume_ik_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_ik_review.py)
+- [test_volume_masks_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_masks_review.py)
+- [test_volume_palette_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_palette_review.py)
+- [test_volume_walk_review.py](../tools/visitor_forge_2d/tests_browser/test_volume_walk_review.py)
+- [test_volumetric_review.py](../tools/visitor_forge_2d/tests_browser/test_volumetric_review.py)
+- [test_wizard_idle_ik_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_idle_ik_review.py)
+- [test_wizard_revision_review.py](../tools/visitor_forge_2d/tests_browser/test_wizard_revision_review.py)
+
+## tools/visitor_forge_2d/third_party
+
+- [README.md](../tools/visitor_forge_2d/third_party/README.md)
+
+## tools/visitor_forge_2d/third_party/libmypaint
+
+- [NOTICE.txt](../tools/visitor_forge_2d/third_party/libmypaint/NOTICE.txt)
+
+## tools/visitor_forge_2d/worker_requests
+
+- [README.md](../tools/visitor_forge_2d/worker_requests/README.md)
+- [trash_bin_green_swing_v1.json](../tools/visitor_forge_2d/worker_requests/trash_bin_green_swing_v1.json)
