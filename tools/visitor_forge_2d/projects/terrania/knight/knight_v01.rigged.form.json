@@ -1,0 +1,1336 @@
+{
+  "contract": "A7_REGION_FORM_V1",
+  "regionSchema": [
+    "face",
+    "helmet",
+    "plume",
+    "torso",
+    "arms",
+    "hands",
+    "skirt",
+    "legs",
+    "feet",
+    "sword",
+    "shield"
+  ],
+  "recipe": {
+    "contract": "A7_VOLUMETRIC_V1",
+    "assetId": "terrania_knight_v01",
+    "camera": {
+      "elevation": 28,
+      "span": 5,
+      "target": [
+        0,
+        0,
+        1.58
+      ]
+    },
+    "materials": {
+      "skin": [
+        192,
+        146,
+        112
+      ],
+      "steel": [
+        131,
+        146,
+        157
+      ],
+      "steel_light": [
+        181,
+        195,
+        202
+      ],
+      "steel_dark": [
+        72,
+        86,
+        101
+      ],
+      "cloth": [
+        44,
+        54,
+        68
+      ],
+      "blue": [
+        38,
+        58,
+        91
+      ],
+      "burgundy": [
+        88,
+        47,
+        62
+      ],
+      "leather": [
+        91,
+        62,
+        44
+      ],
+      "gold": [
+        144,
+        114,
+        75
+      ],
+      "wood": [
+        94,
+        68,
+        50
+      ]
+    },
+    "materialProfiles": {
+      "steel": {
+        "metallic": 0.68,
+        "roughness": 0.45,
+        "toneSteps": 8
+      },
+      "steel_light": {
+        "metallic": 0.72,
+        "roughness": 0.35,
+        "toneSteps": 8
+      },
+      "steel_dark": {
+        "metallic": 0.5,
+        "roughness": 0.6
+      },
+      "cloth": {
+        "texture": "weave",
+        "contrast": 0.035
+      },
+      "leather": {
+        "texture": "grain",
+        "contrast": 0.055
+      },
+      "wood": {
+        "texture": "grain",
+        "contrast": 0.08
+      }
+    },
+    "rig": {
+      "contract": "A7_VOLUME_RIG_V1",
+      "joints": [
+        {
+          "name": "pelvis",
+          "pivot": [
+            0,
+            0,
+            1.46
+          ],
+          "parent": null
+        },
+        {
+          "name": "chest",
+          "pivot": [
+            0,
+            0,
+            1.79
+          ],
+          "parent": "pelvis"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            0,
+            2.37
+          ],
+          "parent": "chest"
+        },
+        {
+          "name": "plume",
+          "pivot": [
+            0,
+            0.02,
+            2.95
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "hip_r",
+          "pivot": [
+            -0.2,
+            0,
+            1.46
+          ],
+          "parent": "pelvis"
+        },
+        {
+          "name": "knee_r",
+          "pivot": [
+            -0.34,
+            -0.12,
+            0.91
+          ],
+          "parent": "hip_r"
+        },
+        {
+          "name": "ankle_r",
+          "pivot": [
+            -0.45,
+            -0.03,
+            0.22
+          ],
+          "parent": "knee_r"
+        },
+        {
+          "name": "shoulder_r",
+          "pivot": [
+            -0.37,
+            0,
+            2.12
+          ],
+          "parent": "chest"
+        },
+        {
+          "name": "elbow_r",
+          "pivot": [
+            -0.48,
+            -0.06,
+            1.84
+          ],
+          "parent": "shoulder_r"
+        },
+        {
+          "name": "wrist_r",
+          "pivot": [
+            -0.55,
+            -0.23,
+            1.55
+          ],
+          "parent": "elbow_r"
+        },
+        {
+          "name": "hip_l",
+          "pivot": [
+            0.2,
+            0,
+            1.46
+          ],
+          "parent": "pelvis"
+        },
+        {
+          "name": "knee_l",
+          "pivot": [
+            0.33,
+            0.02,
+            0.92
+          ],
+          "parent": "hip_l"
+        },
+        {
+          "name": "ankle_l",
+          "pivot": [
+            0.47,
+            0.08,
+            0.22
+          ],
+          "parent": "knee_l"
+        },
+        {
+          "name": "shoulder_l",
+          "pivot": [
+            0.37,
+            0,
+            2.12
+          ],
+          "parent": "chest"
+        },
+        {
+          "name": "elbow_l",
+          "pivot": [
+            0.49,
+            -0.09,
+            1.88
+          ],
+          "parent": "shoulder_l"
+        },
+        {
+          "name": "wrist_l",
+          "pivot": [
+            0.58,
+            -0.28,
+            1.91
+          ],
+          "parent": "elbow_l"
+        }
+      ],
+      "bindings": {
+        "face": "head",
+        "nose": "head",
+        "helm_shell": "head",
+        "helm_brow": "head",
+        "helm_cheek_l": "head",
+        "helm_cheek_r": "head",
+        "helm_ridge": "head",
+        "neck": "chest",
+        "undersuit": "chest",
+        "breastplate": "chest",
+        "backplate": "chest",
+        "breast_rim": "chest",
+        "plume": "plume",
+        "waist": "pelvis",
+        "buckle": "pelvis",
+        "tabard_front": "pelvis",
+        "hip_r": "pelvis",
+        "hip_l": "pelvis",
+        "pouch": "pelvis",
+        "thigh_r": "hip_r",
+        "knee_r": "knee_r",
+        "greave_r": "knee_r",
+        "boot_r": "ankle_r",
+        "toe_r": "ankle_r",
+        "pauldron_r": "shoulder_r",
+        "upper_r": "shoulder_r",
+        "elbow_r": "elbow_r",
+        "bracer_r": "elbow_r",
+        "glove_r": "wrist_r",
+        "thigh_l": "hip_l",
+        "knee_l": "knee_l",
+        "greave_l": "knee_l",
+        "boot_l": "ankle_l",
+        "toe_l": "ankle_l",
+        "pauldron_l": "shoulder_l",
+        "upper_l": "shoulder_l",
+        "elbow_l": "elbow_l",
+        "bracer_l": "elbow_l",
+        "glove_l": "wrist_l",
+        "sword_grip": "wrist_r",
+        "sword_pommel": "wrist_r",
+        "sword_guard": "wrist_r",
+        "sword_blade": "wrist_r",
+        "sword_tip": "wrist_r",
+        "shield_rim": "wrist_l",
+        "shield_wood": "wrist_l",
+        "shield_boss": "wrist_l",
+        "shield_boss_highlight": "wrist_l"
+      },
+      "ikChains": {
+        "leg_r": {
+          "joints": [
+            "hip_r",
+            "knee_r",
+            "ankle_r"
+          ],
+          "pole": [
+            -0.34,
+            -0.85,
+            0.91
+          ],
+          "limits": [
+            [
+              0,
+              145
+            ]
+          ]
+        },
+        "arm_r": {
+          "joints": [
+            "shoulder_r",
+            "elbow_r",
+            "wrist_r"
+          ],
+          "pole": [
+            -0.9,
+            0.05,
+            1.72
+          ],
+          "limits": [
+            [
+              0,
+              150
+            ]
+          ]
+        },
+        "leg_l": {
+          "joints": [
+            "hip_l",
+            "knee_l",
+            "ankle_l"
+          ],
+          "pole": [
+            0.33,
+            -0.85,
+            0.92
+          ],
+          "limits": [
+            [
+              0,
+              145
+            ]
+          ]
+        },
+        "arm_l": {
+          "joints": [
+            "shoulder_l",
+            "elbow_l",
+            "wrist_l"
+          ],
+          "pole": [
+            0.9,
+            0.05,
+            1.72
+          ],
+          "limits": [
+            [
+              0,
+              150
+            ]
+          ]
+        }
+      },
+      "equipmentContacts": {
+        "sword_grip": {
+          "part": "sword_grip",
+          "joint": "wrist_r",
+          "socket": [
+            -0.55,
+            -0.25,
+            1.515
+          ],
+          "effector": [
+            -0.55,
+            -0.25,
+            1.515
+          ]
+        },
+        "shield_grip": {
+          "part": "shield_rim",
+          "joint": "wrist_l",
+          "socket": [
+            0.58,
+            -0.28,
+            1.91
+          ],
+          "effector": [
+            0.58,
+            -0.28,
+            1.91
+          ]
+        }
+      }
+    }
+  },
+  "regions": {
+    "face": {
+      "state": "present",
+      "description": "Rosto parcialmente visível e pescoço protegido; detalhes faciais ainda não modelados.",
+      "parts": [
+        {
+          "id": "face",
+          "kind": "ellipsoid",
+          "material": "skin",
+          "center": [
+            0,
+            -0.075,
+            2.63
+          ],
+          "radii": [
+            0.195,
+            0.16,
+            0.225
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "ellipsoid",
+          "material": "skin",
+          "center": [
+            0,
+            -0.225,
+            2.61
+          ],
+          "radii": [
+            0.041,
+            0.047,
+            0.052
+          ]
+        },
+        {
+          "id": "neck",
+          "kind": "ellipsoid",
+          "material": "cloth",
+          "center": [
+            0,
+            0,
+            2.37
+          ],
+          "radii": [
+            0.15,
+            0.145,
+            0.13
+          ]
+        }
+      ]
+    },
+    "helmet": {
+      "state": "present",
+      "description": "Elmo de metal com viseira aberta, aba e proteção lateral.",
+      "parts": [
+        {
+          "id": "helm_shell",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            0,
+            0.015,
+            2.76
+          ],
+          "radii": [
+            0.255,
+            0.225,
+            0.225
+          ]
+        },
+        {
+          "id": "helm_brow",
+          "kind": "ellipsoid",
+          "material": "steel_light",
+          "center": [
+            0,
+            -0.175,
+            2.745
+          ],
+          "radii": [
+            0.232,
+            0.09,
+            0.048
+          ]
+        },
+        {
+          "id": "helm_cheek_l",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            -0.2,
+            -0.045,
+            2.58
+          ],
+          "radii": [
+            0.07,
+            0.17,
+            0.16
+          ]
+        },
+        {
+          "id": "helm_cheek_r",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            0.2,
+            -0.045,
+            2.58
+          ],
+          "radii": [
+            0.07,
+            0.17,
+            0.16
+          ]
+        },
+        {
+          "id": "helm_ridge",
+          "kind": "ellipsoid",
+          "material": "steel_light",
+          "center": [
+            0,
+            0.015,
+            2.962
+          ],
+          "radii": [
+            0.055,
+            0.18,
+            0.025
+          ]
+        }
+      ]
+    },
+    "plume": {
+      "state": "present",
+      "description": "Pluma azul escura inclinada para trás e para o lado.",
+      "parts": [
+        {
+          "id": "plume",
+          "kind": "tube",
+          "material": "blue",
+          "points": [
+            [
+              0,
+              0.02,
+              2.95
+            ],
+            [
+              -0.04,
+              0.075,
+              3.1
+            ],
+            [
+              -0.18,
+              0.16,
+              3.16
+            ],
+            [
+              -0.32,
+              0.24,
+              3.06
+            ],
+            [
+              -0.42,
+              0.28,
+              2.97
+            ]
+          ],
+          "radii": [
+            0.073,
+            0.1,
+            0.105,
+            0.065,
+            0.016
+          ],
+          "sides": 16
+        }
+      ]
+    },
+    "torso": {
+      "state": "present",
+      "description": "Peitoral e costas metálicos, cintura e fivela.",
+      "parts": [
+        {
+          "id": "undersuit",
+          "kind": "ellipsoid",
+          "material": "cloth",
+          "center": [
+            0,
+            0,
+            1.99
+          ],
+          "radii": [
+            0.335,
+            0.23,
+            0.39
+          ]
+        },
+        {
+          "id": "breastplate",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            0,
+            -0.075,
+            2.06
+          ],
+          "radii": [
+            0.333,
+            0.225,
+            0.34
+          ]
+        },
+        {
+          "id": "backplate",
+          "kind": "ellipsoid",
+          "material": "steel_dark",
+          "center": [
+            0,
+            0.115,
+            2.05
+          ],
+          "radii": [
+            0.32,
+            0.145,
+            0.34
+          ]
+        },
+        {
+          "id": "breast_rim",
+          "kind": "ellipsoid",
+          "material": "steel_light",
+          "center": [
+            0,
+            -0.112,
+            1.82
+          ],
+          "radii": [
+            0.29,
+            0.188,
+            0.046
+          ]
+        },
+        {
+          "id": "waist",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0,
+            0,
+            1.66
+          ],
+          "radii": [
+            0.295,
+            0.22,
+            0.095
+          ]
+        },
+        {
+          "id": "buckle",
+          "kind": "box",
+          "material": "gold",
+          "center": [
+            0,
+            -0.226,
+            1.66
+          ],
+          "radii": [
+            0.07,
+            0.024,
+            0.056
+          ]
+        }
+      ]
+    },
+    "arms": {
+      "state": "present",
+      "description": "Ombreiras, braços segmentados, cotovelos e braçadeiras.",
+      "parts": [
+        {
+          "id": "pauldron_r",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            -0.36,
+            0,
+            2.19
+          ],
+          "radii": [
+            0.205,
+            0.2,
+            0.19
+          ],
+          "rotation": [
+            0,
+            -15,
+            0
+          ]
+        },
+        {
+          "id": "pauldron_l",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            0.36,
+            0,
+            2.19
+          ],
+          "radii": [
+            0.205,
+            0.2,
+            0.19
+          ],
+          "rotation": [
+            0,
+            15,
+            0
+          ]
+        },
+        {
+          "id": "upper_r",
+          "kind": "tube",
+          "material": "cloth",
+          "points": [
+            [
+              -0.37,
+              0,
+              2.12
+            ],
+            [
+              -0.48,
+              -0.06,
+              1.84
+            ]
+          ],
+          "radii": [
+            0.125,
+            0.109
+          ],
+          "sides": 12
+        },
+        {
+          "id": "upper_l",
+          "kind": "tube",
+          "material": "cloth",
+          "points": [
+            [
+              0.37,
+              0,
+              2.12
+            ],
+            [
+              0.49,
+              -0.09,
+              1.88
+            ]
+          ],
+          "radii": [
+            0.125,
+            0.109
+          ],
+          "sides": 12
+        },
+        {
+          "id": "elbow_r",
+          "kind": "ellipsoid",
+          "material": "steel_dark",
+          "center": [
+            -0.48,
+            -0.06,
+            1.84
+          ],
+          "radii": [
+            0.13,
+            0.125,
+            0.12
+          ]
+        },
+        {
+          "id": "elbow_l",
+          "kind": "ellipsoid",
+          "material": "steel_dark",
+          "center": [
+            0.49,
+            -0.09,
+            1.88
+          ],
+          "radii": [
+            0.13,
+            0.125,
+            0.12
+          ]
+        },
+        {
+          "id": "bracer_r",
+          "kind": "tube",
+          "material": "leather",
+          "points": [
+            [
+              -0.48,
+              -0.06,
+              1.84
+            ],
+            [
+              -0.55,
+              -0.23,
+              1.55
+            ]
+          ],
+          "radii": [
+            0.115,
+            0.09
+          ],
+          "sides": 12
+        },
+        {
+          "id": "bracer_l",
+          "kind": "tube",
+          "material": "steel",
+          "points": [
+            [
+              0.49,
+              -0.09,
+              1.88
+            ],
+            [
+              0.58,
+              -0.28,
+              1.91
+            ]
+          ],
+          "radii": [
+            0.117,
+            0.09
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "hands": {
+      "state": "present",
+      "description": "Luvas em pose de guarda; pontos de empunhadura estimados.",
+      "parts": [
+        {
+          "id": "glove_r",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.55,
+            -0.23,
+            1.52
+          ],
+          "radii": [
+            0.1,
+            0.105,
+            0.115
+          ]
+        },
+        {
+          "id": "glove_l",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0.58,
+            -0.28,
+            1.91
+          ],
+          "radii": [
+            0.105,
+            0.105,
+            0.11
+          ]
+        }
+      ]
+    },
+    "skirt": {
+      "state": "present",
+      "description": "Tabardo vinho e proteção de quadril.",
+      "parts": [
+        {
+          "id": "tabard_front",
+          "kind": "box",
+          "material": "burgundy",
+          "center": [
+            0,
+            -0.205,
+            1.43
+          ],
+          "radii": [
+            0.145,
+            0.045,
+            0.205
+          ],
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hip_r",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.22,
+            0,
+            1.43
+          ],
+          "radii": [
+            0.19,
+            0.215,
+            0.23
+          ]
+        },
+        {
+          "id": "hip_l",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0.22,
+            0,
+            1.43
+          ],
+          "radii": [
+            0.19,
+            0.215,
+            0.23
+          ]
+        },
+        {
+          "id": "pouch",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.245,
+            -0.19,
+            1.61
+          ],
+          "radii": [
+            0.105,
+            0.06,
+            0.12
+          ]
+        }
+      ]
+    },
+    "legs": {
+      "state": "present",
+      "description": "Pernas afastadas, joelheiras e caneleiras.",
+      "parts": [
+        {
+          "id": "thigh_r",
+          "kind": "tube",
+          "material": "cloth",
+          "points": [
+            [
+              -0.2,
+              0,
+              1.46
+            ],
+            [
+              -0.34,
+              -0.12,
+              0.91
+            ]
+          ],
+          "radii": [
+            0.145,
+            0.127
+          ],
+          "sides": 12
+        },
+        {
+          "id": "thigh_l",
+          "kind": "tube",
+          "material": "cloth",
+          "points": [
+            [
+              0.2,
+              0,
+              1.46
+            ],
+            [
+              0.33,
+              0.02,
+              0.92
+            ]
+          ],
+          "radii": [
+            0.145,
+            0.127
+          ],
+          "sides": 12
+        },
+        {
+          "id": "knee_r",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            -0.34,
+            -0.145,
+            0.91
+          ],
+          "radii": [
+            0.13,
+            0.14,
+            0.125
+          ]
+        },
+        {
+          "id": "knee_l",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            0.33,
+            -0.005,
+            0.92
+          ],
+          "radii": [
+            0.13,
+            0.14,
+            0.125
+          ]
+        },
+        {
+          "id": "greave_r",
+          "kind": "tube",
+          "material": "steel",
+          "points": [
+            [
+              -0.34,
+              -0.12,
+              0.9
+            ],
+            [
+              -0.45,
+              -0.03,
+              0.22
+            ]
+          ],
+          "radii": [
+            0.125,
+            0.088
+          ],
+          "sides": 12
+        },
+        {
+          "id": "greave_l",
+          "kind": "tube",
+          "material": "steel",
+          "points": [
+            [
+              0.33,
+              0.02,
+              0.91
+            ],
+            [
+              0.47,
+              0.08,
+              0.22
+            ]
+          ],
+          "radii": [
+            0.125,
+            0.088
+          ],
+          "sides": 12
+        }
+      ]
+    },
+    "feet": {
+      "state": "present",
+      "description": "Botas apoiadas em z=0.",
+      "parts": [
+        {
+          "id": "boot_r",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            -0.45,
+            -0.115,
+            0.13
+          ],
+          "radii": [
+            0.135,
+            0.225,
+            0.13
+          ]
+        },
+        {
+          "id": "boot_l",
+          "kind": "ellipsoid",
+          "material": "leather",
+          "center": [
+            0.47,
+            -0.005,
+            0.13
+          ],
+          "radii": [
+            0.135,
+            0.225,
+            0.13
+          ]
+        },
+        {
+          "id": "toe_r",
+          "kind": "ellipsoid",
+          "material": "steel_dark",
+          "center": [
+            -0.45,
+            -0.24,
+            0.12
+          ],
+          "radii": [
+            0.132,
+            0.11,
+            0.08
+          ]
+        },
+        {
+          "id": "toe_l",
+          "kind": "ellipsoid",
+          "material": "steel_dark",
+          "center": [
+            0.47,
+            -0.13,
+            0.12
+          ],
+          "radii": [
+            0.132,
+            0.11,
+            0.08
+          ]
+        }
+      ]
+    },
+    "sword": {
+      "state": "present",
+      "description": "Espada baixa em diagonal, guarda, punho, pomo, lâmina e ponta; geometria estimada.",
+      "parts": [
+        {
+          "id": "sword_grip",
+          "kind": "tube",
+          "material": "leather",
+          "points": [
+            [
+              -0.69,
+              -0.25,
+              1.59
+            ],
+            [
+              -0.43,
+              -0.25,
+              1.45
+            ]
+          ],
+          "radii": [
+            0.044,
+            0.044
+          ],
+          "sides": 12
+        },
+        {
+          "id": "sword_pommel",
+          "kind": "ellipsoid",
+          "material": "steel_light",
+          "center": [
+            -0.7,
+            -0.25,
+            1.6
+          ],
+          "radii": [
+            0.07,
+            0.062,
+            0.063
+          ]
+        },
+        {
+          "id": "sword_guard",
+          "kind": "box",
+          "material": "gold",
+          "center": [
+            -0.41,
+            -0.25,
+            1.44
+          ],
+          "radii": [
+            0.145,
+            0.04,
+            0.028
+          ],
+          "rotation": [
+            0,
+            119,
+            0
+          ]
+        },
+        {
+          "id": "sword_blade",
+          "kind": "box",
+          "material": "steel_light",
+          "center": [
+            -0.02,
+            -0.25,
+            1.22
+          ],
+          "radii": [
+            0.035,
+            0.025,
+            0.44
+          ],
+          "rotation": [
+            0,
+            -61,
+            0
+          ]
+        },
+        {
+          "id": "sword_tip",
+          "kind": "tube",
+          "material": "steel_light",
+          "points": [
+            [
+              0.35,
+              -0.25,
+              1.012
+            ],
+            [
+              0.47,
+              -0.25,
+              0.945
+            ]
+          ],
+          "radii": [
+            0.034,
+            0.004
+          ],
+          "sides": 8
+        }
+      ]
+    },
+    "shield": {
+      "state": "present",
+      "description": "Escudo oval com aro metálico, madeira e umbo central.",
+      "parts": [
+        {
+          "id": "shield_rim",
+          "kind": "ellipsoid",
+          "material": "steel",
+          "center": [
+            0.61,
+            -0.35,
+            1.92
+          ],
+          "radii": [
+            0.305,
+            0.08,
+            0.43
+          ],
+          "rotation": [
+            0,
+            -10,
+            0
+          ]
+        },
+        {
+          "id": "shield_wood",
+          "kind": "ellipsoid",
+          "material": "wood",
+          "center": [
+            0.61,
+            -0.405,
+            1.92
+          ],
+          "radii": [
+            0.26,
+            0.065,
+            0.37
+          ],
+          "rotation": [
+            0,
+            -10,
+            0
+          ]
+        },
+        {
+          "id": "shield_boss",
+          "kind": "ellipsoid",
+          "material": "steel_dark",
+          "center": [
+            0.61,
+            -0.476,
+            1.92
+          ],
+          "radii": [
+            0.11,
+            0.065,
+            0.11
+          ]
+        },
+        {
+          "id": "shield_boss_highlight",
+          "kind": "ellipsoid",
+          "material": "steel_light",
+          "center": [
+            0.61,
+            -0.52,
+            1.92
+          ],
+          "radii": [
+            0.065,
+            0.03,
+            0.065
+          ]
+        }
+      ]
+    }
+  },
+  "reviewGoals": [
+    "Blockout manual inspirado no idle da referência, não reconstrução automática.",
+    "Validar silhueta, rosto, armadura e encaixe de espada/escudo em quatro direções.",
+    "Rig e movimentos não fazem parte deste lote; revisar visualmente antes de promover.",
+    "Rig V01: preservar geometria e IDs; pivôs e tempos são escolhas autorais; validar pés, encaixes e continuidade antes de aprovação."
+  ]
+}

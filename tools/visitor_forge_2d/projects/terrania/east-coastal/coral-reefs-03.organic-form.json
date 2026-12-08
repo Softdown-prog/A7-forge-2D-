@@ -1,0 +1,366 @@
+{
+  "contract": "A7_STATIC_ORGANIC_FORM_V1",
+  "recipe": {
+    "contract": "A7_VOLUMETRIC_V1",
+    "assetId": "east-coastal-plate-reef-v01",
+    "camera": {
+      "elevation": 35,
+      "span": 3.8,
+      "target": [
+        0,
+        0,
+        0.95
+      ]
+    },
+    "materials": {
+      "rock": [
+        95,
+        116,
+        111
+      ],
+      "coral_pink": [
+        196,
+        110,
+        104
+      ],
+      "coral_teal": [
+        63,
+        151,
+        150
+      ],
+      "coral_ochre": [
+        205,
+        169,
+        106
+      ],
+      "plate_green": [
+        85,
+        145,
+        130
+      ],
+      "fan_red": [
+        171,
+        81,
+        94
+      ]
+    },
+    "materialProfiles": {
+      "rock": {
+        "texture": "stone",
+        "frequency": 10,
+        "contrast": 0.16,
+        "roughness": 0.95
+      },
+      "coral_pink": {
+        "texture": "grain",
+        "frequency": 13,
+        "contrast": 0.1,
+        "roughness": 0.9
+      },
+      "coral_teal": {
+        "texture": "grain",
+        "frequency": 13,
+        "contrast": 0.1,
+        "roughness": 0.9
+      },
+      "coral_ochre": {
+        "texture": "grain",
+        "frequency": 13,
+        "contrast": 0.1,
+        "roughness": 0.9
+      },
+      "plate_green": {
+        "texture": "grain",
+        "frequency": 11,
+        "contrast": 0.12,
+        "roughness": 0.85
+      },
+      "fan_red": {
+        "texture": "grain",
+        "frequency": 16,
+        "contrast": 0.12,
+        "roughness": 0.9
+      }
+    },
+    "parts": [
+      {
+        "id": "base_left",
+        "kind": "faceted",
+        "material": "rock",
+        "center": [
+          -0.65,
+          0,
+          0.22
+        ],
+        "radii": [
+          0.57,
+          0.43,
+          0.22
+        ],
+        "rings": [
+          {
+            "z": -1,
+            "radial": [
+              0.78,
+              0.8,
+              0.65,
+              0.92,
+              0.72,
+              0.85
+            ]
+          },
+          {
+            "z": -0.25,
+            "radial": [
+              0.95,
+              0.9,
+              1,
+              0.84,
+              0.85,
+              0.96
+            ]
+          },
+          {
+            "z": 1,
+            "radial": [
+              0.32,
+              0.55,
+              0.4,
+              0.48,
+              0.43,
+              0.5
+            ]
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "base_middle",
+        "kind": "faceted",
+        "material": "rock",
+        "center": [
+          0,
+          0.06,
+          0.26
+        ],
+        "radii": [
+          0.65,
+          0.48,
+          0.26
+        ],
+        "rings": [
+          {
+            "z": -1,
+            "radial": [
+              0.85,
+              0.8,
+              0.92,
+              0.7,
+              0.8,
+              0.75
+            ]
+          },
+          {
+            "z": -0.25,
+            "radial": [
+              0.92,
+              0.84,
+              0.76,
+              1,
+              0.82,
+              0.9
+            ]
+          },
+          {
+            "z": 1,
+            "radial": [
+              0.42,
+              0.33,
+              0.53,
+              0.48,
+              0.45,
+              0.39
+            ]
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          20
+        ]
+      },
+      {
+        "id": "base_right",
+        "kind": "faceted",
+        "material": "rock",
+        "center": [
+          0.65,
+          -0.05,
+          0.2
+        ],
+        "radii": [
+          0.54,
+          0.42,
+          0.2
+        ],
+        "rings": [
+          {
+            "z": -1,
+            "radial": [
+              0.75,
+              0.91,
+              0.73,
+              0.82,
+              0.88,
+              0.77
+            ]
+          },
+          {
+            "z": -0.25,
+            "radial": [
+              0.9,
+              0.8,
+              0.96,
+              0.86,
+              0.82,
+              1
+            ]
+          },
+          {
+            "z": 1,
+            "radial": [
+              0.28,
+              0.51,
+              0.44,
+              0.33,
+              0.47,
+              0.34
+            ]
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          40
+        ]
+      }
+    ]
+  },
+  "fans": [
+    {
+      "id": "back_fan",
+      "material": "coral_ochre",
+      "base": [
+        0.62,
+        0.1,
+        0.29
+      ],
+      "heading": 20,
+      "spread": 105,
+      "stem": 0.18,
+      "radius": 0.055,
+      "lengths": [
+        0.65,
+        0.95,
+        1.25,
+        1.05,
+        0.7
+      ],
+      "bend": 0.08,
+      "links": false
+    }
+  ],
+  "plates": [
+    {
+      "id": "lower_plate",
+      "material": "plate_green",
+      "center": [
+        -0.25,
+        0.04,
+        0.48
+      ],
+      "radii": [
+        0.68,
+        0.51,
+        0.065
+      ],
+      "rotation": [
+        8,
+        -4,
+        20
+      ],
+      "outline": [
+        0.85,
+        1,
+        0.75,
+        0.92,
+        0.8,
+        1,
+        0.72,
+        0.9
+      ]
+    },
+    {
+      "id": "middle_plate",
+      "material": "plate_green",
+      "center": [
+        -0.27,
+        0.07,
+        0.65
+      ],
+      "radii": [
+        0.55,
+        0.43,
+        0.06
+      ],
+      "rotation": [
+        -7,
+        10,
+        -15
+      ],
+      "outline": [
+        0.8,
+        0.92,
+        1,
+        0.7,
+        0.85,
+        1,
+        0.75,
+        0.88
+      ]
+    },
+    {
+      "id": "upper_plate",
+      "material": "plate_green",
+      "center": [
+        -0.24,
+        0.04,
+        0.82
+      ],
+      "radii": [
+        0.42,
+        0.32,
+        0.055
+      ],
+      "rotation": [
+        6,
+        7,
+        35
+      ],
+      "outline": [
+        0.8,
+        1,
+        0.78,
+        0.95,
+        0.72,
+        0.88,
+        1,
+        0.77
+      ]
+    }
+  ]
+}

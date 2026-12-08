@@ -1,0 +1,60 @@
+{
+  "contract": "A7_VOLUME_ANIMATION_PREVIEW_V1",
+  "id": "idle",
+  "loop": true,
+  "frameCount": 8,
+  "frameDurationMs": 150,
+  "size": 48,
+  "directions": {
+    "south": [
+      "south_00.png",
+      "south_01.png",
+      "south_02.png",
+      "south_03.png",
+      "south_04.png",
+      "south_05.png",
+      "south_06.png",
+      "south_07.png"
+    ],
+    "east": [
+      "east_00.png",
+      "east_01.png",
+      "east_02.png",
+      "east_03.png",
+      "east_04.png",
+      "east_05.png",
+      "east_06.png",
+      "east_07.png"
+    ],
+    "north": [
+      "north_00.png",
+      "north_01.png",
+      "north_02.png",
+      "north_03.png",
+      "north_04.png",
+      "north_05.png",
+      "north_06.png",
+      "north_07.png"
+    ],
+    "west": [
+      "west_00.png",
+      "west_01.png",
+      "west_02.png",
+      "west_03.png",
+      "west_04.png",
+      "west_05.png",
+      "west_06.png",
+      "west_07.png"
+    ]
+  },
+  "rowOrder": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "spritesheet": "spritesheet.png",
+  "overview": "overview.gif",
+  "artApproved": false,
+  "runtimePromotion": false
+}

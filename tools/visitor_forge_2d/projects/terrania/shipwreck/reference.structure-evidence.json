@@ -1,0 +1,232 @@
+{
+  "contract": "A7_STATIC_STRUCTURE_EVIDENCE_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "features": [
+    {
+      "id": "stern-mast",
+      "part": "stern",
+      "kind": "path",
+      "role": "mast",
+      "bounds": [
+        482,
+        59,
+        502,
+        448
+      ],
+      "pixels": 3500,
+      "chromaticPixels": 1672,
+      "neutralCandidates": 446,
+      "unresolvedPixels": 1382,
+      "candidateFraction": 0.6051,
+      "projectedLength": 388.17,
+      "authoredWidth": 9
+    },
+    {
+      "id": "stern-yard",
+      "part": "stern",
+      "kind": "path",
+      "role": "yard",
+      "bounds": [
+        358,
+        105,
+        550,
+        208
+      ],
+      "pixels": 1053,
+      "chromaticPixels": 229,
+      "neutralCandidates": 173,
+      "unresolvedPixels": 651,
+      "candidateFraction": 0.3818,
+      "projectedLength": 215.95,
+      "authoredWidth": 5
+    },
+    {
+      "id": "stern-rigging",
+      "part": "stern",
+      "kind": "path",
+      "role": "rigging",
+      "bounds": [
+        367,
+        127,
+        473,
+        475
+      ],
+      "pixels": 1044,
+      "chromaticPixels": 191,
+      "neutralCandidates": 194,
+      "unresolvedPixels": 659,
+      "candidateFraction": 0.3688,
+      "projectedLength": 362.1,
+      "authoredWidth": 3
+    },
+    {
+      "id": "bow-mast",
+      "part": "bow",
+      "kind": "path",
+      "role": "mast",
+      "bounds": [
+        1096,
+        191,
+        1123,
+        497
+      ],
+      "pixels": 2752,
+      "chromaticPixels": 1347,
+      "neutralCandidates": 243,
+      "unresolvedPixels": 1162,
+      "candidateFraction": 0.5778,
+      "projectedLength": 305.61,
+      "authoredWidth": 9
+    },
+    {
+      "id": "bow-rigging",
+      "part": "bow",
+      "kind": "path",
+      "role": "rigging",
+      "bounds": [
+        1010,
+        270,
+        1107,
+        453
+      ],
+      "pixels": 547,
+      "chromaticPixels": 28,
+      "neutralCandidates": 119,
+      "unresolvedPixels": 400,
+      "candidateFraction": 0.2687,
+      "projectedLength": 204.85,
+      "authoredWidth": 3
+    },
+    {
+      "id": "bow-bowsprit",
+      "part": "bow",
+      "kind": "path",
+      "role": "spar",
+      "bounds": [
+        1299,
+        407,
+        1495,
+        475
+      ],
+      "pixels": 920,
+      "chromaticPixels": 141,
+      "neutralCandidates": 162,
+      "unresolvedPixels": 617,
+      "candidateFraction": 0.3293,
+      "projectedLength": 204.52,
+      "authoredWidth": 5
+    },
+    {
+      "id": "stern-hull",
+      "part": "stern",
+      "kind": "surface",
+      "role": "hull-panel",
+      "bounds": [
+        172,
+        538,
+        675,
+        677
+      ],
+      "pixels": 28101,
+      "chromaticPixels": 10873,
+      "neutralCandidates": 4504,
+      "unresolvedPixels": 12724,
+      "candidateFraction": 0.5472
+    },
+    {
+      "id": "bow-hull",
+      "part": "bow",
+      "kind": "surface",
+      "role": "hull-panel",
+      "bounds": [
+        888,
+        598,
+        1209,
+        663
+      ],
+      "pixels": 11130,
+      "chromaticPixels": 4981,
+      "neutralCandidates": 1499,
+      "unresolvedPixels": 4650,
+      "candidateFraction": 0.5822
+    },
+    {
+      "id": "plank-long-axis",
+      "part": "plank-long",
+      "kind": "path",
+      "role": "plank",
+      "bounds": [
+        1268,
+        688,
+        1390,
+        734
+      ],
+      "pixels": 602,
+      "chromaticPixels": 602,
+      "neutralCandidates": 0,
+      "unresolvedPixels": 0,
+      "candidateFraction": 1.0,
+      "projectedLength": 125.87,
+      "authoredWidth": 5
+    },
+    {
+      "id": "plank-diagonal-axis",
+      "part": "plank-diagonal",
+      "kind": "path",
+      "role": "plank",
+      "bounds": [
+        1309,
+        754,
+        1400,
+        783
+      ],
+      "pixels": 427,
+      "chromaticPixels": 312,
+      "neutralCandidates": 6,
+      "unresolvedPixels": 109,
+      "candidateFraction": 0.7447,
+      "projectedLength": 91.22,
+      "authoredWidth": 5
+    },
+    {
+      "id": "sail-cloth",
+      "part": "torn-sail",
+      "kind": "surface",
+      "role": "sail-panel",
+      "bounds": [
+        780,
+        332,
+        869,
+        390
+      ],
+      "pixels": 3719,
+      "chromaticPixels": 2635,
+      "neutralCandidates": 193,
+      "unresolvedPixels": 891,
+      "candidateFraction": 0.7604
+    },
+    {
+      "id": "chain-pile-surface",
+      "part": "chain-pile",
+      "kind": "surface",
+      "role": "chain-pile",
+      "bounds": [
+        975,
+        735,
+        1083,
+        799
+      ],
+      "pixels": 4176,
+      "chromaticPixels": 4123,
+      "neutralCandidates": 5,
+      "unresolvedPixels": 48,
+      "candidateFraction": 0.9885
+    }
+  ],
+  "coordinates": "source-image-pixels",
+  "overlapAllowed": true,
+  "rolesAuthored": true,
+  "depthInferred": false,
+  "materialConfirmed": false,
+  "artApproved": false
+}

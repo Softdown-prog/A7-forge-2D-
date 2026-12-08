@@ -2,6 +2,7 @@
 import math
 
 from .volume_geometry import cross, normalize, subtract
+from .volume_stone import surface, tint
 
 
 def dot(a,b):
@@ -19,7 +20,7 @@ def settings(recipe):
     if set(profiles)-set(recipe["materials"]):
         raise ValueError("Unknown material profile")
     for name,p in profiles.items():
-        if set(p)-{"roughness","metallic","emission","texture","frequency","contrast","saturation","rimStrength","rimPower","shadowAmbient","toneSteps"}:
+        if set(p)-{"roughness","metallic","emission","texture","frequency","contrast","saturation","rimStrength","rimPower","shadowAmbient","toneSteps","mossCoverage","mossColor"}:
             raise ValueError("Unsupported material field")
         for key,default,lo,hi in (("roughness",.8,0,1),("metallic",0,0,1),("emission",0,0,1),
                                   ("frequency",12,.1,100),("contrast",0,0,.5),("saturation",1,0,2),
@@ -27,8 +28,15 @@ def settings(recipe):
             scalar(p.get(key,default),lo,hi,key)
         if "toneSteps" in p and (type(p["toneSteps"]) is not int or not 2<=p["toneSteps"]<=16):
             raise ValueError("Invalid toneSteps")
-        if p.get("texture","plain") not in ("plain","grain","weave","marble"):
+        if p.get("texture","plain") not in ("plain","grain","weave","marble","stone"):
             raise ValueError("Unknown texture")
+        if "mossCoverage" in p or "mossColor" in p:
+            if p.get("texture")!="stone" or not {"mossCoverage","mossColor"}<=p.keys():
+                raise ValueError("Moss requires stone texture, coverage and color")
+            scalar(p["mossCoverage"],0,1,"mossCoverage")
+            c=p["mossColor"]
+            if not isinstance(c,list) or len(c)!=3 or any(type(v) is not int or not 0<=v<=255 for v in c):
+                raise ValueError("Invalid mossColor")
     light=recipe.get("lighting",{})
     if set(light)-{"direction","ambient","diffuse","specular","shadows"}:
         raise ValueError("Unsupported lighting field")
@@ -72,6 +80,10 @@ def shade(rgb,profile,point,n,light,view,ambient,diffuse,specular,visibility):
         noise=math.sin(x)*math.sin(z)+.35*math.cos(y*2)
     elif pattern=="marble":
         noise=math.sin(x+y+2*math.sin(z*.8))
+    elif pattern=="stone":
+        noise,moss=surface(point,n,f,profile.get("mossCoverage",0))
+        if moss:
+            rgb=tint(rgb,profile["mossColor"],moss)
     else:
         noise=0
     modulation=1+profile.get("contrast",0)*noise

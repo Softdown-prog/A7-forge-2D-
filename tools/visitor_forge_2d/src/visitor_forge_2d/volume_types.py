@@ -5,7 +5,7 @@ Number: TypeAlias = int | float
 Vec3: TypeAlias = list[Number]
 RGB: TypeAlias = list[int]
 RegionState: TypeAlias = Literal["pending", "present", "absent"]
-Texture: TypeAlias = Literal["plain", "grain", "weave", "marble"]
+Texture: TypeAlias = Literal["plain", "grain", "weave", "marble", "stone"]
 
 
 class Camera(TypedDict):
@@ -26,6 +26,8 @@ class MaterialProfile(TypedDict, total=False):
     rimPower: Number
     shadowAmbient: Number
     toneSteps: int
+    mossCoverage: Number
+    mossColor: RGB
 
 
 class Lighting(TypedDict, total=False):
@@ -63,6 +65,21 @@ class TorusPart(TypedDict):
     minorRadius: Number
     majorSegments: NotRequired[int]
     minorSegments: NotRequired[int]
+    rotation: NotRequired[Vec3]
+
+
+class FacetedRing(TypedDict):
+    z: Number
+    radial: list[Number]
+
+
+class FacetedPart(TypedDict):
+    id: str
+    kind: Literal["faceted"]
+    material: str
+    center: Vec3
+    radii: Vec3
+    rings: list[FacetedRing]
     rotation: NotRequired[Vec3]
 
 
@@ -128,7 +145,7 @@ class PolygonPart(TypedDict):
 
 
 Part: TypeAlias = (SolidPart | TubePart | TorusPart | CylinderPart | FrustumPart
-                   | IcospherePart | BezierTubePart | PolygonPart)
+                   | IcospherePart | BezierTubePart | PolygonPart | FacetedPart)
 
 
 class RigJoint(TypedDict):

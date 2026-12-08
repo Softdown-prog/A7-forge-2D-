@@ -1,0 +1,35 @@
+{
+  "contract": "A7_CHECKER_POLICY_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "period": [
+    12.8,
+    12.75
+  ],
+  "origin": [
+    0,
+    -5.0
+  ],
+  "boundaryMargin": 3,
+  "calibrationBoxes": [
+    [
+      10,
+      0,
+      135,
+      100
+    ]
+  ],
+  "validationBoxes": [
+    [
+      170,
+      0,
+      400,
+      100
+    ],
+    [
+      650,
+      0,
+      800,
+      200
+    ]
+  ]
+}
