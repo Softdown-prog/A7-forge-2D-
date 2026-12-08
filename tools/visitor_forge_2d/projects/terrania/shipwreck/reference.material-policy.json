@@ -1,0 +1,181 @@
+{
+  "contract": "A7_STATIC_MATERIAL_POLICY_V1",
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "labels": [
+    "wood",
+    "metal",
+    "cloth",
+    "rope",
+    "sea-growth"
+  ],
+  "aliases": {
+    "weathered-wood": "wood"
+  },
+  "samples": [
+    {
+      "material": "wood",
+      "part": "stern",
+      "box": [
+        488,
+        235,
+        494,
+        255
+      ],
+      "split": "train"
+    },
+    {
+      "material": "wood",
+      "part": "crate-stack",
+      "box": [
+        510,
+        741,
+        523,
+        748
+      ],
+      "split": "train"
+    },
+    {
+      "material": "wood",
+      "part": "stern",
+      "box": [
+        349,
+        551,
+        365,
+        558
+      ],
+      "split": "validation"
+    },
+    {
+      "material": "metal",
+      "part": "deck-cannon",
+      "box": [
+        632,
+        339,
+        648,
+        345
+      ],
+      "split": "train"
+    },
+    {
+      "material": "metal",
+      "part": "bell",
+      "box": [
+        705,
+        749,
+        712,
+        762
+      ],
+      "split": "train"
+    },
+    {
+      "material": "metal",
+      "part": "chain-pile",
+      "box": [
+        1018,
+        765,
+        1026,
+        771
+      ],
+      "split": "validation"
+    },
+    {
+      "material": "cloth",
+      "part": "torn-sail",
+      "box": [
+        811,
+        351,
+        822,
+        363
+      ],
+      "split": "train"
+    },
+    {
+      "material": "cloth",
+      "part": "torn-sail",
+      "box": [
+        851,
+        340,
+        858,
+        351
+      ],
+      "split": "train"
+    },
+    {
+      "material": "cloth",
+      "part": "torn-sail",
+      "box": [
+        784,
+        357,
+        791,
+        365
+      ],
+      "split": "validation"
+    },
+    {
+      "material": "rope",
+      "part": "rope-coil-upper",
+      "box": [
+        919,
+        350,
+        924,
+        357
+      ],
+      "split": "train"
+    },
+    {
+      "material": "rope",
+      "part": "bow",
+      "box": [
+        1156,
+        543,
+        1161,
+        554
+      ],
+      "split": "train"
+    },
+    {
+      "material": "rope",
+      "part": "rope-coil-upper",
+      "box": [
+        948,
+        380,
+        955,
+        384
+      ],
+      "split": "validation"
+    },
+    {
+      "material": "sea-growth",
+      "part": "stern",
+      "box": [
+        471,
+        548,
+        477,
+        559
+      ],
+      "split": "train"
+    },
+    {
+      "material": "sea-growth",
+      "part": "bow",
+      "box": [
+        1109,
+        397,
+        1121,
+        402
+      ],
+      "split": "train"
+    },
+    {
+      "material": "sea-growth",
+      "part": "stern",
+      "box": [
+        555,
+        649,
+        562,
+        656
+      ],
+      "split": "validation"
+    }
+  ]
+}

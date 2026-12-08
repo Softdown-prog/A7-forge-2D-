@@ -54,7 +54,19 @@ class TubePart(TypedDict):
     sides: NotRequired[int]
 
 
-Part: TypeAlias = SolidPart | TubePart
+class TorusPart(TypedDict):
+    id: str
+    kind: Literal["torus"]
+    material: str
+    center: Vec3
+    majorRadius: Number
+    minorRadius: Number
+    majorSegments: NotRequired[int]
+    minorSegments: NotRequired[int]
+    rotation: NotRequired[Vec3]
+
+
+Part: TypeAlias = SolidPart | TubePart | TorusPart
 
 
 class RigJoint(TypedDict):

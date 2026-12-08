@@ -75,3 +75,31 @@ Four local synthetic tests passed, including phase inversion, neutral detail,
 background contamination and source/region validation. The original source
 is not committed. Next use explicit reviewed material/foreground annotations
 or a genuine alpha source, then build static geometry without inferred depth.
+
+## Material color evidence (abstention required)
+
+The optional `reference_materials` diagnostic consumes the exact static
+layout and calibrated checker policy. It uses disjoint, manually annotated
+training and held-out validation rectangles, restricted to the existing
+foreground evidence. Each training rectangle supplies a median RGB prototype.
+Nearest RGB distance must be at most 22 and lead the next allowed material
+by at least 8. The layout restricts material names per part; aliases are
+explicit. Held-out checks compare against all labels and disable any class
+without a strict majority of correct candidate pixels. A disabled class is
+not removed from competition to manufacture confidence. The output mask uses
+0 for outside evidence, 1 for unknown and 2+ for material color candidates.
+No input pixels or earlier evidence are changed; no material is confirmed.
+
+```bash
+python -m visitor_forge_2d.reference_materials --image source.jpg --layout reference.layout.json --checker reference.checker-policy.json --policy reference.material-policy.json --output report.json --mask labels.png
+```
+
+Shipwreck replay: 15 manually estimated rectangles (10 training, 5 held out),
+five labels (wood includes weathered wood), all 16 parts processed. Validation
+correct/eligible: cloth 16/56, metal 5/48, rope 6/28, sea-growth 8/49, wood
+1/17. No label passed; all 262,737 foreground candidates remain unknown.
+Four local synthetic tests passed. This is a negative real-image result,
+not a successful semantic segmentation. Sample rectangles are provisional
+and pixel counts are not independent observations. Texture, shape and reviewed
+spatial regions are needed before labeling the real wreck. Preserve the
+failure as a regression fixture; do not lower thresholds to force a result.

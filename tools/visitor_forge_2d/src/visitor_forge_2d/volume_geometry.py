@@ -66,3 +66,25 @@ def tube(points, radii, sides=12):
     for j in range(1,sides-1):
         faces.extend([(0,j+1,j),(last,last+j,last+j+1)])
     return vertices,faces
+
+def torus(major_radius, minor_radius, major_segments=32, minor_segments=12):
+    """Closed ring mesh in the XY plane, with outward winding and no seam duplicates.
+
+    Inputs are validated at the declarative recipe boundary.
+    """
+    vertices = []
+    for i in range(major_segments):
+        u = math.tau * i / major_segments
+        for j in range(minor_segments):
+            v = math.tau * j / minor_segments
+            r = major_radius + minor_radius * math.cos(v)
+            vertices.append((r * math.cos(u), r * math.sin(u), minor_radius * math.sin(v)))
+    faces = []
+    for i in range(major_segments):
+        for j in range(minor_segments):
+            a = i * minor_segments + j
+            b = ((i + 1) % major_segments) * minor_segments + j
+            c = ((i + 1) % major_segments) * minor_segments + (j + 1) % minor_segments
+            d = i * minor_segments + (j + 1) % minor_segments
+            faces.extend(((a, b, c), (a, c, d)))
+    return vertices, faces
