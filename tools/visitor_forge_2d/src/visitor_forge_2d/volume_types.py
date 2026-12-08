@@ -116,8 +116,19 @@ class BezierTubePart(TypedDict):
     rightHandles: NotRequired[list[Vec3]]
 
 
+class PolygonPart(TypedDict):
+    id: str
+    kind: Literal["polygonSolid"]
+    material: str
+    points: list[Vec3]
+    thickness: Number
+    offset: NotRequired[Number]
+    center: NotRequired[Vec3]
+    rotation: NotRequired[Vec3]
+
+
 Part: TypeAlias = (SolidPart | TubePart | TorusPart | CylinderPart | FrustumPart
-                   | IcospherePart | BezierTubePart)
+                   | IcospherePart | BezierTubePart | PolygonPart)
 
 
 class RigJoint(TypedDict):

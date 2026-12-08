@@ -93,3 +93,17 @@ and tube, preserving original source parameters in JSON. Blender-specific
 icosphere orientation, AUTO handles, radius interpolation, bevel tessellation
 and frames remain explicit parity gaps, as do displacement and smooth shading.
 No inventory image is rendered by these inspections.
+
+
+## Native polygonSolid (issue #177)
+
+A simple planar polygon of 3–128 XYZ points is triangulated with concave
+ear clipping and extruded into a closed mesh. Specify thickness, optional
+offset [-1,1] (default 0, centered), optional center translation and XYZ
+Euler rotation. Original vertex coordinates and winding are retained.
+Self-intersection, nonplanarity and numerical degeneracy are rejected,
+not flattened, approximated, or repaired. These remain explicit source
+compatibility gaps, as do source solidify triangulation parity and smooth
+normals. The inspection probes each source polygon through the native mesh
+path, without rasterization. It does not fill arbitrary holes or infer 3D
+geometry from an atlas silhouette.

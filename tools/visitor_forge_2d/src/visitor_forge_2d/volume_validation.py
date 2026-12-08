@@ -74,6 +74,8 @@ def validate_part(value: object, path: str, materials: dict) -> None:
         radial = {"radius"} if kind == "cylinder" else {"bottomRadius", "topRadius"}
         fields(part, path, common | {"center", "height", "sides"} | radial,
                {"scale", "rotation", "phase"})
+    elif kind == "polygonSolid":
+        fields(part, path, common | {"points", "thickness"}, {"offset", "center", "rotation"})
     elif kind == "icosphere":
         fields(part, path, common | {"center", "radii", "subdivisions"}, {"rotation"})
     elif kind == "bezierTube":
@@ -82,7 +84,7 @@ def validate_part(value: object, path: str, materials: dict) -> None:
     elif kind in ("box", "ellipsoid"):
         fields(part, path, common | {"center", "radii"}, {"rotation"})
     else:
-        fail(path + ".kind", "Expected box, ellipsoid, tube, torus, cylinder, frustum, icosphere or bezierTube")
+        fail(path + ".kind", "Expected box, ellipsoid, tube, torus, cylinder, frustum, icosphere, bezierTube or polygonSolid")
     identifier(part["id"], path + ".id")
     identifier(part["material"], path + ".material")
     if part["material"] not in materials:
@@ -107,6 +109,13 @@ def validate_part(value: object, path: str, materials: dict) -> None:
                 if key in part:
                     for i, handle in enumerate(array(part[key], path + "." + key, len(points), len(points))):
                         vector(handle, f"{path}.{key}[{i}]", -40, 40)
+    elif kind == "polygonSolid":
+        for i, point in enumerate(array(part["points"], path + ".points", 3, 128)):
+            vector(point, f"{path}.points[{i}]", -20, 20)
+        number(part["thickness"], path + ".thickness", 0, 10, exclusive_low=True)
+        number(part.get("offset", 0), path + ".offset", -1, 1)
+        vector(part.get("center", [0, 0, 0]), path + ".center", -20, 20)
+        vector(part.get("rotation", [0, 0, 0]), path + ".rotation")
     elif kind == "torus":
         vector(part["center"], path + ".center", -20, 20)
         number(part["majorRadius"], path + ".majorRadius", 0, 10, exclusive_low=True)

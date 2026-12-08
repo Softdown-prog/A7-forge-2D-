@@ -11,7 +11,7 @@ GEOMETRY_GAPS = {
     "cone": (),
     "cyl": ("smooth_vertex_normals",),
     "tube": ("bezier_source_handle_radius_frame_parity", "bezier_source_bevel_tessellation_parity", "smooth_vertex_normals"),
-    "poly": ("polygon_solidify", "smooth_vertex_normals"),
+    "poly": ("smooth_vertex_normals", "polygon_source_solidify_parity"),
     "grid": ("deformed_grid_solidify_subdivision", "smooth_vertex_normals"),
     "torus": ("smooth_vertex_normals",),
 }
@@ -55,6 +55,17 @@ def probe_curved(kind, args):
     return len(triangles)
 
 
+def probe_polygon(args):
+    part = {"id": "probe", "kind": "polygonSolid", "material": "probe",
+            "points": args["pts"], "thickness": args["thick"],
+            "offset": args["solidifyOffset"], "center": args["loc"],
+            "rotation": [math.degrees(x) for x in args["rot"]]}
+    return len(mesh({"contract": "A7_VOLUMETRIC_V1",
+                     "materials": {"probe": [0, 0, 0]},
+                     "camera": {"elevation": 28, "span": 2, "target": [0, 0, 0]},
+                     "parts": [part]}))
+
+
 def inspect_source(recipe):
     if set(recipe) != {"contract", "assetId", "source", "palette", "materials",
                        "operations", "orientationDegrees", "studio", "framing"}:
@@ -83,6 +94,12 @@ def inspect_source(recipe):
                 geometry_probe = {"triangles": probe_radial(kind, args)}
             except (ValueError, KeyError, TypeError) as error:
                 features.add("native_radial_parameter_incompatibility")
+                geometry_probe = {"error": str(error)}
+        if kind == "poly":
+            try:
+                geometry_probe = {"triangles": probe_polygon(args)}
+            except (ValueError, KeyError, TypeError) as error:
+                features.add("native_polygon_parameter_incompatibility")
                 geometry_probe = {"error": str(error)}
         if kind in ("sphere", "tube"):
             try:

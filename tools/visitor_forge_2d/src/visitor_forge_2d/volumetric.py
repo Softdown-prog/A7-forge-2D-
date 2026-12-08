@@ -8,6 +8,7 @@ from PIL import Image
 
 from .volume_geometry import rotate_xyz, tube, torus, frustum
 from .volume_curved_geometry import icosphere, bezier_tube
+from .volume_polygon_geometry import polygon_solid
 from .volume_validation import validate_recipe
 from .volume_materials import settings, shade, ShadowMap, samples, base_color
 
@@ -66,6 +67,15 @@ def mesh(recipe):
             if any(abs(v)>20 for p in points for v in p):
                 raise ValueError("Tube coordinate outside bounds")
             vertices, faces = tube(points, part["radii"], part.get("sides",12))
+            triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
+            continue
+        if part["kind"] == "polygonSolid":
+            vertices, faces = polygon_solid(part["points"], part["thickness"],
+                                            part.get("offset", 0))
+            angles = part.get("rotation", [0, 0, 0])
+            center = part.get("center", [0, 0, 0])
+            vertices = [tuple(c+t for c,t in zip(center,rotate_xyz(v,angles)))
+                        for v in vertices]
             triangles.extend((name,mat,tuple(vertices[i] for i in face)) for face in faces)
             continue
         if part["kind"] == "bezierTube":
