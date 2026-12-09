@@ -66,3 +66,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [`reference_recognition.py`](reference_recognition.py) — medidas 2D, descritor visual versionado, classificação candidata com validação por família e opção de indexar no pgvector.
 - [Contrato e testes](../../../docs/A7_REFERENCE_RECOGNITION.md)
+
+A análise genérica sem layout em [visual_observation.py](visual_observation.py) é usada pela [ingestão de Drive](../../../runtime/DRIVE_RUNBOOK.md). Registra limites de cobertura e distingue geometria de vetores de similaridade.

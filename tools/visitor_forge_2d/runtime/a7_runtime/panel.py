@@ -10,14 +10,20 @@ from .worker import MAX_HEARTBEAT_AGE
 
 def snapshot(path):
     try:
-        status = load(path.read_bytes())
+        status = load(path.read_bytes(), 4096)
         if status["version"] != 1:
             raise Rejected("unsupported panel contract")
         age = time.time() - status["time"]
         if not -5 <= age <= MAX_HEARTBEAT_AGE:
             return {"version": 1, "healthy": False, "reason": "stale", "time": status["time"]}
-        return {key: status[key] for key in ("version", "healthy", "release", "time", "dependencies",
+        result = {key: status[key] for key in ("version", "healthy", "release", "time", "dependencies",
                                              "paused", "maintenance", "queued", "running", "succeeded", "failed")}
+        if "drive" in status:
+            fields = ("version", "enabled", "state", "found", "pending", "processed", "duplicates", "failed",
+                      "quarantined", "skipped", "partial", "averageSeconds", "evidence", "lastSync",
+                      "lastScan", "manualPending", "cpuPercent", "memoryBytes")
+            result["drive"] = {key: status["drive"][key] for key in fields}
+        return result
     except (OSError, Rejected, KeyError, TypeError):
         return {"version": 1, "healthy": False, "reason": "missing_or_invalid"}
 

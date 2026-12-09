@@ -5,7 +5,7 @@ ENV PATH="${VIRTUAL_ENV}/bin:${PATH}" PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv "${VIRTUAL_ENV}"
 COPY pyproject.toml /package/
 WORKDIR /package
-RUN python -c 'import pathlib,tomllib; p=tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]; pathlib.Path("/requirements.txt").write_text("\n".join(p["dependencies"] + p["optional-dependencies"]["knowledge"])+"\n")' \
+RUN python -c 'import pathlib,tomllib; p=tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]; pathlib.Path("/requirements.txt").write_text("\n".join(p["dependencies"] + p["optional-dependencies"]["knowledge"] + p["optional-dependencies"]["drive"])+"\n")' \
     && python -m pip install --no-cache-dir -r /requirements.txt 'setuptools==80.9.0'
 COPY src/ /package/src/
 COPY third_party/libmypaint/NOTICE.txt /package/third_party/libmypaint/

@@ -14,6 +14,8 @@ import time
 
 from .contract import MAX_REQUEST, Rejected, dumps, load
 from .queue import MAX_RESULT_BYTES, Busy, count_env
+from .drive.client import enabled as drive_enabled
+from .drive.state import finish_lease
 
 HEARTBEAT_SECONDS = 2
 MAX_HEARTBEAT_AGE = 15
@@ -87,8 +89,9 @@ def child_environment():
     return {name: os.environ[name] for name in allowed if name in os.environ}
 
 
-def start_process(module, *, args=(), directory=None, standard_input=None):
-    return subprocess.Popen([sys.executable, "-m", module, *args], cwd=directory, env=child_environment(),
+def start_process(module, *, args=(), directory=None, standard_input=None, extra_env=None):
+    return subprocess.Popen([sys.executable, "-m", module, *args], cwd=directory,
+                            env={**child_environment(), **(extra_env or {})},
                             stdin=standard_input or subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL, start_new_session=True)
 
@@ -128,6 +131,25 @@ def sync_directory(path):
         os.close(descriptor)
 
 
+class Resources:
+    def __init__(self):
+        self.last = None
+        self.cgroup = Path("/sys/fs/cgroup")
+
+    def sample(self):
+        cpu = memory = None
+        try:
+            memory = int((self.cgroup / "memory.current").read_text())
+            stats = dict(line.split() for line in (self.cgroup / "cpu.stat").read_text().splitlines())
+            current = (time.monotonic(), int(stats["usage_usec"]))
+            if self.last and current[0] > self.last[0]:
+                cpu = round(max(0, current[1] - self.last[1]) / ((current[0] - self.last[0]) * 10000), 1)
+            self.last = current
+        except (OSError, ValueError, KeyError):
+            pass
+        return {"cpuPercent": cpu, "memoryBytes": memory}
+
+
 class Worker:
     def __init__(self, queue, status_path, health_path):
         self.queue = queue
@@ -142,6 +164,16 @@ class Worker:
         self.stopping = False
         self.next_probe = 0
         self.next_heartbeat = 0
+        self.drive = None
+        self.drive_first = False
+        self.next_drive_poll = 0
+        self.resources = Resources()
+        if drive_enabled():
+            from .drive.state import DriveQueue
+            self.drive = DriveQueue(queue)
+            self.drive.initialize()
+            self.drive.clean_terminal()
+        finish_lease(queue, "interrupted", self.drive.interval if self.drive else 300)
 
     def stop(self, *_):
         self.stopping = True
@@ -157,6 +189,35 @@ class Worker:
                 pass
         self.task = process, job_id, now + self.task_timeout
 
+    def start_drive(self, now):
+        # The remote task adapter never receives these settings.
+        kind = self.drive.claim()
+        if kind is None:
+            self.next_drive_poll = now + 1
+            return False
+        from .tasks import APP_DSN, R2
+        names = (APP_DSN, *R2, "A7_R2_BUCKET", "A7_GOOGLE_DRIVE_ENABLED",
+                 "A7_GOOGLE_DRIVE_CREDENTIALS", "A7_GOOGLE_DRIVE_FOLDER_ID",
+                 "A7_GOOGLE_DRIVE_INTERVAL", "A7_GOOGLE_DRIVE_MAX_BYTES",
+                 "A7_GOOGLE_DRIVE_MAX_PIXELS")
+        env = {name: os.environ[name] for name in names if name in os.environ}
+        env["A7_RUNTIME_STATE"] = str(self.queue.root)
+        process = start_process("a7_runtime.drive.job", args=(kind,), extra_env=env)
+        self.task = process, None, now + min(120, self.task_timeout)
+        return True
+
+    def schedule(self, now):
+        can_drive = self.drive and not self.probe and now >= self.next_drive_poll
+        if can_drive and self.drive_first and self.start_drive(now):
+            self.drive_first = False
+            return
+        job = self.queue.claim()
+        if job:
+            self.start_task(*job, now)
+            self.drive_first = True
+        elif can_drive and not self.drive_first:
+            self.start_drive(now)
+
     def monitor_task(self, now):
         process, job_id, deadline = self.task
         code = process.poll()
@@ -165,6 +226,11 @@ class Worker:
             return
         if code is None:
             terminate(process)
+        if job_id is None:
+            finish_lease(self.queue, "timeout" if code is None else "operation_failed", self.drive.interval)
+            self.task = None
+            return
+        if code is None:
             message = "execution timed out"
         elif code != 0:
             message = "task failed; verify operation inputs and service health"
@@ -190,13 +256,15 @@ class Worker:
             self.dependencies = "ready" if code == 0 else "unavailable"
             self.probe = None
             self.next_probe = now + (60 if code == 0 else 10)
-        if now >= self.next_probe and not self.stopping:
+        if now >= self.next_probe and not self.stopping and (not self.task or self.task[1] is not None):
             self.probe = start_process("a7_runtime", args=("service-check",)), now + 35
 
     def heartbeat(self):
         status = {"version": 1, "time": int(time.time()), "release": self.release,
                   "dependencies": self.dependencies, "healthy": not self.stopping and
                   self.dependencies in ("ready", "disabled"), **self.queue.summary()}
+        if self.drive:
+            status["drive"] = {**self.drive.status(), **self.resources.sample()}
         atomic_json(self.health_path, status)
         if self.status_path != self.health_path:
             atomic_json(self.status_path, status)
@@ -212,9 +280,7 @@ class Worker:
                 if self.task:
                     self.monitor_task(now)
                 if self.task is None and not self.stopping and self.dependencies in ("ready", "disabled"):
-                    job = self.queue.claim()
-                    if job:
-                        self.start_task(*job, now)
+                    self.schedule(now)
                 if now >= self.next_heartbeat:
                     self.heartbeat()
                     self.next_heartbeat = now + HEARTBEAT_SECONDS
@@ -222,6 +288,8 @@ class Worker:
         finally:
             for process in (entry[0] for entry in (self.task, self.probe) if entry):
                 terminate(process)
+            if self.drive:
+                finish_lease(self.queue, "interrupted", self.drive.interval)
             self.stopping = True
             self.heartbeat()
 
@@ -237,7 +305,7 @@ def serve(queue, socket_path, status, health):
 
 
 def health(path):
-    status = load(path.read_bytes())
+    status = load(path.read_bytes(), 4096)
     age = time.time() - status["time"]
     if not status["healthy"] or not -5 <= age <= MAX_HEARTBEAT_AGE:
         raise Rejected("runtime unhealthy or heartbeat expired")

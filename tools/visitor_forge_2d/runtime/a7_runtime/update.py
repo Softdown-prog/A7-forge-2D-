@@ -18,6 +18,8 @@ class Docker:
         self.base = ["docker", "compose", "--project-name", "a7-forge-runtime", "--env-file",
                      os.environ.get("A7_RUNTIME_CONFIG", "/etc/a7-runtime/runtime.env"),
                      "-f", str(directory / "compose.yaml"), "-f", str(directory / "compose.production.yaml")]
+        if os.environ.get("A7_RUNTIME_DRIVE_OVERLAY", "0") == "1":
+            self.base.extend(("-f", str(directory / "compose.drive.yaml")))
 
     @staticmethod
     def command(arguments, *, environment=None, timeout=120):

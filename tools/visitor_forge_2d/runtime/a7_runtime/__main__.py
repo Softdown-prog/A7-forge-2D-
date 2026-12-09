@@ -14,7 +14,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("serve", "submit", "summary", "health", "pause", "resume", "maintenance-on",
-                 "maintenance-off", "prune", "service-check", "service-smoke", "migrate"):
+                 "maintenance-off", "prune", "service-check", "service-smoke", "migrate",
+                 "drive-scan", "migrate-drive"):
         commands.add_parser(name)
     status = commands.add_parser("status")
     lookup = status.add_mutually_exclusive_group(required=True)
@@ -32,6 +33,9 @@ def main():
         elif command in ("service-check", "service-smoke", "migrate"):
             from .tasks import knowledge
             result = knowledge(command.removeprefix("service-"))
+        elif command == "migrate-drive":
+            from .drive.storage import migrate
+            result = migrate()
         else:
             queue = Queue(root)
             queue.initialize()
@@ -46,10 +50,19 @@ def main():
                 "maintenance-off": lambda: queue.set_control("maintenance", False),
                 "prune": lambda: {"pruned": queue.prune()},
             }
-            if command == "serve":
+            if command == "drive-scan":
+                from .drive.client import enabled
+                from .drive.state import DriveQueue
+                if not enabled():
+                    raise Rejected("Drive ingestion is disabled")
+                drive = DriveQueue(queue)
+                drive.initialize()
+                result = drive.schedule()
+            elif command == "serve":
                 serve(queue, socket_path, status_path, health_path)
                 return 0
-            result = operations[command]()
+            else:
+                result = operations[command]()
     except Rejected as exc:
         print(str(exc), file=sys.stderr)
         return 2

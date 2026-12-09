@@ -225,6 +225,13 @@ runbook, código de host e arquivos Compose apenas por revisão aprovada.
 A reversão é de imagem; mudanças futuras de schema precisam manter
 compatibilidade de rollback e ter procedimento de dados próprio.
 
+## Ingestão visual privada do Drive
+
+O worker existente pode descobrir e analisar imagens em uma raiz privada do
+Google Drive. A função vem desligada e é configurada somente no canal
+administrativo. O [runbook de ingestão](DRIVE_RUNBOOK.md) descreve a fila,
+as evidências, o contrato do Painel e a homologação após autorização.
+
 ## Painel e recuperação de fila
 
 Aponte a leitura do Painel existente para o comando fixo
