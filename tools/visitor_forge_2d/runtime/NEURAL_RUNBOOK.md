@@ -22,7 +22,7 @@ A cada disparo, no máximo 10 passos de minibatch 8 e timeout de 120 s
 blocos completos; não são promessa de conclusão em 48h, pois há esperas.
 Falha/timeout conserva o último checkpoint e tenta no próximo intervalo.
 Um restart recupera a lease; após 480 passos a campanha para. Aumentar
-o teto retoma a mesma campanha, não adiciona dados automaticamente.
+o teto retoma a mesma campanha; novas fontes podem entrar pelo mecanismo V1C.
 
 O limite atual de 640 MiB é insuficiente para autorizar treino. O gate exige
 cgroup v2 com memória limitada >=1280 MiB e >=1 GiB disponível no cgroup.
@@ -40,13 +40,12 @@ duplicatas exatas de vetor. Exige ao menos 15 fontes distintas após dedup.
 Reserva 20% (mínimo 3) por SHA para validação. Não garante separação
 de famílias semelhantes. Com pouca evidência, espera sem importar TF.
 
-O snapshot de treino fica congelado no primeiro checkpoint. SQLite WAL
+O snapshot inicial é congelado; V1C permite sucessores aditivos verificados. SQLite WAL
 no volume já existente guarda snapshot, hash, pesos, passo, versão do TF,
 taxa, seed e métricas em uma transação atômica. SGD não tem momento, então
 pesos+cursor representam estado de treino. Não grava no Google Drive.
 Não grava pesos no GitHub. Por padrão, A7_NEURAL_R2_BACKUP=1 arquiva
-cada checkpoint em R2 após a transação local. Campanhas incrementais
-com novos snapshots continuam como etapa futura. Preservar volume e seu backup; não executar down -v.
+cada checkpoint em R2 após a transação local. O mecanismo V1C permite expansão aditiva do snapshot. Preservar volume e seu backup; não executar down -v.
 Não descartar dataset/checkpoint para atualizar biblioteca ou versão TF.
 Uma versão incompatível deve falhar em vez de reiniciar silenciosamente.
 
@@ -55,8 +54,7 @@ Os checkpoints são candidatos mesmo se a perda piorar; nenhuma aprovação
 ou promoção automática. Registrar também baseline, medir teste independente
 por família e comparar com baseline não neural antes de usar o modelo
 na composição. Futuras fases: aprendizagem de partes revisadas, rede
-de planejamento procedural e atualização de snapshots sem esquecer
-conhecimento anterior.
+de planejamento procedural e avaliação independente de retenção em famílias reais.
 
 O heartbeat exporta objeto neural com passos, próximo horário, estado,
 contagens e MSE, sem dados sensíveis. Painel consumidor precisa adicionar
@@ -87,7 +85,42 @@ A ferramenta verifica referência, bytes, hash, formato, dimensão de pesos,
 versão TF, split e cursor antes da transação. Recusa sobrescrita de campanha.
 Executar no ambiente administrativo com o mesmo volume, não via workflow remoto.
 Não destrua volume antigo; use backup/snapshot do operador antes da recuperação.
-O checkpoint continua candidato, não modelo aprovado. Backup não significa
-aprendizado contínuo de novas imagens. A opção 0 desabilita backup externo,
+O checkpoint continua candidato, não modelo aprovado. A opção 0 desabilita backup externo,
 com risco de perda se o volume falhar; reativar envia o último checkpoint
 pendente antes de novos passos. A operação real ainda exige homologação R2.
+
+## V1C — aprendizado incremental com replay
+
+A7_NEURAL_INCREMENTAL=1 (somente quando o treino está habilitado) consulta
+fontes novas antes de cada fatia de treino. SELECT exclui todos os SHA já
+presentes, limita candidatos a 512 e usa a versão original do extrator e
+descritor. Exclui duplicatas exatas de fonte/vetor; grupos de 4..32 fontes
+novas entram por revisão candidata até o teto acumulado de 512 fontes.
+Não remove fontes antigas nem muda a validação inicial, que permanece fora
+do treino. Não confundir esse holdout por SHA com famílias independentes.
+A consulta limitada pode não descobrir todas as fontes em corpus muito grande.
+
+Cada minibatch de 8 após a expansão usa 4 fontes do treino original e 4
+das adições acumuladas, em sequência determinística. Reusa pesos e passo
+anteriores; registra geração, hash do dataset pai e hash da validação.
+A transação exige sucessor aditivo e preservação exata de pesos anteriores
+em caso de rejeição. Backup pendente é resolvido antes de nova expansão.
+O MSE do holdout original não pode exceder em .002 absoluto o valor
+medido antes da primeira expansão, nem piorar além de .002 na expansão;
+MSE de treino nas fontes novas não pode aumentar na primeira fatia.
+As tolerâncias são política experimental, não garantia de ausência de
+esquecimento, qualidade artística ou generalização. Se rejeitar expansão,
+registra hash rejeitado para não repetir o mesmo snapshot no próximo job;
+pode continuar treinando dados anteriores. Se uma fatia sem expansão
+violar o limite de retenção, mantém checkpoint e cursor, sinalizando
+retention_rejected (pode exigir ajuste/revisão). Não executa mais de 10
+passos por fatia. Sem incremento além do teto de campanha (480 padrão);
+aumentar teto explicitamente para continuar. Sem substituição automática
+de fontes ao chegar a 512, nem treino de dados de outras versões.
+
+O backup V1 continua compatível com datasets antigos e verifica linhagem
+local e estrutura de snapshots expandidos. O histórico de objetos no R2
+preserva revisões quando backup ativo; recuperação não apaga campanhas.
+Painel exporta datasetGeneration e retentionBaselineMSE, sem imagens ou pesos.
+O teste sintético não comprova retenção artística; homologar dados reais,
+medir comparação independente por família e revisar antes de usar na arte.

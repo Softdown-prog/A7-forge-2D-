@@ -47,7 +47,7 @@ def dataset(rows):
     return {"model": MODEL, "train": ordered[hold:], "validation": ordered[:hold]}
 
 
-def capture_dataset():
+def capture_dataset(existing=None):
     from .tasks import configure_services, APP_DSN
     from visitor_forge_2d import knowledge_services as svc, reference_recognition as rec
     from visitor_forge_2d.visual_observation import VERSION
@@ -57,10 +57,18 @@ def capture_dataset():
         conn.execute("SET TRANSACTION READ ONLY")
         conn.execute("SET LOCAL statement_timeout = '10s'")
         with conn.cursor() as cur:
+            if existing is not None and (existing.get("extractorVersion")!=VERSION
+                    or existing.get("descriptorModel")!=rec.MODEL):
+                raise ValueError("Extractor changed; preserve existing campaign")
+            excluded=[sha for sha,_ in existing["train"]+existing["validation"]] if existing else []
             cur.execute("""SELECT DISTINCT ON (source_sha256) source_sha256, embedding::text
                 FROM a7_knowledge.drive_descriptors WHERE extractor_version=%s AND model=%s
-                ORDER BY source_sha256, region LIMIT 512""", (VERSION, rec.MODEL))
+                AND NOT (source_sha256=ANY(%s::text[]))
+                ORDER BY source_sha256, region LIMIT 512""", (VERSION, rec.MODEL, excluded))
             rows = [(sha, json.loads(vector)) for sha, vector in cur.fetchall()]
+    if existing is not None:
+        from .neural_incremental import extend
+        return extend(existing,rows)
     data = dataset(rows)
     if data is not None:
         data.update(extractorVersion=VERSION, descriptorModel=rec.MODEL)
@@ -83,6 +91,8 @@ class Schedule:
                 conn.execute("ALTER TABLE neural_schedule ADD COLUMN backup_step INTEGER NOT NULL DEFAULT 0")
             if "backup_sha" not in columns:
                 conn.execute("ALTER TABLE neural_schedule ADD COLUMN backup_sha TEXT")
+            if "rejected_dataset" not in columns:
+                conn.execute("ALTER TABLE neural_schedule ADD COLUMN rejected_dataset TEXT")
             conn.execute("INSERT OR IGNORE INTO neural_schedule(id) VALUES(1)")
             if recover:
                 conn.execute("""UPDATE neural_schedule SET running=0,result='interrupted'
@@ -123,13 +133,28 @@ class Schedule:
         # One WAL transaction: dataset, weights, step and metrics commit together.
         # No partial checkpoint can advance the cursor.
         with self.queue.transaction() as conn:
-            row = conn.execute("SELECT running,steps,data FROM neural_schedule WHERE id=1").fetchone()
+            row = conn.execute("SELECT running,steps,data,checkpoint FROM neural_schedule WHERE id=1").fetchone()
             if not row["running"] or row["steps"] != (previous["step"] if previous else 0):
                 raise ValueError("Stale training lease")
-            if row["data"] is not None and digest(json.loads(row["data"])) != digest(data):
-                raise ValueError("Training snapshot changed")
+            if row["data"] is not None:
+                from .neural_incremental import check_extension
+                old=json.loads(row["data"])
+                if previous is None or digest(json.loads(row["checkpoint"]))!=digest(previous):
+                    raise ValueError("Stale previous checkpoint")
+                check_extension(old,data)
+                if result["datasetSha256"]!=digest(data) or result["step"]<=previous["step"]:
+                    raise ValueError("Invalid successor checkpoint")
             conn.execute("""UPDATE neural_schedule SET data=?,checkpoint=?,steps=? WHERE id=1""",
                          (json.dumps(data,allow_nan=False), json.dumps(result,allow_nan=False), result["step"]))
+
+    def rejected_dataset(self):
+        with self.queue.transaction() as conn:
+            return conn.execute("SELECT rejected_dataset FROM neural_schedule WHERE id=1").fetchone()[0]
+
+    def reject_extension(self,data):
+        with self.queue.transaction() as conn:
+            conn.execute("UPDATE neural_schedule SET rejected_dataset=? WHERE id=1 AND running=1",
+                         (digest(data),))
 
     def mark_backup(self,data,cp,sha):
         with self.queue.transaction() as conn:
@@ -143,16 +168,19 @@ class Schedule:
 
     def status(self):
         with self.queue.transaction() as conn:
-            row = conn.execute("SELECT running,next_at,result,steps,checkpoint,backup_step,backup_sha FROM neural_schedule WHERE id=1").fetchone()
+            row = conn.execute("SELECT running,next_at,result,steps,checkpoint,backup_step,backup_sha,data FROM neural_schedule WHERE id=1").fetchone()
         cp = json.loads(row["checkpoint"]) if row["checkpoint"] else {}
         return {"version":1, "enabled":True, "state":row["result"], "running":bool(row["running"]),
                 "nextAt":row["next_at"], "steps":row["steps"], "maxSteps":self.total,
                 "validationMSE":cp.get("validationMSE"), "trainSources":cp.get("trainSources",0),
                 "validationSources":cp.get("validationSources",0),
-                "backupStep":row["backup_step"], "backupSha256":row["backup_sha"]}
+                "backupStep":row["backup_step"], "backupSha256":row["backup_sha"],
+                "datasetGeneration":(json.loads(row["data"]).get("incremental",{}).get("generation",0)
+                                     if row["data"] else 0),
+                "retentionBaselineMSE":cp.get("retentionBaselineMSE")}
 
 
-def train(data, previous, steps, total):
+def train(data, previous, steps, total, previous_data=None):
     # No TensorFlow import in the idle parent or normal render/Drive jobs.
     import tensorflow as tf
     import numpy as np
@@ -162,10 +190,17 @@ def train(data, previous, steps, total):
         tf.keras.layers.Dense(12,activation="relu",name="latent"),
         tf.keras.layers.Dense(24,activation="relu"),
         tf.keras.layers.Dense(36,activation="sigmoid")])
+    from . import neural_incremental as inc
+    inc.validate(data)
     identity = digest(data)
+    expanded = previous is not None and previous["datasetSha256"]!=identity
+    if expanded:
+        if previous_data is None or digest(previous_data)!=previous["datasetSha256"]:
+            raise ValueError("Missing predecessor dataset")
+        inc.check_extension(previous_data,data)
     start = 0
     if previous is not None:
-        if (previous["model"] != MODEL or previous["datasetSha256"] != identity
+        if (previous["model"] != MODEL or (not expanded and previous["datasetSha256"] != identity)
                 or previous["tensorflow"] != tf.__version__ or previous["learningRate"] != LR
                 or previous["seed"] != SEED):
             raise ValueError("Incompatible checkpoint; preserve old campaign")
@@ -181,10 +216,13 @@ def train(data, previous, steps, total):
     def loss(x):
         return tf.reduce_mean(tf.square(model(x,training=False)-x))
     initial = float(loss(valid_x).numpy())
+    retention = previous.get("retentionBaselineMSE",initial) if previous and data.get("incremental") else None
+    new_x = train_x[len(previous_data["train"]):] if expanded else None
+    new_initial = float(loss(new_x).numpy()) if expanded else None
     end = min(start+steps,total)
     # Plain SGD, no momentum or hidden optimizer state. Cursor selects next batch.
     for step in range(start,end):
-        indices = [(step*BATCH+i)%len(data["train"]) for i in range(BATCH)]
+        indices = inc.indices(data,step,BATCH)
         x = tf.gather(train_x,indices)
         with tf.GradientTape() as tape:
             value = tf.reduce_mean(tf.square(model(x,training=True)-x))
@@ -195,13 +233,18 @@ def train(data, previous, steps, total):
     final = float(loss(valid_x).numpy())
     if not math.isfinite(initial) or not math.isfinite(final):
         raise ValueError("Nonfinite validation loss")
-    return {"model":MODEL, "tensorflow":tf.__version__, "datasetSha256":identity,
+    result = {"model":MODEL, "tensorflow":tf.__version__, "datasetSha256":identity,
             "step":end, "seed":SEED, "learningRate":LR,
             "trainSources":len(data["train"]), "validationSources":len(data["validation"]),
             "initialValidationMSE":previous["initialValidationMSE"] if previous else initial,
             "previousValidationMSE":initial, "validationMSE":final,
             "weights":[v.tolist() for v in model.get_weights()],
             "artApproved":False, "runtimePromotion":False}
+    if retention is not None:
+        result["retentionBaselineMSE"]=retention
+    if expanded:
+        result.update(previousNewTrainingMSE=new_initial,newTrainingMSE=float(loss(new_x).numpy()))
+    return result
 
 
 def main():
@@ -220,7 +263,19 @@ def main():
             data = capture_dataset()
         if data is None:
             return 3
-        result = train(data,previous,schedule.steps,schedule.total)
+        from . import neural_incremental as inc
+        old=data
+        if previous is not None and inc.enabled() and previous["step"]<schedule.total:
+            if len(data["train"])+len(data["validation"])<=inc.MAX_SOURCES-inc.MIN_NEW:
+                candidate=capture_dataset(data)
+                if candidate is not None and digest(candidate)!=schedule.rejected_dataset():
+                    data=candidate
+        expanded=digest(data)!=digest(old)
+        result = train(data,previous,schedule.steps,schedule.total,previous_data=old)
+        if not inc.acceptable(result,previous,expanded):
+            if expanded:
+                schedule.reject_extension(data)
+            return 5  # Old weights and cursor remain untouched.
         schedule.checkpoint(data,previous,result)
         if neural_backup.enabled():
             neural_backup.backup(schedule,data,result)

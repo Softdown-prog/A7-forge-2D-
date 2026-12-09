@@ -215,7 +215,7 @@ class Worker:
             return False
         env = {key: os.environ[key] for key in (
             "A7_KNOWLEDGE_DSN", "A7_NEURAL_ENABLED", "A7_NEURAL_STEPS",
-            "A7_NEURAL_MAX_STEPS", "A7_NEURAL_INTERVAL", "A7_NEURAL_R2_BACKUP",
+            "A7_NEURAL_MAX_STEPS", "A7_NEURAL_INTERVAL", "A7_NEURAL_R2_BACKUP", "A7_NEURAL_INCREMENTAL",
             "A7_R2_ENDPOINT", "A7_R2_ACCESS_KEY_ID", "A7_R2_SECRET_ACCESS_KEY", "A7_R2_BUCKET") if key in os.environ}
         env.update(A7_RUNTIME_STATE=str(self.queue.root), CUDA_VISIBLE_DEVICES="-1",
                    TF_NUM_INTRAOP_THREADS="1", TF_NUM_INTEROP_THREADS="1",
@@ -252,7 +252,7 @@ class Worker:
         if code is None:
             terminate(process)
         if job_id == "neural-internal":
-            self.neural.finish({0:"checkpointed",3:"waiting_data",4:"complete"}.get(
+            self.neural.finish({0:"checkpointed",3:"waiting_data",4:"complete",5:"retention_rejected"}.get(
                 code, "timeout" if code is None else "failed"))
             self.task = None
             return

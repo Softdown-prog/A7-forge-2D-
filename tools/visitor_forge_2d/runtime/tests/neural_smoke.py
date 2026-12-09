@@ -37,3 +37,22 @@ with tempfile.TemporaryDirectory() as directory:
     assert second["artApproved"] is False
     assert schedule.status()["steps"]==4
 print("A7 CPU neural checkpoint/resume passed")
+
+# Exercise real weight transfer with the expanded snapshot, not a reset.
+from a7_runtime import neural_incremental as inc, neural_backup
+extra=[]
+for i in range(20,28):
+    v=[0.0]*36
+    v[i]=1.0
+    extra.append((f"{i:064x}",v))
+expanded=inc.extend(frozen,extra)
+candidate=train(expanded,second,2,10,previous_data=frozen)
+assert candidate["step"]==6
+assert candidate["datasetSha256"]!=second["datasetSha256"]
+assert candidate["retentionBaselineMSE"]==candidate["previousValidationMSE"]
+raw=neural_backup.pack(expanded,candidate)
+from hashlib import sha256
+from a7_runtime.neural import digest
+recovered,weights=neural_backup.unpack(raw,digest(expanded),sha256(raw).hexdigest())
+assert digest(recovered)==digest(expanded) and weights==candidate
+print("A7 incremental CPU weight transfer and backup codec passed")

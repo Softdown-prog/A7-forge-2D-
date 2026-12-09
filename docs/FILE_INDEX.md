@@ -1036,3 +1036,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [neural_backup.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_backup.py)
 - [test_neural_backup.py](../tools/visitor_forge_2d/runtime/tests/test_neural_backup.py)
+
+## Aprendizado incremental neural
+
+- [neural_incremental.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_incremental.py)
+- [test_neural_incremental.py](../tools/visitor_forge_2d/runtime/tests/test_neural_incremental.py)

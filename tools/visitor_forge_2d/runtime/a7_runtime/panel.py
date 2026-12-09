@@ -27,6 +27,9 @@ def snapshot(path):
             fields = ("version","enabled","state","running","nextAt","steps","maxSteps",
                       "validationMSE","trainSources","validationSources","backupStep","backupSha256")
             result["neural"] = {key: status["neural"][key] for key in fields}
+            for key in ("datasetGeneration","retentionBaselineMSE"):
+                if key in status["neural"]:
+                    result["neural"][key]=status["neural"][key]
         return result
     except (OSError, Rejected, KeyError, TypeError):
         return {"version": 1, "healthy": False, "reason": "missing_or_invalid"}

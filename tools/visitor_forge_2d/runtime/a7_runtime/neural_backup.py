@@ -27,7 +27,6 @@ def valid_number(value):
 
 
 def validate(data,cp):
-    from .neural import dataset
     if not isinstance(data,dict) or not isinstance(cp,dict):
         raise ValueError("Missing checkpoint or data")
     if data.get("model")!=MODEL or cp.get("model")!=MODEL or cp.get("datasetSha256")!=digest(data):
@@ -41,9 +40,14 @@ def validate(data,cp):
     train,valid=data["train"],data["validation"]
     if not isinstance(train,list) or not isinstance(valid,list) or len(train)+len(valid)>512:
         raise ValueError("Invalid dataset size")
-    rebuilt=dataset(train+valid)
-    if rebuilt is None or digest(rebuilt["train"])!=digest(train) or digest(rebuilt["validation"])!=digest(valid):
-        raise ValueError("Invalid dataset split or duplicate descriptor")
+    from .neural_incremental import validate as validate_dataset
+    validate_dataset(data)
+    if data.get("incremental"):
+        if not valid_number(cp.get("retentionBaselineMSE")) or not 0<=cp["retentionBaselineMSE"]<=1:
+            raise ValueError("Missing retention baseline")
+    for key in ("newTrainingMSE","previousNewTrainingMSE"):
+        if key in cp and (not valid_number(cp[key]) or not 0<=cp[key]<=1):
+            raise ValueError("Invalid new-source training metric")
     if cp.get("trainSources")!=len(train) or cp.get("validationSources")!=len(valid):
         raise ValueError("Invalid source counts")
     for key in ("initialValidationMSE","previousValidationMSE","validationMSE"):
