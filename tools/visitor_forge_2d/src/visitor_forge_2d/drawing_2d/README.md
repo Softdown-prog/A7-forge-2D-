@@ -24,3 +24,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [semantic_composition.py](semantic_composition.py) — composição guiada por máscaras e primitivas revisadas. [Contrato](../../../docs/A7_SEMANTIC_COMPOSITION.md).
 
 - [semantic_critique.py](semantic_critique.py) — autocrítica geométrica e busca limitada. [Contrato](../../../docs/A7_SEMANTIC_CRITIQUE.md).
+
+- [semantic_attachments.py](semantic_attachments.py) — soquetes 2D, alinhamento e restrições raster. [Contrato](../../../docs/A7_SEMANTIC_ATTACHMENTS.md).

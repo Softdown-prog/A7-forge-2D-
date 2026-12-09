@@ -50,3 +50,5 @@ Antes de ampliar, medir tempo/RSS e revisar casos reais com partes
 anotadas. Para generalização, usar famílias inéditas sem alterar os
 limiares com base no teste. Próxima etapa: restrições explícitas de
 encaixes e visibilidade por componente e autoria de novas primitivas.
+
+Continuação: [encaixes V3.1](A7_SEMANTIC_ATTACHMENTS.md).

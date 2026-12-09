@@ -170,3 +170,68 @@ def test_critique_gates_and_blocked_composition():
     manifest["components"].pop()
     result,artifacts=critique.critique(manifest,corpus,load,raw,sha256(raw).hexdigest())
     assert result["status"]=="blocked" and not artifacts
+
+
+def attachment_fixture():
+    from visitor_forge_2d import semantic_attachments as att
+    manifest,corpus,forms=fixture()
+    load=lambda row:forms[row["form"]]
+    base=compose.build(manifest,corpus,load)
+    pins={r["slot"]:r["revision"] for r in base["selections"]}
+    spec={"contract":att.CONTRACT,"manifestSha256":sem.digest(manifest),
+          "attachments":[{"parent":{"slot":"body","revision":pins["body"],"point":[20,10]},
+                          "child":{"slot":"lid","revision":pins["lid"],"point":[20,30]},
+                          "tolerance":.01,"maxTranslation":64,"contactRadius":3}],
+          "overlaps":[{"a":"body","b":"lid","minFraction":0,"maxFraction":.3}],
+          "visibility":[{"slot":"body","minFraction":.7}]}
+    return manifest,corpus,load,spec
+
+
+def test_attachment_alignment_and_original_preservation():
+    from visitor_forge_2d import semantic_attachments as att
+    manifest,corpus,load,spec=attachment_fixture()
+    # Body centered in y=40..88, lid in y=14..62: attachment
+    # aligns local top of body to local bottom of lid.
+    before=sem.digest(manifest)
+    result,assets=att.attach(manifest,corpus,load,spec)
+    assert result["status"]=="aligned_candidate"
+    assert not result["baseline"]["passed"] and result["candidate"]["passed"]
+    assert result["candidate"]["checks"][0]["distance"]<.01
+    assert result["candidate"]["checks"][0]["socketPixelsPresent"]
+    assert sem.digest(manifest)==before
+    assert assets["baseline-recipe.json"]!=assets["candidate-recipe.json"]
+    assert result["candidateRecipeSha256"]==sem.digest(assets["candidate-recipe.json"])
+    assert not result["artApproved"]
+    assert result==att.attach(manifest,corpus,load,spec)[0]
+
+
+def test_attachment_budget_overlap_and_cycle():
+    from visitor_forge_2d import semantic_attachments as att
+    manifest,corpus,load,spec=attachment_fixture()
+    spec["attachments"][0]["maxTranslation"]=0
+    result,assets=att.attach(manifest,corpus,load,spec)
+    assert result["status"]=="blocked" and result["reason"]=="translation_budget"
+    assert "candidate.png" not in assets and "baseline.png" in assets
+    spec["attachments"][0]["maxTranslation"]=64
+    spec["overlaps"][0].update(minFraction=.9,maxFraction=1)
+    result,assets=att.attach(manifest,corpus,load,spec)
+    assert result["status"]=="blocked" and result["reason"]=="constraints_unsatisfied"
+    assert "candidate-recipe.json" not in assets
+    edge=deepcopy(spec["attachments"][0])
+    edge["parent"],edge["child"]=edge["child"],edge["parent"]
+    spec["attachments"].append(edge)
+    with pytest.raises(ValueError,match="cycle"):
+        att.attach(manifest,corpus,load,spec)
+
+
+def test_attachment_identity_and_empty_socket():
+    from visitor_forge_2d import semantic_attachments as att
+    manifest,corpus,load,spec=attachment_fixture()
+    spec["attachments"][0]["child"]["revision"]="0"*64
+    with pytest.raises(ValueError,match="revision"):
+        att.attach(manifest,corpus,load,spec)
+    manifest,corpus,load,spec=attachment_fixture()
+    spec["attachments"][0]["child"]["point"]=[20,0]
+    result,assets=att.attach(manifest,corpus,load,spec)
+    assert result["status"]=="blocked"
+    assert "candidate.png" not in assets

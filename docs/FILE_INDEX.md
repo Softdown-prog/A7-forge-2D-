@@ -1105,3 +1105,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [semantic_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_critique.py)
 - [A7_SEMANTIC_CRITIQUE.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_CRITIQUE.md)
+
+## Encaixes V3.1
+
+- [semantic_attachments.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_attachments.py)
+- [A7_SEMANTIC_ATTACHMENTS.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_ATTACHMENTS.md)
