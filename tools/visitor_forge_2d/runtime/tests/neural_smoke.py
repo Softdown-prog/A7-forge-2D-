@@ -78,3 +78,36 @@ for wa,wb in zip(a.export(),b.export(),strict=True):
 switched=train(frozen,second,2,10,backend="python")
 assert switched["step"]==6 and switched["backend"]=="python"
 print("A7 NumPy/Python gradients, weight updates and backend switch passed")
+
+# Exercise the actual reviewed corpus builder -> both offline CPU engines.
+from io import BytesIO
+from PIL import Image, ImageDraw
+from visitor_forge_2d import native_visual_review as review, semantic_knowledge as sem
+from a7_runtime import native_neural as native
+examples,inputs=[],{}
+for i in range(15):
+    im=Image.new("RGBA",(96,96))
+    draw=ImageDraw.Draw(im)
+    draw.rectangle((4,4,90,90),fill=(20+i,50,80,255))
+    x,y=12+(i%5)*14,12+(i//5)*23
+    draw.rectangle((x,y,x+10,y+13),fill=(0,0,0,0))
+    stream=BytesIO()
+    im.save(stream,format="PNG")
+    source=stream.getvalue()
+    receipt,_=review.prepare(source,None,0)
+    key=str(i)
+    inputs[key]=(source,None,None)
+    examples.append({"source":key,"layout":None,"region":0,"annotation":None,
+                     "family":f"family-{i}","split":"train" if i<9 else "validation" if i<12 else "test",
+                     "acceptedReceiptSha256":sem.digest(receipt)})
+corpus=review.build({"contract":review.MANIFEST,"examples":examples},lambda row:inputs[row["source"]])
+sha=corpus["corpusSha256"]
+a=native.advance(corpus,sha,4,4,backend="numpy")
+b=native.advance(corpus,sha,4,2,backend="python")
+b=native.advance(corpus,sha,4,2,b,backend="python")
+for wa,wb in zip(a["weights"],b["weights"],strict=True):
+    np.testing.assert_allclose(wa,wb,rtol=1e-10,atol=1e-12)
+report=native.evaluate(corpus,sha,a,a["checkpointSha256"])
+assert report["metrics"]["test"]["trained"]["sources"]==3
+assert report["runtimePromotion"] is False
+print("A7 reviewed native corpus -> NumPy/Python -> held-out evaluation passed")

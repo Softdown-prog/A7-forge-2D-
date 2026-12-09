@@ -147,3 +147,7 @@ V1C, seus checkpoints ou o agendamento e não aprova modelos automaticamente.
 ## Treino externo CPU
 
 Veja [COLAB_RUNBOOK.md](COLAB_RUNBOOK.md) para handoff privado de snapshots e candidatos, sem sincronização automática.
+
+## Experimento nativo V2.5
+
+Veja [A7_NATIVE_NEURAL_RUNBOOK.md](A7_NATIVE_NEURAL_RUNBOOK.md): campanha offline separada, com teste por famílias.

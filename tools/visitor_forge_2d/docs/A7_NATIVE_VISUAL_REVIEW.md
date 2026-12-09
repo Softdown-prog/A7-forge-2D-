@@ -56,3 +56,5 @@ para este contrato, que preserve o conjunto de teste e permita comparar
 baseline, NumPy e Python puro. Não publicar os JSONs privados no GitHub.
 Não grava no Drive, PostgreSQL, R2 ou SQLite. O CI usa imagens sintéticas;
 a homologação com referências reais continua necessária.
+
+Treinador offline: [V2.5](../runtime/A7_NATIVE_NEURAL_RUNBOOK.md).
