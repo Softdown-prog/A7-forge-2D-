@@ -8,6 +8,8 @@
 !runtime/
 !runtime/a7_runtime/
 !runtime/a7_runtime/*.py
+!runtime/a7_runtime/drive/
+!runtime/a7_runtime/drive/*.py
 !examples/
 !examples/legacy_vending_machine_study.json
 !examples/projectile_orb.json

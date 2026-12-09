@@ -36,6 +36,16 @@ assert {secret["source"] for secret in migration["secrets"]} == {"A7_KNOWLEDGE_M
 runtime() { "${compose[@]}" exec -T runtime python -m a7_runtime "$@"; }
 
 "${compose[@]}" exec -T runtime python -c     'import boto3, os, psycopg, sys, PIL, visitor_forge_2d; assert sys.prefix == "/opt/a7/venv"; assert os.getuid() == 10001; print(PIL.__version__, psycopg.__version__, boto3.__version__)'
+"${compose[@]}" exec -T runtime python -c '
+from importlib.resources import files
+from a7_runtime.drive import job
+assert job.MAX_BYTES == 8388608
+assert files("visitor_forge_2d").joinpath("reference_analysis/drive_observations.sql").is_file()
+'
+if runtime drive-scan; then
+    echo 'Drive ingestion unexpectedly enabled' >&2
+    exit 1
+fi
 "${compose[@]}" exec -T runtime a7-forge-2d --help >/dev/null
 "${compose[@]}" exec -T runtime python -m visitor_forge_2d.volume_masks --help >/dev/null
 docker inspect --format '{{.HostConfig.RestartPolicy.Name}} {{.HostConfig.ReadonlyRootfs}} {{len .HostConfig.PortBindings}}'     "$A7_RUNTIME_CONTAINER" | grep -Fx 'unless-stopped true 0'

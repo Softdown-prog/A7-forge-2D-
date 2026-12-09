@@ -687,6 +687,15 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## tools/visitor_forge_2d/runtime
 
+- [DRIVE_RUNBOOK.md](../tools/visitor_forge_2d/runtime/DRIVE_RUNBOOK.md)
+- [compose.drive.yaml](../tools/visitor_forge_2d/runtime/compose.drive.yaml)
+- [a7_runtime/drive/__init__.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/__init__.py)
+- [a7_runtime/drive/client.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/client.py)
+- [a7_runtime/drive/job.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/job.py)
+- [a7_runtime/drive/state.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/state.py)
+- [a7_runtime/drive/storage.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/storage.py)
+- [tests/drive_smoke.py](../tools/visitor_forge_2d/runtime/tests/drive_smoke.py)
+- [tests/test_drive_queue.py](../tools/visitor_forge_2d/runtime/tests/test_drive_queue.py)
 - [Dockerfile](../tools/visitor_forge_2d/runtime/Dockerfile)
 - [Dockerfile.dockerignore](../tools/visitor_forge_2d/runtime/Dockerfile.dockerignore)
 - [README.md](../tools/visitor_forge_2d/runtime/README.md)
@@ -857,6 +866,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [reference_topology.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_topology.py)
 - [semantic_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.py)
 - [semantic_knowledge.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.sql)
+- [drive_observations.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/drive_observations.sql)
+- [visual_observation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/visual_observation.py)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools
 
