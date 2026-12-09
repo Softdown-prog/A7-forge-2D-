@@ -1064,3 +1064,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [visual_observation_v2.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/visual_observation_v2.py)
 - [test_visual_observation_v2.py](../tools/visitor_forge_2d/tests/test_visual_observation_v2.py)
 - [A7_NATIVE_VISUAL_PILOT.md](../tools/visitor_forge_2d/docs/A7_NATIVE_VISUAL_PILOT.md)
+
+## Revisão visual V2.4
+
+- [native_visual_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/native_visual_review.py)
+- [test_native_visual_review.py](../tools/visitor_forge_2d/tests/test_native_visual_review.py)
+- [A7_NATIVE_VISUAL_REVIEW.md](../tools/visitor_forge_2d/docs/A7_NATIVE_VISUAL_REVIEW.md)

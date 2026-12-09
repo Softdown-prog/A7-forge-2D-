@@ -61,3 +61,5 @@ proporções e muda a origem do descritor; não misturar silenciosamente com
 a campanha V1, mesmo usando o mesmo cálculo de vetor de 36 dimensões.
 A integração ao banco/treinador e o gate por revisão/família são fases
 posteriores. Sem aprovação automática, nem garantia de qualidade artística.
+
+Próxima etapa: [revisão nativa e corpus por famílias](A7_NATIVE_VISUAL_REVIEW.md).

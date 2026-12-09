@@ -76,3 +76,5 @@ A análise genérica sem layout em [visual_observation.py](visual_observation.py
 ## Piloto visual nativo V2
 
 - [visual_observation_v2.py](visual_observation_v2.py) — recortes em resolução original, candidatos offline. [Contrato](../../../docs/A7_NATIVE_VISUAL_PILOT.md).
+
+- [native_visual_review.py](native_visual_review.py) — revisão de máscara e corpus por famílias. [Contrato](../../../docs/A7_NATIVE_VISUAL_REVIEW.md).
