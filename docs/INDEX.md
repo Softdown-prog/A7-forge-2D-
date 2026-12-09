@@ -63,3 +63,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Partes semânticas S2/V2.6](../tools/visitor_forge_2d/docs/A7_SOURCE_SEMANTIC_PARTS.md) — máscaras originais revisadas, protótipos e abstenção.
 
 - [Detector de partes V2.7](../tools/visitor_forge_2d/docs/A7_SOURCE_PART_DETECTOR.md) — propostas nativas e recall de máscaras anotadas.
+
+- [Classificador de partes V2.8](../tools/visitor_forge_2d/runtime/A7_PART_CLASSIFIER_RUNBOOK.md) — reconhecimento supervisionado CPU.

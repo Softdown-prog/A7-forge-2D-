@@ -151,3 +151,7 @@ Veja [COLAB_RUNBOOK.md](COLAB_RUNBOOK.md) para handoff privado de snapshots e ca
 ## Experimento nativo V2.5
 
 Veja [A7_NATIVE_NEURAL_RUNBOOK.md](A7_NATIVE_NEURAL_RUNBOOK.md): campanha offline separada, com teste por famílias.
+
+## Classificador supervisionado de partes V2.8
+
+[Runbook](A7_PART_CLASSIFIER_RUNBOOK.md) — CPU, forma e contexto explícito, offline.

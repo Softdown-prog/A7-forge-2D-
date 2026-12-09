@@ -1088,3 +1088,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [source_part_detector.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/source_part_detector.py)
 - [test_source_part_detector.py](../tools/visitor_forge_2d/tests/test_source_part_detector.py)
 - [A7_SOURCE_PART_DETECTOR.md](../tools/visitor_forge_2d/docs/A7_SOURCE_PART_DETECTOR.md)
+
+## Classificador de partes V2.8
+
+- [part_classifier.py](../tools/visitor_forge_2d/runtime/a7_runtime/part_classifier.py)
+- [test_part_classifier.py](../tools/visitor_forge_2d/runtime/tests/test_part_classifier.py)
+- [A7_PART_CLASSIFIER_RUNBOOK.md](../tools/visitor_forge_2d/runtime/A7_PART_CLASSIFIER_RUNBOOK.md)

@@ -111,3 +111,15 @@ report=native.evaluate(corpus,sha,a,a["checkpointSha256"])
 assert report["metrics"]["test"]["trained"]["sources"]==3
 assert report["runtimePromotion"] is False
 print("A7 reviewed native corpus -> NumPy/Python -> held-out evaluation passed")
+
+# Supervised classifier CPU backend parity on the same fixed minibatch.
+from a7_runtime import part_classifier as classifier
+weights=[[0.0]*37,[0.0]*37]
+batch=[([1.0]+[0.0]*35,0),([0.0,1.0]+[0.0]*34,1)]
+a,b=weights,weights
+for _ in range(20):
+    a=classifier.python_step(a,batch)
+    b=classifier.numpy_step(b,batch)
+np.testing.assert_allclose(a,b,rtol=1e-10,atol=1e-12)
+assert classifier.probabilities(a,batch[0][0])[0]>.5
+print("A7 supervised part classifier NumPy/Python parity passed")

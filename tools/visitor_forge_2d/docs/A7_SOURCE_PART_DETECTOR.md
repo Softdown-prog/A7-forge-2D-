@@ -46,3 +46,5 @@ qualquer corpus. Nenhuma proposta é automaticamente aceita ou gravada
 no banco/R2; não altera fonte nem campanha neural. Próximo passo:
 classificador supervisionado e detector com contexto espacial, após
 medir cobertura em referências reais.
+
+Continuação: [classificador supervisionado V2.8](../runtime/A7_PART_CLASSIFIER_RUNBOOK.md).
