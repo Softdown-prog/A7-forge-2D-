@@ -1128,3 +1128,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/material_learning.py)
 - [test_material_learning.py](../tools/visitor_forge_2d/tests/test_material_learning.py)
 - [A7_MATERIAL_LEARNING.md](../tools/visitor_forge_2d/docs/A7_MATERIAL_LEARNING.md)
+
+## Composição autônoma V3.5
+
+- [autonomous_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/autonomous_composition.py)
+- [test_autonomous_composition.py](../tools/visitor_forge_2d/tests/test_autonomous_composition.py)
+- [A7_AUTONOMOUS_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_AUTONOMOUS_COMPOSITION.md)

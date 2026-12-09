@@ -32,3 +32,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [correction_learning.py](correction_learning.py) — memória de correções revisadas, com retenção geométrica. [Contrato](../../../docs/A7_CORRECTION_LEARNING.md).
 
 - [material_learning.py](material_learning.py) — aprendizado de aparência e paletas revisadas. [Contrato](../../../docs/A7_MATERIAL_LEARNING.md).
+
+- [autonomous_composition.py](autonomous_composition.py) — executor integrado de composição 2D revisada. [Contrato](../../../docs/A7_AUTONOMOUS_COMPOSITION.md).

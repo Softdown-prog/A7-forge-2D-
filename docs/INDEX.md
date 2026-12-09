@@ -77,3 +77,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Aprendizado de correções V3.3](../tools/visitor_forge_2d/docs/A7_CORRECTION_LEARNING.md) — memória supervisionada por famílias e revalidação raster.
 
 - [Materiais e tonalidades V3.4](../tools/visitor_forge_2d/docs/A7_MATERIAL_LEARNING.md) — paletas supervisionadas e comparação por família.
+
+- [Composição autônoma V3.5](../tools/visitor_forge_2d/docs/A7_AUTONOMOUS_COMPOSITION.md) — orquestração offline com gates conjuntos.

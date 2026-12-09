@@ -52,3 +52,5 @@ outra escala/posição. Exporta novos formulário, recibo observado,
 receita e PNGs antes/depois. Não aprova, não modifica original, não
 escreve em banco, R2, Drive ou VPS. O resultado não é uma aprovação
 de material; revisão visual e teste real continuam necessários.
+
+Continuação: [executor integrado V3.5](A7_AUTONOMOUS_COMPOSITION.md).
