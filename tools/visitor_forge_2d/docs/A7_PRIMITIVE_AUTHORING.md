@@ -46,3 +46,5 @@ Drive, R2 ou VPS. A avaliação ajusta ao alvo conhecido; não demonstra
 generalização nem capacidade de desenhar sem referência. Homologar
 com máscaras reais diversas antes de ampliar. Próxima etapa:
 aprendizado supervisionado a partir de correções e novas famílias.
+
+Continuação: [aprendizado de correções V3.3](A7_CORRECTION_LEARNING.md).

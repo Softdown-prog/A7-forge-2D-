@@ -1116,3 +1116,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [primitive_authoring.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_authoring.py)
 - [test_primitive_authoring.py](../tools/visitor_forge_2d/tests/test_primitive_authoring.py)
 - [A7_PRIMITIVE_AUTHORING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_AUTHORING.md)
+
+## Aprendizado de correções V3.3
+
+- [correction_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/correction_learning.py)
+- [test_correction_learning.py](../tools/visitor_forge_2d/tests/test_correction_learning.py)
+- [A7_CORRECTION_LEARNING.md](../tools/visitor_forge_2d/docs/A7_CORRECTION_LEARNING.md)
