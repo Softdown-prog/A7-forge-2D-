@@ -19,10 +19,9 @@ cleanup() {
 trap cleanup EXIT
 
 # Isolated CPU smoke, no network, with the same memory gate as production training.
-docker run --rm -i --network none --memory 1280m --memory-swap 1280m --cpus .75 --pids-limit 48 \
-    --entrypoint python -e CUDA_VISIBLE_DEVICES=-1 -e TF_NUM_INTRAOP_THREADS=1 \
-    -e TF_NUM_INTEROP_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
-    -e TF_ENABLE_ONEDNN_OPTS=0 "$A7_RUNTIME_IMAGE" - < tests/neural_smoke.py
+docker run --rm -i --network none --memory 640m --memory-swap 640m --cpus .75 --pids-limit 48 \
+    --entrypoint python -e A7_NEURAL_BACKEND=numpy -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+    "$A7_RUNTIME_IMAGE" - < tests/neural_smoke.py
 "${compose[@]}" config --quiet
 A7_RUNTIME_DB_NETWORK="$network" A7_RUNTIME_SECRETS_DIR="$scratch" \
 A7_RUNTIME_PANEL_DIR="$scratch/panel" A7_RUNTIME_INBOX_DIR="$scratch/inbox" \

@@ -1,7 +1,8 @@
-# A7 Neural Core V1 — microtreino próprio CPU
+# A7 Neural Core V2 — microtreino próprio CPU
 
-TensorFlow CPU 2.21.0 incluído no Docker existente, Python 3.11. Sem CUDA,
-modelos baixados, pesos externos, Keras applications ou APIs de IA. A rede
+NumPy 2.2.6 no Docker existente, Python 3.11 e backend Python puro sem
+biblioteca neural. TensorFlow foi removido devido a SIGILL na VPS sem AVX.
+Sem modelos baixados, pesos externos ou APIs de IA. A rede
 36→24→12→24→36 começa com pesos aleatórios (seed 729), usa SGD simples
 sem momento e aprende reconstrução de descritores de silhueta, não pixels
 ou texto. É um autoencoder experimental de características, não gerador de
@@ -13,7 +14,7 @@ latente na produção até avaliação separada.
 A7_NEURAL_ENABLED=0 por padrão. Após autorização e medição na VPS,
 A7_NEURAL_ENABLED=1 no ambiente protegido do Compose, A7_NEURAL_INTERVAL=3600,
 A7_NEURAL_STEPS=10, A7_NEURAL_MAX_STEPS=480. O mesmo worker executa em
-processo filho CPU-only, uma thread intra/inter-op, sem tarefas remotas
+processo filho CPU-only, BLAS com uma thread, sem tarefas remotas
 arbitrárias. Apenas quando não há tarefa/probe em execução; Drive e pedidos
 regulares têm prioridade. Pausa/manutenção impedem novas admissões.
 A lease conta em summary.running para o dreno de atualização.
@@ -24,13 +25,18 @@ Falha/timeout conserva o último checkpoint e tenta no próximo intervalo.
 Um restart recupera a lease; após 480 passos a campanha para. Aumentar
 o teto retoma a mesma campanha; novas fontes podem entrar pelo mecanismo V1C.
 
-O limite atual de 640 MiB é insuficiente para autorizar treino. O gate exige
-cgroup v2 com memória limitada >=1280 MiB e >=1 GiB disponível no cgroup.
-Homologar AVX na CPU, memória física livre no host e concorrência dos
-workers. Medir primeiro o smoke isolado; não aumentar limites em produção
-sem aprovação. 1280 MiB é gate inicial, não garantia de pico. O CI usa
-container descartável limitado; sem credenciais reais. Sem novo container
-permanente ou mudança nos dois workers.
+O gate de admissão passa a exigir cgroup v2 limitado >=384 MiB e pelo
+menos 256 MiB livres no cgroup. O padrão Docker continua 640 MiB.
+Esses valores são orçamento inicial, não pico medido na VPS. O CI executa
+smoke em 640 MiB, sem credenciais reais. Não altera os recursos do host.
+
+A7_NEURAL_BACKEND=auto testa NumPy em subprocesso isolado, com multiplicação
+e um passo SGD; erro de importação, SIGILL ou timeout seleciona Python puro.
+A7_NEURAL_BACKEND=python evita qualquer importação do NumPy durante treino;
+numpy exige sucesso do probe. Se houver falha nativa posterior ao probe,
+o checkpoint anterior permanece e o operador pode escolher python.
+O teste CI em CPU compatível não prova compatibilidade nativa na VPS.
+Não é necessário AVX para o backend Python puro.
 
 ## Dados, checkpoints e qualidade
 
@@ -38,16 +44,23 @@ Leitura somente SELECT dos descritores do Drive (versão atual do extrator
 e a7-shape-grid-v1); no máximo 512 fontes, um vetor por SHA, descarta
 duplicatas exatas de vetor. Exige ao menos 15 fontes distintas após dedup.
 Reserva 20% (mínimo 3) por SHA para validação. Não garante separação
-de famílias semelhantes. Com pouca evidência, espera sem importar TF.
+de famílias semelhantes. Com pouca evidência, espera sem importar NumPy.
 
 O snapshot inicial é congelado; V1C permite sucessores aditivos verificados. SQLite WAL
-no volume já existente guarda snapshot, hash, pesos, passo, versão do TF,
+no volume já existente guarda snapshot, hash, pesos, passo, motor e backend,
 taxa, seed e métricas em uma transação atômica. SGD não tem momento, então
 pesos+cursor representam estado de treino. Não grava no Google Drive.
 Não grava pesos no GitHub. Por padrão, A7_NEURAL_R2_BACKUP=1 arquiva
 cada checkpoint em R2 após a transação local. O mecanismo V1C permite expansão aditiva do snapshot. Preservar volume e seu backup; não executar down -v.
-Não descartar dataset/checkpoint para atualizar biblioteca ou versão TF.
-Uma versão incompatível deve falhar em vez de reiniciar silenciosamente.
+Não descartar dataset/checkpoint para atualizar biblioteca. Motor V2 usa
+float64, ReLU/sigmoid, MSE e SGD explícito; não promete igualdade bit a bit
+com o TensorFlow float32. Backups V1 com TensorFlow 2.21.0 continuam legíveis.
+Para retomar um checkpoint legado, configure A7_NEURAL_ALLOW_LEGACY=1
+explicitamente após backup: pesos e cursor são reaproveitados, sem reset.
+O próximo checkpoint usa a identificação V2. Voltar à imagem antiga não
+permite treinar checkpoints V2; preserve snapshot anterior para rollback.
+Os backends V2 compartilham pesos e aceitam troca sem reset; diferenças
+numéricas mínimas são possíveis. Nenhum checkpoint é aprovação artística.
 
 MSE de validação é diagnóstico, não garantia de qualidade artística.
 Os checkpoints são candidatos mesmo se a perda piorar; nenhuma aprovação
@@ -82,7 +95,7 @@ Restaurar somente em volume de destino com campanha vazia, com worker parado
     python -m a7_runtime.neural_backup restore --dataset-sha SHA_DO_DATASET --backup-sha SHA_DO_OBJETO
 
 A ferramenta verifica referência, bytes, hash, formato, dimensão de pesos,
-versão TF, split e cursor antes da transação. Recusa sobrescrita de campanha.
+identidade do motor, split e cursor antes da transação. Recusa sobrescrita de campanha.
 Executar no ambiente administrativo com o mesmo volume, não via workflow remoto.
 Não destrua volume antigo; use backup/snapshot do operador antes da recuperação.
 O checkpoint continua candidato, não modelo aprovado. A opção 0 desabilita backup externo,

@@ -13,7 +13,8 @@ MODEL = "a7-neural-shape-v1"
 SEED = 729
 LR = .05
 BATCH = 8
-MIN_MEMORY = 1280 * 1024**2
+MIN_MEMORY = 384 * 1024**2
+MIN_FREE_MEMORY = 256 * 1024**2
 
 
 def enabled():
@@ -100,13 +101,13 @@ class Schedule:
 
     def claim(self):
         from .neural_backup import enabled as backup_enabled
-        # Refuse training at the current 640 MiB limit. No live resource changes.
+        # Admission budget for the small CPU engine; no live resource changes.
         try:
             limit = int(Path("/sys/fs/cgroup/memory.max").read_text().strip())
             used = int(Path("/sys/fs/cgroup/memory.current").read_text().strip())
         except (OSError, ValueError):
             return False
-        if limit < MIN_MEMORY or limit-used < 1024**3:
+        if limit < MIN_MEMORY or limit-used < MIN_FREE_MEMORY:
             return False
         now = int(time.time())
         with self.queue.transaction() as conn:
@@ -177,73 +178,55 @@ class Schedule:
                 "backupStep":row["backup_step"], "backupSha256":row["backup_sha"],
                 "datasetGeneration":(json.loads(row["data"]).get("incremental",{}).get("generation",0)
                                      if row["data"] else 0),
-                "retentionBaselineMSE":cp.get("retentionBaselineMSE")}
+                "retentionBaselineMSE":cp.get("retentionBaselineMSE"),
+                "backend":cp.get("backend", "legacy-tensorflow" if cp.get("tensorflow") else None)}
 
 
-def train(data, previous, steps, total, previous_data=None):
-    # No TensorFlow import in the idle parent or normal render/Drive jobs.
-    import tensorflow as tf
-    import numpy as np
-    tf.keras.utils.set_random_seed(SEED)
-    model = tf.keras.Sequential([tf.keras.Input(shape=(36,)),
-        tf.keras.layers.Dense(24,activation="relu"),
-        tf.keras.layers.Dense(12,activation="relu",name="latent"),
-        tf.keras.layers.Dense(24,activation="relu"),
-        tf.keras.layers.Dense(36,activation="sigmoid")])
+def train(data, previous, steps, total, previous_data=None, *, backend=None):
     from . import neural_incremental as inc
+    from . import neural_engine as eng
     inc.validate(data)
     identity = digest(data)
-    expanded = previous is not None and previous["datasetSha256"]!=identity
+    expanded = previous is not None and previous["datasetSha256"] != identity
     if expanded:
         if previous_data is None or digest(previous_data)!=previous["datasetSha256"]:
             raise ValueError("Missing predecessor dataset")
         inc.check_extension(previous_data,data)
     start = 0
+    weights = eng.initial_weights(SEED)
     if previous is not None:
-        if (previous["model"] != MODEL or (not expanded and previous["datasetSha256"] != identity)
-                or previous["tensorflow"] != tf.__version__ or previous["learningRate"] != LR
-                or previous["seed"] != SEED):
-            raise ValueError("Incompatible checkpoint; preserve old campaign")
+        from .neural_backup import validate
+        validate(previous_data if expanded else data, previous)
+        if "engine" not in previous and os.environ.get("A7_NEURAL_ALLOW_LEGACY","0")!="1":
+            raise ValueError("Legacy checkpoint requires explicit migration approval")
         start = previous["step"]
-        weights = [np.asarray(v,dtype=np.float32) for v in previous["weights"]]
-        if any(not np.isfinite(v).all() for v in weights):
-            raise ValueError("Nonfinite weights")
-        model.set_weights(weights)
-    if type(start) is not int or not 0 <= start <= total or not 1 <= steps <= 10:
+        weights = previous["weights"]
+    if type(start) is not int or type(total) is not int or type(steps) is not int or not 0 <= start < total or not 1 <= steps <= 10:
         raise ValueError("Invalid training budget")
-    train_x = tf.constant([x for _,x in data["train"]],dtype=tf.float32)
-    valid_x = tf.constant([x for _,x in data["validation"]],dtype=tf.float32)
-    def loss(x):
-        return tf.reduce_mean(tf.square(model(x,training=False)-x))
-    initial = float(loss(valid_x).numpy())
+    backend = backend or eng.select_backend()
+    model = eng.make_engine(backend,weights)
+    train_x = [x for _,x in data["train"]]
+    valid_x = [x for _,x in data["validation"]]
+    initial = model.loss(valid_x)
     retention = previous.get("retentionBaselineMSE",initial) if previous and data.get("incremental") else None
     new_x = train_x[len(previous_data["train"]):] if expanded else None
-    new_initial = float(loss(new_x).numpy()) if expanded else None
+    new_initial = model.loss(new_x) if expanded else None
     end = min(start+steps,total)
-    # Plain SGD, no momentum or hidden optimizer state. Cursor selects next batch.
     for step in range(start,end):
-        indices = inc.indices(data,step,BATCH)
-        x = tf.gather(train_x,indices)
-        with tf.GradientTape() as tape:
-            value = tf.reduce_mean(tf.square(model(x,training=True)-x))
-        gradients = tape.gradient(value,model.trainable_variables)
-        for variable,gradient in zip(model.trainable_variables,gradients,strict=True):
-            tf.debugging.assert_all_finite(gradient,"nonfinite gradient")
-            variable.assign_sub(LR*gradient)
-    final = float(loss(valid_x).numpy())
+        model.step([train_x[i] for i in inc.indices(data,step,BATCH)],LR)
+    final = model.loss(valid_x)
     if not math.isfinite(initial) or not math.isfinite(final):
         raise ValueError("Nonfinite validation loss")
-    result = {"model":MODEL, "tensorflow":tf.__version__, "datasetSha256":identity,
+    result = {"model":MODEL, "engine":eng.ENGINE, "backend":backend, "datasetSha256":identity,
             "step":end, "seed":SEED, "learningRate":LR,
-            "trainSources":len(data["train"]), "validationSources":len(data["validation"]),
+            "trainSources":len(train_x), "validationSources":len(valid_x),
             "initialValidationMSE":previous["initialValidationMSE"] if previous else initial,
             "previousValidationMSE":initial, "validationMSE":final,
-            "weights":[v.tolist() for v in model.get_weights()],
-            "artApproved":False, "runtimePromotion":False}
+            "weights":model.export(), "artApproved":False, "runtimePromotion":False}
     if retention is not None:
         result["retentionBaselineMSE"]=retention
     if expanded:
-        result.update(previousNewTrainingMSE=new_initial,newTrainingMSE=float(loss(new_x).numpy()))
+        result.update(previousNewTrainingMSE=new_initial,newTrainingMSE=model.loss(new_x))
     return result
 
 

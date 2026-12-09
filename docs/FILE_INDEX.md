@@ -1047,3 +1047,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [semantic_parts.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_parts.py)
 - [test_semantic_parts.py](../tools/visitor_forge_2d/tests/test_semantic_parts.py)
 - [A7_SEMANTIC_PARTS.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_PARTS.md)
+
+## Motor neural CPU V2
+
+- [neural_engine.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_engine.py)
+- [test_neural_engine.py](../tools/visitor_forge_2d/runtime/tests/test_neural_engine.py)

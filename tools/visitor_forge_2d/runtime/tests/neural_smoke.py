@@ -56,3 +56,25 @@ from a7_runtime.neural import digest
 recovered,weights=neural_backup.unpack(raw,digest(expanded),sha256(raw).hexdigest())
 assert digest(recovered)==digest(expanded) and weights==candidate
 print("A7 incremental CPU weight transfer and backup codec passed")
+
+# Installed image must have both engines, without TensorFlow.
+from importlib.util import find_spec
+from a7_runtime import neural_engine as eng
+import numpy as np
+assert find_spec("tensorflow") is None
+assert eng.select_backend()=="numpy"
+weights=eng.initial_weights(729)
+a=eng.make_engine("python",weights)
+b=eng.make_engine("numpy",weights)
+batch=[v for _,v in frozen["train"][:8]]
+assert abs(a.loss(batch)-b.loss(batch))<1e-12
+for ga,gb in zip(a.gradients(batch),b.gradients(batch),strict=True):
+    np.testing.assert_allclose(ga,gb,rtol=1e-10,atol=1e-12)
+for _ in range(10):
+    a.step(batch,.05)
+    b.step(batch,.05)
+for wa,wb in zip(a.export(),b.export(),strict=True):
+    np.testing.assert_allclose(wa,wb,rtol=1e-10,atol=1e-12)
+switched=train(frozen,second,2,10,backend="python")
+assert switched["step"]==6 and switched["backend"]=="python"
+print("A7 NumPy/Python gradients, weight updates and backend switch passed")

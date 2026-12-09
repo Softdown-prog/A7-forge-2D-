@@ -9,13 +9,13 @@ from pathlib import Path
 
 from .neural import MODEL, SEED, LR, Schedule, digest
 from .queue import Queue
+from .neural_engine import WEIGHT_SHAPES, valid_backend, valid_weights
 from .tasks import APP_DSN, R2, configure_services
 
 PROJECT = "neural_checkpoints"
 BUCKET = "a7-forge-knowledge"
 CONTRACT = "A7_NEURAL_BACKUP_V1"
 MAX_BYTES = 2 * 1024**2
-WEIGHT_SHAPES = ((36,24),(24,),(24,12),(12,),(12,24),(24,),(24,36),(36,))
 
 
 def enabled():
@@ -31,7 +31,7 @@ def validate(data,cp):
         raise ValueError("Missing checkpoint or data")
     if data.get("model")!=MODEL or cp.get("model")!=MODEL or cp.get("datasetSha256")!=digest(data):
         raise ValueError("Invalid checkpoint identity")
-    if cp.get("seed")!=SEED or cp.get("learningRate")!=LR or cp.get("tensorflow")!="2.21.0":
+    if cp.get("seed")!=SEED or cp.get("learningRate")!=LR or not valid_backend(cp):
         raise ValueError("Incompatible checkpoint configuration")
     if type(cp.get("step")) is not int or not 1<=cp["step"]<=100000:
         raise ValueError("Invalid training cursor")
@@ -53,13 +53,7 @@ def validate(data,cp):
     for key in ("initialValidationMSE","previousValidationMSE","validationMSE"):
         if not valid_number(cp.get(key)) or not 0<=cp[key]<=1:
             raise ValueError("Invalid loss metric")
-    def shape(values,dims):
-        if not dims:
-            return valid_number(values) and abs(values)<=1e6
-        return isinstance(values,list) and len(values)==dims[0] and all(shape(v,dims[1:]) for v in values)
-    weights=cp.get("weights")
-    if not isinstance(weights,list) or len(weights)!=len(WEIGHT_SHAPES) or not all(
-            shape(w,dims) for w,dims in zip(weights,WEIGHT_SHAPES,strict=True)):
+    if not valid_weights(cp.get("weights")):
         raise ValueError("Invalid neural weights")
 
 

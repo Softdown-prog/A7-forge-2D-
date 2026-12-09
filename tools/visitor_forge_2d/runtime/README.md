@@ -270,4 +270,4 @@ pedidos até liberar capacidade.
 
 ## Núcleo neural experimental
 
-Consulte [NEURAL_RUNBOOK.md](NEURAL_RUNBOOK.md). TensorFlow CPU instalado, treino desativado por padrão e checkpoints no WAL existente.
+Consulte [NEURAL_RUNBOOK.md](NEURAL_RUNBOOK.md). NumPy e backend Python puro, treino desativado por padrão e checkpoints no WAL existente.
