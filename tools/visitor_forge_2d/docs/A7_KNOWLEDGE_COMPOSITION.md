@@ -100,3 +100,5 @@ componentes com proveniência, medir generalização em família desconhecida,
 e então ampliar planejamento de layout e correção visual. Nesta versão
 não há garantia de desenho completo a partir de descrição nem seleção
 automática de anatomia, quatro direções ou animação.
+
+A fase 6A adiciona [autocorreção por máscara-alvo e feedback revisado](A7_KNOWLEDGE_CORRECTION.md) sem alterar o contrato de componentes.

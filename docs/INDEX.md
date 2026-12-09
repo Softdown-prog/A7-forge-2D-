@@ -24,6 +24,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 | Importação do acervo de conhecimento | [knowledge_import.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_import.py) | [Importação em lote](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_IMPORT.md) |
 | Reconhecimento visual por exemplares revisados | [reference_recognition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_recognition.py) | [Descritores e validação](../tools/visitor_forge_2d/docs/A7_REFERENCE_RECOGNITION.md) |
 | Composição procedural 2D guiada por conhecimento | [knowledge_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_composition.py) | [Composição e revisão](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_COMPOSITION.md) |
+| Autocorreção 2D e memória de revisão | [knowledge_correction.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_correction.py) | [Correção e aprendizado](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_CORRECTION.md) |
 | Runtime permanente e fila de tarefas | [Runtime do Asset Forge](../tools/visitor_forge_2d/runtime/README.md) | [Instalação e homologação](../tools/visitor_forge_2d/runtime/README.md#bootstrap-na-vps-depois-da-aprovação-do-pr) |
 
 ## Dados, testes e arte

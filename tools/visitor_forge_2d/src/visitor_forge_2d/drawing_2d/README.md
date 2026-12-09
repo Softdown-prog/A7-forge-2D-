@@ -6,12 +6,14 @@ Composição e empacotamento 2D preservados; a composição guiada por conhecime
 
 - [`animation.py`](animation.py) — importação pública `visitor_forge_2d.animation`.
 - [`knowledge_composition.py`](knowledge_composition.py) — composição genérica de componentes 2D revisados via memória, com plano e render candidato.
+- [`knowledge_correction.py`](knowledge_correction.py) — correção limitada por máscara-alvo e aprendizado explícito por feedback revisado.
 
 ## Documentação relacionada
 
 - [README.md](../../../README.md)
 - [DESENHO_2D.md](../../../docs/DESENHO_2D.md)
 - [A7_KNOWLEDGE_COMPOSITION.md](../../../docs/A7_KNOWLEDGE_COMPOSITION.md)
+- [A7_KNOWLEDGE_CORRECTION.md](../../../docs/A7_KNOWLEDGE_CORRECTION.md)
 - [ACABAMENTO_RENDER_2D.md](../../../docs/ACABAMENTO_RENDER_2D.md)
 
 Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).

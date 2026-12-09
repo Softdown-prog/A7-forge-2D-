@@ -286,6 +286,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [A7_KNOWLEDGE_SERVICES.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_SERVICES.md)
 - [A7_KNOWLEDGE_IMPORT.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_IMPORT.md)
 - [A7_KNOWLEDGE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_COMPOSITION.md)
+- [A7_KNOWLEDGE_CORRECTION.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_CORRECTION.md)
 - [A7_REFERENCE_FIT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_FIT.md)
 - [A7_REFERENCE_STATIC.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_STATIC.md)
 - [A7_SELECTIVE_CI.md](../tools/visitor_forge_2d/docs/A7_SELECTIVE_CI.md)
@@ -734,6 +735,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/README.md)
 - [animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/animation.py)
 - [knowledge_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_composition.py)
+- [knowledge_correction.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_correction.py)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d/effects
 
@@ -881,6 +883,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_knowledge_services.py](../tools/visitor_forge_2d/tests/test_knowledge_services.py)
 - [test_knowledge_import.py](../tools/visitor_forge_2d/tests/test_knowledge_import.py)
 - [test_knowledge_composition.py](../tools/visitor_forge_2d/tests/test_knowledge_composition.py)
+- [test_knowledge_correction.py](../tools/visitor_forge_2d/tests/test_knowledge_correction.py)
 - [test_reference_checker.py](../tools/visitor_forge_2d/tests/test_reference_checker.py)
 - [test_reference_deform.py](../tools/visitor_forge_2d/tests/test_reference_deform.py)
 - [test_reference_detail.py](../tools/visitor_forge_2d/tests/test_reference_detail.py)
