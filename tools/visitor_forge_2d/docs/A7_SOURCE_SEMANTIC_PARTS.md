@@ -69,3 +69,5 @@ automática. Próxima etapa: detector de regiões candidatas e classificador
 supervisionado com contexto e avaliação em famílias reais.
 
 Continuação V2.7: [detector de regiões candidatas](A7_SOURCE_PART_DETECTOR.md).
+
+Composição: [V2.9](A7_SEMANTIC_COMPOSITION.md).

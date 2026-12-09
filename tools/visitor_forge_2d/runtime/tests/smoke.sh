@@ -22,6 +22,10 @@ trap cleanup EXIT
 docker run --rm -i --network none --memory 640m --memory-swap 640m --cpus .75 --pids-limit 48 \
     --entrypoint python -e A7_NEURAL_BACKEND=numpy -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
     "$A7_RUNTIME_IMAGE" - < tests/neural_smoke.py
+# Run the image-dependent classifier integration suite in the installed wheel.
+docker run --rm -i --network none --memory 640m --memory-swap 640m --cpus .75 --pids-limit 48 \
+    --entrypoint python -e A7_NEURAL_BACKEND=python -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+    "$A7_RUNTIME_IMAGE" - < tests/part_classifier_smoke.py
 "${compose[@]}" config --quiet
 A7_RUNTIME_DB_NETWORK="$network" A7_RUNTIME_SECRETS_DIR="$scratch" \
 A7_RUNTIME_PANEL_DIR="$scratch/panel" A7_RUNTIME_INBOX_DIR="$scratch/inbox" \

@@ -1092,5 +1092,11 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 ## Classificador de partes V2.8
 
 - [part_classifier.py](../tools/visitor_forge_2d/runtime/a7_runtime/part_classifier.py)
-- [test_part_classifier.py](../tools/visitor_forge_2d/runtime/tests/test_part_classifier.py)
+- [part_classifier_smoke.py](../tools/visitor_forge_2d/runtime/tests/part_classifier_smoke.py)
 - [A7_PART_CLASSIFIER_RUNBOOK.md](../tools/visitor_forge_2d/runtime/A7_PART_CLASSIFIER_RUNBOOK.md)
+
+## Composição semântica 2D V2.9
+
+- [semantic_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_composition.py)
+- [test_semantic_composition.py](../tools/visitor_forge_2d/tests/test_semantic_composition.py)
+- [A7_SEMANTIC_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_COMPOSITION.md)

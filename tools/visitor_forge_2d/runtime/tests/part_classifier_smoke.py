@@ -92,3 +92,6 @@ class ClassifierTests(unittest.TestCase):
         weights=[[0.]*37,[0.]*37]
         updated=c.python_step(weights,[(x,0)])
         self.assertGreater(c.probabilities(updated,x)[0],.5)
+
+if __name__=="__main__":
+    unittest.main()

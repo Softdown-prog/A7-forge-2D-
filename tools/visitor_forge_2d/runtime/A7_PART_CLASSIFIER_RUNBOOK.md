@@ -63,3 +63,5 @@ não probabilidades confiáveis de acerto. Pode errar rótulos inéditos.
 Não promove, não aprova máscaras nem gera desenhos. Não grava SQLite,
 PostgreSQL, R2 ou Drive. Próximo: revisão de desempenho real e composição
 procedural usando componentes revisados.
+
+Testes com Pillow executam no container instalado (part_classifier_smoke.py), não no unittest sem dependências do host.

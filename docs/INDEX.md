@@ -65,3 +65,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Detector de partes V2.7](../tools/visitor_forge_2d/docs/A7_SOURCE_PART_DETECTOR.md) — propostas nativas e recall de máscaras anotadas.
 
 - [Classificador de partes V2.8](../tools/visitor_forge_2d/runtime/A7_PART_CLASSIFIER_RUNBOOK.md) — reconhecimento supervisionado CPU.
+
+- [Composição semântica 2D V2.9](../tools/visitor_forge_2d/docs/A7_SEMANTIC_COMPOSITION.md) — seleção de primitivas revisadas por forma.
