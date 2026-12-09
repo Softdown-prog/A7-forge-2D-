@@ -72,3 +72,7 @@ A análise genérica sem layout em [visual_observation.py](visual_observation.py
 ## Corpus semântico S1
 
 - [semantic_parts.py](semantic_parts.py) — corpus offline de partes explicitamente revisadas e baseline de reconhecimento. [Contrato](../../../docs/A7_SEMANTIC_PARTS.md).
+
+## Piloto visual nativo V2
+
+- [visual_observation_v2.py](visual_observation_v2.py) — recortes em resolução original, candidatos offline. [Contrato](../../../docs/A7_NATIVE_VISUAL_PILOT.md).

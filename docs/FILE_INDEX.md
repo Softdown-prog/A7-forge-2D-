@@ -1058,3 +1058,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [neural_exchange.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_exchange.py)
 - [test_neural_exchange.py](../tools/visitor_forge_2d/runtime/tests/test_neural_exchange.py)
 - [COLAB_RUNBOOK.md](../tools/visitor_forge_2d/runtime/COLAB_RUNBOOK.md)
+
+## Piloto visual nativo V2
+
+- [visual_observation_v2.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/visual_observation_v2.py)
+- [test_visual_observation_v2.py](../tools/visitor_forge_2d/tests/test_visual_observation_v2.py)
+- [A7_NATIVE_VISUAL_PILOT.md](../tools/visitor_forge_2d/docs/A7_NATIVE_VISUAL_PILOT.md)
