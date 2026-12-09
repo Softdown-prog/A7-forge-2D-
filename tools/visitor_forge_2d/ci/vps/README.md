@@ -89,7 +89,12 @@ sudo ls -lt /var/lib/a7-independent-ci/runs | head
 sudo /opt/a7-ci-releases/current/a7-vps-ci.sh --offline
 ```
 
-O painel pode mostrar os mesmos comandos de leitura. O recibo do último
+Para o Painel, a unidade grava uma projeção em `/var/lib/a7-ci-panel/status.json`
+com `version`, `sha`, `status` e `observedAt`. Só esse diretório dedicado pode
+ser montado para leitura na API autenticada do Painel. A projeção é atualizada
+atomicamente no início e no fim de uma tentativa e passa a existir no próximo
+teste que rodar com a unidade revisada. O início registrado é apenas um recibo.
+O recibo privado do último
 resultado informa SHA, base, código, duração, log e nomes opcionais no
 diretório do run. `running.json` marca a tentativa em andamento; se o host
 for interrompido, é um recibo que pode ficar antigo, não prova de execução

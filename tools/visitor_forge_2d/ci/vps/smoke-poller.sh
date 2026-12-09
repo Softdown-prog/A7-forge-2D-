@@ -11,6 +11,15 @@ commit --allow-empty -m initial
 cat > "$tmp/check" <<'CHECK'
 #!/bin/bash
 set -eu
+if [[ -n ${A7_CI_PANEL_STATUS_DIR:-} && -d $A7_CI_PANEL_STATUS_DIR ]]; then
+  python3 - "$A7_CI_PANEL_STATUS_DIR/status.json" "$2" <<'PY'
+import json, sys
+with open(sys.argv[1]) as file:
+    receipt = json.load(file)
+assert set(receipt) == {'version', 'sha', 'status', 'observedAt'}
+assert receipt['version'] == 1 and receipt['sha'] == sys.argv[2] and receipt['status'] == 'running'
+PY
+fi
 case ${CHECK_MODE:-} in
   noisy) head -c 9437184 /dev/zero; printf 'after-cap\n';;
   deferred) exit 75 ;;
@@ -23,16 +32,22 @@ if git --git-dir="$1" cat-file -e "$2:fail" 2>/dev/null; then exit 9; fi
 CHECK
 chmod +x "$tmp/check"
 export A7_CI_STATE="$tmp/state" A7_CI_REPO="$tmp/source" A7_CI_RUNNER="$tmp/check"
+export A7_CI_PANEL_STATUS_DIR="$tmp/panel"
+mkdir "$A7_CI_PANEL_STATUS_DIR"
 bash "$poll" --once
 bash "$poll" --once
 [[ $(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d | wc -l) == 1 ]]
 first=$(git -C "$tmp/source" rev-parse HEAD)
-status() { python3 - "$tmp/state/status.json" "$1" "$2" <<'PY'
+status() { python3 - "$tmp/state/status.json" "$1" "$2" "$tmp/panel/status.json" <<'PY'
 import json,sys
 with open(sys.argv[1]) as file:
     data=json.load(file)
 assert data["status"]==sys.argv[2] and data["exitCode"]==int(sys.argv[3]), data
 assert data["durationSeconds"]>=0 and data["artifacts"] is None
+with open(sys.argv[4]) as file:
+    receipt = json.load(file)
+assert receipt == {'version': 1, 'sha': data['sha'], 'status': data['status'],
+                   'observedAt': data['finishedAt']}
 PY
 }
 rc=0
@@ -73,4 +88,6 @@ rc=0; CHECK_MODE=timed_out bash "$poll" --offline || rc=$?
 [[ $rc == 124 && $(cat "$tmp/state/last-green") == "$last" ]]
 [[ $(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d | wc -l) -le 31 ]]
 compgen -G "$tmp/state/runs/$last.*/status.json" >/dev/null
-echo 'SMOKE OK: real Git, lock, dedup, deference, failure, timeout, bounded logs/retention, offline and rewind refusal'
+[[ $(find "$tmp/panel" -mindepth 1 -maxdepth 1 -type f | wc -l) == 1 ]]
+A7_CI_PANEL_STATUS_DIR="$tmp/missing-panel-directory" bash "$poll" --offline
+echo 'SMOKE OK: real Git, lock, dedup, deferral, failure, timeout, bounded logs/retention, offline, rewind refusal and read-only Panel receipt'
