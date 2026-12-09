@@ -81,3 +81,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Composição autônoma V3.5](../tools/visitor_forge_2d/docs/A7_AUTONOMOUS_COMPOSITION.md) — orquestração offline com gates conjuntos.
 
 - [Homologação V3.6](../tools/visitor_forge_2d/docs/A7_COMPOSITION_BENCHMARK.md) — comparação de composição por famílias inéditas.
+
+- [Recuperação de componentes V3.7](../tools/visitor_forge_2d/docs/A7_COMPONENT_RECOVERY.md) — autoria condicionada sem promoção.

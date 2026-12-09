@@ -68,3 +68,5 @@ rejeição e defeitos) separadamente dos gates. Não publicar imagens
 privadas no GitHub. Este piloto prepara o teste real; CI sintético
 não prova desempenho no acervo. Próximo passo é executar o lote
 com o DOT e trazer benchmark.json e as decisões de revisão.
+
+Diagnóstico de lacunas: [recuperação isolada V3.7](A7_COMPONENT_RECOVERY.md).

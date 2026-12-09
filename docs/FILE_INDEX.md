@@ -1140,3 +1140,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [composition_benchmark.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/composition_benchmark.py)
 - [test_composition_benchmark.py](../tools/visitor_forge_2d/tests/test_composition_benchmark.py)
 - [A7_COMPOSITION_BENCHMARK.md](../tools/visitor_forge_2d/docs/A7_COMPOSITION_BENCHMARK.md)
+
+## Recuperação V3.7
+
+- [component_recovery.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/component_recovery.py)
+- [test_component_recovery.py](../tools/visitor_forge_2d/tests/test_component_recovery.py)
+- [A7_COMPONENT_RECOVERY.md](../tools/visitor_forge_2d/docs/A7_COMPONENT_RECOVERY.md)

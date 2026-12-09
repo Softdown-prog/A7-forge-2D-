@@ -36,3 +36,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [autonomous_composition.py](autonomous_composition.py) — executor integrado de composição 2D revisada. [Contrato](../../../docs/A7_AUTONOMOUS_COMPOSITION.md).
 
 - [composition_benchmark.py](composition_benchmark.py) — homologação privada por famílias, com ablação e métricas. [Contrato](../../../docs/A7_COMPOSITION_BENCHMARK.md).
+
+- [component_recovery.py](component_recovery.py) — propostas isoladas para lacunas de catálogo. [Contrato](../../../docs/A7_COMPONENT_RECOVERY.md).
