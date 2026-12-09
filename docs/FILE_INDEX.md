@@ -1110,3 +1110,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [semantic_attachments.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_attachments.py)
 - [A7_SEMANTIC_ATTACHMENTS.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_ATTACHMENTS.md)
+
+## Autoria de primitivas V3.2
+
+- [primitive_authoring.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_authoring.py)
+- [test_primitive_authoring.py](../tools/visitor_forge_2d/tests/test_primitive_authoring.py)
+- [A7_PRIMITIVE_AUTHORING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_AUTHORING.md)

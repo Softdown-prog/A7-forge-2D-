@@ -48,3 +48,5 @@ continua separada: encaixe aprovado por estas regras não implica melhora
 de IoU com alvo, nem vice-versa. Para uso conjunto, conferir ambas as
 métricas antes de aprovação visual. Sem gravação em banco, R2, Drive,
 VPS ou promoção. Testes sintéticos não substituem referências reais.
+
+Continuação: [autoria de primitivas V3.2](A7_PRIMITIVE_AUTHORING.md).

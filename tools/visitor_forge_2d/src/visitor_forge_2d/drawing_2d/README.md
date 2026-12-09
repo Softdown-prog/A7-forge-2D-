@@ -26,3 +26,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [semantic_critique.py](semantic_critique.py) — autocrítica geométrica e busca limitada. [Contrato](../../../docs/A7_SEMANTIC_CRITIQUE.md).
 
 - [semantic_attachments.py](semantic_attachments.py) — soquetes 2D, alinhamento e restrições raster. [Contrato](../../../docs/A7_SEMANTIC_ATTACHMENTS.md).
+
+- [primitive_authoring.py](primitive_authoring.py) — fitting de primitivas 2D com máscara revisada. [Contrato](../../../docs/A7_PRIMITIVE_AUTHORING.md).
