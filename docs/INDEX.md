@@ -51,3 +51,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 ### Corpus semântico de partes (S1)
 
 - [Aprendizado semântico offline](../tools/visitor_forge_2d/docs/A7_SEMANTIC_PARTS.md) — exemplos revisados, separação por famílias e baseline não neural.
+
+- [Handoff neural VPS/Colab](../tools/visitor_forge_2d/runtime/COLAB_RUNBOOK.md) — treino externo CPU com base congelada e importação explícita.

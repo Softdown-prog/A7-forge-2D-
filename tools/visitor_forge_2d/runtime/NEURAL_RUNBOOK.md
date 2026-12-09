@@ -143,3 +143,7 @@ medir comparação independente por família e revisar antes de usar na arte.
 Veja [corpus de partes revisadas](../docs/A7_SEMANTIC_PARTS.md). O baseline
 usa alfa procedural, com famílias e recibos explícitos. Não altera a rede
 V1C, seus checkpoints ou o agendamento e não aprova modelos automaticamente.
+
+## Treino externo CPU
+
+Veja [COLAB_RUNBOOK.md](COLAB_RUNBOOK.md) para handoff privado de snapshots e candidatos, sem sincronização automática.

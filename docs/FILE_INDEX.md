@@ -1052,3 +1052,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [neural_engine.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_engine.py)
 - [test_neural_engine.py](../tools/visitor_forge_2d/runtime/tests/test_neural_engine.py)
+
+## Handoff neural H1
+
+- [neural_exchange.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_exchange.py)
+- [test_neural_exchange.py](../tools/visitor_forge_2d/runtime/tests/test_neural_exchange.py)
+- [COLAB_RUNBOOK.md](../tools/visitor_forge_2d/runtime/COLAB_RUNBOOK.md)
