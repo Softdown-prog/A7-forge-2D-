@@ -16,6 +16,7 @@ from .contract import MAX_REQUEST, Rejected, dumps, load
 from .queue import MAX_RESULT_BYTES, Busy, count_env
 from .drive.client import enabled as drive_enabled
 from .drive.state import finish_lease
+from .neural import Schedule, enabled as neural_enabled
 
 HEARTBEAT_SECONDS = 2
 MAX_HEARTBEAT_AGE = 15
@@ -168,6 +169,8 @@ class Worker:
         self.drive_first = False
         self.next_drive_poll = 0
         self.resources = Resources()
+        self.neural = Schedule(queue, recover=True) if neural_enabled() else None
+        self.next_neural_poll = 0
         if drive_enabled():
             from .drive.state import DriveQueue
             self.drive = DriveQueue(queue)
@@ -206,6 +209,25 @@ class Worker:
         self.task = process, None, now + min(120, self.task_timeout)
         return True
 
+    def start_neural(self, now):
+        self.next_neural_poll = now + 5
+        if not self.neural.claim():
+            return False
+        env = {key: os.environ[key] for key in (
+            "A7_KNOWLEDGE_DSN", "A7_NEURAL_ENABLED", "A7_NEURAL_STEPS",
+            "A7_NEURAL_MAX_STEPS", "A7_NEURAL_INTERVAL") if key in os.environ}
+        env.update(A7_RUNTIME_STATE=str(self.queue.root), CUDA_VISIBLE_DEVICES="-1",
+                   TF_NUM_INTRAOP_THREADS="1", TF_NUM_INTEROP_THREADS="1",
+                   OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", TF_CPP_MIN_LOG_LEVEL="2",
+                   TF_ENABLE_ONEDNN_OPTS="0")
+        try:
+            process = start_process("a7_runtime.neural", extra_env=env)
+        except OSError:
+            self.neural.finish("start_failed")
+            return False
+        self.task = process, "neural-internal", now + min(120, self.task_timeout)
+        return True
+
     def schedule(self, now):
         can_drive = self.drive and not self.probe and now >= self.next_drive_poll
         if can_drive and self.drive_first and self.start_drive(now):
@@ -215,8 +237,10 @@ class Worker:
         if job:
             self.start_task(*job, now)
             self.drive_first = True
-        elif can_drive and not self.drive_first:
-            self.start_drive(now)
+        elif can_drive and not self.drive_first and self.start_drive(now):
+            return
+        elif self.neural and not self.probe and now >= self.next_neural_poll:
+            self.start_neural(now)
 
     def monitor_task(self, now):
         process, job_id, deadline = self.task
@@ -226,6 +250,11 @@ class Worker:
             return
         if code is None:
             terminate(process)
+        if job_id == "neural-internal":
+            self.neural.finish({0:"checkpointed",3:"waiting_data",4:"complete"}.get(
+                code, "timeout" if code is None else "failed"))
+            self.task = None
+            return
         if job_id is None:
             finish_lease(self.queue, "timeout" if code is None else "operation_failed", self.drive.interval)
             self.task = None
@@ -256,7 +285,7 @@ class Worker:
             self.dependencies = "ready" if code == 0 else "unavailable"
             self.probe = None
             self.next_probe = now + (60 if code == 0 else 10)
-        if now >= self.next_probe and not self.stopping and (not self.task or self.task[1] is not None):
+        if now >= self.next_probe and not self.stopping and (not self.task or self.task[1] not in (None, "neural-internal")):
             self.probe = start_process("a7_runtime", args=("service-check",)), now + 35
 
     def heartbeat(self):
@@ -265,6 +294,8 @@ class Worker:
                   self.dependencies in ("ready", "disabled"), **self.queue.summary()}
         if self.drive:
             status["drive"] = {**self.drive.status(), **self.resources.sample()}
+        if self.neural:
+            status["neural"] = self.neural.status()
         atomic_json(self.health_path, status)
         if self.status_path != self.health_path:
             atomic_json(self.status_path, status)
@@ -290,6 +321,8 @@ class Worker:
                 terminate(process)
             if self.drive:
                 finish_lease(self.queue, "interrupted", self.drive.interval)
+            if self.neural and self.task and self.task[1] == "neural-internal":
+                self.neural.finish("interrupted")
             self.stopping = True
             self.heartbeat()
 

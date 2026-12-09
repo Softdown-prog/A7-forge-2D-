@@ -1025,3 +1025,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [README.md](../tools/visitor_forge_2d/worker_requests/README.md)
 - [trash_bin_green_swing_v1.json](../tools/visitor_forge_2d/worker_requests/trash_bin_green_swing_v1.json)
+
+## Complementos do runtime neural
+
+- [neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural.py)
+- [neural_smoke.py](../tools/visitor_forge_2d/runtime/tests/neural_smoke.py)
+- [NEURAL_RUNBOOK.md](../tools/visitor_forge_2d/runtime/NEURAL_RUNBOOK.md)

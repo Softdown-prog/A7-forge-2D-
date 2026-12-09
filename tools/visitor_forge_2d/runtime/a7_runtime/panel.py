@@ -23,6 +23,10 @@ def snapshot(path):
                       "quarantined", "skipped", "partial", "averageSeconds", "evidence", "lastSync",
                       "lastScan", "manualPending", "cpuPercent", "memoryBytes")
             result["drive"] = {key: status["drive"][key] for key in fields}
+        if "neural" in status:
+            fields = ("version","enabled","state","running","nextAt","steps","maxSteps",
+                      "validationMSE","trainSources","validationSources")
+            result["neural"] = {key: status["neural"][key] for key in fields}
         return result
     except (OSError, Rejected, KeyError, TypeError):
         return {"version": 1, "healthy": False, "reason": "missing_or_invalid"}

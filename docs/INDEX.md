@@ -43,3 +43,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 2. Leia o README local e o contrato correspondente. Verifique se a capacidade está ativa antes de reutilizar uma receita histórica.
 3. Procure testes no inventário e execute a seleção aplicável; alterações de layout exigem regressão completa e smoke do wheel.
 4. Atualize este índice e os READMEs quando criar/mover ferramentas. Não altere paths de fixtures, serviços ou workflows sem revisar seus consumidores.
+
+### Treinamento neural experimental
+
+- [A7 Neural Core V1](../tools/visitor_forge_2d/runtime/NEURAL_RUNBOOK.md) — microtreino CPU no runtime existente.

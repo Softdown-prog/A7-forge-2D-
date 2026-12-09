@@ -191,6 +191,9 @@ class Queue:
                 # One internal lease counts as running for the updater's existing drain contract.
                 counts["running"] = counts.get("running", 0) + conn.execute(
                     "SELECT count(*) FROM drive_active").fetchone()[0]
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='neural_schedule'").fetchone():
+                counts["running"] = counts.get("running",0) + conn.execute(
+                    "SELECT running FROM neural_schedule WHERE id=1").fetchone()[0]
             return {**self.controls(conn), **{state: counts.get(state, 0) for state in
                     ("queued", "running", "succeeded", "failed")}}
 

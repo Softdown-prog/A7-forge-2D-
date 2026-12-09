@@ -267,3 +267,7 @@ pedidos até liberar capacidade.
 - [ ] Rodar `service-check` e, quando autorizado, `service-smoke`. O segundo grava e remove apenas objeto sintético em `v1/probes/` e reverte as linhas SQL. Conferir cleanup e verificar geometria com uma evidência sintética em transação revertida.
 - [ ] Submeter tarefas locais e um pedido remoto aprovado com dados de teste. Conferir confiança do workflow, recibo, idempotência, logs e saída. Usar `import-plan` para referências e conferir busca com os dados já permitidos.
 - [ ] Ensaiar pausa, dreno ocupado, reinício, troca de versão e rollback num horário aprovado. Conferir continuidade da fila e que o Painel sinaliza queda e restauração.
+
+## Núcleo neural experimental
+
+Consulte [NEURAL_RUNBOOK.md](NEURAL_RUNBOOK.md). TensorFlow CPU instalado, treino desativado por padrão e checkpoints no WAL existente.
