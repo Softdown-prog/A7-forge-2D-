@@ -79,3 +79,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Materiais e tonalidades V3.4](../tools/visitor_forge_2d/docs/A7_MATERIAL_LEARNING.md) — paletas supervisionadas e comparação por família.
 
 - [Composição autônoma V3.5](../tools/visitor_forge_2d/docs/A7_AUTONOMOUS_COMPOSITION.md) — orquestração offline com gates conjuntos.
+
+- [Homologação V3.6](../tools/visitor_forge_2d/docs/A7_COMPOSITION_BENCHMARK.md) — comparação de composição por famílias inéditas.

@@ -1134,3 +1134,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [autonomous_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/autonomous_composition.py)
 - [test_autonomous_composition.py](../tools/visitor_forge_2d/tests/test_autonomous_composition.py)
 - [A7_AUTONOMOUS_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_AUTONOMOUS_COMPOSITION.md)
+
+## Homologação V3.6
+
+- [composition_benchmark.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/composition_benchmark.py)
+- [test_composition_benchmark.py](../tools/visitor_forge_2d/tests/test_composition_benchmark.py)
+- [A7_COMPOSITION_BENCHMARK.md](../tools/visitor_forge_2d/docs/A7_COMPOSITION_BENCHMARK.md)

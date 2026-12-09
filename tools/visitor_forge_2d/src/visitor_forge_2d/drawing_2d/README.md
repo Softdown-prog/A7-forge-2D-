@@ -34,3 +34,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [material_learning.py](material_learning.py) — aprendizado de aparência e paletas revisadas. [Contrato](../../../docs/A7_MATERIAL_LEARNING.md).
 
 - [autonomous_composition.py](autonomous_composition.py) — executor integrado de composição 2D revisada. [Contrato](../../../docs/A7_AUTONOMOUS_COMPOSITION.md).
+
+- [composition_benchmark.py](composition_benchmark.py) — homologação privada por famílias, com ablação e métricas. [Contrato](../../../docs/A7_COMPOSITION_BENCHMARK.md).

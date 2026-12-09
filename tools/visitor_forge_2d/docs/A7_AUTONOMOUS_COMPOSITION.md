@@ -63,3 +63,5 @@ encaixe/material, alvo/memória, retenção, bloqueios e hashes.
 Próximo marco: homologação ponta a ponta em famílias reais do
 acervo privado (com revisão de candidatos), medir cobertura,
 qualidade, duração e memória; não confundir CI com treinamento.
+
+Continuação: [homologação privada V3.6](A7_COMPOSITION_BENCHMARK.md).
