@@ -124,3 +124,9 @@ preserva revisões quando backup ativo; recuperação não apaga campanhas.
 Painel exporta datasetGeneration e retentionBaselineMSE, sem imagens ou pesos.
 O teste sintético não comprova retenção artística; homologar dados reais,
 medir comparação independente por família e revisar antes de usar na arte.
+
+## Preparação semântica S1 (offline)
+
+Veja [corpus de partes revisadas](../docs/A7_SEMANTIC_PARTS.md). O baseline
+usa alfa procedural, com famílias e recibos explícitos. Não altera a rede
+V1C, seus checkpoints ou o agendamento e não aprova modelos automaticamente.

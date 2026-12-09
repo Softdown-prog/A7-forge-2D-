@@ -68,3 +68,7 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [Contrato e testes](../../../docs/A7_REFERENCE_RECOGNITION.md)
 
 A análise genérica sem layout em [visual_observation.py](visual_observation.py) é usada pela [ingestão de Drive](../../../runtime/DRIVE_RUNBOOK.md). Registra limites de cobertura e distingue geometria de vetores de similaridade.
+
+## Corpus semântico S1
+
+- [semantic_parts.py](semantic_parts.py) — corpus offline de partes explicitamente revisadas e baseline de reconhecimento. [Contrato](../../../docs/A7_SEMANTIC_PARTS.md).

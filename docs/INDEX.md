@@ -47,3 +47,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 ### Treinamento neural experimental
 
 - [A7 Neural Core V1](../tools/visitor_forge_2d/runtime/NEURAL_RUNBOOK.md) — microtreino CPU no runtime existente.
+
+### Corpus semântico de partes (S1)
+
+- [Aprendizado semântico offline](../tools/visitor_forge_2d/docs/A7_SEMANTIC_PARTS.md) — exemplos revisados, separação por famílias e baseline não neural.
