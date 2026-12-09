@@ -17,6 +17,7 @@ services:
     tmpfs:
       - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
     environment:
+      A7_NEURAL_R2_BACKUP: "${A7_NEURAL_R2_BACKUP:-1}"
       A7_NEURAL_ENABLED: "${A7_NEURAL_ENABLED:-0}"
       A7_NEURAL_INTERVAL: "${A7_NEURAL_INTERVAL:-3600}"
       A7_NEURAL_STEPS: "${A7_NEURAL_STEPS:-10}"

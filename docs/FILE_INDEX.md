@@ -1031,3 +1031,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural.py)
 - [neural_smoke.py](../tools/visitor_forge_2d/runtime/tests/neural_smoke.py)
 - [NEURAL_RUNBOOK.md](../tools/visitor_forge_2d/runtime/NEURAL_RUNBOOK.md)
+
+## Backup neural
+
+- [neural_backup.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_backup.py)
+- [test_neural_backup.py](../tools/visitor_forge_2d/runtime/tests/test_neural_backup.py)

@@ -44,9 +44,9 @@ O snapshot de treino fica congelado no primeiro checkpoint. SQLite WAL
 no volume já existente guarda snapshot, hash, pesos, passo, versão do TF,
 taxa, seed e métricas em uma transação atômica. SGD não tem momento, então
 pesos+cursor representam estado de treino. Não grava no Google Drive.
-Não grava pesos no GitHub. R2 continua com a evidência original; backup
-de checkpoints ao R2 e campanhas incrementais com novos snapshots são
-etapas futuras. Preservar volume e seu backup; não executar down -v.
+Não grava pesos no GitHub. Por padrão, A7_NEURAL_R2_BACKUP=1 arquiva
+cada checkpoint em R2 após a transação local. Campanhas incrementais
+com novos snapshots continuam como etapa futura. Preservar volume e seu backup; não executar down -v.
 Não descartar dataset/checkpoint para atualizar biblioteca ou versão TF.
 Uma versão incompatível deve falhar em vez de reiniciar silenciosamente.
 
@@ -62,4 +62,32 @@ O heartbeat exporta objeto neural com passos, próximo horário, estado,
 contagens e MSE, sem dados sensíveis. Painel consumidor precisa adicionar
 a leitura desses campos. Rodar smoke do runtime e homologar no host
 com pasta piloto antes de habilitar. Para treinamento contínuo além do
-primeiro snapshot e backup externo, não considerar esta versão final.
+primeiro snapshot, não considerar esta versão final.
+
+## Backup e recuperação externa (V1B)
+
+Usa o bucket existente, projeto lógico neural_checkpoints e objeto JSON
+report content-addressed. Dataset, pesos, cursor e métricas ficam juntos.
+A chave de origem é SHA256 do dataset; objectSha256 identifica os bytes
+exatos do backup. Usa PUT condicional + leitura/hash e registro existente
+object_refs (SELECT/INSERT), sem migração PostgreSQL. Não apaga objetos.
+Uma coluna de passo e hash do backup é adicionada ao WAL de forma idempotente.
+Se R2 falhar após o commit local, não avança o treino até repetir backup,
+inclusive no último passo. Se a falha ocorrer após registrar no PostgreSQL,
+a repetição é idempotente. A saída do Painel expõe backupStep e backupSha256.
+O hash do dataset pode ser obtido do checkpoint administrativo local ou
+pelo registro object_refs; não publicar dados/segredos.
+
+Restaurar somente em volume de destino com campanha vazia, com worker parado
+(e lock exclusivo), credenciais de aplicação e limite de passos compatível:
+
+    python -m a7_runtime.neural_backup restore --dataset-sha SHA_DO_DATASET --backup-sha SHA_DO_OBJETO
+
+A ferramenta verifica referência, bytes, hash, formato, dimensão de pesos,
+versão TF, split e cursor antes da transação. Recusa sobrescrita de campanha.
+Executar no ambiente administrativo com o mesmo volume, não via workflow remoto.
+Não destrua volume antigo; use backup/snapshot do operador antes da recuperação.
+O checkpoint continua candidato, não modelo aprovado. Backup não significa
+aprendizado contínuo de novas imagens. A opção 0 desabilita backup externo,
+com risco de perda se o volume falhar; reativar envia o último checkpoint
+pendente antes de novos passos. A operação real ainda exige homologação R2.

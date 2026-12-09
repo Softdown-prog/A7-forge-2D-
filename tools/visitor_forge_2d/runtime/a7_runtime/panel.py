@@ -25,7 +25,7 @@ def snapshot(path):
             result["drive"] = {key: status["drive"][key] for key in fields}
         if "neural" in status:
             fields = ("version","enabled","state","running","nextAt","steps","maxSteps",
-                      "validationMSE","trainSources","validationSources")
+                      "validationMSE","trainSources","validationSources","backupStep","backupSha256")
             result["neural"] = {key: status["neural"][key] for key in fields}
         return result
     except (OSError, Rejected, KeyError, TypeError):

@@ -215,7 +215,8 @@ class Worker:
             return False
         env = {key: os.environ[key] for key in (
             "A7_KNOWLEDGE_DSN", "A7_NEURAL_ENABLED", "A7_NEURAL_STEPS",
-            "A7_NEURAL_MAX_STEPS", "A7_NEURAL_INTERVAL") if key in os.environ}
+            "A7_NEURAL_MAX_STEPS", "A7_NEURAL_INTERVAL", "A7_NEURAL_R2_BACKUP",
+            "A7_R2_ENDPOINT", "A7_R2_ACCESS_KEY_ID", "A7_R2_SECRET_ACCESS_KEY", "A7_R2_BUCKET") if key in os.environ}
         env.update(A7_RUNTIME_STATE=str(self.queue.root), CUDA_VISIBLE_DEVICES="-1",
                    TF_NUM_INTRAOP_THREADS="1", TF_NUM_INTEROP_THREADS="1",
                    OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", TF_CPP_MIN_LOG_LEVEL="2",

@@ -78,12 +78,18 @@ class Schedule:
                 id INTEGER PRIMARY KEY CHECK(id=1), running INTEGER NOT NULL DEFAULT 0,
                 next_at INTEGER NOT NULL DEFAULT 0, result TEXT NOT NULL DEFAULT 'waiting',
                 data TEXT, checkpoint TEXT, steps INTEGER NOT NULL DEFAULT 0)""")
+            columns={row["name"] for row in conn.execute("PRAGMA table_info(neural_schedule)")}
+            if "backup_step" not in columns:
+                conn.execute("ALTER TABLE neural_schedule ADD COLUMN backup_step INTEGER NOT NULL DEFAULT 0")
+            if "backup_sha" not in columns:
+                conn.execute("ALTER TABLE neural_schedule ADD COLUMN backup_sha TEXT")
             conn.execute("INSERT OR IGNORE INTO neural_schedule(id) VALUES(1)")
             if recover:
                 conn.execute("""UPDATE neural_schedule SET running=0,result='interrupted'
                     WHERE id=1 AND running=1""")
 
     def claim(self):
+        from .neural_backup import enabled as backup_enabled
         # Refuse training at the current 640 MiB limit. No live resource changes.
         try:
             limit = int(Path("/sys/fs/cgroup/memory.max").read_text().strip())
@@ -97,8 +103,9 @@ class Schedule:
             if any(self.queue.controls(conn).values()):
                 return False
             return conn.execute("""UPDATE neural_schedule SET running=1,result='running',next_at=?
-                WHERE id=1 AND running=0 AND next_at<=? AND steps<?""",
-                (now+self.interval, now, self.total)).rowcount == 1
+                WHERE id=1 AND running=0 AND next_at<=?
+                  AND (steps<? OR (? AND backup_step<steps))""",
+                (now+self.interval, now, self.total, int(backup_enabled()))).rowcount == 1
 
     def finish(self, result):
         with self.queue.transaction() as conn:
@@ -124,14 +131,25 @@ class Schedule:
             conn.execute("""UPDATE neural_schedule SET data=?,checkpoint=?,steps=? WHERE id=1""",
                          (json.dumps(data,allow_nan=False), json.dumps(result,allow_nan=False), result["step"]))
 
+    def mark_backup(self,data,cp,sha):
+        with self.queue.transaction() as conn:
+            row=conn.execute("SELECT running,steps,data,checkpoint FROM neural_schedule WHERE id=1").fetchone()
+            if (not row["running"] or row["steps"]!=cp["step"]
+                    or digest(json.loads(row["data"]))!=digest(data)
+                    or digest(json.loads(row["checkpoint"]))!=digest(cp)):
+                raise ValueError("Backup acknowledgement does not match checkpoint")
+            conn.execute("UPDATE neural_schedule SET backup_step=?,backup_sha=? WHERE id=1",
+                         (cp["step"],sha))
+
     def status(self):
         with self.queue.transaction() as conn:
-            row = conn.execute("SELECT running,next_at,result,steps,checkpoint FROM neural_schedule WHERE id=1").fetchone()
+            row = conn.execute("SELECT running,next_at,result,steps,checkpoint,backup_step,backup_sha FROM neural_schedule WHERE id=1").fetchone()
         cp = json.loads(row["checkpoint"]) if row["checkpoint"] else {}
         return {"version":1, "enabled":True, "state":row["result"], "running":bool(row["running"]),
                 "nextAt":row["next_at"], "steps":row["steps"], "maxSteps":self.total,
                 "validationMSE":cp.get("validationMSE"), "trainSources":cp.get("trainSources",0),
-                "validationSources":cp.get("validationSources",0)}
+                "validationSources":cp.get("validationSources",0),
+                "backupStep":row["backup_step"], "backupSha256":row["backup_sha"]}
 
 
 def train(data, previous, steps, total):
@@ -192,13 +210,20 @@ def main():
     try:
         queue = Queue(Path(os.environ["A7_RUNTIME_STATE"]))
         schedule = Schedule(queue)
+        from . import neural_backup
         data, previous = schedule.snapshot()
+        # Retry a committed but unarchived checkpoint before advancing.
+        if previous is not None and neural_backup.enabled() and schedule.status()["backupStep"]<previous["step"]:
+            neural_backup.backup(schedule,data,previous)
+            return 4 if previous["step"]>=schedule.total else 0
         if data is None:
             data = capture_dataset()
         if data is None:
             return 3
         result = train(data,previous,schedule.steps,schedule.total)
         schedule.checkpoint(data,previous,result)
+        if neural_backup.enabled():
+            neural_backup.backup(schedule,data,result)
         return 4 if result["step"] == schedule.total else 0
     except Exception as exc:
         print("A7 neural micro-job failed ("+type(exc).__name__+")",file=sys.stderr)
