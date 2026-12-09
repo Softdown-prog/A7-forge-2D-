@@ -61,3 +61,5 @@ independentes, medir o baseline, definir anotação explícita de máscaras
 nas referências originais e treinar um classificador separado do
 autoencoder V1C. Não mudar os checkpoints existentes nem habilitar
 integração com composição, agendamento ou produção sem homologação.
+
+Continuação S2: [partes anotadas no original](A7_SOURCE_SEMANTIC_PARTS.md).

@@ -59,3 +59,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Revisão visual nativa V2.4](../tools/visitor_forge_2d/docs/A7_NATIVE_VISUAL_REVIEW.md) — métricas e corpus offline.
 
 - [Treinador nativo V2.5](../tools/visitor_forge_2d/runtime/A7_NATIVE_NEURAL_RUNBOOK.md) — baseline e teste por família.
+
+- [Partes semânticas S2/V2.6](../tools/visitor_forge_2d/docs/A7_SOURCE_SEMANTIC_PARTS.md) — máscaras originais revisadas, protótipos e abstenção.
