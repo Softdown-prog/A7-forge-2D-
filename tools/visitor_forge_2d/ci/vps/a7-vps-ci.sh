@@ -97,8 +97,23 @@ write_atomic() {
   chmod 640 "$tmp"
   mv -f -- "$tmp" "$state/$file"
 }
+publish_panel_status() {
+  local folder=${A7_CI_PANEL_STATUS_DIR:-} tmp
+  [[ -n $folder ]] || return 0
+  # Display-only projection. Keep logs, artifacts and the Git cache outside this directory.
+  if ! (
+    set -euo pipefail
+    tmp=$(mktemp "$folder/.status.XXXXXX") || exit 1
+    trap 'rm -f -- "$tmp"' EXIT
+    printf '{"version":1,"sha":"%s","status":"%s","observedAt":"%s"}\n' \
+      "$sha" "$1" "$2" > "$tmp" && chmod 640 "$tmp" && mv -fT -- "$tmp" "$folder/status.json"
+  ); then
+    echo 'A7 CI: could not update the read-only Panel receipt' >&2
+  fi
+}
 printf '{"sha":"%s","base":"%s","status":"running","startedAt":"%s","log":"runs/%s/test.log"}\n' \
   "$sha" "$base" "$started" "$(basename "$attempt")" | write_atomic running.json
+publish_panel_status running "$started"
 # Capture exit status before inspecting/trimming log. Drain excess without SIGPIPE
 # so unusually noisy tests cannot abort early or hide their real exit status.
 set +e
@@ -127,9 +142,11 @@ metrics=null
 [[ ! -f $attempt/artifacts.tar ]] || artifacts='"artifacts.tar"'
 [[ ! -f $attempt/metrics.json ]] || metrics='"metrics.json"'
 elapsed=$((SECONDS - elapsed_start))
+finished=$(date -u +%FT%TZ)
 printf '{"sha":"%s","base":"%s","status":"%s","exitCode":%d,"startedAt":"%s","finishedAt":"%s","durationSeconds":%d,"log":"runs/%s/test.log","artifacts":%s,"metrics":%s}\n' \
-  "$sha" "$base" "$status" "$rc" "$started" "$(date -u +%FT%TZ)" "$elapsed" "$(basename "$attempt")" "$artifacts" "$metrics" > "$attempt/status.json"
+  "$sha" "$base" "$status" "$rc" "$started" "$finished" "$elapsed" "$(basename "$attempt")" "$artifacts" "$metrics" > "$attempt/status.json"
 write_atomic status.json <"$attempt/status.json"
+publish_panel_status "$status" "$finished"
 if [[ $status != deferred ]]; then printf '%s\n' "$sha" | write_atomic last-attempt; fi
 rm -f -- "$state/running.json"
 cat "$state/status.json"
