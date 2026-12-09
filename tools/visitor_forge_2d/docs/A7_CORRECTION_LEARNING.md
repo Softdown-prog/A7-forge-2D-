@@ -55,3 +55,5 @@ Encaixes V3.1 continuam uma verificação separada: revalidar antes de
 usar o candidato. Nenhuma gravação em banco, Drive, R2 ou VPS.
 Não publicar receitas automaticamente. Homologar com famílias reais
 antes de aumentar orçamento ou introduzir aprendizado de materiais.
+
+Continuação: [materiais e tonalidades V3.4](A7_MATERIAL_LEARNING.md).

@@ -75,3 +75,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Autoria de primitivas V3.2](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_AUTHORING.md) — geração de receitas editáveis com gates nativos.
 
 - [Aprendizado de correções V3.3](../tools/visitor_forge_2d/docs/A7_CORRECTION_LEARNING.md) — memória supervisionada por famílias e revalidação raster.
+
+- [Materiais e tonalidades V3.4](../tools/visitor_forge_2d/docs/A7_MATERIAL_LEARNING.md) — paletas supervisionadas e comparação por família.

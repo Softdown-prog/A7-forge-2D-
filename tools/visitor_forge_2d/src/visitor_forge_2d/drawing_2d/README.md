@@ -30,3 +30,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [primitive_authoring.py](primitive_authoring.py) — fitting de primitivas 2D com máscara revisada. [Contrato](../../../docs/A7_PRIMITIVE_AUTHORING.md).
 
 - [correction_learning.py](correction_learning.py) — memória de correções revisadas, com retenção geométrica. [Contrato](../../../docs/A7_CORRECTION_LEARNING.md).
+
+- [material_learning.py](material_learning.py) — aprendizado de aparência e paletas revisadas. [Contrato](../../../docs/A7_MATERIAL_LEARNING.md).

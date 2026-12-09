@@ -1122,3 +1122,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [correction_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/correction_learning.py)
 - [test_correction_learning.py](../tools/visitor_forge_2d/tests/test_correction_learning.py)
 - [A7_CORRECTION_LEARNING.md](../tools/visitor_forge_2d/docs/A7_CORRECTION_LEARNING.md)
+
+## Materiais e tonalidades V3.4
+
+- [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/material_learning.py)
+- [test_material_learning.py](../tools/visitor_forge_2d/tests/test_material_learning.py)
+- [A7_MATERIAL_LEARNING.md](../tools/visitor_forge_2d/docs/A7_MATERIAL_LEARNING.md)
