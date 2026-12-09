@@ -1082,3 +1082,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [source_semantic_parts.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/source_semantic_parts.py)
 - [test_source_semantic_parts.py](../tools/visitor_forge_2d/tests/test_source_semantic_parts.py)
 - [A7_SOURCE_SEMANTIC_PARTS.md](../tools/visitor_forge_2d/docs/A7_SOURCE_SEMANTIC_PARTS.md)
+
+## Detector de partes V2.7
+
+- [source_part_detector.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/source_part_detector.py)
+- [test_source_part_detector.py](../tools/visitor_forge_2d/tests/test_source_part_detector.py)
+- [A7_SOURCE_PART_DETECTOR.md](../tools/visitor_forge_2d/docs/A7_SOURCE_PART_DETECTOR.md)

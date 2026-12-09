@@ -80,3 +80,5 @@ A análise genérica sem layout em [visual_observation.py](visual_observation.py
 - [native_visual_review.py](native_visual_review.py) — revisão de máscara e corpus por famílias. [Contrato](../../../docs/A7_NATIVE_VISUAL_REVIEW.md).
 
 - [source_semantic_parts.py](source_semantic_parts.py) — anotação e reconhecimento de partes originais. [Contrato](../../../docs/A7_SOURCE_SEMANTIC_PARTS.md).
+
+- [source_part_detector.py](source_part_detector.py) — propostas nativas por conectividade e cor. [Contrato](../../../docs/A7_SOURCE_PART_DETECTOR.md).
