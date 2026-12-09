@@ -21,3 +21,5 @@ A consulta a referências de arte antigas não exige reativar o motor vetorial.
 
 O [runbook do runtime permanente](runtime/README.md) cobre a fila de tarefas,
 a atualização por release e a homologação da VPS.
+
+A fase 5A acrescenta [composição 2D guiada por conhecimento](docs/A7_KNOWLEDGE_COMPOSITION.md), sem reativar os módulos históricos retirados. A composição usa partes 2D explicitamente revisadas, não silhuetas completas ou receitas volumétricas.

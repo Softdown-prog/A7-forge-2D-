@@ -37,6 +37,8 @@ for group in visitor_forge_2d._TOOL_DIRECTORIES:
     for module in modules:
         spec = importlib.util.find_spec("visitor_forge_2d." + module.stem)
         assert spec and Path(spec.origin).resolve() == module.resolve(), module
+from visitor_forge_2d.knowledge_composition import REQUEST as COMPOSITION_REQUEST
+assert COMPOSITION_REQUEST == 'A7_COMPOSITION_REQUEST_V1'
 from visitor_forge_2d.reference_recognition import DIM as SHAPE_DIM
 assert SHAPE_DIM == 36
 from visitor_forge_2d.knowledge_import import CONTRACT as IMPORT_CONTRACT
