@@ -1,22 +1,16 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa dos arquivos versionados após a reorganização e sincronização com a main. Para decidir qual ferramenta utilizar, leia [INDEX.md](INDEX.md). Atualize este inventário quando adicionar, mover ou remover arquivos; dados gerados durante execução não entram aqui.
-
-## Raiz
-
-- [.gitignore](../.gitignore)
-- [AGENTS.md](../AGENTS.md)
-- [README.md](../README.md)
+Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDEX.md](INDEX.md). Atualize este inventário quando adicionar, mover ou remover arquivos; dados gerados durante execução não entram aqui.
 
 ## .github/workflows
 
 - [README.md](../.github/workflows/README.md)
 - [a7-audio-lab-smoke.yml](../.github/workflows/a7-audio-lab-smoke.yml)
 - [a7-forge-2d-windows.yml](../.github/workflows/a7-forge-2d-windows.yml)
-- [a7-terrania-inventory-inspect.yml](../.github/workflows/a7-terrania-inventory-inspect.yml)
 - [a7-runtime-release.yml](../.github/workflows/a7-runtime-release.yml)
 - [a7-runtime-request.yml](../.github/workflows/a7-runtime-request.yml)
 - [a7-runtime-validation.yml](../.github/workflows/a7-runtime-validation.yml)
+- [a7-terrania-inventory-inspect.yml](../.github/workflows/a7-terrania-inventory-inspect.yml)
 - [a7-terrania-south-batch.yml](../.github/workflows/a7-terrania-south-batch.yml)
 - [a7-volumetric-browser.yml](../.github/workflows/a7-volumetric-browser.yml)
 - [a7-vps-parallel-validation.yml](../.github/workflows/a7-vps-parallel-validation.yml)
@@ -24,6 +18,12 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [lhs-runner-diagnostic.yml](../.github/workflows/lhs-runner-diagnostic.yml)
 - [lhs-runner-route.yml](../.github/workflows/lhs-runner-route.yml)
 - [lhs-runner-validation.yml](../.github/workflows/lhs-runner-validation.yml)
+
+## Raiz
+
+- [.gitignore](../.gitignore)
+- [AGENTS.md](../AGENTS.md)
+- [README.md](../README.md)
 
 ## docs
 
@@ -274,23 +274,24 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [A7_DESIGN_FORM.md](../tools/visitor_forge_2d/docs/A7_DESIGN_FORM.md)
 - [A7_DRAW_ENGINE_V2.md](../tools/visitor_forge_2d/docs/A7_DRAW_ENGINE_V2.md)
 - [A7_GENERAL_DRAWING.md](../tools/visitor_forge_2d/docs/A7_GENERAL_DRAWING.md)
+- [A7_KNOWLEDGE_COMPONENT_REVIEW.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_COMPONENT_REVIEW.md)
+- [A7_KNOWLEDGE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_COMPOSITION.md)
+- [A7_KNOWLEDGE_CORRECTION.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_CORRECTION.md)
+- [A7_KNOWLEDGE_IMPORT.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_IMPORT.md)
+- [A7_KNOWLEDGE_SERVICES.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_SERVICES.md)
 - [A7_LOCALIZED_FINISH.md](../tools/visitor_forge_2d/docs/A7_LOCALIZED_FINISH.md)
 - [A7_PIRATE_V2.md](../tools/visitor_forge_2d/docs/A7_PIRATE_V2.md)
 - [A7_PIRATE_V3.md](../tools/visitor_forge_2d/docs/A7_PIRATE_V3.md)
 - [A7_PIXEL_POLISH.md](../tools/visitor_forge_2d/docs/A7_PIXEL_POLISH.md)
 - [A7_PROJECTILES.md](../tools/visitor_forge_2d/docs/A7_PROJECTILES.md)
 - [A7_REFERENCE_EXTRACT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_EXTRACT.md)
+- [A7_REFERENCE_FIT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_FIT.md)
 - [A7_REFERENCE_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_KNOWLEDGE.md)
 - [A7_REFERENCE_RECOGNITION.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_RECOGNITION.md)
-- [A7_VISUAL_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md)
-- [A7_KNOWLEDGE_SERVICES.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_SERVICES.md)
-- [A7_KNOWLEDGE_IMPORT.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_IMPORT.md)
-- [A7_KNOWLEDGE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_COMPOSITION.md)
-- [A7_KNOWLEDGE_CORRECTION.md](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_CORRECTION.md)
-- [A7_REFERENCE_FIT.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_FIT.md)
 - [A7_REFERENCE_STATIC.md](../tools/visitor_forge_2d/docs/A7_REFERENCE_STATIC.md)
 - [A7_SELECTIVE_CI.md](../tools/visitor_forge_2d/docs/A7_SELECTIVE_CI.md)
 - [A7_SWORD_TRAILS.md](../tools/visitor_forge_2d/docs/A7_SWORD_TRAILS.md)
+- [A7_VISUAL_KNOWLEDGE.md](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md)
 - [A7_VOLUMETRIC_V1.md](../tools/visitor_forge_2d/docs/A7_VOLUMETRIC_V1.md)
 - [A7_VOLUME_ANIMATION.md](../tools/visitor_forge_2d/docs/A7_VOLUME_ANIMATION.md)
 - [A7_VOLUME_IK.md](../tools/visitor_forge_2d/docs/A7_VOLUME_IK.md)
@@ -592,6 +593,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 
 ## tools/visitor_forge_2d/projects/terrania/shipwreck
 
+- [plank-short.component-form.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/plank-short.component-form.json)
 - [reference.checker-evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.checker-evidence.json)
 - [reference.checker-policy.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.checker-policy.json)
 - [reference.evidence.json](../tools/visitor_forge_2d/projects/terrania/shipwreck/reference.evidence.json)
@@ -683,14 +685,6 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [volume_walk.html](../tools/visitor_forge_2d/review/volume_walk.html)
 - [volumetric.html](../tools/visitor_forge_2d/review/volumetric.html)
 
-## tools/visitor_forge_2d/runtime_preview
-
-- [README.md](../tools/visitor_forge_2d/runtime_preview/README.md)
-- [visitor_male_01.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01.json)
-- [visitor_male_01_full_pose_east_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_full_pose_east_candidate.json)
-- [visitor_male_01_south_front_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_south_front_candidate.json)
-- [visitor_male_01_structural_gait_v2_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_structural_gait_v2_candidate.json)
-
 ## tools/visitor_forge_2d/runtime
 
 - [Dockerfile](../tools/visitor_forge_2d/runtime/Dockerfile)
@@ -698,23 +692,37 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [README.md](../tools/visitor_forge_2d/runtime/README.md)
 - [a7-runtime-intake.service](../tools/visitor_forge_2d/runtime/a7-runtime-intake.service)
 - [a7-runtime-intake.timer](../tools/visitor_forge_2d/runtime/a7-runtime-intake.timer)
-- [a7_runtime/__init__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__init__.py)
-- [a7_runtime/__main__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__main__.py)
-- [a7_runtime/artifact.py](../tools/visitor_forge_2d/runtime/a7_runtime/artifact.py)
-- [a7_runtime/contract.py](../tools/visitor_forge_2d/runtime/a7_runtime/contract.py)
-- [a7_runtime/github.py](../tools/visitor_forge_2d/runtime/a7_runtime/github.py)
-- [a7_runtime/intake.py](../tools/visitor_forge_2d/runtime/a7_runtime/intake.py)
-- [a7_runtime/panel.py](../tools/visitor_forge_2d/runtime/a7_runtime/panel.py)
-- [a7_runtime/queue.py](../tools/visitor_forge_2d/runtime/a7_runtime/queue.py)
-- [a7_runtime/tasks.py](../tools/visitor_forge_2d/runtime/a7_runtime/tasks.py)
-- [a7_runtime/update.py](../tools/visitor_forge_2d/runtime/a7_runtime/update.py)
-- [a7_runtime/worker.py](../tools/visitor_forge_2d/runtime/a7_runtime/worker.py)
 - [compose.production.yaml](../tools/visitor_forge_2d/runtime/compose.production.yaml)
 - [compose.yaml](../tools/visitor_forge_2d/runtime/compose.yaml)
 - [runtime.env.example](../tools/visitor_forge_2d/runtime/runtime.env.example)
-- [tests/service_probe.py](../tools/visitor_forge_2d/runtime/tests/service_probe.py)
-- [tests/smoke.sh](../tools/visitor_forge_2d/runtime/tests/smoke.sh)
-- [tests/test_runtime.py](../tools/visitor_forge_2d/runtime/tests/test_runtime.py)
+
+## tools/visitor_forge_2d/runtime/a7_runtime
+
+- [__init__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__init__.py)
+- [__main__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__main__.py)
+- [artifact.py](../tools/visitor_forge_2d/runtime/a7_runtime/artifact.py)
+- [contract.py](../tools/visitor_forge_2d/runtime/a7_runtime/contract.py)
+- [github.py](../tools/visitor_forge_2d/runtime/a7_runtime/github.py)
+- [intake.py](../tools/visitor_forge_2d/runtime/a7_runtime/intake.py)
+- [panel.py](../tools/visitor_forge_2d/runtime/a7_runtime/panel.py)
+- [queue.py](../tools/visitor_forge_2d/runtime/a7_runtime/queue.py)
+- [tasks.py](../tools/visitor_forge_2d/runtime/a7_runtime/tasks.py)
+- [update.py](../tools/visitor_forge_2d/runtime/a7_runtime/update.py)
+- [worker.py](../tools/visitor_forge_2d/runtime/a7_runtime/worker.py)
+
+## tools/visitor_forge_2d/runtime/tests
+
+- [service_probe.py](../tools/visitor_forge_2d/runtime/tests/service_probe.py)
+- [smoke.sh](../tools/visitor_forge_2d/runtime/tests/smoke.sh)
+- [test_runtime.py](../tools/visitor_forge_2d/runtime/tests/test_runtime.py)
+
+## tools/visitor_forge_2d/runtime_preview
+
+- [README.md](../tools/visitor_forge_2d/runtime_preview/README.md)
+- [visitor_male_01.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01.json)
+- [visitor_male_01_full_pose_east_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_full_pose_east_candidate.json)
+- [visitor_male_01_south_front_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_south_front_candidate.json)
+- [visitor_male_01_structural_gait_v2_candidate.json](../tools/visitor_forge_2d/runtime_preview/visitor_male_01_structural_gait_v2_candidate.json)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d
 
@@ -734,6 +742,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/README.md)
 - [animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/animation.py)
+- [knowledge_component_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_component_review.py)
 - [knowledge_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_composition.py)
 - [knowledge_correction.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_correction.py)
 
@@ -814,6 +823,9 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 ## tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis
 
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md)
+- [knowledge_import.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_import.py)
+- [knowledge_services.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.py)
+- [knowledge_services.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.sql)
 - [reference_anchors.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_anchors.py)
 - [reference_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_appearance.py)
 - [reference_catalog.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_catalog.py)
@@ -825,15 +837,15 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [reference_fit.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_fit.py)
 - [reference_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_graph.py)
 - [reference_grid.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_grid.py)
-- [reference_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_knowledge.py)
-- [reference_recognition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_recognition.py)
 - [reference_guided.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_guided.py)
+- [reference_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_knowledge.py)
 - [reference_landmarks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_landmarks.py)
 - [reference_layers.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_layers.py)
 - [reference_match.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_match.py)
 - [reference_material_texture.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_material_texture.py)
 - [reference_materials.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_materials.py)
 - [reference_pixel_layers.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_pixel_layers.py)
+- [reference_recognition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_recognition.py)
 - [reference_region_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_region_appearance.py)
 - [reference_region_tracks.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_region_tracks.py)
 - [reference_regions.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_regions.py)
@@ -844,9 +856,6 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [reference_temporal.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_temporal.py)
 - [reference_topology.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_topology.py)
 - [semantic_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.py)
-- [knowledge_services.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.py)
-- [knowledge_import.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_import.py)
-- [knowledge_services.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/knowledge_services.sql)
 - [semantic_knowledge.sql](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/semantic_knowledge.sql)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools
@@ -870,6 +879,11 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_effect_sword_trails.py](../tools/visitor_forge_2d/tests/test_effect_sword_trails.py)
 - [test_faceted_geometry.py](../tools/visitor_forge_2d/tests/test_faceted_geometry.py)
 - [test_knight_ik_pilot.py](../tools/visitor_forge_2d/tests/test_knight_ik_pilot.py)
+- [test_knowledge_component_review.py](../tools/visitor_forge_2d/tests/test_knowledge_component_review.py)
+- [test_knowledge_composition.py](../tools/visitor_forge_2d/tests/test_knowledge_composition.py)
+- [test_knowledge_correction.py](../tools/visitor_forge_2d/tests/test_knowledge_correction.py)
+- [test_knowledge_import.py](../tools/visitor_forge_2d/tests/test_knowledge_import.py)
+- [test_knowledge_services.py](../tools/visitor_forge_2d/tests/test_knowledge_services.py)
 - [test_nautical_blockout.py](../tools/visitor_forge_2d/tests/test_nautical_blockout.py)
 - [test_organic_blockout.py](../tools/visitor_forge_2d/tests/test_organic_blockout.py)
 - [test_project_animation.py](../tools/visitor_forge_2d/tests/test_project_animation.py)
@@ -879,11 +893,6 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_project_workspace.py](../tools/visitor_forge_2d/tests/test_project_workspace.py)
 - [test_reference_appearance.py](../tools/visitor_forge_2d/tests/test_reference_appearance.py)
 - [test_reference_catalog.py](../tools/visitor_forge_2d/tests/test_reference_catalog.py)
-- [test_semantic_knowledge.py](../tools/visitor_forge_2d/tests/test_semantic_knowledge.py)
-- [test_knowledge_services.py](../tools/visitor_forge_2d/tests/test_knowledge_services.py)
-- [test_knowledge_import.py](../tools/visitor_forge_2d/tests/test_knowledge_import.py)
-- [test_knowledge_composition.py](../tools/visitor_forge_2d/tests/test_knowledge_composition.py)
-- [test_knowledge_correction.py](../tools/visitor_forge_2d/tests/test_knowledge_correction.py)
 - [test_reference_checker.py](../tools/visitor_forge_2d/tests/test_reference_checker.py)
 - [test_reference_deform.py](../tools/visitor_forge_2d/tests/test_reference_deform.py)
 - [test_reference_detail.py](../tools/visitor_forge_2d/tests/test_reference_detail.py)
@@ -896,11 +905,11 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_reference_knight.py](../tools/visitor_forge_2d/tests/test_reference_knight.py)
 - [test_reference_knight_blockout.py](../tools/visitor_forge_2d/tests/test_reference_knight_blockout.py)
 - [test_reference_knowledge.py](../tools/visitor_forge_2d/tests/test_reference_knowledge.py)
-- [test_reference_recognition.py](../tools/visitor_forge_2d/tests/test_reference_recognition.py)
 - [test_reference_layers.py](../tools/visitor_forge_2d/tests/test_reference_layers.py)
 - [test_reference_material_texture.py](../tools/visitor_forge_2d/tests/test_reference_material_texture.py)
 - [test_reference_materials.py](../tools/visitor_forge_2d/tests/test_reference_materials.py)
 - [test_reference_pixel_layers.py](../tools/visitor_forge_2d/tests/test_reference_pixel_layers.py)
+- [test_reference_recognition.py](../tools/visitor_forge_2d/tests/test_reference_recognition.py)
 - [test_reference_recovery.py](../tools/visitor_forge_2d/tests/test_reference_recovery.py)
 - [test_reference_region_appearance.py](../tools/visitor_forge_2d/tests/test_reference_region_appearance.py)
 - [test_reference_region_tracks.py](../tools/visitor_forge_2d/tests/test_reference_region_tracks.py)
@@ -915,6 +924,7 @@ Mapa dos arquivos versionados após a reorganização e sincronização com a ma
 - [test_reference_wizard_fire.py](../tools/visitor_forge_2d/tests/test_reference_wizard_fire.py)
 - [test_reference_wizard_griffin.py](../tools/visitor_forge_2d/tests/test_reference_wizard_griffin.py)
 - [test_repository_layout.py](../tools/visitor_forge_2d/tests/test_repository_layout.py)
+- [test_semantic_knowledge.py](../tools/visitor_forge_2d/tests/test_semantic_knowledge.py)
 - [test_shape_recipe.py](../tools/visitor_forge_2d/tests/test_shape_recipe.py)
 - [test_source_layer_scope.py](../tools/visitor_forge_2d/tests/test_source_layer_scope.py)
 - [test_stone_surface.py](../tools/visitor_forge_2d/tests/test_stone_surface.py)

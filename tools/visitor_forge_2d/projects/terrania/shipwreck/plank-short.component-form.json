@@ -1,0 +1,187 @@
+{
+  "contract": "A7_COMPONENT_REVIEW_FORM_V1",
+  "projectId": "terrania",
+  "knowledgeId": "east/shipwreck/plank-short",
+  "category": "objects",
+  "label": "wood weathered short plank",
+  "tags": [
+    "wood",
+    "plank",
+    "shipwreck",
+    "coast"
+  ],
+  "sourceSha256": "2e89e51f4e561523ec150e78db7767c25f9b60065319ff54b69c00f03cfed970",
+  "sourceSize": [
+    1536,
+    838
+  ],
+  "sourceRegion": "plank-short",
+  "sourceBox": [
+    1134,
+    701,
+    1223,
+    737
+  ],
+  "geometry": {
+    "contract": "A7_REUSABLE_COMPONENT_2D_V1",
+    "role": "plank",
+    "canvas": [
+      89,
+      36
+    ],
+    "layers": [
+      {
+        "name": "edge",
+        "paletteSlot": "edge",
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                8,
+                19
+              ],
+              [
+                60,
+                6
+              ],
+              [
+                76,
+                6
+              ],
+              [
+                80,
+                11
+              ],
+              [
+                69,
+                17
+              ],
+              [
+                19,
+                30
+              ],
+              [
+                10,
+                28
+              ],
+              [
+                8,
+                24
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "face",
+        "paletteSlot": "wood",
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                8,
+                19
+              ],
+              [
+                60,
+                6
+              ],
+              [
+                76,
+                6
+              ],
+              [
+                77,
+                9
+              ],
+              [
+                65,
+                13
+              ],
+              [
+                16,
+                26
+              ],
+              [
+                9,
+                23
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "grain",
+        "paletteSlot": "grain",
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                15,
+                20
+              ],
+              [
+                57,
+                10
+              ],
+              [
+                65,
+                10
+              ],
+              [
+                55,
+                13
+              ],
+              [
+                18,
+                23
+              ]
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                24,
+                25
+              ],
+              [
+                65,
+                15
+              ],
+              [
+                69,
+                14
+              ],
+              [
+                62,
+                17
+              ],
+              [
+                27,
+                27
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "palette": {
+    "edge": {
+      "top": "#584b3e",
+      "bottom": "#393633"
+    },
+    "wood": {
+      "top": "#9a8b73",
+      "bottom": "#6a5e4e"
+    },
+    "grain": {
+      "top": "#b1a087",
+      "bottom": "#82735e"
+    }
+  }
+}

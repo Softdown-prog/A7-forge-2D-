@@ -15,6 +15,7 @@ Testes de contrato, geometria, referências, projetos, efeitos e compatibilidade
 - [test_knight_ik_pilot.py](test_knight_ik_pilot.py)
 - [test_knowledge_services.py](test_knowledge_services.py)
 - [test_knowledge_import.py](test_knowledge_import.py)
+- [test_knowledge_component_review.py](test_knowledge_component_review.py)
 - [test_knowledge_composition.py](test_knowledge_composition.py)
 - [test_knowledge_correction.py](test_knowledge_correction.py)
 - [test_nautical_blockout.py](test_nautical_blockout.py)

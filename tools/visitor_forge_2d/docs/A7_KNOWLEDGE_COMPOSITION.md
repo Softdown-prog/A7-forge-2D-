@@ -102,3 +102,5 @@ não há garantia de desenho completo a partir de descrição nem seleção
 automática de anatomia, quatro direções ou animação.
 
 A fase 6A adiciona [autocorreção por máscara-alvo e feedback revisado](A7_KNOWLEDGE_CORRECTION.md) sem alterar o contrato de componentes.
+
+O piloto 4B de [revisão de componentes 2D](A7_KNOWLEDGE_COMPONENT_REVIEW.md) permite cadastrar geometria explicitamente desenhada com proveniência e confirmação do recibo; não identifica partes automaticamente.

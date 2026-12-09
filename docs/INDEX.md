@@ -27,6 +27,8 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 | Autocorreção 2D e memória de revisão | [knowledge_correction.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_correction.py) | [Correção e aprendizado](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_CORRECTION.md) |
 | Runtime permanente e fila de tarefas | [Runtime do Asset Forge](../tools/visitor_forge_2d/runtime/README.md) | [Instalação e homologação](../tools/visitor_forge_2d/runtime/README.md#bootstrap-na-vps-depois-da-aprovação-do-pr) |
 
+| Cadastro revisável de partes 2D | [knowledge_component_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_component_review.py) | [Proveniência e revisão](../tools/visitor_forge_2d/docs/A7_KNOWLEDGE_COMPONENT_REVIEW.md) |
+
 ## Dados, testes e arte
 
 - [Mapa de módulos](../tools/visitor_forge_2d/src/visitor_forge_2d/README.md)
