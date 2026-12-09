@@ -67,3 +67,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Classificador de partes V2.8](../tools/visitor_forge_2d/runtime/A7_PART_CLASSIFIER_RUNBOOK.md) — reconhecimento supervisionado CPU.
 
 - [Composição semântica 2D V2.9](../tools/visitor_forge_2d/docs/A7_SEMANTIC_COMPOSITION.md) — seleção de primitivas revisadas por forma.
+
+- [Autocrítica V3.0](../tools/visitor_forge_2d/docs/A7_SEMANTIC_CRITIQUE.md) — correções limitadas com retenção geométrica.

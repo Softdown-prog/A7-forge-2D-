@@ -110,3 +110,63 @@ def test_reject_modified_plan_and_holdout_library():
     manifest["corpusSha256"]=corpus["corpusSha256"]
     with pytest.raises(ValueError,match="training-split"):
         compose.build(manifest,corpus,lambda row:forms[row["form"]])
+
+
+def test_critique_exact_target_preserves_original():
+    from visitor_forge_2d import semantic_critique as critique
+    manifest,corpus,forms=fixture()
+    load=lambda row:forms[row["form"]]
+    base=compose.build(manifest,corpus,load)
+    image,_=compose.render(base)
+    target=png(image.getchannel("A").point(lambda v:255 if v>=128 else 0))
+    result,artifacts=critique.critique(manifest,corpus,load,target,sha256(target).hexdigest(),4)
+    assert result["status"]=="unchanged"
+    assert result["baseline"]["iou"]==1
+    assert result["candidateRecipeSha256"]==result["baselineRecipeSha256"]
+    assert artifacts["baseline.png"].tobytes()==artifacts["candidate.png"].tobytes()
+    assert result["evaluations"]<=4 and not result["artApproved"]
+    assert result["critiqueSha256"]==sem.digest({k:v for k,v in result.items() if k!="critiqueSha256"})
+
+
+def test_critique_improves_shifted_candidate_and_preserves_pins():
+    from visitor_forge_2d import semantic_critique as critique
+    from visitor_forge_2d import knowledge_correction as correction
+    manifest,corpus,forms=fixture()
+    load=lambda row:forms[row["form"]]
+    base=compose.build(manifest,corpus,load)
+    shifted=deepcopy(manifest)
+    # Width/height 96 => correction step 3 pixels.
+    shifted["request"]["slots"][0]["box"]=[19,40,83,88]
+    image,_=compose.render(compose.build(shifted,corpus,load))
+    target=png(image.getchannel("A").point(lambda v:255 if v>=128 else 0))
+    before=sem.digest(manifest)
+    result,artifacts=critique.critique(manifest,corpus,load,target,sha256(target).hexdigest(),7)
+    assert result["status"]=="improved_candidate"
+    assert result["candidate"]["iou"]==1
+    assert result["candidate"]["boundaryF1"]>=result["baseline"]["boundaryF1"]
+    assert result["candidate"]["enclosedDifferencePixels"]<=result["baseline"]["enclosedDifferencePixels"]
+    assert sem.digest(manifest)==before
+    assert result["components"]==correction.revisions(base["composition"])
+    assert result["candidateRequest"]["palette"]==result["baselineRequest"]["palette"]
+    assert artifacts["baseline-recipe.json"]!=artifacts["candidate-recipe.json"]
+    assert result["evaluations"]<=7
+    assert not result["runtimePromotion"]
+
+
+def test_critique_gates_and_blocked_composition():
+    from visitor_forge_2d import semantic_critique as critique
+    original={"iou":.7,"boundaryF1":.8,"enclosedDifferencePixels":3,
+              "missingForegroundPixels":50,"falseForegroundPixels":50}
+    assert not critique.dominates({**original,"iou":.8,"boundaryF1":.79},original)
+    assert not critique.dominates({**original,"iou":.8,"enclosedDifferencePixels":4},original)
+    assert not critique.dominates({**original,"iou":.8,"missingForegroundPixels":60},original)
+    manifest,corpus,forms=fixture()
+    load=lambda row:forms[row["form"]]
+    target=Image.new("L",(96,96))
+    ImageDraw.Draw(target).rectangle((10,10,40,40),fill=255)
+    raw=png(target)
+    with pytest.raises(ValueError,match="hash"):
+        critique.critique(manifest,corpus,load,raw,"0"*64)
+    manifest["components"].pop()
+    result,artifacts=critique.critique(manifest,corpus,load,raw,sha256(raw).hexdigest())
+    assert result["status"]=="blocked" and not artifacts

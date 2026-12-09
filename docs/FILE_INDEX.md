@@ -1100,3 +1100,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [semantic_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_composition.py)
 - [test_semantic_composition.py](../tools/visitor_forge_2d/tests/test_semantic_composition.py)
 - [A7_SEMANTIC_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_COMPOSITION.md)
+
+## Autocrítica V3.0
+
+- [semantic_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_critique.py)
+- [A7_SEMANTIC_CRITIQUE.md](../tools/visitor_forge_2d/docs/A7_SEMANTIC_CRITIQUE.md)

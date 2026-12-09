@@ -73,7 +73,7 @@ def catalog(entries,load,by_review,project):
     return result
 
 
-def build(manifest,corpus,load):
+def build_with_context(manifest,corpus,load):
     comp.fields(manifest,{"contract","corpusSha256","request","components"})
     if manifest["contract"]!=MANIFEST:
         raise ValueError("Unsupported semantic composition manifest")
@@ -140,7 +140,11 @@ def build(manifest,corpus,load):
                         "sourceFit":x["sourceFit"],"eligible":x["eligible"]} for x in library],
             "composition":composition if ready else None,
             "artApproved":False,"runtimePromotion":False,"sourcePixelsCopied":False}
-    return {**result,"planSha256":sem.digest(result)}
+    return {**result,"planSha256":sem.digest(result)},request,selected
+
+
+def build(manifest,corpus,load):
+    return build_with_context(manifest,corpus,load)[0]
 
 
 def render(result):

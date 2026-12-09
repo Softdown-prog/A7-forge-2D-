@@ -22,3 +22,5 @@ Composição e empacotamento 2D preservados; a composição guiada por conhecime
 Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).
 
 - [semantic_composition.py](semantic_composition.py) — composição guiada por máscaras e primitivas revisadas. [Contrato](../../../docs/A7_SEMANTIC_COMPOSITION.md).
+
+- [semantic_critique.py](semantic_critique.py) — autocrítica geométrica e busca limitada. [Contrato](../../../docs/A7_SEMANTIC_CRITIQUE.md).

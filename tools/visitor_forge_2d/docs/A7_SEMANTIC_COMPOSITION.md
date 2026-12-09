@@ -58,3 +58,5 @@ Revisar visualmente componentes, medir contornos e encaixes, testar
 com referências não usadas no catálogo. Próxima fase: autocrítica
 geométrica e correção bounded de composição; autoria procedural de
 componentes novos ainda requer tarefa própria.
+
+Continuação: [autocrítica geométrica V3.0](A7_SEMANTIC_CRITIQUE.md).
