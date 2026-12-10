@@ -3,6 +3,7 @@ set -euo pipefail
 sha=${1:?commit SHA}
 base=${2:-}
 [[ $sha =~ ^[0-9a-f]{40}$ && ( -z $base || $base =~ ^[0-9a-f]{40}$ ) ]]
+echo 'A7_CI_EVENT checkout start' >&2
 mkdir -m 700 -p "$HOME"
 # The git-upload-pack child also checks ownership. Use the isolated HOME so
 # the trust exception reaches it without trusting any other repository.

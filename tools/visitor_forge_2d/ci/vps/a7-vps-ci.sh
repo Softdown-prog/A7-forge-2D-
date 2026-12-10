@@ -50,6 +50,16 @@ if [[ $mode != --offline ]]; then
   chmod -R a+rX -- "$checkout"
 fi
 [[ $sha =~ ^[0-9a-f]{40}$ ]]
+panel_folder=${A7_CI_PANEL_STATUS_DIR:-}
+projector=$(realpath "$(dirname "$0")")/a7-panel-live.py
+panel_live() {
+  [[ -n $panel_folder && -d $panel_folder ]] || return 0
+  python3 "$projector" "$1" "$panel_folder" "${@:2}" || echo 'A7 CI: live projection unavailable' >&2
+}
+if [[ -n $panel_folder && -d $panel_folder ]]; then
+  mapfile -t panel_commits < <(git_safe --git-dir="$checkout" log --format=%H -n 30 "$sha")
+  panel_live commits "${panel_commits[@]}"
+fi
 base=''
 if [[ -f $state/last-green ]]; then
   candidate=$(cat "$state/last-green")
@@ -86,6 +96,7 @@ for run in "${old_runs[@]}"; do
   [[ $run =~ ^[0-9a-f]{40}\.[[:alnum:]]{6}$ ]] || continue
   [[ $run == "$protected" ]] || rm -rf -- "$state/runs/$run"
 done
+panel_live prune "$state"
 attempt=$(mktemp -d "$state/runs/$sha.XXXXXX")
 started=$(date -u +%FT%TZ)
 elapsed_start=$SECONDS
@@ -114,16 +125,27 @@ publish_panel_status() {
 printf '{"sha":"%s","base":"%s","status":"running","startedAt":"%s","log":"runs/%s/test.log"}\n' \
   "$sha" "$base" "$started" "$(basename "$attempt")" | write_atomic running.json
 publish_panel_status running "$started"
+panel_live queue "$attempt" "$started"
+watcher=''
+stop_watch() { if [[ -n $watcher ]]; then kill "$watcher" 2>/dev/null || true; wait "$watcher" 2>/dev/null || true; watcher=''; fi; }
+if [[ -n $panel_folder && -d $panel_folder ]]; then
+  python3 "$projector" watch "$panel_folder" "$attempt" "$started" "$$" 9>&- &
+  watcher=$!
+  trap stop_watch EXIT
+fi
 # Capture exit status before inspecting/trimming log. Drain excess without SIGPIPE
 # so unusually noisy tests cannot abort early or hide their real exit status.
 set +e
 "$runner" "$checkout" "$sha" "$base" "$timeout_s" "$attempt" 2>&1 | {
-  head -c 8388608
+  # GNU head otherwise buffers short logs while the worker is still active.
+  stdbuf -o0 head -c 8388608
   cat >/dev/null
 } >"$attempt/test.log"
 results=("${PIPESTATUS[@]}")
 set -e
 rc=${results[0]}
+stop_watch
+trap - EXIT
 [[ ${results[1]} == 0 ]] || rc=74
 if [[ $(wc -c < "$attempt/test.log") == 8388608 ]]; then
   printf '\n[A7 CI: output truncated at 8 MiB]\n' >>"$attempt/test.log"
@@ -136,6 +158,8 @@ elif [[ $rc == 124 ]]; then
   status=timed_out
 elif [[ $rc == 75 ]]; then
   status=deferred
+elif [[ $rc == 130 || $rc == 143 ]]; then
+  status=cancelled
 fi
 artifacts=null
 metrics=null
@@ -147,6 +171,7 @@ printf '{"sha":"%s","base":"%s","status":"%s","exitCode":%d,"startedAt":"%s","fi
   "$sha" "$base" "$status" "$rc" "$started" "$finished" "$elapsed" "$(basename "$attempt")" "$artifacts" "$metrics" > "$attempt/status.json"
 write_atomic status.json <"$attempt/status.json"
 publish_panel_status "$status" "$finished"
+panel_live finish "$attempt" "$started" "$status" "$rc" "$finished" "$elapsed"
 if [[ $status != deferred ]]; then printf '%s\n' "$sha" | write_atomic last-attempt; fi
 rm -f -- "$state/running.json"
 cat "$state/status.json"

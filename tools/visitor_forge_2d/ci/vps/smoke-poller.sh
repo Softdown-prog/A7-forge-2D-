@@ -21,6 +21,16 @@ assert receipt['version'] == 1 and receipt['sha'] == sys.argv[2] and receipt['st
 PY
 fi
 case ${CHECK_MODE:-} in
+  live)
+    printf '%s\n' 'A7_CI_EVENT checkout start' 'A7_CI_EVENT checkout pass' 'A7_CI_EVENT unit start' 'SECRET=not-for-panel'
+    for ((i=0;i<300;i++)); do
+      if [[ -f $A7_CI_STATE/release-fixture ]]; then
+        printf '%s\n' 'A7_CI_EVENT unit pass' '1 passed in 0.01s'
+        exit 0
+      fi
+      sleep 0.1
+    done
+    exit 124 ;;
   noisy) head -c 9437184 /dev/zero; printf 'after-cap\n';;
   deferred) exit 75 ;;
   timed_out) exit 124 ;;
@@ -88,6 +98,41 @@ rc=0; CHECK_MODE=timed_out bash "$poll" --offline || rc=$?
 [[ $rc == 124 && $(cat "$tmp/state/last-green") == "$last" ]]
 [[ $(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d | wc -l) -le 31 ]]
 compgen -G "$tmp/state/runs/$last.*/status.json" >/dev/null
-[[ $(find "$tmp/panel" -mindepth 1 -maxdepth 1 -type f | wc -l) == 1 ]]
+[[ -f "$tmp/panel/commits.json" && -f "$tmp/panel/status.json" ]]
+python3 - "$tmp/panel" <<'PY'
+import json, pathlib, sys
+p=pathlib.Path(sys.argv[1]); runs=[json.loads(f.read_text()) for f in p.glob('*.*.json')]
+assert runs and all(r['version']==2 and r['project']=='asset-forge-2d' for r in runs)
+assert all('base=' not in '\n'.join(r['logs']) for r in runs)
+PY
+# Exercise the real coordinator's background projection while its child is alive.
+CHECK_MODE=live bash "$poll" --offline >"$tmp/live-fixture.log" 2>&1 &
+live_pid=$!
+python3 - "$tmp/panel" "$last" <<'PY'
+import json, pathlib, sys, time
+folder=pathlib.Path(sys.argv[1])
+for _ in range(200):
+    runs=[json.loads(f.read_text()) for f in folder.glob(sys.argv[2]+'.*.json')]
+    active=next((r for r in runs if r['status']=='running' and r['currentStage']=='unit'),None)
+    if active:
+        assert 'A7_CI_EVENT unit start' in active['logs']
+        assert not any('SECRET' in line for line in active['logs'])
+        (folder.parent/'state'/'live-fixture-id').write_text(active['id'])
+        break
+    time.sleep(.1)
+else:
+    raise AssertionError('live projection never observed the fixture process')
+PY
+touch "$tmp/state/release-fixture"
+wait "$live_pid"
+python3 - "$tmp/panel" "$tmp/state/live-fixture-id" <<'PY'
+import json,pathlib,sys
+run_id=pathlib.Path(sys.argv[2]).read_text()
+run=json.loads((pathlib.Path(sys.argv[1])/(run_id+'.json')).read_text())
+assert run['status']=='passed' and run['exitCode']==0
+assert run['logs'].count('A7_CI_EVENT unit start')==1
+assert run['logs'].count('A7_CI_EVENT unit pass')==1
+assert run['omittedLines']>=1
+PY
 A7_CI_PANEL_STATUS_DIR="$tmp/missing-panel-directory" bash "$poll" --offline
 echo 'SMOKE OK: real Git, lock, dedup, deferral, failure, timeout, bounded logs/retention, offline, rewind refusal and read-only Panel receipt'

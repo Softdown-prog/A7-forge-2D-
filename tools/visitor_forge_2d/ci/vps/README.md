@@ -177,3 +177,11 @@ Confira a imagem da instalação anterior antes de reativá-la.
 No perfil de navegador, dois processos compartilham o mesmo cgroup e gravam
 saídas distintas por worker. Para execução serial, configure
 `Environment=A7_BROWSER_WORKERS=1` em um drop-in da unidade.
+
+## Projeção CI ao vivo (v2, candidata)
+
+A mesma unidade/coordenador publica commits do cache local e um JSON por tentativa em `A7_CI_PANEL_STATUS_DIR` (diretório dedicado já existente). IDs `SHA.sufixo`, heartbeat a cada 2 s, fases explícitas, código e duração reais; atualização atômica, somente leitura pelo Painel. Sem fila adicional. Logs brutos não são projetados: apenas eventos fixos de etapas e resumos numéricos pytest em lista positiva (até 2000 linhas); nomes, comandos e texto livre omitidos. Etapas não observadas não são aprovadas; ausência de heartbeat não confirma cancelamento. Rotação acompanha diretórios privados; execuções anteriores à versão 2 não são retroativamente certificadas. A branch monitorada continua main; commits sem tentativa são identificáveis no histórico de 30 commits do cache. Implantação exige homologação da release e imagem revisadas com os marcadores; não ativar nesta tarefa. Smoke-poller usa Git real e worker simulado, não equivale à homologação Docker/VPS.
+
+Teste isolado adicional: `python3 test-panel-live.py` usa processos filhos reais, mas não a imagem Docker real do A7. Confere fila/execução/finalização, falha, sequência de logs e ausência de texto livre. Homologação na VPS ainda obrigatória.
+
+Validação local isolada: dois testes `python3 test-panel-live.py -v` passaram em 2,989 s; processo filho sincronizado via stdin para não depender da latência de startup. SHA dos blobs executados: projetor `609ce6241e684bb98a7314d7b03af448339d6755`, teste `5b5d3c85f50bc0ef55d8563ad4c75faac1556ce5`. Não houve execução Docker na VPS.
