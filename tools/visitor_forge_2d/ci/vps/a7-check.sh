@@ -3,6 +3,8 @@ set -euo pipefail
 base=${1:-}
 root=$(git rev-parse --show-toplevel)
 cd "$root"
+echo 'A7_CI_EVENT checkout pass'
+echo 'A7_CI_EVENT selection start'
 selector=tools/visitor_forge_2d/ci/select_tests.py
 scope=$(mktemp)
 trap 'rm -f "$scope"' EXIT
@@ -12,6 +14,8 @@ read -r -a unit <<< "$(sed -n 's/^unit=//p' "$scope")"
 read -r -a browser <<< "$(sed -n 's/^browser=//p' "$scope")"
 [[ $mode == full || $mode == focused ]]
 [[ ${#unit[@]} -gt 0 && ${#browser[@]} -gt 0 ]]
+echo 'A7_CI_EVENT selection pass'
+echo 'A7_CI_EVENT unit start'
 export PYTHONPATH="$root/tools/visitor_forge_2d/src"
 workers=${A7_UNIT_WORKERS:-4}
 [[ $workers =~ ^[1-4]$ ]] || { echo 'A7_UNIT_WORKERS must be 1..4' >&2; exit 2; }
@@ -28,7 +32,9 @@ mkdir -p out/unit-review
 # Keep browser and compatibility stages sequential; do not hide worker crashes.
 python -m pytest -q "${parallel[@]}" --durations=10 \
   --junitxml=out/unit-review/pytest-durations.xml "${unit[@]}"
+echo 'A7_CI_EVENT unit pass'
 if [[ $mode == full ]]; then
+    echo 'A7_CI_EVENT wheel start'
     python -m pip wheel --no-deps --no-build-isolation tools/visitor_forge_2d -w out/a7-wheel
     python tools/visitor_forge_2d/tests/wheel_smoke.py \
       --wheel-dir out/a7-wheel \
@@ -38,7 +44,9 @@ if [[ $mode == full ]]; then
     python -m visitor_forge_2d draw-recipe \
       --recipe tools/visitor_forge_2d/examples/legacy_vending_machine_study.json \
       --output out/lhs-forge/vending
+    echo 'A7_CI_EVENT wheel pass'
 fi
+echo 'A7_CI_EVENT browser start'
 browser_parallel=()
 case ${A7_BROWSER_WORKERS:-2} in
   1) ;;
@@ -46,3 +54,4 @@ case ${A7_BROWSER_WORKERS:-2} in
   *) echo "A7_BROWSER_WORKERS must be 1 or 2" >&2; exit 2 ;;
 esac
 python -m pytest -q "${browser_parallel[@]}" --durations=10 --junitxml=out/browser-review/pytest-durations.xml "${browser[@]}"
+echo 'A7_CI_EVENT browser pass'

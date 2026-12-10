@@ -10,6 +10,7 @@ seconds=${4:?wall time}
 attempt=${5:?trusted run path}
 [[ $sha =~ ^[0-9a-f]{40}$ && ( -z $base || $base =~ ^[0-9a-f]{40}$ ) ]]
 [[ $seconds =~ ^[1-9][0-9]{0,5}$ && -d $repo/objects && -d $attempt ]]
+echo 'A7_CI_EVENT admission start' >&2
 # A busy host is not a failing commit. Defer without deduping this SHA.
 # The maximum profile is 3 GiB; retain the former 2 GiB profile when busy.
 requested_workers=${A7_UNIT_WORKERS:-4}
@@ -106,6 +107,8 @@ raw="$attempt/.artifacts.partial"
 trap 'stop_sampler; cleanup || true; rm -f -- "$raw"' EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
+echo 'A7_CI_EVENT admission pass' >&2
+echo 'A7_CI_EVENT checkout start' >&2
 sample_job 8>&- 9>&- &
 sampler=$!
 # Worker stdout is an archive; stderr (including the tests) reaches the host log.
@@ -120,6 +123,7 @@ results=("${PIPESTATUS[@]}")
 set -e
 rc=${results[0]}
 [[ ${results[1]} == 0 ]] || rc=74
+echo 'A7_CI_EVENT cleanup start' >&2
 # A timeout must not leave the actual Docker job running.
 if ! cleanup; then
   echo 'Failed to clean up isolated worker' >&2
@@ -156,4 +160,5 @@ PY
     echo 'Unsafe or invalid worker artifact archive discarded; log retained' >&2
   fi
 fi
+echo 'A7_CI_EVENT cleanup pass' >&2
 exit "$rc"

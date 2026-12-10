@@ -88,6 +88,12 @@ rc=0; CHECK_MODE=timed_out bash "$poll" --offline || rc=$?
 [[ $rc == 124 && $(cat "$tmp/state/last-green") == "$last" ]]
 [[ $(find "$tmp/state/runs" -mindepth 1 -maxdepth 1 -type d | wc -l) -le 31 ]]
 compgen -G "$tmp/state/runs/$last.*/status.json" >/dev/null
-[[ $(find "$tmp/panel" -mindepth 1 -maxdepth 1 -type f | wc -l) == 1 ]]
+[[ -f "$tmp/panel/commits.json" && -f "$tmp/panel/status.json" ]]
+python3 - "$tmp/panel" <<'PY'
+import json, pathlib, sys
+p=pathlib.Path(sys.argv[1]); runs=[json.loads(f.read_text()) for f in p.glob('*.*.json')]
+assert runs and all(r['version']==2 and r['project']=='asset-forge-2d' for r in runs)
+assert all('base=' not in '\n'.join(r['logs']) for r in runs)
+PY
 A7_CI_PANEL_STATUS_DIR="$tmp/missing-panel-directory" bash "$poll" --offline
 echo 'SMOKE OK: real Git, lock, dedup, deferral, failure, timeout, bounded logs/retention, offline, rewind refusal and read-only Panel receipt'
