@@ -15,7 +15,16 @@ from PIL import Image
 
 MODEL = "A7_ORGANIC_SURFACE_MODEL_V1"
 DATASET_REVISION = "d96ee6c0d17bf4a4521eee50896676f6ce35ac24"
+LATEST_DATASET_REVISION = "0f047f14b868db324ab60c18585eefb96d73847d"
 PROFILES = {
+    "canopy": ("A7_ORGANIC_FOLIAGE_BATCH_V1", "A7_ORGANIC_FOLIAGE_SAMPLE_V1",
+               "A7_ORGANIC_FOLIAGE_RECIPE_V1",
+               {"rosette_cluster": "train", "rounded_shrub": "train",
+                "fern_fronds": "validation", "branching_sapling": "test"}),
+    "rock": ("A7_ORGANIC_ROCK_BATCH_V1", "A7_ORGANIC_ROCK_SAMPLE_V1",
+             "A7_ORGANIC_ROCK_RECIPE_V1",
+             {"weathered_oval": "train", "moss_cluster": "train",
+              "stratified_rock": "validation", "fractured_mass": "test"}),
     "surface": ("A7_ORGANIC_BATCH_V1", "A7_ORGANIC_SAMPLE_V1",
                 "A7_ORGANIC_RECIPE_V1",
                 {"rock_round": "train", "leaf_lance": "train",
@@ -25,14 +34,45 @@ PROFILES = {
              {"branch_curved": "train", "stump_radial": "train",
               "log_cut": "validation", "root_fork": "test"}),
 }
-DOMAINS = {"wood": ("wood", {"branch_curved", "stump_radial", "log_cut", "root_fork"}),
+DOMAINS = {"canopy": ("canopy", set(PROFILES["canopy"][3])),
+           "weathered-rock": ("rock", set(PROFILES["rock"][3])),
+           "wood": ("wood", {"branch_curved", "stump_radial", "log_cut", "root_fork"}),
            "foliage": ("surface", {"leaf_lance", "leaf_round"}),
            "stone": ("surface", {"rock_round", "rock_faceted"})}
 MAPS = {"image": "RGBA", "mask": "L", "depth": "16bit", "normal": "RGBA",
         "materials": "L", "albedo": "RGB"}
 FEATURES = ("albedo", "lambert", "depth", "secondary", "depth_lambert",
             "secondary_lambert")
+EXTRA_MAPS = {"canopy": {"parts": "L"}, "rock": {"blend": "L"}}
+MATERIAL_LABELS = {"surface": {"background": 0, "base": 1, "accent": 2},
+                   "wood": {"background": 0, "bark": 1, "cut": 2},
+                   "canopy": {"background": 0, "stem": 1, "leaf": 2, "vein": 3},
+                   "rock": {"background": 0, "stone": 1, "moss": 2}}
 RIDGE = 0.0001
+
+def profile_for(recipe):
+    for profile, contract in PROFILES.items():
+        if recipe["schema"] == contract[2]:
+            require(recipe["family"] in contract[3], "unknown recipe family")
+            return profile
+    raise ValueError("unknown organic recipe schema")
+
+
+def maps_for(profile):
+    return {**MAPS, **EXTRA_MAPS.get(profile, {})}
+
+
+def feature_names(profile):
+    if profile == "canopy":
+        return FEATURES + ("vein", "vein_lambert")
+    if profile == "rock":
+        return ("albedo", "lambert", "depth", "moss_blend", "depth_lambert", "moss_blend_lambert")
+    return FEATURES
+
+
+def revision_for(profile):
+    return LATEST_DATASET_REVISION if profile in EXTRA_MAPS else DATASET_REVISION
+
 MAX_ROWS = 4096
 MAX_FILE = 2 * 1024 * 1024
 
@@ -78,6 +118,7 @@ def batch_rows(path, expected, domain, split):
     require(digest(raw) == expected, "batch hash mismatch")
     report = json.loads(raw)
     require(report["schema"] == batch_schema and report["families"] == families
+            and report["material_labels"] == MATERIAL_LABELS[profile]
             and report["recipes_only"] is False and report["art_approved"] is False
             and report["training_approved"] is False, "unsupported batch")
     require(set(report["splits"]) == {"train", "validation", "test"}, "invalid splits")
@@ -105,9 +146,10 @@ def batch_rows(path, expected, domain, split):
         seen.add(key)
         if family not in allowed:
             continue
-        require(set(row["assets"]) == set(MAPS), "missing supervision maps")
+        expected_maps = maps_for(profile)
+        require(set(row["assets"]) == set(expected_maps), "missing supervision maps")
         arrays = {}
-        for kind, mode in MAPS.items():
+        for kind, mode in expected_maps.items():
             entry = row["assets"][kind]
             relative = f"assets/{key}-{kind}.png"
             require(entry["path"] == relative, "unexpected asset path")
@@ -122,6 +164,7 @@ def batch_rows(path, expected, domain, split):
 
 
 def features(recipe, arrays):
+    profile = profile_for(recipe)
     mask = arrays["mask"]
     require(np.all((mask == 0) | (mask == 255)) and np.any(mask), "invalid mask")
     active = mask == 255
@@ -134,7 +177,7 @@ def features(recipe, arrays):
             and normal.shape == (*shape, 4) and albedo.shape == (*shape, 3),
             "invalid map dimensions")
     require(np.array_equal(normal[..., 3], mask)
-            and np.all(np.isin(labels[active], (1, 2)))
+            and np.all(np.isin(labels[active], (1, 2, 3) if profile == "canopy" else (1, 2)))
             and np.all(labels[~active] == 0)
             and np.all((depth >= 0) & (depth <= 65535)), "invalid supervision")
     light = np.asarray(recipe["light"], dtype=np.float64)
@@ -149,7 +192,23 @@ def features(recipe, arrays):
     lambert = ambient + (1 - ambient) * np.clip(n @ light, 0, 1)
     d = depth[active].astype(np.float64) / 65535
     m = (labels[active] == 2).astype(np.float64)
-    basis = np.stack((np.ones_like(d), lambert, d, m, d * lambert, m * lambert), axis=1)
+    if profile == "rock":
+        blend = arrays["blend"]
+        require(blend.shape == shape and blend.dtype == np.uint8
+                and np.all(blend[~active] == 0), "invalid material blend")
+        # Rounded blend at 127/128 may be ambiguous; preserve continuous weights.
+        require(np.all(labels[active][blend[active] < 127] == 1)
+                and np.all(labels[active][blend[active] > 128] == 2),
+                "blend/material mismatch")
+        m = blend[active].astype(np.float64) / 255
+    basis_fields = [np.ones_like(d), lambert, d, m, d * lambert, m * lambert]
+    if profile == "canopy":
+        parts = arrays["parts"]
+        require(parts.shape == shape and parts.dtype == np.uint8
+                and np.array_equal(parts > 0, active), "invalid visible part map")
+        vein = (labels[active] == 3).astype(np.float64)
+        basis_fields.extend((vein, vein * lambert))
+    basis = np.stack(basis_fields, axis=1)
     rgb = albedo[active].astype(np.float64) / 255
     return active, rgb[:, :, None] * basis[:, None, :], rgb, lambert
 
@@ -163,7 +222,9 @@ def target(arrays, active):
 
 
 def fit(batch, batch_sha, domain):
-    n = len(FEATURES)
+    profile = DOMAINS[domain][0]
+    names = feature_names(profile)
+    n = len(names)
     gram = np.zeros((3, n, n))
     rhs = np.zeros((3, n))
     families, ids, pixels = {}, [], []
@@ -179,21 +240,24 @@ def fit(batch, batch_sha, domain):
     require(len(ids) >= 2, "at least two training sprites required")
     coefficients = np.linalg.solve(gram / len(ids) + RIDGE * np.eye(n),
                                    (rhs / len(ids))[..., None])[..., 0]
-    return {"schema": MODEL, "domain": domain, "datasetContractRevision": DATASET_REVISION,
-            "batchSha256": batch_sha, "features": list(FEATURES), "ridge": RIDGE,
+    return {"schema": MODEL, "domain": domain, "datasetContractRevision": revision_for(profile),
+            "batchSha256": batch_sha, "features": list(names), "ridge": RIDGE,
             "coefficients": coefficients.tolist(), "trainingFamilies": families,
             "trainingIds": ids, "trainingRasterHashes": pixels,
             "artApproved": False, "runtimePromotion": False}
 
 
 def weights(model):
-    require(model["schema"] == MODEL and model["domain"] in DOMAINS
-            and model["datasetContractRevision"] == DATASET_REVISION
-            and model["features"] == list(FEATURES) and model["ridge"] == RIDGE
+    require(model["domain"] in DOMAINS, "unknown model domain")
+    profile = DOMAINS[model["domain"]][0]
+    names = feature_names(profile)
+    require(model["schema"] == MODEL
+            and model["datasetContractRevision"] == revision_for(profile)
+            and model["features"] == list(names) and model["ridge"] == RIDGE
             and model["artApproved"] is False and model["runtimePromotion"] is False,
             "unsupported model")
     w = np.asarray(model["coefficients"], dtype=np.float64)
-    require(w.shape == (3, len(FEATURES)) and np.all(np.isfinite(w)), "invalid weights")
+    require(w.shape == (3, len(names)) and np.all(np.isfinite(w)), "invalid weights")
     return w
 
 

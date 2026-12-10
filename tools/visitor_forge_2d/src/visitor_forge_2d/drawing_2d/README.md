@@ -92,3 +92,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_surface_training.py](organic_surface_training.py) — treinadores CPU independentes de acabamento para madeira, folhas e pedra. [Contrato](../../../docs/A7_ORGANIC_SURFACE_TRAINING.md).
 
 - [organic_surface_application.py](organic_surface_application.py) — aplicação offline de acabamento treinado sobre mapas orgânicos, com baseline analítico e recibo de revisão.
+
+- [organic_map_bridge.py](organic_map_bridge.py) — mapas 2D originais por checkout fixado do Dataset V0.7.8, sem alvo.

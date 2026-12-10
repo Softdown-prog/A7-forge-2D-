@@ -29,9 +29,11 @@ def load_manifest(path, expected):
                      "recipe hash mismatch")
     size = recipe["size"]
     training.require(type(size) is int and 64 <= size <= 256, "invalid canvas")
-    training.require(set(manifest["maps"]) == set(MAPS), "expected five input maps only")
+    expected_maps = {k: v for k, v in training.maps_for(training.profile_for(recipe)).items()
+                     if k != "image"}
+    training.require(set(manifest["maps"]) == set(expected_maps), "unexpected input map set")
     arrays = {}
-    for kind, mode in MAPS.items():
+    for kind, mode in expected_maps.items():
         item = manifest["maps"][kind]
         training.require(set(item) == {"path", "sha256"}
                          and isinstance(item["path"], str) and item["path"]

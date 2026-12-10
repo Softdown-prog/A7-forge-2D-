@@ -1306,3 +1306,6 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [organic_surface_application.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_surface_application.py)
 - [test_organic_surface_application.py](../tools/visitor_forge_2d/tests/test_organic_surface_application.py)
+
+- [organic_map_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_map_bridge.py)
+- [test_organic_expanded_profiles.py](../tools/visitor_forge_2d/tests/test_organic_expanded_profiles.py)
