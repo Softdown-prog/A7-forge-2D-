@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -e tools/visitor_forge_2d -r dataset-v070/requirements.txt
+      - run: python -m pip install -e 'tools/visitor_forge_2d[neural]'
       - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r dataset-v070/experiments/requirements.txt
       - name: Train isolated public synthetic smoke models
         working-directory: dataset-v070
@@ -70,6 +70,11 @@ jobs:
           assert r["caseCount"]==9 and not r["counts"]["error"]
           PY
           test "$code" = 0 || test "$code" = 3
+      - name: Review generated pilot evidence
+        if: always() && hashFiles('pilot-smoke/results/pilot.json') != ''
+        run: |
+          sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/pilot.json"))["resultSha256"])')
+          python -m visitor_forge_2d.dataset_character_visual_review --pilot-dir pilot-smoke/results --pilot-sha "$sha" --output pilot-smoke/results/visual-review.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

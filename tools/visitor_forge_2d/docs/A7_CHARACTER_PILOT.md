@@ -35,3 +35,5 @@ da VPS, o R2 ou os dados privados. Publica relatório e imagens
 de diagnóstico do smoke, não os pesos. Um smoke com zero
 candidatos não é aprovação de qualidade. O acesso aos pesos reais
 continua sob responsabilidade da integração do Dot.
+
+Continuação: [diagnóstico V6.3](A7_CHARACTER_VISUAL_REVIEW.md).

@@ -117,3 +117,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Benchmark V6.1](../tools/visitor_forge_2d/docs/A7_CHARACTER_CHECKPOINT_BENCHMARK.md) — comparação operacional de checkpoints.
 
 - [Lote piloto V6.2](../tools/visitor_forge_2d/docs/A7_CHARACTER_PILOT.md) — geração de personagens e painel de revisão.
+
+- [Diagnóstico visual V6.3](../tools/visitor_forge_2d/docs/A7_CHARACTER_VISUAL_REVIEW.md) — métricas de raster e conformidade de estilo.

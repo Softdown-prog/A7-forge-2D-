@@ -1248,3 +1248,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_pilot.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py)
 - [test_dataset_character_pilot.py](../tools/visitor_forge_2d/tests/test_dataset_character_pilot.py)
 - [A7_CHARACTER_PILOT.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_PILOT.md)
+
+## Diagnóstico visual V6.3
+
+- [dataset_character_visual_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_visual_review.py)
+- [test_dataset_character_visual_review.py](../tools/visitor_forge_2d/tests/test_dataset_character_visual_review.py)
+- [A7_CHARACTER_VISUAL_REVIEW.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_VISUAL_REVIEW.md)
