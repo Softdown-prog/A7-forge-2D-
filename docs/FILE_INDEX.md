@@ -1325,3 +1325,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_parameter_distribution.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_parameter_distribution.py)
 - [test_organic_parameter_distribution.py](../tools/visitor_forge_2d/tests/test_organic_parameter_distribution.py)
 - [A7_ORGANIC_PARAMETER_DISTRIBUTION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_PARAMETER_DISTRIBUTION.md)
+
+- [organic_tree_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_tree_composition.py)
+- [test_organic_tree_composition.py](../tools/visitor_forge_2d/tests/test_organic_tree_composition.py)
+- [A7_ORGANIC_TREE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TREE_COMPOSITION.md)

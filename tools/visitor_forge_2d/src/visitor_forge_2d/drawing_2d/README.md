@@ -102,3 +102,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_render_validation.py](organic_render_validation.py) — avaliação em lote da geometria, com presets congelados e penalização de abstenções. [Contrato](../../../docs/A7_ORGANIC_RENDER_VALIDATION.md).
 
 - [organic_parameter_distribution.py](organic_parameter_distribution.py) — ajuste, avaliação e geração orgânica sem máscara em CPU. [Contrato](../../../docs/A7_ORGANIC_PARAMETER_DISTRIBUTION.md).
+
+- [organic_tree_composition.py](organic_tree_composition.py) — montagem 2D de árvore, partes aprendidas, contatos e máscaras visíveis. [Contrato](../../../docs/A7_ORGANIC_TREE_COMPOSITION.md).
