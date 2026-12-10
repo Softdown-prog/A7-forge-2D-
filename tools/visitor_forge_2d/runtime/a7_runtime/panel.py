@@ -30,6 +30,9 @@ def snapshot(path):
             for key in ("datasetGeneration","retentionBaselineMSE","backend"):
                 if key in status["neural"]:
                     result["neural"][key]=status["neural"][key]
+        if "organic" in status:
+            fields=("version","enabled","state","running","nextAt","completed","total","current","configSha256")
+            result["organic"]={key:status["organic"][key] for key in fields}
         return result
     except (OSError, Rejected, KeyError, TypeError):
         return {"version": 1, "healthy": False, "reason": "missing_or_invalid"}

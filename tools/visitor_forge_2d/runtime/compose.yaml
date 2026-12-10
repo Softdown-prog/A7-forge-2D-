@@ -17,6 +17,9 @@ services:
     tmpfs:
       - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
     environment:
+      A7_ORGANIC_ENABLED: "${A7_ORGANIC_ENABLED:-0}"
+      A7_ORGANIC_CONFIG_SHA: "${A7_ORGANIC_CONFIG_SHA:-}"
+      A7_ORGANIC_INTERVAL: "${A7_ORGANIC_INTERVAL:-60}"
       A7_NEURAL_INCREMENTAL: "${A7_NEURAL_INCREMENTAL:-1}"
       A7_NEURAL_R2_BACKUP: "${A7_NEURAL_R2_BACKUP:-1}"
       A7_NEURAL_BACKEND: "${A7_NEURAL_BACKEND:-auto}"

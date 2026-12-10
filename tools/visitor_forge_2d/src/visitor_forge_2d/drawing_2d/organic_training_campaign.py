@@ -102,7 +102,8 @@ def plan(spec):
     return steps
 
 
-def execute(spec,config_hash,root,resume=False):
+def execute(spec,config_hash,root,resume=False, *, stage_limit=MAX_STEPS):
+    require(type(stage_limit) is int and 1<=stage_limit<=MAX_STEPS,"invalid stage limit")
     steps=plan(spec)
     root=Path(root).resolve()
     # Never create campaign outputs in an input corpus or batch.
@@ -120,7 +121,7 @@ def execute(spec,config_hash,root,resume=False):
             state=bridge.strict_json(state_path.read_bytes())
             require(state["schema"]==STATE and state["configSha256"]==config_hash
                     and state["planSha256"]==plan_hash and state["steps"]==[s["id"] for s in steps]
-                    and state["status"] in ("running","failed","completed"),
+                    and state["status"] in ("running","failed","completed","waiting"),
                     "resume configuration mismatch")
         else:
             state={"schema":STATE,"configSha256":config_hash,"planSha256":plan_hash,
@@ -138,10 +139,15 @@ def execute(spec,config_hash,root,resume=False):
         state.update(status="running",current=None)
         state.pop("failure",None)
         atomic_json(state_path,state)
+        advanced=0
         for step in steps:
             key=step["id"]
             if key in completed:
                 continue
+            if advanced>=stage_limit:
+                state.update(status="waiting",current=None)
+                atomic_json(state_path,state)
+                return state
             state["current"]=key
             atomic_json(state_path,state)
             print(json.dumps({"stage":key,"status":"running",
@@ -172,6 +178,7 @@ def execute(spec,config_hash,root,resume=False):
                 digest=hash_file(pending)
                 pending.rename(final)
                 completed[key]={"sha256":digest,"seconds":round(time.monotonic()-start,3)}
+                advanced+=1
                 atomic_json(state_path,state)
                 print(json.dumps({"stage":key,"status":"completed",
                                   "completed":len(completed),"total":len(steps)}),flush=True)
@@ -191,13 +198,14 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--resume",action="store_true")
     parser.add_argument("--plan-only",action="store_true")
+    parser.add_argument("--stage-limit",type=int,default=MAX_STEPS)
     a=parser.parse_args()
     try:
         spec=bridge.strict_json(comp.checked_file(a.config,a.config_sha,65536))
         if a.plan_only:
             print(json.dumps({"steps":plan(spec),"executionStarted":False}))
         else:
-            print(json.dumps(execute(spec,a.config_sha,a.output,a.resume)))
+            print(json.dumps(execute(spec,a.config_sha,a.output,a.resume,stage_limit=a.stage_limit)))
     except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as exc:
         parser.exit(2,f"organic campaign rejected: {exc}\n")
 

@@ -17,6 +17,7 @@ from .queue import MAX_RESULT_BYTES, Busy, count_env
 from .drive.client import enabled as drive_enabled
 from .drive.state import finish_lease
 from .neural import Schedule, enabled as neural_enabled
+from .organic_campaign import Schedule as OrganicSchedule, enabled as organic_enabled
 
 HEARTBEAT_SECONDS = 2
 MAX_HEARTBEAT_AGE = 15
@@ -171,6 +172,8 @@ class Worker:
         self.resources = Resources()
         self.neural = Schedule(queue, recover=True) if neural_enabled() else None
         self.next_neural_poll = 0
+        self.organic = OrganicSchedule(queue,self.task_timeout) if organic_enabled() else None
+        self.next_organic_poll = 0
         if drive_enabled():
             from .drive.state import DriveQueue
             self.drive = DriveQueue(queue)
@@ -228,6 +231,21 @@ class Worker:
         self.task = process, "neural-internal", now + min(120, self.task_timeout)
         return True
 
+    def start_organic(self, now):
+        self.next_organic_poll = now + 5
+        if not self.organic.claim():
+            return False
+        try:
+            process = start_process("visitor_forge_2d.organic_training_campaign",
+                                    args=self.organic.arguments(),
+                                    extra_env={"OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1",
+                                               "MKL_NUM_THREADS":"1"})
+        except OSError:
+            self.organic.finish("start_failed")
+            return False
+        self.task = process, "organic-internal", now + self.task_timeout
+        return True
+
     def schedule(self, now):
         can_drive = self.drive and not self.probe and now >= self.next_drive_poll
         if can_drive and self.drive_first and self.start_drive(now):
@@ -239,8 +257,10 @@ class Worker:
             self.drive_first = True
         elif can_drive and not self.drive_first and self.start_drive(now):
             return
-        elif self.neural and not self.probe and now >= self.next_neural_poll:
-            self.start_neural(now)
+        elif self.neural and not self.probe and now >= self.next_neural_poll and self.start_neural(now):
+            return
+        elif self.organic and not self.probe and now >= self.next_organic_poll:
+            self.start_organic(now)
 
     def monitor_task(self, now):
         process, job_id, deadline = self.task
@@ -250,6 +270,10 @@ class Worker:
             return
         if code is None:
             terminate(process)
+        if job_id == "organic-internal":
+            self.organic.finish("success" if code == 0 else "timeout" if code is None else "failed")
+            self.task = None
+            return
         if job_id == "neural-internal":
             self.neural.finish({0:"checkpointed",3:"waiting_data",4:"complete",5:"retention_rejected"}.get(
                 code, "timeout" if code is None else "failed"))
@@ -285,7 +309,7 @@ class Worker:
             self.dependencies = "ready" if code == 0 else "unavailable"
             self.probe = None
             self.next_probe = now + (60 if code == 0 else 10)
-        if now >= self.next_probe and not self.stopping and (not self.task or self.task[1] not in (None, "neural-internal")):
+        if now >= self.next_probe and not self.stopping and (not self.task or self.task[1] not in (None, "neural-internal", "organic-internal")):
             self.probe = start_process("a7_runtime", args=("service-check",)), now + 35
 
     def heartbeat(self):
@@ -296,6 +320,8 @@ class Worker:
             status["drive"] = {**self.drive.status(), **self.resources.sample()}
         if self.neural:
             status["neural"] = self.neural.status()
+        if self.organic:
+            status["organic"] = self.organic.status()
         atomic_json(self.health_path, status)
         if self.status_path != self.health_path:
             atomic_json(self.status_path, status)
@@ -323,6 +349,8 @@ class Worker:
                 finish_lease(self.queue, "interrupted", self.drive.interval)
             if self.neural and self.task and self.task[1] == "neural-internal":
                 self.neural.finish("interrupted")
+            if self.organic and self.task and self.task[1] == "organic-internal":
+                self.organic.finish("interrupted")
             self.stopping = True
             self.heartbeat()
 

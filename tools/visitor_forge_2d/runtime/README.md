@@ -271,3 +271,5 @@ pedidos até liberar capacidade.
 ## Núcleo neural experimental
 
 Consulte [NEURAL_RUNBOOK.md](NEURAL_RUNBOOK.md). NumPy e backend Python puro, treino desativado por padrão e checkpoints no WAL existente.
+
+- [Campanha orgânica CPU no worker](ORGANIC_CAMPAIGN_RUNBOOK.md) — opt-in, uma etapa por lease.

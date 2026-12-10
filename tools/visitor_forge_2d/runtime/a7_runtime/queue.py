@@ -155,6 +155,8 @@ class Queue:
                 conn.execute("UPDATE jobs SET status=?,updated=? WHERE id=?",
                              ("queued" if retry else "failed", int(time.time()), job_id))
                 self.event(conn, job_id, "interrupted; queued again" if retry else "interrupted; retry limit reached")
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='organic_schedule'").fetchone():
+                conn.execute("UPDATE organic_schedule SET running=0,result='interrupted' WHERE running=1")
             # A crash after pruning SQL can leave unreferenced results.
             for path in list(self.results.iterdir()):
                 if JOB_ID.fullmatch(path.name) and not conn.execute("SELECT 1 FROM jobs WHERE id=?", (path.name,)).fetchone():
@@ -194,6 +196,9 @@ class Queue:
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='neural_schedule'").fetchone():
                 counts["running"] = counts.get("running",0) + conn.execute(
                     "SELECT running FROM neural_schedule WHERE id=1").fetchone()[0]
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='organic_schedule'").fetchone():
+                row=conn.execute("SELECT running FROM organic_schedule WHERE id=1").fetchone()
+                counts["running"]=counts.get("running",0)+(row[0] if row else 0)
             return {**self.controls(conn), **{state: counts.get(state, 0) for state in
                     ("queued", "running", "succeeded", "failed")}}
 
