@@ -1,0 +1,5 @@
+# Evidências de pixels — piloto Worldgame
+
+5/5 PNGs foram decodificados diretamente da revisão histórica fixada, com identidade de blob conferida, CRC dos chunks e Adler32 do fluxo zlib validados. [Índice e falhas](index.json). Não copiamos PNGs para o Forge. Contornos representados por máscara binária alpha >=128 em RLE de linhas e ocupação de 24×24 dentro da caixa; preservam a observação 2D, não geometria 3D nem separação semântica. Pixels sem transparência não certificam silhueta. Paleta quantizada inclui luz/sombra já renderizadas, não albedo. Âncoras declaradas vêm do manifesto do mundo quando disponíveis. Nenhum dado de profundidade, musgo/folha/casca anotado automaticamente, nenhuma aprovação ou treino.
+
+Uso: comparar forma, densidade, proporção e contraste dos candidatos procedurais originais no perfil Terrania. Se houver falha de decodificação, consultar index.json, não inventar evidência. Próximo incremento: análise dos demais arquivos, metadados individuais, segmentação material revisada e comparação com novos renders. Não usar este lote no Dataset Forge genérico nem alterar câmera ou escala atuais.

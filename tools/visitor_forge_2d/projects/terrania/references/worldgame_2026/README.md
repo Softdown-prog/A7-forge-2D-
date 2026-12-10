@@ -18,3 +18,7 @@ README antigo declara visão 90°, perfil atual declara elevation 28°. Manter p
 Próximo ensaio: abrir PNGs fixados, confirmar transparência, calcular bounding boxes alpha, paletas, contornos e âncoras normalizadas. Medir bordas/encaixe de terrenos e continuidade de frames. Utilizar somente para calibração de receitas originais do Terrania. Não inferir profundidade oculta ou semântica de material como verdade. Não usar pixels históricos para treino genérico nem promover arte. Confirmar proveniência e autorização para futura reutilização. Nenhum PNG decodificado ou visualmente revisado nesta entrega; não houve render nem treino.
 
 O [acervo legado de 16 referências](../legacy/README.md) permanece independente. Não somar contagens sem deduplicação.
+
+## Primeira extração raster
+
+Veja [pixel_evidence/README.md](pixel_evidence/README.md) e [índice](pixel_evidence/index.json): piloto com decodificação de PNGs e medidas reais. A declaração anterior de ausência de decodificação refere-se apenas ao commit de inventário.

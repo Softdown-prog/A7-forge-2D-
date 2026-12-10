@@ -1,0 +1,150 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_PIXEL_REVIEW_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "attempted": 5,
+  "decoded": 5,
+  "errors": [],
+  "records": [
+    {
+      "family": "rock",
+      "path": "pixel_evidence/rock.json",
+      "sourcePath": "assets/nature/rocks/mossy_rock_01.png",
+      "size": [
+        80,
+        72
+      ],
+      "alpha": {
+        "zero": 1463,
+        "partial": 0,
+        "opaque": 4297,
+        "threshold": 128,
+        "foreground": 4297,
+        "foregroundFraction": 0.746007,
+        "touchingCanvasEdgePixels": 21
+      },
+      "aspectRatio": 1.111111,
+      "bboxFill": 0.746007,
+      "meanRgb": [
+        85.37468,
+        85.133814,
+        49.887596
+      ],
+      "maskInterpretation": "alpha_threshold_observation_not_semantic_mask"
+    },
+    {
+      "family": "tree",
+      "path": "pixel_evidence/tree.json",
+      "sourcePath": "assets/nature/trees/tree_deciduous_01.png",
+      "size": [
+        84,
+        88
+      ],
+      "alpha": {
+        "zero": 3567,
+        "partial": 687,
+        "opaque": 3138,
+        "threshold": 128,
+        "foreground": 3497,
+        "foregroundFraction": 0.473079,
+        "touchingCanvasEdgePixels": 0
+      },
+      "aspectRatio": 0.823529,
+      "bboxFill": 0.587731,
+      "meanRgb": [
+        57.541607,
+        88.968259,
+        18.538747
+      ],
+      "maskInterpretation": "alpha_threshold_observation_not_semantic_mask"
+    },
+    {
+      "family": "stump",
+      "path": "pixel_evidence/stump.json",
+      "sourcePath": "assets/nature/stumps/tree_stump_01.png",
+      "size": [
+        147,
+        213
+      ],
+      "alpha": {
+        "zero": 10195,
+        "partial": 0,
+        "opaque": 21116,
+        "threshold": 128,
+        "foreground": 21116,
+        "foregroundFraction": 0.674396,
+        "touchingCanvasEdgePixels": 38
+      },
+      "aspectRatio": 0.690141,
+      "bboxFill": 0.674396,
+      "meanRgb": [
+        85.555314,
+        79.093152,
+        42.369483
+      ],
+      "maskInterpretation": "alpha_threshold_observation_not_semantic_mask"
+    },
+    {
+      "family": "fern",
+      "path": "pixel_evidence/fern.json",
+      "sourcePath": "assets/nature/plants/fern_02.png",
+      "size": [
+        123,
+        175
+      ],
+      "alpha": {
+        "zero": 3036,
+        "partial": 0,
+        "opaque": 18489,
+        "threshold": 128,
+        "foreground": 18489,
+        "foregroundFraction": 0.858955,
+        "touchingCanvasEdgePixels": 176
+      },
+      "aspectRatio": 0.702857,
+      "bboxFill": 0.858955,
+      "meanRgb": [
+        49.763589,
+        74.612418,
+        22.652875
+      ],
+      "maskInterpretation": "alpha_threshold_observation_not_semantic_mask"
+    },
+    {
+      "family": "rock-small",
+      "path": "pixel_evidence/rock-small.json",
+      "sourcePath": "assets/nature/rocks/mossy_rock_02.png",
+      "size": [
+        56,
+        45
+      ],
+      "alpha": {
+        "zero": 616,
+        "partial": 0,
+        "opaque": 1904,
+        "threshold": 128,
+        "foreground": 1904,
+        "foregroundFraction": 0.755556,
+        "touchingCanvasEdgePixels": 26
+      },
+      "aspectRatio": 1.244444,
+      "bboxFill": 0.755556,
+      "meanRgb": [
+        86.266282,
+        86.680672,
+        67.071954
+      ],
+      "maskInterpretation": "alpha_threshold_observation_not_semantic_mask"
+    }
+  ],
+  "method": {
+    "png": "8-bit non-interlaced PNG; chunk CRC32 and zlib Adler32 checked; filters decoded",
+    "alpha": "threshold >=128; no chroma key or background removal",
+    "palette": "32-level bin centers on thresholded foreground; not albedo",
+    "coordinates": "bbox right/bottom exclusive; RLE spans [start,end) in native image; occupancy 24x24 binned within bbox; empty bins null",
+    "gradient": "mean absolute RGB difference of horizontal/vertical foreground neighbors only"
+  },
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false
+}
