@@ -131,3 +131,6 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Profundidade V7.2](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DEPTH.md).
 
 - [Detalhes V7.3](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DETAIL.md).
+
+- [Acabamento V7.4](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_FINISH.md).
+- [Pausa temporária do CI](A7_CI_MANUAL_TEMPORARY.md).

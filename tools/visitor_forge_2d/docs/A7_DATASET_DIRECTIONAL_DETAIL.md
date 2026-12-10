@@ -27,3 +27,5 @@ Código 0 review_required, 3 bloqueado, 2 contrato inválido.
 O smoke usa o viajante do treinamento sintético, não VPS.
 Não mede qualidade estética, não treina, não aprova arte, não
 altera runtime nem cria benchmark da referência Terrania.
+
+Continuação: [acabamento V7.4](A7_DATASET_DIRECTIONAL_FINISH.md).

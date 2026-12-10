@@ -1290,3 +1290,10 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_directional_detail.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_detail.py)
 - [test_dataset_directional_detail.py](../tools/visitor_forge_2d/tests/test_dataset_directional_detail.py)
 - [A7_DATASET_DIRECTIONAL_DETAIL.md](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DETAIL.md)
+
+## Acabamento direcional V7.4
+
+- [dataset_directional_finish.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_finish.py)
+- [test_dataset_directional_finish.py](../tools/visitor_forge_2d/tests/test_dataset_directional_finish.py)
+- [A7_DATASET_DIRECTIONAL_FINISH.md](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_FINISH.md)
+- [A7_CI_MANUAL_TEMPORARY.md](A7_CI_MANUAL_TEMPORARY.md)

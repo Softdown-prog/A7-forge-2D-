@@ -20,7 +20,13 @@ Workflows GitHub Actions para motor, browser, áudio e runner. Preserve os contr
 [Índice geral por responsabilidade](../../docs/INDEX.md) · [Inventário completo de arquivos](../../docs/FILE_INDEX.md)
 
 
-## Modo de desenvolvimento rápido (autorizado pelo proprietário)
+## Pausa temporária de validação automática (10/12/2026)
+
+Oito workflows A7 estão somente em workflow_dispatch por decisão do
+proprietário. Testes e jobs preservados; a política anterior abaixo
+não está ativa nesses workflows. Veja [restauração](../../docs/A7_CI_MANUAL_TEMPORARY.md).
+
+## Modo de desenvolvimento rápido anterior (histórico)
 
 - Draw Engine: push/PR executam compileall e testes selecionados. Módulos
   de composição 2D executam contratos da mesma família; novos módulos

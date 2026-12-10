@@ -114,6 +114,16 @@ jobs:
           set -e
           test -f pilot-smoke/directional-detail/detail-review.json
           test "$code" = 0 || test "$code" = 3
+      - name: Generate bounded surface finish on inferred body
+        run: |
+          folder=pilot-smoke/results/balanced-traveler
+          sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/balanced-traveler/dressed-handoff.json"))["recipeSha256"])')
+          set +e
+          python -m visitor_forge_2d.dataset_directional_finish --recipe "$folder/anatomy-recipe.json" --recipe-sha "$sha" --dataset-checkout dataset-v074 --output pilot-smoke/directional-finish
+          code=$?
+          set -e
+          test -f pilot-smoke/directional-finish/finish-review.json
+          test "$code" = 0 || test "$code" = 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -124,6 +134,7 @@ jobs:
             pilot-smoke/directional-source/
             pilot-smoke/directional-depth/
             pilot-smoke/directional-detail/
+            pilot-smoke/directional-finish/
             pilot-smoke/anatomy/report.json
             pilot-smoke/appearance/report.json
           retention-days: 7

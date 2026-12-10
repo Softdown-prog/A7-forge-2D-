@@ -28,7 +28,15 @@ Os módulos Python estão fisicamente agrupados, mas a API pública histórica `
 - Não alterar a VPS, limites de recursos, serviços vizinhos ou promoção para jogo sem autorização explícita. Respeitar contratos existentes.
 
 
-## Política temporária de CI rápido
+## Política temporária de CI manual (10/12/2026)
+
+Por solicitação explícita do proprietário durante V7, os oito workflows A7
+listados em [A7_CI_MANUAL_TEMPORARY.md](docs/A7_CI_MANUAL_TEMPORARY.md)
+ficam somente manuais. Preservar os testes e gates; não aguardar CI
+em cada commit. Não declarar aprovação inexistente. A política abaixo
+é histórica e será restaurada antes da homologação/produção.
+
+## Política anterior de CI rápido
 
 Autorizada pelo proprietário para a fase de desenvolvimento V4.
 Seguir [modo de desenvolvimento rápido](.github/workflows/README.md):
