@@ -271,7 +271,8 @@ class Worker:
         if code is None:
             terminate(process)
         if job_id == "organic-internal":
-            self.organic.finish("success" if code == 0 else "timeout" if code is None else "failed")
+            self.organic.finish({0:"success",6:"invalid_state"}.get(
+                code,"timeout" if code is None else "failed"))
             self.task = None
             return
         if job_id == "neural-internal":

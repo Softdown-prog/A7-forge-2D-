@@ -85,6 +85,8 @@ class Schedule:
     def arguments(self):
         args=["--config",str(self.config),"--config-sha",self.sha,
               "--output",str(self.output),"--stage-limit","1"]
+        # Resume also covers an empty directory left by interrupted startup.
+        # The executor reconciles it under its exclusive lock, not here.
         if self.output.exists():
             args.append("--resume")
         return args

@@ -27,6 +27,10 @@ MAX_INPUT=128*1024*1024
 require=surface.require
 
 
+class InvalidCampaignState(ValueError):
+    """Existing evidence cannot be safely reconciled; never reset it."""
+
+
 def hash_file(path):
     h=sha256()
     with Path(path).open("rb") as f:
@@ -102,6 +106,57 @@ def plan(spec):
     return steps
 
 
+def restore_state(root,initial):
+    path=root/"state.json"
+    temporary=root/".state.json.tmp"
+    try:
+        if not path.exists() and not path.is_symlink():
+            # A process can die just after mkdir or acquiring .lock. No stage
+            # could have begun without the first durable state. Never infer an
+            # empty campaign from the absence of state if other evidence exists.
+            entries={p.name for p in root.iterdir()}
+            require(entries <= {".lock",".state.json.tmp"},
+                    "missing state.json with existing campaign artifacts; preserved")
+            if ".state.json.tmp" in entries:
+                require(temporary.is_file() and not temporary.is_symlink()
+                        and temporary.stat().st_size<=65536
+                        and bridge.strict_json(temporary.read_bytes())==initial,
+                        "unreconciled initial state temporary file; preserved")
+                # A complete initial write interrupted before rename is safe.
+                os.replace(temporary,path)
+            return initial
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size<=65536,
+                "invalid state.json file; preserved")
+        state=bridge.strict_json(path.read_bytes())
+        require(isinstance(state,dict)
+                and all(state.get(k)==initial[k] for k in
+                        ("schema","configSha256","planSha256","steps"))
+                and state.get("status") in ("running","failed","completed","waiting")
+                and state.get("artApproved") is False and state.get("runtimePromotion") is False
+                and "current" in state and (state["current"] is None or state["current"] in initial["steps"]),
+                "resume configuration or state mismatch; preserved")
+        completed=state.get("completed")
+        require(isinstance(completed,dict)
+                and set(completed)==set(initial["steps"][:len(completed)])
+                and (state["status"]!="completed" or len(completed)==len(initial["steps"])),
+                "non-prefix or incomplete completed checkpoints; preserved")
+        for key,record in completed.items():
+            checkpoint=root/(key+".json")
+            require(isinstance(record,dict) and isinstance(record.get("sha256"),str)
+                    and checkpoint.is_file() and not checkpoint.is_symlink()
+                    and hash_file(checkpoint)==record["sha256"],
+                    "checkpoint hash mismatch: "+key+"; preserved")
+        # The committed state is authoritative. Retain an interrupted later
+        # temporary write before the next atomic write reuses its name.
+        if temporary.exists() or temporary.is_symlink():
+            require(temporary.is_file() and not temporary.is_symlink(),
+                    "invalid state temporary file; preserved")
+            temporary.rename(root/(temporary.name+".orphan-"+str(time.time_ns())))
+        return state
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        raise InvalidCampaignState("unsafe campaign recovery: "+str(exc)) from exc
+
+
 def execute(spec,config_hash,root,resume=False, *, stage_limit=MAX_STEPS):
     require(type(stage_limit) is int and 1<=stage_limit<=MAX_STEPS,"invalid stage limit")
     steps=plan(spec)
@@ -117,25 +172,13 @@ def execute(spec,config_hash,root,resume=False, *, stage_limit=MAX_STEPS):
     with exclusive(root):
         state_path=root/"state.json"
         plan_hash=surface.digest(surface.canonical(steps))
-        if resume:
-            state=bridge.strict_json(state_path.read_bytes())
-            require(state["schema"]==STATE and state["configSha256"]==config_hash
-                    and state["planSha256"]==plan_hash and state["steps"]==[s["id"] for s in steps]
-                    and state["status"] in ("running","failed","completed","waiting"),
-                    "resume configuration mismatch")
-        else:
-            state={"schema":STATE,"configSha256":config_hash,"planSha256":plan_hash,
-                   "steps":[s["id"] for s in steps],"completed":{},"status":"running",
-                   "current":None,"artApproved":False,"runtimePromotion":False}
+        initial={"schema":STATE,"configSha256":config_hash,"planSha256":plan_hash,
+                 "steps":[s["id"] for s in steps],"completed":{},"status":"running",
+                 "current":None,"artApproved":False,"runtimePromotion":False}
+        # Directory creation is not a checkpoint. Decide under the same lock
+        # used for training, including on worker recovery with --resume.
+        state=restore_state(root,initial)
         completed=state["completed"]
-        require(list(completed.keys())==sorted(completed.keys())
-                or not resume,"invalid checkpoint ordering")
-        expected_prefix={s["id"] for s in steps[:len(completed)]}
-        require(set(completed)==expected_prefix,"non-prefix checkpoints")
-        for key,record in completed.items():
-            path=root/(key+".json")
-            require(path.is_file() and not path.is_symlink()
-                    and hash_file(path)==record["sha256"],"checkpoint hash mismatch: "+key)
         state.update(status="running",current=None)
         state.pop("failure",None)
         atomic_json(state_path,state)
@@ -206,6 +249,8 @@ def main():
             print(json.dumps({"steps":plan(spec),"executionStarted":False}))
         else:
             print(json.dumps(execute(spec,a.config_sha,a.output,a.resume,stage_limit=a.stage_limit)))
+    except InvalidCampaignState as exc:
+        parser.exit(6,f"organic campaign rejected: {exc}\n")
     except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as exc:
         parser.exit(2,f"organic campaign rejected: {exc}\n")
 

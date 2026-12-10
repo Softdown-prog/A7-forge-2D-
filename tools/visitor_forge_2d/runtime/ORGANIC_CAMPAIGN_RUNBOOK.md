@@ -7,3 +7,7 @@ O worker é o único executor e adquire uma lease SQLite separada, contabilizada
 Heartbeat exporta organic: versão, estado, running, nextAt, completed, total, current, configSha256. O adaptador panel.snapshot preserva esses campos, mas a interface web do Painel não foi modificada. Status waiting_config indica config ausente/incompatível; total aparece após o primeiro planejamento. Sem R2 ainda. Não reutiliza o checkpoint neural legado. O painel não prova qualidade artística.
 
 Testes de contrato adicionados, não executados nesta edição; nenhum deploy, execução, alteração do host ou ativação. Antes de ativar, homologar pacote e CPU NumPy, validar corpus e lotes, testar admissão e recuperação num volume descartável, medir RSS/tempo, confirmar backup e só então usar o volume real. Ver A7_ORGANIC_TRAINING_CAMPAIGN.md.
+
+## Recuperação da inicialização interrompida
+
+A pasta de saída sem state.json pode ser retomada sob o lock se contiver somente .lock (ou estiver vazia); um .state.json.tmp completo e idêntico ao estado inicial é reconciliado por rename. Temporário inicial inválido, estado inválido ou outros arquivos sem estado confirmado bloqueiam a retomada e permanecem preservados. O executor retorna código 6 e o worker expõe invalid_state. Checkpoints válidos continuam verificados por hash e não são repetidos. Não apague evidências para forçar recuperação.
