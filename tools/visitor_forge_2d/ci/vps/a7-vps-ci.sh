@@ -137,7 +137,8 @@ fi
 # so unusually noisy tests cannot abort early or hide their real exit status.
 set +e
 "$runner" "$checkout" "$sha" "$base" "$timeout_s" "$attempt" 2>&1 | {
-  head -c 8388608
+  # GNU head otherwise buffers short logs while the worker is still active.
+  stdbuf -o0 head -c 8388608
   cat >/dev/null
 } >"$attempt/test.log"
 results=("${PIPESTATUS[@]}")
