@@ -120,10 +120,10 @@ print(json.dumps({"sourceRecipeSha256":digest(json_bytes(body)),"views":result},
 """
 
 
-def backend(checkout,recipe,expected):
+def backend(checkout,recipe,expected,*,_worker=WORKER):
     source.prepare(recipe,expected)
     root=bridge.checked_checkout(checkout,review.REVISION)
-    done=subprocess.run([sys.executable,"-I","-B","-c",WORKER,str(root),review.VERSION],
+    done=subprocess.run([sys.executable,"-I","-B","-c",_worker,str(root),review.VERSION],
         input=bridge.canonical(recipe),stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=root,check=True)
     bridge.checked_checkout(root,review.REVISION)
     if len(done.stdout)>24*bridge.MAX_PNG:

@@ -129,3 +129,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Projeções de receita frontal V7.1](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_SOURCE.md).
 
 - [Profundidade V7.2](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DEPTH.md).
+
+- [Detalhes V7.3](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DETAIL.md).

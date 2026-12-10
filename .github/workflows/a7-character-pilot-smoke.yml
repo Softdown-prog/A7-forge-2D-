@@ -8,6 +8,7 @@ on:
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_source.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_depth.py'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_detail.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_review.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_qualification.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_refinement.py'
@@ -114,6 +115,16 @@ jobs:
           set -e
           test -f pilot-smoke/directional-depth/depth-review.json
           test "$code" = 0 || test "$code" = 3
+      - name: Generate visible surface details on inferred body
+        run: |
+          folder=pilot-smoke/results/balanced-traveler
+          sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/balanced-traveler/dressed-handoff.json"))["recipeSha256"])')
+          set +e
+          python -m visitor_forge_2d.dataset_directional_detail --recipe "$folder/anatomy-recipe.json" --recipe-sha "$sha" --dataset-checkout dataset-v074 --output pilot-smoke/directional-detail
+          code=$?
+          set -e
+          test -f pilot-smoke/directional-detail/detail-review.json
+          test "$code" = 0 || test "$code" = 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -123,6 +134,7 @@ jobs:
             pilot-smoke/qualification/
             pilot-smoke/directional-source/
             pilot-smoke/directional-depth/
+            pilot-smoke/directional-detail/
             pilot-smoke/anatomy/report.json
             pilot-smoke/appearance/report.json
           retention-days: 7

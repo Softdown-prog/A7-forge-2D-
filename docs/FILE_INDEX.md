@@ -1284,3 +1284,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_directional_depth.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_depth.py)
 - [test_dataset_directional_depth.py](../tools/visitor_forge_2d/tests/test_dataset_directional_depth.py)
 - [A7_DATASET_DIRECTIONAL_DEPTH.md](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DEPTH.md)
+
+## Detalhes direcionais V7.3
+
+- [dataset_directional_detail.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_detail.py)
+- [test_dataset_directional_detail.py](../tools/visitor_forge_2d/tests/test_dataset_directional_detail.py)
+- [A7_DATASET_DIRECTIONAL_DETAIL.md](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_DETAIL.md)

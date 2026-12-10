@@ -84,3 +84,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_directional_source.py](dataset_directional_source.py) — projeções de uma receita frontal explícita.
 
 - [dataset_directional_depth.py](dataset_directional_depth.py) — composição experimental por profundidade.
+
+- [dataset_directional_detail.py](dataset_directional_detail.py) — detalhes de superfície visível V7.3.

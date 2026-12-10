@@ -32,3 +32,5 @@ compositor anterior (a mudança é intencional), nem integração
 com animação, equipamentos, runtime ou corpus. O atlas experimental
 não é um job legado V5.2; não cadastrar no Terrania.
 V7.3: detalhes de rosto, cabelo e roupa com oclusão consistente.
+
+Continuação: [detalhes V7.3](A7_DATASET_DIRECTIONAL_DETAIL.md).
