@@ -1321,3 +1321,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_render_validation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_render_validation.py)
 - [test_organic_render_validation.py](../tools/visitor_forge_2d/tests/test_organic_render_validation.py)
 - [A7_ORGANIC_RENDER_VALIDATION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_RENDER_VALIDATION.md)
+
+- [organic_parameter_distribution.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_parameter_distribution.py)
+- [test_organic_parameter_distribution.py](../tools/visitor_forge_2d/tests/test_organic_parameter_distribution.py)
+- [A7_ORGANIC_PARAMETER_DISTRIBUTION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_PARAMETER_DISTRIBUTION.md)
