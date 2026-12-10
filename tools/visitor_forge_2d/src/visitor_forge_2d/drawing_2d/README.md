@@ -68,3 +68,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [terrania_character_preflight.py](terrania_character_preflight.py) — pré-homologação de atlas locomotor. [Contrato](../../../docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md).
 
 - [dataset_character_models.py](dataset_character_models.py) — inferência canônica de anatomia e aparência V0.7.0.
+
+- [dataset_character_benchmark.py](dataset_character_benchmark.py) — comparação congelada de checkpoints de personagens.

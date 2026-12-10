@@ -37,3 +37,5 @@ Workflow A7 Dataset Character Parity (manual ou push dos três arquivos de contr
 checkouts públicos fixados e NumPy/Pillow; não toca VPS.
 Não treina nem usa pesos de produção. A paridade com pesos reais
 e avaliação independente do personagem permanecem pendentes.
+
+Continuação: [benchmark V6.1](A7_CHARACTER_CHECKPOINT_BENCHMARK.md).
