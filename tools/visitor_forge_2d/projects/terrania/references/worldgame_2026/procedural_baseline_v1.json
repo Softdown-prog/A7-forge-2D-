@@ -1,0 +1,49 @@
+{
+  "contract": "A7_TERRANIA_PROCEDURAL_BASELINE_REVIEW_V1",
+  "projectId": "terrania",
+  "source": {
+    "repository": "Softdown-prog/A7-dataset-",
+    "commit": "c3d1aa541e44fdf56ed6aa779ad8657cd94e5007",
+    "workflowRun": 48603255283,
+    "artifactId": 16433305384,
+    "artifact": "organic-train-review",
+    "pngSha256": "ad69724fa6dd43d8552a351ba11cdabbea80cdee7262adc4681ca8b388772072",
+    "generator": "0.7.5",
+    "size": 96,
+    "seed": 729,
+    "batchCount": 12,
+    "reviewCount": 6,
+    "split": "train",
+    "sheetSize": [
+      384,
+      192
+    ],
+    "sheetAlphaExtrema": [
+      255,
+      255
+    ]
+  },
+  "historicalEvidence": "pixel_evidence/index.json",
+  "reviewType": "qualitative_visual_only",
+  "observations": [
+    {
+      "family": "rock",
+      "observed": "Rounded volume and green material patches present; surfaces visually smooth, patch edges abrupt and texture/detail markedly simpler than historical mossy rocks.",
+      "next": "Multi-scale material breakup, irregular facets, grain, restrained crevices and moss edge transitions."
+    },
+    {
+      "family": "leaf",
+      "observed": "Central vein and simple pointed leaf silhouette visible. Historical vegetation examples are compound forms, not isolated leaves; direct shape score is not comparable.",
+      "next": "Branch/leaf hierarchy with overlaps, controlled variation, secondary veins and contact shading."
+    }
+  ],
+  "limitations": [
+    "Sheet is composited onto opaque background; no original candidate alpha available for quantitative silhouette comparison.",
+    "No comparison on validation or test samples.",
+    "Historical camera and scale differ; no artistic approval or training promotion."
+  ],
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false
+}
