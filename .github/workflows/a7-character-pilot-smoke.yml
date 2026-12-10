@@ -1,0 +1,82 @@
+name: A7 Character Pilot Smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/a7-character-pilot-smoke.yml'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Softdown-prog/A7-dataset-
+          ref: 66c7e9c630b285cf35d45beacfa5853171127e70
+          path: dataset-v070
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Softdown-prog/A7-dataset-
+          ref: 9f27cd70ac0d74fd352592f4e7908f6cc927b2bc
+          path: dataset-v062
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e tools/visitor_forge_2d -r dataset-v070/requirements.txt
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r dataset-v070/experiments/requirements.txt
+      - name: Train isolated public synthetic smoke models
+        working-directory: dataset-v070
+        run: |
+          python -B - <<'PY'
+          from pathlib import Path
+          import json
+          from hashlib import sha256
+          from a7_dataset.anatomy_batch import generate as anatomy_data
+          from a7_dataset.appearance_batch import generate as appearance_data
+          from experiments.anatomy_pilot import train as anatomy_train
+          from experiments.appearance_pilot import train as appearance_train
+          root=Path("../pilot-smoke").resolve()
+          identities={}
+          for name,generate,train,count in (
+              ("anatomy",anatomy_data,anatomy_train,30),
+              ("appearance",appearance_data,appearance_train,45)):
+              batch=root/(name+"-batch")
+              generate(batch,count,729,96,recipes_only=True)
+              (batch/"test.jsonl").unlink()
+              run=root/name
+              report=train(batch,run,epochs=40,batch_size=8,threads=1)
+              identities[name]={"reportSha256":sha256((run/"report.json").read_bytes()).hexdigest(),
+                                "weightsSha256":report["weights_sha256"]}
+          (root/"identities.json").write_text(json.dumps(identities))
+          PY
+      - name: Execute fixed pilot with trained smoke models
+        run: |
+          hash=$(python -m visitor_forge_2d.dataset_character_pilot plan --identities pilot-smoke/identities.json --output pilot-smoke/job.json)
+          set +e
+          python -m visitor_forge_2d.dataset_character_pilot execute --job pilot-smoke/job.json --job-sha "$hash" --dataset-checkout dataset-v070 --render-checkout dataset-v062 --anatomy-run pilot-smoke/anatomy --appearance-run pilot-smoke/appearance --output pilot-smoke/results
+          code=$?
+          set -e
+          test -f pilot-smoke/results/pilot.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("pilot-smoke/results/pilot.json").read_text())
+          print(json.dumps({"scope":"public synthetic smoke, not VPS","counts":r["counts"],"coverage":r["coverage"]}))
+          assert r["caseCount"]==9 and not r["counts"]["error"]
+          PY
+          test "$code" = 0 || test "$code" = 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-synthetic-character-pilot
+          path: |
+            pilot-smoke/results/
+            pilot-smoke/anatomy/report.json
+            pilot-smoke/appearance/report.json
+          retention-days: 7
+          if-no-files-found: warn

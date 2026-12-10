@@ -70,3 +70,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_models.py](dataset_character_models.py) — inferência canônica de anatomia e aparência V0.7.0.
 
 - [dataset_character_benchmark.py](dataset_character_benchmark.py) — comparação congelada de checkpoints de personagens.
+
+- [dataset_character_pilot.py](dataset_character_pilot.py) — lote frontal fixo e folha diagnóstica.

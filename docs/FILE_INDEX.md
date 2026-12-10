@@ -1242,3 +1242,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_benchmark.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_benchmark.py)
 - [test_dataset_character_benchmark.py](../tools/visitor_forge_2d/tests/test_dataset_character_benchmark.py)
 - [A7_CHARACTER_CHECKPOINT_BENCHMARK.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_CHECKPOINT_BENCHMARK.md)
+
+## Lote piloto V6.2
+
+- [dataset_character_pilot.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py)
+- [test_dataset_character_pilot.py](../tools/visitor_forge_2d/tests/test_dataset_character_pilot.py)
+- [A7_CHARACTER_PILOT.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_PILOT.md)

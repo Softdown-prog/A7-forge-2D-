@@ -50,3 +50,5 @@ rodadas, congelar as mesmas condições, aparência e protocolo.
 Os testes do executor usam recibos sintéticos; a paridade raster
 real da V6.0 é separada. Homologação com checkpoints reais depende
 da disponibilização pelo Dot e ainda não foi executada.
+
+Continuação: [lote piloto V6.2](A7_CHARACTER_PILOT.md).

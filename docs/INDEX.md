@@ -115,3 +115,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Modelos de personagem V6.0](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MODELS.md) — integração canônica e paridade raster.
 
 - [Benchmark V6.1](../tools/visitor_forge_2d/docs/A7_CHARACTER_CHECKPOINT_BENCHMARK.md) — comparação operacional de checkpoints.
+
+- [Lote piloto V6.2](../tools/visitor_forge_2d/docs/A7_CHARACTER_PILOT.md) — geração de personagens e painel de revisão.
