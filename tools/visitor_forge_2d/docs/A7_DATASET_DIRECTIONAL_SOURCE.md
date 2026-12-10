@@ -30,3 +30,5 @@ diagnóstico válido, não aprovação do atlas.
 V7.2 deve melhorar a oclusão dependente de profundidade e distinguir
 oclusão legítima de defeito geométrico. A referência artística
 do Terrania permanece inspiração, sem benchmark neste marco.
+
+Continuação: [profundidade V7.2](A7_DATASET_DIRECTIONAL_DEPTH.md).
