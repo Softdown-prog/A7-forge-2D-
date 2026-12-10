@@ -53,3 +53,5 @@ na VPS, no catálogo, em datasets ou pesos. Não fornece quatro
 direções, animações completas, IK, roupa aprendida ou geração
 neural de personagem; essas capacidades dependem de contratos
 posteriores. Não espelhar para simular direções reais.
+
+Continuação: [inferência anatômica V5.0](A7_DATASET_ANATOMY_INFERENCE.md).

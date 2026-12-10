@@ -1194,3 +1194,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_rig.py)
 - [test_dataset_character_rig.py](../tools/visitor_forge_2d/tests/test_dataset_character_rig.py)
 - [A7_DATASET_CHARACTER_RIG.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_RIG.md)
+
+## Inferência anatômica V5.0
+
+- [dataset_anatomy_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_anatomy_inference.py)
+- [test_dataset_anatomy_inference.py](../tools/visitor_forge_2d/tests/test_dataset_anatomy_inference.py)
+- [A7_DATASET_ANATOMY_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md)
