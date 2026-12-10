@@ -50,12 +50,12 @@ class OrganicStartupRecoveryTests(unittest.TestCase):
                 return SimpleNamespace(returncode=0)
             def launch(module,*,args,**kwargs):
                 self.assertEqual(module,"visitor_forge_2d.organic_training_campaign")
-                output=Path(args[args.index("--output")+1])
-                try:
-                    campaign.execute(config,sha,output,"--resume" in args,stage_limit=1)
-                except SystemExit as exc:
-                    code=exc.code
-                    return SimpleNamespace(poll=lambda:code)
+                with patch.object(campaign.sys,"argv",[module,*args]):
+                    try:
+                        campaign.main()
+                    except SystemExit as exc:
+                        code=exc.code
+                        return SimpleNamespace(poll=lambda:code)
                 return SimpleNamespace(poll=lambda:0)
             with patch.dict(os.environ,{"A7_ORGANIC_ENABLED":"1",
                     "A7_ORGANIC_CONFIG_SHA":sha,"A7_RUNTIME_TASK_TIMEOUT":"120"}), \
@@ -67,6 +67,9 @@ class OrganicStartupRecoveryTests(unittest.TestCase):
                  patch.object(campaign,"plan",return_value=steps), \
                  patch.object(campaign.subprocess,"run",side_effect=train):
                 queue=Queue(root/"queue");queue.initialize()
+                config_path=queue.root/"organic-input"/"campaign.json"
+                config_path.parent.mkdir()
+                config_path.write_bytes(campaign.surface.canonical(config))
                 first=worker.Worker(queue,root/"status.json",root/"health.json")
                 # Crash at the first attempted state write: mkdir and flock
                 # occurred, but neither state nor any training result exists.
@@ -102,3 +105,44 @@ class OrganicStartupRecoveryTests(unittest.TestCase):
                 self.assertEqual(checkpoint.read_bytes(),before)
                 self.assertEqual(checkpoint.stat().st_mtime_ns,stamp)
                 self.assertEqual(queue.summary()["running"],0)
+
+    def test_worker_reports_invalid_state_and_preserves_existing_weights(self):
+        from a7_runtime import worker
+        from visitor_forge_2d import organic_training_campaign as campaign
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            config={"schema":campaign.SCHEMA,"corpus":{"path":str(root/"corpus")},
+                    "surfaceBatches":{},"timeoutSeconds":30}
+            raw=campaign.surface.canonical(config)
+            sha=campaign.surface.digest(raw)
+            def launch(module,*,args,**kwargs):
+                with patch.object(campaign.sys,"argv",[module,*args]):
+                    try:
+                        campaign.main()
+                    except SystemExit as exc:
+                        code=exc.code
+                        return SimpleNamespace(poll=lambda:code)
+                return SimpleNamespace(poll=lambda:0)
+            steps=[{"id":"wood-v1-surface-fit","module":"organic_surface_training",
+                    "args":["fit"],"needs":None}]
+            with patch.dict(os.environ,{"A7_ORGANIC_ENABLED":"1",
+                    "A7_ORGANIC_CONFIG_SHA":sha,"A7_RUNTIME_TASK_TIMEOUT":"120"}), \
+                 patch.object(worker,"drive_enabled",return_value=False), \
+                 patch.object(worker,"neural_enabled",return_value=False), \
+                 patch.object(worker,"start_process",side_effect=launch), \
+                 patch("a7_runtime.organic_campaign.available_memory",return_value=True), \
+                 patch.object(campaign,"plan",return_value=steps), \
+                 patch.object(campaign.subprocess,"run") as train:
+                queue=Queue(root/"queue");queue.initialize()
+                config_path=queue.root/"organic-input"/"campaign.json"
+                config_path.parent.mkdir();config_path.write_bytes(raw)
+                runner=worker.Worker(queue,root/"status.json",root/"health.json")
+                output=runner.organic.output;output.mkdir(parents=True)
+                weight=output/"wood-v1-surface-fit.json"
+                weight.write_bytes(b"prior weights")
+                runner.schedule(0);runner.monitor_task(1)
+                self.assertEqual(runner.organic.status()["state"],"invalid_state")
+                self.assertEqual(queue.summary()["running"],0)
+                self.assertEqual(weight.read_bytes(),b"prior weights")
+                self.assertFalse((output/"state.json").exists())
+                train.assert_not_called()
