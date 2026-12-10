@@ -44,3 +44,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [experimental_composition.py](experimental_composition.py) — composição experimental isolada. [Contrato](../../../docs/A7_EXPERIMENTAL_COMPOSITION.md).
 
 - [dataset_bridge.py](dataset_bridge.py) — interoperabilidade experimental com comandos Dataset Forge. [Contrato](../../../docs/A7_DATASET_BRIDGE.md).
+
+- [dataset_inference.py](dataset_inference.py) — inferência NumPy experimental com pesos identificados e handoff V4.0. [Contrato](../../../docs/A7_DATASET_INFERENCE.md).

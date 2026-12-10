@@ -89,3 +89,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Composição experimental V3.9](../tools/visitor_forge_2d/docs/A7_EXPERIMENTAL_COMPOSITION.md) — recuperação isolada com diagnóstico do asset completo.
 
 - [Ponte Dataset Forge V4.0](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md) — handoff íntegro de comandos analíticos.
+
+- [Inferência Dataset Forge V4.1](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md) — previsão experimental de primitivas sem promoção.

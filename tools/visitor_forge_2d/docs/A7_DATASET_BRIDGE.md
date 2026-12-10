@@ -55,3 +55,5 @@ Próximo passo V4.1: consumir o resultado de inferência versionado,
 preservar proveniência do modelo e rejeições, com autorização
 explícita de avaliação; conversão para primitivas nativas exige
 comparação de render e não pode perder parâmetros silenciosamente.
+
+Continuação: [inferência neural V4.1](A7_DATASET_INFERENCE.md).

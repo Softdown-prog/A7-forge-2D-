@@ -1164,3 +1164,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_bridge.py)
 - [test_dataset_bridge.py](../tools/visitor_forge_2d/tests/test_dataset_bridge.py)
 - [A7_DATASET_BRIDGE.md](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md)
+
+## Inferência Dataset Forge V4.1
+
+- [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_inference.py)
+- [test_dataset_inference.py](../tools/visitor_forge_2d/tests/test_dataset_inference.py)
+- [A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md)

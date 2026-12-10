@@ -103,8 +103,7 @@ def git(checkout,*args):
                           stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
 
 
-def render_backend(checkout,program):
-    validate_program(program)
+def checked_checkout(checkout):
     root=Path(checkout).resolve(strict=True)
     if Path(git(root,"rev-parse","--show-toplevel")).resolve()!=root:
         raise ValueError("Use Dataset Forge checkout root")
@@ -114,6 +113,12 @@ def render_backend(checkout,program):
         raise ValueError("Dataset Forge checkout must be clean")
     if not (root/"a7_dataset"/"commands.py").is_file():
         raise ValueError("Dataset Forge command codec missing")
+    return root
+
+
+def render_backend(checkout,program):
+    validate_program(program)
+    root=checked_checkout(checkout)
     completed=subprocess.run([sys.executable,"-I","-B","-c",WORKER,str(root),UPSTREAM_VERSION],
         input=canonical(program),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,cwd=root)
     if len(completed.stdout)>MAX_JSON+2*MAX_PNG:
