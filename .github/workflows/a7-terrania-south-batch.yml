@@ -1,11 +1,7 @@
 name: A7 Terrania South diagnostic batch
 on:
-  push:
-    branches: [test/terrania-south-batch]
-    paths:
-      - 'tools/visitor_forge_2d/diagnostics/**'
-      - '.github/workflows/a7-terrania-south-batch.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 concurrency:

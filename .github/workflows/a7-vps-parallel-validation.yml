@@ -1,10 +1,7 @@
 name: A7 VPS parallel candidate validation
 on:
-  push:
-    branches: [perf/a7-vps-parallel-tests]
-    paths:
-      - 'tools/visitor_forge_2d/ci/vps/**'
-      - '.github/workflows/a7-vps-parallel-validation.yml'
+  workflow_dispatch:
+
 permissions:
   contents: read
 jobs:

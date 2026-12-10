@@ -1,16 +1,6 @@
 name: Validate A7 Draw Engine V2
 
 on:
-  push:
-    paths:
-      - 'tools/visitor_forge_2d/**'
-      - '.github/workflows/draw_engine_v1.yml'
-      - '.github/workflows/lhs-runner-route.yml'
-  pull_request:
-    paths:
-      - 'tools/visitor_forge_2d/**'
-      - '.github/workflows/draw_engine_v1.yml'
-      - '.github/workflows/lhs-runner-route.yml'
   workflow_dispatch:
 
 permissions:

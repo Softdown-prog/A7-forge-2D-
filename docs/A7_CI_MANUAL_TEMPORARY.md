@@ -1,0 +1,3 @@
+# Pausa temporária de CI do Asset Forge 2D
+
+Decisão do mantenedor: durante desenvolvimento V7, os oito workflows de validação/diagnóstico A7 ficam somente em workflow_dispatch. Testes, jobs, gates e histórico preservados. Workflows manuais de release/runtime e fluxos LHS/Audio Lab não foram alterados. Não cancela execuções já iniciadas. Antes da homologação/publicação de arte, restaurar os gatilhos automáticos a partir da revisão 41c1da1daca96a62fb51d81374a6f69afd479c9c (somente blocos on dos oito arquivos, preservando alterações posteriores). Não declarar CI aprovado para commits sem execução. Não alterar infraestrutura VPS ou Dataset Forge.

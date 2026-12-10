@@ -1,21 +1,7 @@
 name: Terrania inventory source inspection
 on:
-  push:
-    branches: [feat/terrania-inventory-native-torus]
-    paths:
-      - 'tools/visitor_forge_2d/diagnostics/inventory_source.py'
-      - 'tools/visitor_forge_2d/diagnostics/inventory_layers.py'
-      - 'tools/visitor_forge_2d/src/visitor_forge_2d/reference_layers.py'
-      - 'tools/visitor_forge_2d/src/visitor_forge_2d/reference_pixel_layers.py'
-      - 'tools/visitor_forge_2d/tests/test_reference_pixel_layers.py'
-      - 'tools/visitor_forge_2d/tests/test_reference_layers.py'
-      - 'tools/visitor_forge_2d/src/visitor_forge_2d/volume*.py'
-      - 'tools/visitor_forge_2d/tests/test_volume_radial.py'
-      - 'tools/visitor_forge_2d/tests/test_volume_curved_geometry.py'
-      - 'tools/visitor_forge_2d/tests/test_volume_polygon_geometry.py'
-      - 'tools/visitor_forge_2d/tests/test_volume_source_inspection.py'
-      - '.github/workflows/a7-terrania-inventory-inspect.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 jobs:
