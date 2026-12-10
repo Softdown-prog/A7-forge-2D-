@@ -135,7 +135,7 @@ def render_backend(checkout,program,revision=UPSTREAM_SHA,version=UPSTREAM_VERSI
             or response["version"]!=version):
         raise ValueError("Unexpected Dataset Forge backend response")
     # Detect changes during the operation too; not a sandbox for untrusted code.
-    if git(root,"rev-parse","HEAD")!=UPSTREAM_SHA or git(root,"status","--porcelain","--untracked-files=all"):
+    if git(root,"rev-parse","HEAD")!=revision or git(root,"status","--porcelain","--untracked-files=all"):
         raise ValueError("Dataset Forge checkout changed during render")
     return response["recipe"],response["commands"],base64.b64decode(response["png"],validate=True)
 

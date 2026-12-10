@@ -88,3 +88,28 @@ def test_actual_upstream_optional():
     raw=assets["candidate.png"]
     repeated,_=bridge.run(data,checkout,raw,bridge.digest(raw))
     assert repeated["referenceParityVerified"]
+
+
+def test_render_backend_checks_selected_revision_after_worker(monkeypatch,tmp_path):
+    import base64
+    from types import SimpleNamespace
+    data=program()
+    revision=bridge.OBJECT_UPSTREAM_SHA
+    version=bridge.OBJECT_UPSTREAM_VERSION
+    state={"head":revision,"dirty":""}
+    monkeypatch.setattr(bridge,"checked_checkout",lambda checkout,selected: tmp_path)
+    def git(checkout,*args):
+        return state["head"] if args==("rev-parse","HEAD") else state["dirty"]
+    monkeypatch.setattr(bridge,"git",git)
+    response={"version":version,"recipe":data["commands"][0]["params"],
+              "commands":data,"png":base64.b64encode(png()).decode("ascii")}
+    monkeypatch.setattr(bridge.subprocess,"run",lambda *a,**kw: SimpleNamespace(stdout=bridge.canonical(response)))
+    recipe,commands,raw=bridge.render_backend(tmp_path,data,revision,version)
+    assert commands==data and raw==png()
+    state["head"]=bridge.UPSTREAM_SHA
+    with pytest.raises(ValueError,match="changed during render"):
+        bridge.render_backend(tmp_path,data,revision,version)
+    state["head"]=revision
+    state["dirty"]=" M changed.py"
+    with pytest.raises(ValueError,match="changed during render"):
+        bridge.render_backend(tmp_path,data,revision,version)
