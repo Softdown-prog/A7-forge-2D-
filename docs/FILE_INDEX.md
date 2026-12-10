@@ -1212,3 +1212,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_views.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_views.py)
 - [test_dataset_character_views.py](../tools/visitor_forge_2d/tests/test_dataset_character_views.py)
 - [A7_DATASET_CHARACTER_VIEWS.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_VIEWS.md)
+
+## Animações V5.3
+
+- [dataset_character_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_animation.py)
+- [test_dataset_character_animation.py](../tools/visitor_forge_2d/tests/test_dataset_character_animation.py)
+- [A7_DATASET_CHARACTER_ANIMATION.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_ANIMATION.md)

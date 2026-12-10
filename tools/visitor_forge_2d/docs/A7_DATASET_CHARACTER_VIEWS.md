@@ -52,3 +52,5 @@ spritesheet se uma vista falhar. Código 3 bloqueio, 2 erro de job,
 Testes usam fixtures de render, não sprites reais nem pesos.
 Próximo passo V5.3: sequência procedural de poses com identidade
 de rig preservada e validação temporal por vista.
+
+Continuação: [animações V5.3](A7_DATASET_CHARACTER_ANIMATION.md).

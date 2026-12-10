@@ -60,3 +60,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_appearance.py](dataset_character_appearance.py) — roupas e equipamento local ao rig. [Contrato](../../../docs/A7_DATASET_CHARACTER_APPEARANCE.md).
 
 - [dataset_character_views.py](dataset_character_views.py) — quatro projeções 2D explícitas e atlas experimental. [Contrato](../../../docs/A7_DATASET_CHARACTER_VIEWS.md).
+
+- [dataset_character_animation.py](dataset_character_animation.py) — clipes 2D interpolados e validação temporal. [Contrato](../../../docs/A7_DATASET_CHARACTER_ANIMATION.md).
