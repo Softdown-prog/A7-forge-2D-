@@ -32,3 +32,5 @@ artefatos. A avaliação de qualidade com pesos da VPS e alvos
 independentes segue pendente. Não usar o piloto de primitivas
 como prova de anatomia. Próxima etapa: refinamento geométrico
 orientado por diagnósticos, sem relaxar gates.
+
+Continuação: [refinamento V6.4](A7_CHARACTER_REFINEMENT.md).

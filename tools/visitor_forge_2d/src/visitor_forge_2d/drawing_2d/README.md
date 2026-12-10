@@ -74,3 +74,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_pilot.py](dataset_character_pilot.py) — lote frontal fixo e folha diagnóstica.
 
 - [dataset_character_visual_review.py](dataset_character_visual_review.py) — diagnóstico visual de lote piloto.
+
+- [dataset_character_refinement.py](dataset_character_refinement.py) — refinamento geométrico experimental limitado.

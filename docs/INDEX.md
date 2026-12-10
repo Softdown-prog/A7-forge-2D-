@@ -119,3 +119,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Lote piloto V6.2](../tools/visitor_forge_2d/docs/A7_CHARACTER_PILOT.md) — geração de personagens e painel de revisão.
 
 - [Diagnóstico visual V6.3](../tools/visitor_forge_2d/docs/A7_CHARACTER_VISUAL_REVIEW.md) — métricas de raster e conformidade de estilo.
+
+- [Refinamento V6.4](../tools/visitor_forge_2d/docs/A7_CHARACTER_REFINEMENT.md) — correções limitadas, sem alterar pesos.
