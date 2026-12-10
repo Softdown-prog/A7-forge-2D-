@@ -51,3 +51,5 @@ Nenhuma promoção, treinamento, deploy ou uso de target.
 Próximo passo: V4.3, geração composta com grafo previsto e contrato de
 inferência de objetos compatível. Não reutilizar templates como se fossem
 previsões aprendidas. Os testes V4.2 usam fixtures, não pesos treinados.
+
+Continuação: [geração composta V4.3](A7_DATASET_OBJECT_INFERENCE.md).

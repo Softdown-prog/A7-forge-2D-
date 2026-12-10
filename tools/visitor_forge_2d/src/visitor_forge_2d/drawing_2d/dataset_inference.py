@@ -49,7 +49,7 @@ def check_sha(value):
     return value
 
 
-def model_snapshot(model_run,report_sha,weights_sha):
+def model_snapshot(model_run,report_sha,weights_sha,*,schema=MODEL):
     check_sha(report_sha)
     check_sha(weights_sha)
     root=Path(model_run).resolve(strict=True)
@@ -63,7 +63,7 @@ def model_snapshot(model_run,report_sha,weights_sha):
             raise ValueError("Model file hash mismatch: "+name)
         snapshots[name]=raw
     report=bridge.strict_json(snapshots["report.json"])
-    if (not isinstance(report,dict) or report.get("schema")!=MODEL
+    if (not isinstance(report,dict) or report.get("schema")!=schema
             or report.get("evaluation")!="seed_group_in_domain"
             or report.get("weights_sha256")!=weights_sha):
         raise ValueError("Unsupported model report")

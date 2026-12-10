@@ -93,3 +93,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Inferência Dataset Forge V4.1](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md) — previsão experimental de primitivas sem promoção.
 
 - [Planejador Dataset Forge V4.2](../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md) — interpretação controlada de pedidos em português.
+
+- [Geração composta V4.3](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md) — inferência de grafos com contatos validados.

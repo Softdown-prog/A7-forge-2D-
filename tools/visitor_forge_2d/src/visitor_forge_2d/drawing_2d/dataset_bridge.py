@@ -24,6 +24,9 @@ RESULT="A7_DATASET_BRIDGE_V1"
 UPSTREAM_REPO="Softdown-prog/A7-dataset-"
 UPSTREAM_SHA="07c21aedf68b0a136d6801fcc7b87812a4a19e72"
 UPSTREAM_VERSION="0.5.7"
+OBJECT_UPSTREAM_SHA="d7c3c773793e11544a5a02f97c06ce45b6488c62"
+OBJECT_UPSTREAM_VERSION="0.6.0"
+APPROVED_BACKENDS={(UPSTREAM_SHA,UPSTREAM_VERSION),(OBJECT_UPSTREAM_SHA,OBJECT_UPSTREAM_VERSION)}
 MAX_JSON=2*1024*1024
 MAX_PNG=2*1024*1024
 OPS={"surface","begin_object","add_part","contact","end_object"}
@@ -103,11 +106,13 @@ def git(checkout,*args):
                           stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
 
 
-def checked_checkout(checkout):
+def checked_checkout(checkout,revision=UPSTREAM_SHA):
+    if revision not in {sha for sha,_ in APPROVED_BACKENDS}:
+        raise ValueError("Unknown backend revision")
     root=Path(checkout).resolve(strict=True)
     if Path(git(root,"rev-parse","--show-toplevel")).resolve()!=root:
         raise ValueError("Use Dataset Forge checkout root")
-    if git(root,"rev-parse","HEAD")!=UPSTREAM_SHA:
+    if git(root,"rev-parse","HEAD")!=revision:
         raise ValueError("Unapproved Dataset Forge source revision")
     if git(root,"status","--porcelain","--untracked-files=all"):
         raise ValueError("Dataset Forge checkout must be clean")
@@ -116,16 +121,18 @@ def checked_checkout(checkout):
     return root
 
 
-def render_backend(checkout,program):
+def render_backend(checkout,program,revision=UPSTREAM_SHA,version=UPSTREAM_VERSION):
+    if (revision,version) not in APPROVED_BACKENDS:
+        raise ValueError("Unknown backend version")
     validate_program(program)
-    root=checked_checkout(checkout)
-    completed=subprocess.run([sys.executable,"-I","-B","-c",WORKER,str(root),UPSTREAM_VERSION],
+    root=checked_checkout(checkout,revision)
+    completed=subprocess.run([sys.executable,"-I","-B","-c",WORKER,str(root),version],
         input=canonical(program),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,cwd=root)
     if len(completed.stdout)>MAX_JSON+2*MAX_PNG:
         raise ValueError("Backend response exceeds format budget")
     response=strict_json(completed.stdout)
     if (not isinstance(response,dict) or set(response)!={"version","recipe","commands","png"}
-            or response["version"]!=UPSTREAM_VERSION):
+            or response["version"]!=version):
         raise ValueError("Unexpected Dataset Forge backend response")
     # Detect changes during the operation too; not a sandbox for untrusted code.
     if git(root,"rev-parse","HEAD")!=UPSTREAM_SHA or git(root,"status","--porcelain","--untracked-files=all"):
@@ -149,7 +156,10 @@ def rgba(raw,size):
     return result
 
 
-def verify(program,recipe,roundtrip,rendered,reference=None,reference_sha=None):
+def verify(program,recipe,roundtrip,rendered,reference=None,reference_sha=None,*,
+           revision=UPSTREAM_SHA,version=UPSTREAM_VERSION):
+    if (revision,version) not in APPROVED_BACKENDS:
+        raise ValueError("Unknown backend version")
     size=validate_program(program)
     if canonical(roundtrip)!=canonical(program):
         raise ValueError("Lossy or noncanonical command roundtrip")
@@ -167,7 +177,7 @@ def verify(program,recipe,roundtrip,rendered,reference=None,reference_sha=None):
                 "rgbaPixelsEqual":image.tobytes()==original.tobytes(),
                 "silhouette":native.metrics(image.getchannel("A"),original.getchannel("A"))}
     envelope={"contract":RESULT,"renderer":"dataset-forge-analytic",
-              "upstream":{"repository":UPSTREAM_REPO,"commit":UPSTREAM_SHA,"version":UPSTREAM_VERSION},
+              "upstream":{"repository":UPSTREAM_REPO,"commit":revision,"version":version},
               "commandSha256":digest(canonical(program)),"recipeSha256":digest(canonical(recipe)),
               "commands":deepcopy(program),"recipe":deepcopy(recipe)}
     result={"contract":RESULT,"status":"review_required" if parity is None or parity["rgbaPixelsEqual"]
@@ -184,9 +194,10 @@ def verify(program,recipe,roundtrip,rendered,reference=None,reference_sha=None):
     return {**result,"resultSha256":sem.digest(result)},assets
 
 
-def run(program,checkout,reference=None,reference_sha=None):
-    recipe,roundtrip,png=render_backend(checkout,program)
-    return verify(program,recipe,roundtrip,png,reference,reference_sha)
+def run(program,checkout,reference=None,reference_sha=None,*,
+        revision=UPSTREAM_SHA,version=UPSTREAM_VERSION):
+    recipe,roundtrip,png=render_backend(checkout,program,revision,version)
+    return verify(program,recipe,roundtrip,png,reference,reference_sha,revision=revision,version=version)
 
 
 def main():

@@ -48,3 +48,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_inference.py](dataset_inference.py) — inferência NumPy experimental com pesos identificados e handoff V4.0. [Contrato](../../../docs/A7_DATASET_INFERENCE.md).
 
 - [dataset_planner.py](dataset_planner.py) — gramática controlada PT-BR e plano verificável para inferência. [Contrato](../../../docs/A7_DATASET_PLANNER.md).
+
+- [dataset_object_inference.py](dataset_object_inference.py) — geração experimental de objetos por grafos. [Contrato](../../../docs/A7_DATASET_OBJECT_INFERENCE.md).
