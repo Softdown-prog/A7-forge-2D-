@@ -15,3 +15,5 @@ python -m visitor_forge_2d.organic_recipe_composition --form author.json --form-
 ```
 
 Duas receitas completas: learned (parâmetros estimados) e family-mean (média de treino por família). Mesmos campos autorais, renderer, modelo de acabamento e máscara de referência. Cada pasta guarda receita, mapas verificados, PNG candidato, PNG Lambert analítico e recibo. Relatório compara IoU da silhueta com referência, preserva hashes e diferença; não escolhe automaticamente vencedor, não lê RGB alvo, não altera originais. Métrica de um exemplo não é validação independente; avaliação de corpus com preset congelado e contabilidade de rejeições permanece pendente. Sem treinamento, deploy, CI ou promoção nesta alteração.
+
+Continuação: [avaliação de render em lote V1](A7_ORGANIC_RENDER_VALIDATION.md).

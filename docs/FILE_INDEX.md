@@ -1317,3 +1317,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_recipe_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_recipe_composition.py)
 - [test_organic_recipe_composition.py](../tools/visitor_forge_2d/tests/test_organic_recipe_composition.py)
 - [A7_ORGANIC_RECIPE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_RECIPE_COMPOSITION.md)
+
+- [organic_render_validation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_render_validation.py)
+- [test_organic_render_validation.py](../tools/visitor_forge_2d/tests/test_organic_render_validation.py)
+- [A7_ORGANIC_RENDER_VALIDATION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_RENDER_VALIDATION.md)

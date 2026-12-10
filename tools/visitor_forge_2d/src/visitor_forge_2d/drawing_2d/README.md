@@ -98,3 +98,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_geometry_training.py](organic_geometry_training.py) — regressão CPU de parâmetros geométricos a partir de máscara; corpus Dataset V0.8.0. [Contrato](../../../docs/A7_ORGANIC_GEOMETRY_TRAINING.md).
 
 - [organic_recipe_composition.py](organic_recipe_composition.py) — composição autoral/geométrica e acabamento sobre mapas 2D. [Contrato](../../../docs/A7_ORGANIC_RECIPE_COMPOSITION.md).
+
+- [organic_render_validation.py](organic_render_validation.py) — avaliação em lote da geometria, com presets congelados e penalização de abstenções. [Contrato](../../../docs/A7_ORGANIC_RENDER_VALIDATION.md).

@@ -98,7 +98,7 @@ def target(profile, recipe):
     return np.array(values)
 
 
-def read_rows(root, report, split, profile):
+def read_rows(root, report, split, profile, *, include_mask=False):
     require(split in ("train", "validation") and profile in report["config"]["profiles"],
             "unsupported split/profile")
     cfg = report["config"]
@@ -164,7 +164,8 @@ def read_rows(root, report, split, profile):
             require(digest(arrays["image"].tobytes()) == pixel
                     and np.array_equal(arrays["image"][...,3], arrays["mask"]),
                     "mask/raster mismatch")
-            yield key, pixel, f, descriptor(arrays["mask"]), target(p,recipe)
+            item = (key, pixel, f, descriptor(arrays["mask"]), target(p,recipe))
+            yield (*item, arrays["mask"], group, index) if include_mask else item
         require(h2.hexdigest() == meta["sha256"] and next(schedule,None) is None
                 and len(seen) == meta["count"]
                 and meta["family_counts"] == [{"profile":p,"family":f,"count":n}
