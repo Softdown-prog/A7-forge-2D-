@@ -56,3 +56,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_rig.py](dataset_character_rig.py) — ponte frontal de rig e aparência explícita. [Contrato](../../../docs/A7_DATASET_CHARACTER_RIG.md).
 
 - [dataset_anatomy_inference.py](dataset_anatomy_inference.py) — inferência NumPy de rig anatômico. [Contrato](../../../docs/A7_DATASET_ANATOMY_INFERENCE.md).
+
+- [dataset_character_appearance.py](dataset_character_appearance.py) — roupas e equipamento local ao rig. [Contrato](../../../docs/A7_DATASET_CHARACTER_APPEARANCE.md).

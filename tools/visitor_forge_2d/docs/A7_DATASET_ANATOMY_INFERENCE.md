@@ -58,3 +58,5 @@ homologação raster e revisão artística. Não declarar qualidade
 por cobertura de rig. Nenhum deploy ou promoção automática.
 Próximo V5.1: contrato de aparência, roupas e equipamentos separado
 da anatomia; depois vistas reais e animações.
+
+Continuação: [aparência V5.1](A7_DATASET_CHARACTER_APPEARANCE.md).

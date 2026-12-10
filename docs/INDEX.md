@@ -101,3 +101,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Personagens V4.5](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_RIG.md) — rig frontal e contatos verificados.
 
 - [Inferência anatômica V5.0](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md) — previsão experimental de rig por pesos.
+
+- [Aparência V5.1](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_APPEARANCE.md) — roupas e equipamentos procedurais.

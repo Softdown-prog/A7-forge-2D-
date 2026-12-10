@@ -1200,3 +1200,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_anatomy_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_anatomy_inference.py)
 - [test_dataset_anatomy_inference.py](../tools/visitor_forge_2d/tests/test_dataset_anatomy_inference.py)
 - [A7_DATASET_ANATOMY_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md)
+
+## Aparência V5.1
+
+- [dataset_character_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_appearance.py)
+- [test_dataset_character_appearance.py](../tools/visitor_forge_2d/tests/test_dataset_character_appearance.py)
+- [A7_DATASET_CHARACTER_APPEARANCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_APPEARANCE.md)
