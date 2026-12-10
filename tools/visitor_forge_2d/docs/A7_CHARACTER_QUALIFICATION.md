@@ -33,3 +33,5 @@ ou runtime Terrania. Pesos reais ainda dependem de publicação
 privada verificável. O Dataset Forge V0.7.4 tem propostas
 direcionais e laboratório; novos contratos não foram migrados
 automaticamente neste marco.
+
+Continuação: [integração direcional V7.0](A7_DATASET_DIRECTIONAL_REVIEW.md).

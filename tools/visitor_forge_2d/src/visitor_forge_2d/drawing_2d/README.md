@@ -78,3 +78,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_refinement.py](dataset_character_refinement.py) — refinamento geométrico experimental limitado.
 
 - [dataset_character_qualification.py](dataset_character_qualification.py) — homologação técnica frontal integrada.
+
+- [dataset_directional_review.py](dataset_directional_review.py) — integração de propostas e visibilidade V7.0.

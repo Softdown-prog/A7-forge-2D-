@@ -123,3 +123,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Refinamento V6.4](../tools/visitor_forge_2d/docs/A7_CHARACTER_REFINEMENT.md) — correções limitadas, sem alterar pesos.
 
 - [Homologação V6.5](../tools/visitor_forge_2d/docs/A7_CHARACTER_QUALIFICATION.md) — diagnóstico, refinamento e verificação integrada.
+
+- [Integração direcional V7.0](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_REVIEW.md).

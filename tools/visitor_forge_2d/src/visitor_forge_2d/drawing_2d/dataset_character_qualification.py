@@ -124,9 +124,17 @@ def clipping_probe(job,source,load,runner):
         # must reject the edge, then recover using its unchanged gates.
         margins=[(bounds[0],-1,0),(pilot.SIZE-bounds[2],1,0),
                  (bounds[1],0,-1),(pilot.SIZE-bounds[3],0,1)]
-        margin,dx,dy=min(margins)
-        if margin<=0:
+        # A clipping probe must stay within the legacy recipe's center
+        # and anchor domain; otherwise it tests a different failure.
+        recipe=bridge.strict_json(load(prefix+"anatomy-recipe.json"))
+        points=[p["primitive"]["center"] for p in recipe["parts"]]
+        points.extend(p["anchor"] for p in recipe["parts"] if p["anchor"] is not None)
+        feasible=[(margin,dx,dy) for margin,dx,dy in sorted(margins)
+                  if margin>0 and all(abs(x+2*margin*dx/pilot.SIZE)<=.9
+                                      and abs(y+2*margin*dy/pilot.SIZE)<=.9 for x,y in points)]
+        if not feasible:
             continue
+        margin,dx,dy=feasible[0]
         moved=deepcopy(rig)
         root=moved["bones"][0]["joint_offset"]
         root[0]+=2*margin*dx/pilot.SIZE

@@ -1266,3 +1266,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_qualification.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_qualification.py)
 - [test_dataset_character_qualification.py](../tools/visitor_forge_2d/tests/test_dataset_character_qualification.py)
 - [A7_CHARACTER_QUALIFICATION.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_QUALIFICATION.md)
+
+## Integração direcional V7.0
+
+- [dataset_directional_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_review.py)
+- [test_dataset_directional_review.py](../tools/visitor_forge_2d/tests/test_dataset_directional_review.py)
+- [A7_DATASET_DIRECTIONAL_REVIEW.md](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_REVIEW.md)
