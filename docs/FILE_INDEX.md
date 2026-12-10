@@ -1329,3 +1329,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_tree_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_tree_composition.py)
 - [test_organic_tree_composition.py](../tools/visitor_forge_2d/tests/test_organic_tree_composition.py)
 - [A7_ORGANIC_TREE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TREE_COMPOSITION.md)
+
+- [organic_training_campaign.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_training_campaign.py)
+- [test_organic_training_campaign.py](../tools/visitor_forge_2d/tests/test_organic_training_campaign.py)
+- [A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TRAINING_CAMPAIGN.md)

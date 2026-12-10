@@ -104,3 +104,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_parameter_distribution.py](organic_parameter_distribution.py) — ajuste, avaliação e geração orgânica sem máscara em CPU. [Contrato](../../../docs/A7_ORGANIC_PARAMETER_DISTRIBUTION.md).
 
 - [organic_tree_composition.py](organic_tree_composition.py) — montagem 2D de árvore, partes aprendidas, contatos e máscaras visíveis. [Contrato](../../../docs/A7_ORGANIC_TREE_COMPOSITION.md).
+
+- [organic_training_campaign.py](organic_training_campaign.py) — executor local sequencial com checkpoints de etapa e logs. [Contrato](../../docs/A7_ORGANIC_TRAINING_CAMPAIGN.md).
