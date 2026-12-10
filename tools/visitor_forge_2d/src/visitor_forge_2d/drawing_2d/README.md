@@ -64,3 +64,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_animation.py](dataset_character_animation.py) — clipes 2D interpolados e validação temporal. [Contrato](../../../docs/A7_DATASET_CHARACTER_ANIMATION.md).
 
 - [dataset_character_motion_review.py](dataset_character_motion_review.py) — limites declarados e correção temporal conservadora. [Contrato](../../../docs/A7_DATASET_CHARACTER_MOTION_REVIEW.md).
+
+- [terrania_character_preflight.py](terrania_character_preflight.py) — pré-homologação de atlas locomotor. [Contrato](../../../docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md).

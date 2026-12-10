@@ -109,3 +109,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Animações V5.3](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_ANIMATION.md) — clipes 2D com quatro direções.
 
 - [Revisão de movimento V5.4](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MOTION_REVIEW.md) — diagnóstico anatômico e subdivisão temporal.
+
+- [Pré-homologação Terrania V5.5](../tools/visitor_forge_2d/docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md) — contrato de atlas e bloqueios de integração.

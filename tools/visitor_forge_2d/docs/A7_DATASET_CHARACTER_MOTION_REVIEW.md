@@ -44,3 +44,5 @@ continuam pendentes; o limite aqui detecta, não corrige anatomia.
 Testes sintéticos validam a lógica, não comprovam qualidade real.
 Sem promoção, deploy ou modificação de pesos. V5.5: homologação
 real, contrato do Terrania e revisão visual antes de integração.
+
+Continuação: [pré-homologação V5.5](A7_TERRANIA_CHARACTER_PREFLIGHT.md).

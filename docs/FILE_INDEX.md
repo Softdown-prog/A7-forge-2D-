@@ -1224,3 +1224,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_motion_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_motion_review.py)
 - [test_dataset_character_motion_review.py](../tools/visitor_forge_2d/tests/test_dataset_character_motion_review.py)
 - [A7_DATASET_CHARACTER_MOTION_REVIEW.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MOTION_REVIEW.md)
+
+## Pré-homologação Terrania V5.5
+
+- [terrania_character_preflight.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/terrania_character_preflight.py)
+- [test_terrania_character_preflight.py](../tools/visitor_forge_2d/tests/test_terrania_character_preflight.py)
+- [A7_TERRANIA_CHARACTER_PREFLIGHT.md](../tools/visitor_forge_2d/docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md)
