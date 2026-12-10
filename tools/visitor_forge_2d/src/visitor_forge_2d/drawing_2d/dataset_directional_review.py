@@ -85,7 +85,12 @@ def inspect_geometry(geometry,size):
 
 
 def run(condition,upstream,runner):
-    request(**condition)
+    if set(condition)=={"family","size","source_recipe_sha256"}:
+        from . import dataset_inference as inference
+        inference.check_sha(condition["source_recipe_sha256"])
+        request(condition["family"],0,condition["size"])
+    else:
+        request(**condition)
     if (not isinstance(upstream,dict) or upstream.get("schema")!="A7_DIRECTIONAL_REVIEW_V1"
             or upstream.get("local_review_only") is not True
             or any(upstream.get(k) is not False for k in ("art_approved","training_approved","asset_forge_validated"))

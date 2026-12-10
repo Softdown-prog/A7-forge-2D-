@@ -125,3 +125,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Homologação V6.5](../tools/visitor_forge_2d/docs/A7_CHARACTER_QUALIFICATION.md) — diagnóstico, refinamento e verificação integrada.
 
 - [Integração direcional V7.0](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_REVIEW.md).
+
+- [Projeções de receita frontal V7.1](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_SOURCE.md).

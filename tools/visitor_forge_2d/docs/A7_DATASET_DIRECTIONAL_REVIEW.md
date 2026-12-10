@@ -34,3 +34,5 @@ sombreamento, terreno e coerência de escala), não benchmark,
 dataset, alvo de treino ou asset publicado.
 Próxima V7.1: melhorar propostas de quatro vistas a partir
 de diagnósticos reais, sem substituir imagens rejeitadas.
+
+Continuação: [projeções de receita frontal V7.1](A7_DATASET_DIRECTIONAL_SOURCE.md).

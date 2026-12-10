@@ -6,6 +6,8 @@ on:
       - '.github/workflows/a7-character-pilot-smoke.yml'
       - 'tools/visitor_forge_2d/pyproject.toml'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_source.py'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_review.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_qualification.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_refinement.py'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_visual_review.py'
@@ -27,6 +29,12 @@ jobs:
           repository: Softdown-prog/A7-dataset-
           ref: 9f27cd70ac0d74fd352592f4e7908f6cc927b2bc
           path: dataset-v062
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Softdown-prog/A7-dataset-
+          ref: 42474dac1acdaf92342b33b0e270ef1dc72069f7
+          path: dataset-v074
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -85,6 +93,16 @@ jobs:
         run: |
           sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/pilot.json"))["resultSha256"])')
           python -m visitor_forge_2d.dataset_character_qualification --pilot-dir pilot-smoke/results --pilot-sha "$sha" --dataset-checkout dataset-v062 --output pilot-smoke/qualification --probe-clipping
+      - name: Project actual inferred frontal body
+        run: |
+          folder=pilot-smoke/results/balanced-traveler
+          sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/balanced-traveler/dressed-handoff.json"))["recipeSha256"])')
+          set +e
+          python -m visitor_forge_2d.dataset_directional_source --recipe "$folder/anatomy-recipe.json" --recipe-sha "$sha" --dataset-checkout dataset-v074 --render-checkout dataset-v062 --output pilot-smoke/directional-source
+          code=$?
+          set -e
+          test -f pilot-smoke/directional-source/source-projection.json
+          test "$code" = 0 || test "$code" = 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -92,6 +110,7 @@ jobs:
           path: |
             pilot-smoke/results/
             pilot-smoke/qualification/
+            pilot-smoke/directional-source/
             pilot-smoke/anatomy/report.json
             pilot-smoke/appearance/report.json
           retention-days: 7
