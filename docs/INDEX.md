@@ -85,3 +85,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Recuperação de componentes V3.7](../tools/visitor_forge_2d/docs/A7_COMPONENT_RECOVERY.md) — autoria condicionada sem promoção.
 
 - [Otimização V3.8](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_OPTIMIZATION.md) — receitas compactas com retenção multiescala.
+
+- [Composição experimental V3.9](../tools/visitor_forge_2d/docs/A7_EXPERIMENTAL_COMPOSITION.md) — recuperação isolada com diagnóstico do asset completo.

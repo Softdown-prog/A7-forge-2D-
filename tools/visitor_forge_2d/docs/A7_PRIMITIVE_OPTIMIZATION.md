@@ -55,3 +55,5 @@ composição experimental precisa de contrato isolado que não marque
 a recuperação condicionada como componente de treino revisado.
 O teste de redimensionamento é estabilidade raster, não prova de
 generalização a outras famílias nem de recuperação de materiais.
+
+Continuação: [composição experimental V3.9](A7_EXPERIMENTAL_COMPOSITION.md).

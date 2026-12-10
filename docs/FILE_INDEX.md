@@ -1152,3 +1152,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [primitive_optimization.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_optimization.py)
 - [test_primitive_optimization.py](../tools/visitor_forge_2d/tests/test_primitive_optimization.py)
 - [A7_PRIMITIVE_OPTIMIZATION.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_OPTIMIZATION.md)
+
+## Composição experimental V3.9
+
+- [experimental_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/experimental_composition.py)
+- [test_experimental_composition.py](../tools/visitor_forge_2d/tests/test_experimental_composition.py)
+- [A7_EXPERIMENTAL_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_EXPERIMENTAL_COMPOSITION.md)

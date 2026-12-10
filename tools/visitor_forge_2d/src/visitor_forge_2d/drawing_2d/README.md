@@ -40,3 +40,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [component_recovery.py](component_recovery.py) — propostas isoladas para lacunas de catálogo. [Contrato](../../../docs/A7_COMPONENT_RECOVERY.md).
 
 - [primitive_optimization.py](primitive_optimization.py) — comparação de alternativas compactas e estabilidade multiescala. [Contrato](../../../docs/A7_PRIMITIVE_OPTIMIZATION.md).
+
+- [experimental_composition.py](experimental_composition.py) — composição experimental isolada. [Contrato](../../../docs/A7_EXPERIMENTAL_COMPOSITION.md).
