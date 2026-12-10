@@ -55,3 +55,5 @@ a saída congelada, sem ajustar por referência. Não implementa
 correção numérica, recuperação de contatos ou atualização dos pesos.
 Testes de contrato usam fixtures, não pesos reais. Próximo passo
 V4.5: anatomia, rig e personagens, preservando os contratos separados.
+
+Continuação: [personagens V4.5](A7_DATASET_CHARACTER_RIG.md).

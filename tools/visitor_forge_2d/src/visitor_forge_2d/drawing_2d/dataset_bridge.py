@@ -26,7 +26,10 @@ UPSTREAM_SHA="07c21aedf68b0a136d6801fcc7b87812a4a19e72"
 UPSTREAM_VERSION="0.5.7"
 OBJECT_UPSTREAM_SHA="d7c3c773793e11544a5a02f97c06ce45b6488c62"
 OBJECT_UPSTREAM_VERSION="0.6.0"
+ANATOMY_UPSTREAM_SHA="9f27cd70ac0d74fd352592f4e7908f6cc927b2bc"
+ANATOMY_UPSTREAM_VERSION="0.6.2"
 APPROVED_BACKENDS={(UPSTREAM_SHA,UPSTREAM_VERSION),(OBJECT_UPSTREAM_SHA,OBJECT_UPSTREAM_VERSION)}
+APPROVED_CHECKOUTS={sha for sha,_ in APPROVED_BACKENDS}|{ANATOMY_UPSTREAM_SHA}
 MAX_JSON=2*1024*1024
 MAX_PNG=2*1024*1024
 OPS={"surface","begin_object","add_part","contact","end_object"}
@@ -107,7 +110,7 @@ def git(checkout,*args):
 
 
 def checked_checkout(checkout,revision=UPSTREAM_SHA):
-    if revision not in {sha for sha,_ in APPROVED_BACKENDS}:
+    if revision not in APPROVED_CHECKOUTS:
         raise ValueError("Unknown backend revision")
     root=Path(checkout).resolve(strict=True)
     if Path(git(root,"rev-parse","--show-toplevel")).resolve()!=root:

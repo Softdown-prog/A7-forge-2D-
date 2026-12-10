@@ -97,3 +97,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Geração composta V4.3](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md) — inferência de grafos com contatos validados.
 
 - [Autocrítica V4.4](../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md) — correção topológica sem alvo e avaliação posterior.
+
+- [Personagens V4.5](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_RIG.md) — rig frontal e contatos verificados.

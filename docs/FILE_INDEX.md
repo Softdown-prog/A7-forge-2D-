@@ -1188,3 +1188,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_self_critique.py)
 - [test_dataset_self_critique.py](../tools/visitor_forge_2d/tests/test_dataset_self_critique.py)
 - [A7_DATASET_SELF_CRITIQUE.md](../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md)
+
+## Personagens V4.5
+
+- [dataset_character_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_rig.py)
+- [test_dataset_character_rig.py](../tools/visitor_forge_2d/tests/test_dataset_character_rig.py)
+- [A7_DATASET_CHARACTER_RIG.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_RIG.md)

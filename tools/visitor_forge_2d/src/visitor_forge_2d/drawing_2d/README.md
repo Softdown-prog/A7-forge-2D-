@@ -52,3 +52,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_object_inference.py](dataset_object_inference.py) — geração experimental de objetos por grafos. [Contrato](../../../docs/A7_DATASET_OBJECT_INFERENCE.md).
 
 - [dataset_self_critique.py](dataset_self_critique.py) — correção topológica experimental e avaliação congelada. [Contrato](../../../docs/A7_DATASET_SELF_CRITIQUE.md).
+
+- [dataset_character_rig.py](dataset_character_rig.py) — ponte frontal de rig e aparência explícita. [Contrato](../../../docs/A7_DATASET_CHARACTER_RIG.md).
