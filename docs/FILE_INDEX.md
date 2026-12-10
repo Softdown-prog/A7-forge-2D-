@@ -1182,3 +1182,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_object_inference.py)
 - [test_dataset_object_inference.py](../tools/visitor_forge_2d/tests/test_dataset_object_inference.py)
 - [A7_DATASET_OBJECT_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md)
+
+## Autocrítica V4.4
+
+- [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_self_critique.py)
+- [test_dataset_self_critique.py](../tools/visitor_forge_2d/tests/test_dataset_self_critique.py)
+- [A7_DATASET_SELF_CRITIQUE.md](../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md)

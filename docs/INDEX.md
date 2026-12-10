@@ -95,3 +95,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Planejador Dataset Forge V4.2](../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md) — interpretação controlada de pedidos em português.
 
 - [Geração composta V4.3](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md) — inferência de grafos com contatos validados.
+
+- [Autocrítica V4.4](../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md) — correção topológica sem alvo e avaliação posterior.

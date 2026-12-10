@@ -34,3 +34,5 @@ quando válido. Código 0 significa review_required, 3 bloqueio/rejeição,
 ou qualidade visual. O modelo real e os renders entre repositórios ainda
 precisam de homologação. Testes locais de contrato usam fixtures.
 Próximo passo V4.4: avaliação e autocrítica sem apagar rejeições.
+
+Continuação: [autocrítica V4.4](A7_DATASET_SELF_CRITIQUE.md).
