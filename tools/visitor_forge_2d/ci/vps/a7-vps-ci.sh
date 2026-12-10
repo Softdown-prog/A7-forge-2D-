@@ -129,7 +129,7 @@ panel_live queue "$attempt" "$started"
 watcher=''
 stop_watch() { if [[ -n $watcher ]]; then kill "$watcher" 2>/dev/null || true; wait "$watcher" 2>/dev/null || true; watcher=''; fi; }
 if [[ -n $panel_folder && -d $panel_folder ]]; then
-  python3 "$projector" watch "$panel_folder" "$attempt" "$started" "$" 9>&- &
+  python3 "$projector" watch "$panel_folder" "$attempt" "$started" "$$" 9>&- &
   watcher=$!
   trap stop_watch EXIT
 fi
