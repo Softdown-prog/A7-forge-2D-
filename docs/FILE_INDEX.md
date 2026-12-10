@@ -1313,3 +1313,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_geometry_training.py)
 - [test_organic_geometry_training.py](../tools/visitor_forge_2d/tests/test_organic_geometry_training.py)
 - [A7_ORGANIC_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_GEOMETRY_TRAINING.md)
+
+- [organic_recipe_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_recipe_composition.py)
+- [test_organic_recipe_composition.py](../tools/visitor_forge_2d/tests/test_organic_recipe_composition.py)
+- [A7_ORGANIC_RECIPE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_RECIPE_COMPOSITION.md)

@@ -96,3 +96,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_map_bridge.py](organic_map_bridge.py) — mapas 2D originais por checkout fixado do Dataset V0.7.8, sem alvo.
 
 - [organic_geometry_training.py](organic_geometry_training.py) — regressão CPU de parâmetros geométricos a partir de máscara; corpus Dataset V0.8.0. [Contrato](../../../docs/A7_ORGANIC_GEOMETRY_TRAINING.md).
+
+- [organic_recipe_composition.py](organic_recipe_composition.py) — composição autoral/geométrica e acabamento sobre mapas 2D. [Contrato](../../../docs/A7_ORGANIC_RECIPE_COMPOSITION.md).
