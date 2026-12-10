@@ -33,7 +33,7 @@ raster. Candidato passa todos os gates existentes, não comprova arte.
 O teste opcional test_actual_cross_repository_raster_parity usa
 três amostras procedurais originais de V0.7.0 (não fixtures PNG),
 compara a composição RGBA pixel a pixel com V5.1/V0.6.2.
-Workflow manual A7 Dataset Character Parity usa runner hospedado,
+Workflow A7 Dataset Character Parity (manual ou push dos três arquivos de contrato) usa runner hospedado,
 checkouts públicos fixados e NumPy/Pillow; não toca VPS.
 Não treina nem usa pesos de produção. A paridade com pesos reais
 e avaliação independente do personagem permanecem pendentes.
