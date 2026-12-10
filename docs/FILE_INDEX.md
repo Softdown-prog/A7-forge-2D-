@@ -1309,3 +1309,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [organic_map_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_map_bridge.py)
 - [test_organic_expanded_profiles.py](../tools/visitor_forge_2d/tests/test_organic_expanded_profiles.py)
+
+- [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_geometry_training.py)
+- [test_organic_geometry_training.py](../tools/visitor_forge_2d/tests/test_organic_geometry_training.py)
+- [A7_ORGANIC_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_GEOMETRY_TRAINING.md)

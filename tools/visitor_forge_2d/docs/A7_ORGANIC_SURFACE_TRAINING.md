@@ -44,3 +44,5 @@ python -m visitor_forge_2d.organic_map_bridge --recipe recipe.json --recipe-sha 
 ```
 
 A aplicação aceita os mapas específicos adicionais (parts/blend), mantém o alfa e compara Lambert. Ainda é acabamento condicionado a geometria autoral, não treinador de hierarquia ou de formas. A integração nativa 2D independente do renderer externo continua pendente; aguardar contrato do exportador supervisionado upstream para a inferência de receitas. Nenhum teste, CI, deploy ou treino executado nesta mudança.
+
+Continuação: [treinador geométrico intra-domínio V1](A7_ORGANIC_GEOMETRY_TRAINING.md), separado dos modelos de acabamento.
