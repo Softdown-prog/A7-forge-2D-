@@ -66,3 +66,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_character_motion_review.py](dataset_character_motion_review.py) — limites declarados e correção temporal conservadora. [Contrato](../../../docs/A7_DATASET_CHARACTER_MOTION_REVIEW.md).
 
 - [terrania_character_preflight.py](terrania_character_preflight.py) — pré-homologação de atlas locomotor. [Contrato](../../../docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md).
+
+- [dataset_character_models.py](dataset_character_models.py) — inferência canônica de anatomia e aparência V0.7.0.

@@ -1230,3 +1230,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [terrania_character_preflight.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/terrania_character_preflight.py)
 - [test_terrania_character_preflight.py](../tools/visitor_forge_2d/tests/test_terrania_character_preflight.py)
 - [A7_TERRANIA_CHARACTER_PREFLIGHT.md](../tools/visitor_forge_2d/docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md)
+
+## Modelos de personagem V6.0
+
+- [dataset_character_models.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_models.py)
+- [test_dataset_character_models.py](../tools/visitor_forge_2d/tests/test_dataset_character_models.py)
+- [A7_DATASET_CHARACTER_MODELS.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MODELS.md)

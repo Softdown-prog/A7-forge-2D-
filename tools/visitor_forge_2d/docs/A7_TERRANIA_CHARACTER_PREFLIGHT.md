@@ -47,3 +47,5 @@ O contrato do jogo também exige revisão antes de mudar assets.
 Não declarar V5.5 homologada integralmente até essas evidências.
 Dataset Forge avançou para V0.7.0 com aparência portátil; migrar
 backends fixados somente com testes de paridade próprios.
+
+Continuação: [modelos V6.0](A7_DATASET_CHARACTER_MODELS.md).
