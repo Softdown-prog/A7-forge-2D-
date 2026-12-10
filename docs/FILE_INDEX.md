@@ -1170,3 +1170,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_inference.py)
 - [test_dataset_inference.py](../tools/visitor_forge_2d/tests/test_dataset_inference.py)
 - [A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md)
+
+## Planejador Dataset Forge V4.2
+
+- [dataset_planner.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_planner.py)
+- [test_dataset_planner.py](../tools/visitor_forge_2d/tests/test_dataset_planner.py)
+- [A7_DATASET_PLANNER.md](../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md)

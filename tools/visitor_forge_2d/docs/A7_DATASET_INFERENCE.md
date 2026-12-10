@@ -47,3 +47,5 @@ Os testes de handoff usam fixtures controladas, não pesos reais.
 A execução com pesos treinados e a paridade de render entre
 repositórios precisam de homologação real. Nenhuma autorização de
 promoção de modelo ou deploy é implícita.
+
+Continuação: [planejador semântico V4.2](A7_DATASET_PLANNER.md).

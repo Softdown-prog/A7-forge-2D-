@@ -123,7 +123,7 @@ COMPOSITION_MODULES = (
     "semantic_composition", "semantic_critique", "semantic_attachments",
     "primitive_authoring", "correction_learning", "material_learning",
     "autonomous_composition", "composition_benchmark", "component_recovery",
-    "primitive_optimization", "experimental_composition", "dataset_bridge", "dataset_inference",
+    "primitive_optimization", "experimental_composition", "dataset_bridge", "dataset_inference", "dataset_planner",
 )
 COMPOSITION_TESTS = (
     "test_knowledge_component_review", "test_knowledge_composition",
@@ -131,7 +131,7 @@ COMPOSITION_TESTS = (
     "test_primitive_authoring", "test_correction_learning", "test_material_learning",
     "test_autonomous_composition", "test_composition_benchmark",
     "test_component_recovery", "test_primitive_optimization",
-    "test_experimental_composition", "test_dataset_bridge", "test_dataset_inference",
+    "test_experimental_composition", "test_dataset_bridge", "test_dataset_inference", "test_dataset_planner",
 )
 POLICY_FILES = {
     ".github/workflows/draw_engine_v1.yml",

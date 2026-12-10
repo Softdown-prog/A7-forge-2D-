@@ -91,3 +91,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Ponte Dataset Forge V4.0](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md) — handoff íntegro de comandos analíticos.
 
 - [Inferência Dataset Forge V4.1](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md) — previsão experimental de primitivas sem promoção.
+
+- [Planejador Dataset Forge V4.2](../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md) — interpretação controlada de pedidos em português.
