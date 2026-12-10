@@ -48,7 +48,7 @@ def read_events(log):
         if match:
             stage, action = match.groups()
             steps[stage] = 'running' if action == 'start' else 'passed'
-        elif not SUMMARY.fullmatch(value):
+        elif len(value)>160 or not SUMMARY.fullmatch(value):
             omitted += 1
             continue
         if len(lines) < MAX_LINES:

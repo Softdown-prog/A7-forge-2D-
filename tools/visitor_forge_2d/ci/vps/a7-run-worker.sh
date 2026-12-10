@@ -108,7 +108,6 @@ trap 'stop_sampler; cleanup || true; rm -f -- "$raw"' EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 echo 'A7_CI_EVENT admission pass' >&2
-echo 'A7_CI_EVENT checkout start' >&2
 sample_job 8>&- 9>&- &
 sampler=$!
 # Worker stdout is an archive; stderr (including the tests) reaches the host log.
@@ -128,6 +127,8 @@ echo 'A7_CI_EVENT cleanup start' >&2
 if ! cleanup; then
   echo 'Failed to clean up isolated worker' >&2
   [[ $rc != 0 ]] || rc=73
+else
+  echo 'A7_CI_EVENT cleanup pass' >&2
 fi
 stop_sampler
 sampler=''
@@ -160,5 +161,4 @@ PY
     echo 'Unsafe or invalid worker artifact archive discarded; log retained' >&2
   fi
 fi
-echo 'A7_CI_EVENT cleanup pass' >&2
 exit "$rc"
