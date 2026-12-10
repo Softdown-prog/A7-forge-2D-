@@ -90,3 +90,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [dataset_directional_finish.py](dataset_directional_finish.py) — contraste e microtextura V7.4.
 
 - [organic_surface_training.py](organic_surface_training.py) — treinadores CPU independentes de acabamento para madeira, folhas e pedra. [Contrato](../../../docs/A7_ORGANIC_SURFACE_TRAINING.md).
+
+- [organic_surface_application.py](organic_surface_application.py) — aplicação offline de acabamento treinado sobre mapas orgânicos, com baseline analítico e recibo de revisão.

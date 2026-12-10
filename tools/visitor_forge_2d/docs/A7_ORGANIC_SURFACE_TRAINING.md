@@ -20,3 +20,13 @@ python -m visitor_forge_2d.organic_surface_training evaluate --model wood-model.
 Fit abre somente train.jsonl. Evaluate abre somente validation.jsonl; não há comando para teste. Reporta MAE RGB em [0,1] por sprite, contra albedo plano e iluminação Lambert analítica. O alvo atual já é analítico; um modelo pode não superar Lambert, e mesmo melhora não comprova qualidade artística. Sem validação retorna no_validation_family com métricas nulas. Não alterar splits para fabricar métricas. Os hashes de treino bloqueiam duplicatas exatas na validação. Arquivos de saída novos, sem sobrescrever. Não publicar pesos, promover sprites, alterar VPS ou iniciar treino por push.
 
 Próximos: homologar lotes reais com agente Dataset, exportador/decoder de receitas orgânicas e corpus hierárquico versionado; só então construir treinadores de forma/composição, adaptar mapas do renderer nativo e avaliar transferência visual. Testes de contrato adicionados, ainda não executados (política manual do proprietário).
+
+## Aplicação experimental V1
+
+O consumidor de inferência offline é `visitor_forge_2d.organic_surface_application`. Usa um modelo exportado pelo fit e um manifesto de mapas originais, sem imagem-alvo. O manifesto A7_ORGANIC_SURFACE_INPUT_V1 contém exatamente schema, recipe, recipeSha256 (JSON canônico do Dataset) e maps, com chaves mask, depth, normal, materials, albedo, cada qual contendo path relativo e sha256 dos bytes. Resolução 64..256, mesmos eixos, semântica, tipos PNG e materiais do perfil V0.7.6. Pode ser fornecido por outro renderer apenas quando ele produzir mapas equivalentes; não converter máscaras de partes em materiais ou alturas sem validação.
+
+```sh
+python -m visitor_forge_2d.organic_surface_application --model wood-model.json --model-sha HASH_MODELO --input input.json --input-sha HASH_MANIFESTO --output review-wood
+```
+
+Saída: candidate.png, analytic-baseline.png e report.json (hashes, alfa preservado e diferença RGB em relação ao baseline). Diferença não é ganho nem critério de promoção. Não há target, ajuste automático, treino, deploy ou escrita na VPS. A integração do renderer nativo permanece pendente até existir um produtor de mapas compatível; não reativar módulos históricos ou duplicar o gerador do Dataset. Testes de contrato adicionados, não executados.
