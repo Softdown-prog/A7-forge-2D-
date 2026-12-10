@@ -1,4 +1,4 @@
-"""Conservative A7 test selection. Unknown/shared changes always run everything."""
+"""A7 test selection: conservative fallback, opt-in development scope."""
 import argparse
 import os
 from pathlib import Path
@@ -114,6 +114,92 @@ def select(paths, root):
             "browser": " ".join(browser), "reason": ",".join(sorted(selected))}
 
 
+# This policy deliberately excludes browser and packaging jobs from routine
+# 2D development. The original selector remains available unchanged.
+DRAWING = "src/visitor_forge_2d/drawing_2d/"
+REFERENCE = "src/visitor_forge_2d/reference_analysis/"
+COMPOSITION_MODULES = (
+    "knowledge_component_review", "knowledge_composition", "knowledge_correction",
+    "semantic_composition", "semantic_critique", "semantic_attachments",
+    "primitive_authoring", "correction_learning", "material_learning",
+    "autonomous_composition", "composition_benchmark", "component_recovery",
+    "primitive_optimization", "experimental_composition",
+)
+COMPOSITION_TESTS = (
+    "test_knowledge_component_review", "test_knowledge_composition",
+    "test_knowledge_correction", "test_semantic_composition",
+    "test_primitive_authoring", "test_correction_learning", "test_material_learning",
+    "test_autonomous_composition", "test_composition_benchmark",
+    "test_component_recovery", "test_primitive_optimization",
+    "test_experimental_composition",
+)
+POLICY_FILES = {
+    ".github/workflows/draw_engine_v1.yml",
+    ".github/workflows/a7-volumetric-browser.yml",
+    ".github/workflows/a7-runtime-validation.yml",
+    PREFIX + "ci/select_tests.py",
+    PREFIX + SELECTOR_TEST,
+}
+
+
+def documentation(path):
+    return (path in {"AGENTS.md", "docs/INDEX.md", "docs/FILE_INDEX.md",
+                     ".github/workflows/README.md"}
+            or (path.startswith(PREFIX) and path.endswith(".md")
+                and (path.startswith(PREFIX + "docs/") or path.endswith("/README.md")
+                     or path == PREFIX + "README.md")))
+
+
+def select_development(paths, root):
+    """Select direct tests and the related composition contracts on push/PR.
+
+    Unknown, deleted, shared or untested source files still fall back to
+    the complete unit suite. Full manual runs are selected by main().
+    """
+    if not paths:
+        return full("empty or unavailable diff")
+    code = [path for path in paths if not documentation(path)]
+    tests = {PREFIX + SELECTOR_TEST}
+    composition = False
+    for path in code:
+        if not (root / path).is_file():
+            return full("removed or missing file")
+        if path in POLICY_FILES:
+            continue
+        if not path.startswith(PREFIX):
+            return full("change outside development scope")
+        relative = path[len(PREFIX):]
+        if re.fullmatch(r"tests/test_[a-zA-Z0-9_]+\.py", relative):
+            tests.add(path)
+            if Path(relative).stem in COMPOSITION_TESTS:
+                composition = True
+            continue
+        if relative.startswith((DRAWING, REFERENCE)) and re.fullmatch(
+                r"[a-zA-Z0-9_]+\.py", Path(relative).name):
+            module = Path(relative).stem
+            if module in COMPOSITION_MODULES and relative == DRAWING + module + ".py":
+                composition = True
+                continue
+            direct = PREFIX + "tests/test_" + module + ".py"
+            # Future modules can join development scope only with real tests.
+            # Nested/shared reference modules require full validation.
+            if relative == DRAWING + module + ".py" and (root / direct).is_file():
+                tests.add(direct)
+                composition = True
+                continue
+        # Retain the original conservative leaf map for effects and other
+        # known paths. Never claim focus for unrecognized dependencies.
+        legacy = select([p for p in code if p not in POLICY_FILES], root)
+        return legacy
+    if composition:
+        tests.update(PREFIX + "tests/" + name + ".py" for name in COMPOSITION_TESTS)
+    if not all((root / path).is_file() for path in tests):
+        return full("development contract test missing")
+    return {"mode": "focused", "unit": " ".join(sorted(tests)),
+            "browser": "", "reason": "development composition contracts" if composition
+            else "development direct or policy tests"}
+
+
 def changed_paths(root, base):
     if not re.fullmatch(r"[0-9a-f]{40}", base or "") or base == "0" * 40:
         return None
@@ -132,8 +218,10 @@ def main():
     parser.add_argument("--base", default="")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
-    result = (select(changed_paths(args.root, args.base), args.root)
+    choose = select_development if args.development else select
+    result = (choose(changed_paths(args.root, args.base), args.root)
               if args.event in ("push", "pull_request") else full("manual or scheduled full suite"))
     with args.output.open("a", encoding="utf-8") as out:
         for key, value in result.items():

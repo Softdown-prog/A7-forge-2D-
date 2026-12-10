@@ -1,10 +1,17 @@
 name: A7 runtime validation
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
+    paths:
+      - 'tools/visitor_forge_2d/runtime/**'
+      - '.github/workflows/a7-runtime-validation.yml'
   push:
     branches: [main]
+    paths:
+      - 'tools/visitor_forge_2d/runtime/**'
+      - '.github/workflows/a7-runtime-validation.yml'
 
 permissions:
   contents: read
@@ -23,6 +30,7 @@ jobs:
       - name: Validate provenance, queue and updater
         run: python3 -m unittest discover -s tests -v
       - name: Build and test the installed runtime
+        if: github.event_name == 'workflow_dispatch'
         run: |
           docker build --platform linux/amd64 -f Dockerfile --build-arg "A7_RUNTIME_SHA=$GITHUB_SHA" -t a7-runtime:ci ..
           bash tests/smoke.sh a7-runtime:ci

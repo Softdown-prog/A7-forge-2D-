@@ -1,14 +1,6 @@
 name: Validate A7 browser preview
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'tools/visitor_forge_2d/**'
-      - '.github/workflows/a7-volumetric-browser.yml'
-  pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '47 4 * * 0'
 permissions:
   contents: read
 jobs:

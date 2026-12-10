@@ -26,3 +26,15 @@ Os módulos Python estão fisicamente agrupados, mas a API pública histórica `
 - Não mover fixtures, arte, exemplos, docs históricos e arquivos de infraestrutura sem verificar links, imports, CI, packaging e consumidores.
 - Usar testes de contrato, seletor e smoke do wheel; nunca desativar CI para encobrir regressões. PR pode ser rascunho enquanto validação pendente; não declarar aprovação inexistente.
 - Não alterar a VPS, limites de recursos, serviços vizinhos ou promoção para jogo sem autorização explícita. Respeitar contratos existentes.
+
+
+## Política temporária de CI rápido
+
+Autorizada pelo proprietário para a fase de desenvolvimento V4.
+Seguir [modo de desenvolvimento rápido](.github/workflows/README.md):
+compileall e testes focados nos pushes/PRs, fallback completo em
+alterações compartilhadas ou desconhecidas. Playwright, validação Docker
+e homologação integral podem ser acionados manualmente. Não interpretar
+um CI focado verde como homologação completa. Antes de uma versão de
+produção, executar as suítes integrais; não alterar os gates de qualidade
+nem dispensar os testes obrigatórios do release. Não remover testes.

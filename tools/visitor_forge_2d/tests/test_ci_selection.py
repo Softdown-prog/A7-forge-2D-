@@ -134,3 +134,59 @@ def test_game_scale_only_and_clip_dependency(repo):
     (repo/(P+groups["game_scale"][1])).unlink()
     assert select([source],repo)["mode"]=="full"
     assert select([P+"examples/volumetric_abyssal_pirate_04.clips.json"],repo)["mode"]=="full"
+
+
+@pytest.fixture
+def development_repo(repo):
+    for module in selector["COMPOSITION_MODULES"]:
+        touch(repo, selector["DRAWING"] + module + ".py")
+    for name in selector["COMPOSITION_TESTS"]:
+        touch(repo, "tests/" + name + ".py")
+    return repo
+
+
+def test_development_composition_with_documentation(development_repo):
+    choose = selector["select_development"]
+    path = P + selector["DRAWING"] + "experimental_composition.py"
+    result = choose([path, "docs/INDEX.md", "docs/FILE_INDEX.md",
+                     P + "docs/A7_EXPERIMENTAL_COMPOSITION.md"], development_repo)
+    assert result["mode"] == "focused"
+    assert result["browser"] == ""
+    assert set(result["unit"].split()) == {
+        P + selector["SELECTOR_TEST"],
+        *(P + "tests/" + name + ".py" for name in selector["COMPOSITION_TESTS"]),
+    }
+
+
+def test_development_new_module_requires_matching_test(development_repo):
+    choose = selector["select_development"]
+    source = selector["DRAWING"] + "future_adapter.py"
+    touch(development_repo, source)
+    assert choose([P + source], development_repo)["mode"] == "full"
+    touch(development_repo, "tests/test_future_adapter.py")
+    result = choose([P + source], development_repo)
+    assert result["mode"] == "focused"
+    assert P + "tests/test_future_adapter.py" in result["unit"].split()
+    (development_repo / (P + "tests/test_primitive_authoring.py")).unlink()
+    assert choose([P + source], development_repo)["mode"] == "full"
+
+
+def test_development_shared_and_deleted_fail_closed(development_repo):
+    choose = selector["select_development"]
+    assert choose(None, development_repo)["mode"] == "full"
+    source = P + selector["DRAWING"] + "component_recovery.py"
+    assert choose([source, P + "pyproject.toml"], development_repo)["mode"] == "full"
+    touch(development_repo, "src/visitor_forge_2d/core/shape_recipe.py")
+    assert choose([source, P + "src/visitor_forge_2d/core/shape_recipe.py"],
+                  development_repo)["mode"] == "full"
+    (development_repo / source).unlink()
+    assert choose([source], development_repo)["mode"] == "full"
+
+
+def test_development_documentation_and_policy(development_repo):
+    choose = selector["select_development"]
+    touch(development_repo, "ci/select_tests.py")
+    result = choose([P + "ci/select_tests.py", "AGENTS.md"], development_repo)
+    assert result["mode"] == "focused"
+    assert result["unit"] == P + selector["SELECTOR_TEST"]
+    assert choose(["docs/INDEX.md"], development_repo) == result
