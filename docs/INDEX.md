@@ -83,3 +83,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Homologação V3.6](../tools/visitor_forge_2d/docs/A7_COMPOSITION_BENCHMARK.md) — comparação de composição por famílias inéditas.
 
 - [Recuperação de componentes V3.7](../tools/visitor_forge_2d/docs/A7_COMPONENT_RECOVERY.md) — autoria condicionada sem promoção.
+
+- [Otimização V3.8](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_OPTIMIZATION.md) — receitas compactas com retenção multiescala.

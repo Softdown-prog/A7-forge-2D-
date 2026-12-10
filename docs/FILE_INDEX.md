@@ -1146,3 +1146,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [component_recovery.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/component_recovery.py)
 - [test_component_recovery.py](../tools/visitor_forge_2d/tests/test_component_recovery.py)
 - [A7_COMPONENT_RECOVERY.md](../tools/visitor_forge_2d/docs/A7_COMPONENT_RECOVERY.md)
+
+## Otimização V3.8
+
+- [primitive_optimization.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_optimization.py)
+- [test_primitive_optimization.py](../tools/visitor_forge_2d/tests/test_primitive_optimization.py)
+- [A7_PRIMITIVE_OPTIMIZATION.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_OPTIMIZATION.md)

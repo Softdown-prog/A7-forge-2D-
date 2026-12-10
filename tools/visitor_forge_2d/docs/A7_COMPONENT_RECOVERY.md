@@ -56,3 +56,5 @@ automaticamente. A V3.5 continua exigindo componentes revisados
 e restrições coerentes. Não alterar banco, Drive, VPS ou publicar
 imagens privadas. A recuperação não substitui a auditoria Astra
 nem define a arquitetura V4.0.
+
+Continuação: [otimização de receitas V3.8](A7_PRIMITIVE_OPTIMIZATION.md).
