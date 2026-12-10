@@ -1,0 +1,588 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "characters/hero_01",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_01.png",
+      "gitBlobSha1": "12cde5fc32bea3cba15f50a3d8869d1d8446b60c",
+      "bytes": 3307,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_02.png",
+      "gitBlobSha1": "54b964a753cc32ae1d98d79e7146c61dfffdb33b",
+      "bytes": 3497,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_03.png",
+      "gitBlobSha1": "951188ece73dd1dff2e98bcfe17e924e0ec5b13c",
+      "bytes": 3188,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_04.png",
+      "gitBlobSha1": "83e658e40bd77150a0be1284668e9772ed78f980",
+      "bytes": 3354,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_05.png",
+      "gitBlobSha1": "675ecd208efbab80bd1a84843758e9c3b23c5abe",
+      "bytes": 3402,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_06.png",
+      "gitBlobSha1": "cf2bc55abedb0ffd0a01b11ba50fc5aa781895cc",
+      "bytes": 3457,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_07.png",
+      "gitBlobSha1": "633affa44250b0d68a4b7382f8f70841a41bb92e",
+      "bytes": 3461,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_08.png",
+      "gitBlobSha1": "e09c23760d9897740c11bf1ffa355fbd7298a61c",
+      "bytes": 3291,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_01.png",
+      "gitBlobSha1": "53aba2b5b52df39ed7b7cdd8d8b7b5d00fc69e40",
+      "bytes": 2597,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_02.png",
+      "gitBlobSha1": "8fcd45f00d1a52ebc3d73b9701fc021de488308f",
+      "bytes": 2812,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_03.png",
+      "gitBlobSha1": "0a6b0510d7e9b2c5b96ba09f032f793c1bce6a85",
+      "bytes": 2813,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_04.png",
+      "gitBlobSha1": "7def2909e4d4208df2e964985df5fdfe4cfb0368",
+      "bytes": 2692,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_05.png",
+      "gitBlobSha1": "30b3df00fbf8a6f73bfb63a459a5641737343545",
+      "bytes": 2761,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_06.png",
+      "gitBlobSha1": "962f5785e3518263f999d42690db07820b81b3ab",
+      "bytes": 2720,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_07.png",
+      "gitBlobSha1": "8d78010f8ada5edfd9bc203d89cb2afce2bcc631",
+      "bytes": 2884,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n_08.png",
+      "gitBlobSha1": "810ab085c0b828b32fd2700997c324864476800e",
+      "bytes": 2605,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_01.png",
+      "gitBlobSha1": "a5030c93d19fadf6f3a942f3be799f6590aad31b",
+      "bytes": 3095,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_02.png",
+      "gitBlobSha1": "a825da11b2932ef549e618be307d1e2c9e095ccf",
+      "bytes": 3496,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_03.png",
+      "gitBlobSha1": "606b48e4a2ead36e295476fcb72e8d73c3c5a561",
+      "bytes": 3370,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_04.png",
+      "gitBlobSha1": "82aac49e08c68825f6f521fd3365080e4ef73bf9",
+      "bytes": 3492,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_05.png",
+      "gitBlobSha1": "531189d30b7dfba9c2534df7ef1ba08ebf3460bc",
+      "bytes": 3417,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_06.png",
+      "gitBlobSha1": "d78f94fbc3e54db90155e7916d49b830cd18af91",
+      "bytes": 3523,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_07.png",
+      "gitBlobSha1": "3fdf4a5f34b139e43de25431a51719c61d4e3c27",
+      "bytes": 3429,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne_08.png",
+      "gitBlobSha1": "923f1ee4367446f0d83dabed120b5e79e5cbdbc6",
+      "bytes": 3583,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_01.png",
+      "gitBlobSha1": "01856a751e418a2bdb18e7ded3bf9c7bd0cc980f",
+      "bytes": 3738,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_02.png",
+      "gitBlobSha1": "e049d4cd0d6baee840ec3d5fa75ba64226063ae7",
+      "bytes": 3785,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_03.png",
+      "gitBlobSha1": "09880942f229b441af818c75b39fc1c7bcf5d60f",
+      "bytes": 3739,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_04.png",
+      "gitBlobSha1": "1a4bf0a71e5856b662eb3e50ea124552daab4cc1",
+      "bytes": 3773,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_05.png",
+      "gitBlobSha1": "1bd5de8911072d82ccac7550cb4b842592f2de03",
+      "bytes": 3876,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_06.png",
+      "gitBlobSha1": "87792b070d752d7df47a7181975581fe83ef293c",
+      "bytes": 3772,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_07.png",
+      "gitBlobSha1": "8e3e09a018bd3c203d2fb072b491f35a5196715f",
+      "bytes": 3927,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw_08.png",
+      "gitBlobSha1": "c3a744205d4b06b363e9b662abc3143664116e70",
+      "bytes": 3679,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_01.png",
+      "gitBlobSha1": "2384e50bb0d32ec087e9454e0dea20d688750a7d",
+      "bytes": 2773,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_02.png",
+      "gitBlobSha1": "607d94b7b4bb88fac8518c1f59ecae0540e6a859",
+      "bytes": 2883,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_03.png",
+      "gitBlobSha1": "1bcd8d3bc22219d24a46c3235592bbce1f097242",
+      "bytes": 2886,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_04.png",
+      "gitBlobSha1": "67d89aa5587670e9627f5ddfd9261908852f010c",
+      "bytes": 2924,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_05.png",
+      "gitBlobSha1": "77fc5607b6a643eb1a475385ca9f8ee8335b1474",
+      "bytes": 2832,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_06.png",
+      "gitBlobSha1": "f71b6bd5e7e54b31b13562b41c023f2b9c868843",
+      "bytes": 2954,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_07.png",
+      "gitBlobSha1": "81353cb811d8385ccebba274964c795413ec0a08",
+      "bytes": 2955,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s_08.png",
+      "gitBlobSha1": "672cbc5bcf51433d145a5d47291cfac438ee0ed1",
+      "bytes": 2874,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_01.png",
+      "gitBlobSha1": "411aac49ecf85b16021c525b45cea8049f50d1b5",
+      "bytes": 2693,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_02.png",
+      "gitBlobSha1": "9821c85042fe580cc212c143ca697573f1f7ff44",
+      "bytes": 2740,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_03.png",
+      "gitBlobSha1": "2e38f229d12de04834cf0491aad81f859f502365",
+      "bytes": 2778,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_04.png",
+      "gitBlobSha1": "a57da85522bc2c5c87c793f806234b92e921c322",
+      "bytes": 2615,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_05.png",
+      "gitBlobSha1": "5d705d93cd8bf3da2568ce748bacbed4ea23ae99",
+      "bytes": 2649,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_06.png",
+      "gitBlobSha1": "efd084118b9739e9072f34f6615ef7483a61a341",
+      "bytes": 2674,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_07.png",
+      "gitBlobSha1": "0328153e5b3c3eb68309c313dd9198a1234028c2",
+      "bytes": 2641,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se_08.png",
+      "gitBlobSha1": "511a3d17b1661d0c1d9130ee365b03f0fa52667f",
+      "bytes": 2594,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_01.png",
+      "gitBlobSha1": "58a780cf8a2a734e554531a0cde7e43c73b6d289",
+      "bytes": 3392,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_02.png",
+      "gitBlobSha1": "effaa99eb62a221e022baf9ce215ece9adeb60b4",
+      "bytes": 3309,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_03.png",
+      "gitBlobSha1": "58fdac0b48ff7788f893a6b2cde6b85f376b3dd5",
+      "bytes": 3460,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_04.png",
+      "gitBlobSha1": "831322b3835d58d01893404b9c4c31f3d36c58c6",
+      "bytes": 3437,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_05.png",
+      "gitBlobSha1": "99eb7492977ccac3a58101c2daff97e00751cceb",
+      "bytes": 3476,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_06.png",
+      "gitBlobSha1": "a2c99af07562fa816746cebfc905edb480c96502",
+      "bytes": 3415,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_07.png",
+      "gitBlobSha1": "37e37d4f30d787d09e5b0c4c785203c92eb4ae3f",
+      "bytes": 3512,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_08.png",
+      "gitBlobSha1": "99ebac0880a55f345c22bcc63d2f44ac551eb50d",
+      "bytes": 3479,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_01.png",
+      "gitBlobSha1": "58a780cf8a2a734e554531a0cde7e43c73b6d289",
+      "bytes": 3392,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_02.png",
+      "gitBlobSha1": "effaa99eb62a221e022baf9ce215ece9adeb60b4",
+      "bytes": 3309,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_03.png",
+      "gitBlobSha1": "58fdac0b48ff7788f893a6b2cde6b85f376b3dd5",
+      "bytes": 3460,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_04.png",
+      "gitBlobSha1": "831322b3835d58d01893404b9c4c31f3d36c58c6",
+      "bytes": 3437,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_05.png",
+      "gitBlobSha1": "99eb7492977ccac3a58101c2daff97e00751cceb",
+      "bytes": 3476,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_06.png",
+      "gitBlobSha1": "a2c99af07562fa816746cebfc905edb480c96502",
+      "bytes": 3415,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_07.png",
+      "gitBlobSha1": "37e37d4f30d787d09e5b0c4c785203c92eb4ae3f",
+      "bytes": 3512,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_08.png",
+      "gitBlobSha1": "99ebac0880a55f345c22bcc63d2f44ac551eb50d",
+      "bytes": 3479,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_01.png",
+      "gitBlobSha1": "f1cca597d74a63e6310fc95a42fee86ebbea8eb4",
+      "bytes": 4814,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_02.png",
+      "gitBlobSha1": "805d73fa26aff6bbd33b4cd0216b7b353da149c4",
+      "bytes": 4994,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_03.png",
+      "gitBlobSha1": "1f6e85b3e5758e3e4e3569659fedabfa2960b44a",
+      "bytes": 4739,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_04.png",
+      "gitBlobSha1": "32da7c25be7140224a1416667927156e5161fedb",
+      "bytes": 4778,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_05.png",
+      "gitBlobSha1": "1632cec54ffef67801a539053bc150600c8d583f",
+      "bytes": 4308,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_06.png",
+      "gitBlobSha1": "5e3e2e593a502361045392442fcaee76a241cff2",
+      "bytes": 4953,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_07.png",
+      "gitBlobSha1": "9faf9420de97892b2b6c5670a2beae42d7426443",
+      "bytes": 4763,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e_08.png",
+      "gitBlobSha1": "93691f578d56c61c90725cfe20bab99f55424d01",
+      "bytes": 4266,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_01.png",
+      "gitBlobSha1": "ae63ef369456b54f4e674e7eded00aca6335a6a1",
+      "bytes": 5992,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_02.png",
+      "gitBlobSha1": "b63862be9cf47710bf593e9005ca480b7f045021",
+      "bytes": 5981,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_03.png",
+      "gitBlobSha1": "15bdf15bc1f21401f9d94a7778b303a8051973fe",
+      "bytes": 5938,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_04.png",
+      "gitBlobSha1": "4ced8d331228ae47e8c25d77c5bdcfb1bbb6bc74",
+      "bytes": 6041,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_05.png",
+      "gitBlobSha1": "7739071a51c433b0c5b5c8452945ebada9ef931d",
+      "bytes": 5898,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_06.png",
+      "gitBlobSha1": "2940e493a7bab1c93c699bc616c1509e804ad2f6",
+      "bytes": 5998,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_07.png",
+      "gitBlobSha1": "084bd4d8e2a42d9fa27aa97570bba9bc49287487",
+      "bytes": 2316,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n_08.png",
+      "gitBlobSha1": "d616b27f5039232b77809283cbe653954af017b4",
+      "bytes": 2361,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_01.png",
+      "gitBlobSha1": "a9e30efbf235b688fcd8ee8087e6aee421ba376d",
+      "bytes": 7477,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_02.png",
+      "gitBlobSha1": "19f44550648714eb6b35463fe70e09c819b4a230",
+      "bytes": 7250,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_03.png",
+      "gitBlobSha1": "e306002ccc8d1a44370a3f504bf5ca22a4cc00a1",
+      "bytes": 7231,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_04.png",
+      "gitBlobSha1": "f62552a889229d0b1033b2e4b6a80a853f2a0225",
+      "bytes": 7326,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_05.png",
+      "gitBlobSha1": "f6dbc94730a663bc1e1c3a932b6b5a5f69c86821",
+      "bytes": 7196,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_06.png",
+      "gitBlobSha1": "281ed1300d02d90203d6ed5e60a8b4603fb5d31b",
+      "bytes": 7126,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_07.png",
+      "gitBlobSha1": "9e658973bae14d4f7a2f52f1f57c33e848caa844",
+      "bytes": 7071,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_08.png",
+      "gitBlobSha1": "eb615b7a090d0123c12e3a3e6efc7a7a88c38bba",
+      "bytes": 6861,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_01.png",
+      "gitBlobSha1": "c6ca2af747e8f8f65974916340f1adc0c232a7ad",
+      "bytes": 4861,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_02.png",
+      "gitBlobSha1": "a2b4abaf53fda04ba5f504e7834a46e6090fccd9",
+      "bytes": 4704,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_03.png",
+      "gitBlobSha1": "1a4cacdbe8a2a81d8d6b1d9b6b82c6923161a9b8",
+      "bytes": 4977,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_04.png",
+      "gitBlobSha1": "3b64896896448f21d43cbf0953d7aaebc5315adc",
+      "bytes": 4760,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_05.png",
+      "gitBlobSha1": "60b189350586b97610e7a0300bfcec5d75c50364",
+      "bytes": 4417,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_06.png",
+      "gitBlobSha1": "171e41859e909d219e9e230ff768bf4379da948c",
+      "bytes": 4858,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_07.png",
+      "gitBlobSha1": "54c23eff69c45bee7081d7466551925f26c3e3fb",
+      "bytes": 4991,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w_08.png",
+      "gitBlobSha1": "469bea9973388e26602efa3f0edf45805b603640",
+      "bytes": 4358,
+      "metadataPath": null
+    }
+  ]
+}

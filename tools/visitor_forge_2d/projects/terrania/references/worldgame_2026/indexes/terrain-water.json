@@ -1,0 +1,54 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/water",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/water/object_01.png",
+      "gitBlobSha1": "0a015f167e367e1a7d7c18e762ff03871111f158",
+      "bytes": 29306,
+      "metadataPath": "assets/terrain/water/object_01.json"
+    },
+    {
+      "path": "assets/terrain/water/object_02.png",
+      "gitBlobSha1": "1eaaa22f2a209a456b2277e2d8c0a899c709c9b8",
+      "bytes": 29072,
+      "metadataPath": "assets/terrain/water/object_02.json"
+    },
+    {
+      "path": "assets/terrain/water/object_04.png",
+      "gitBlobSha1": "d3cb693519f235f04a88ef696b1043447822cd4c",
+      "bytes": 32460,
+      "metadataPath": "assets/terrain/water/object_04.json"
+    },
+    {
+      "path": "assets/terrain/water/object_09.png",
+      "gitBlobSha1": "bdb1ea80e4576c18b1ac2369797aa39f4a54b18d",
+      "bytes": 39419,
+      "metadataPath": "assets/terrain/water/object_09.json"
+    },
+    {
+      "path": "assets/terrain/water/object_10.png",
+      "gitBlobSha1": "8d13d911c268e03383a572c0d724542bebe3d4a6",
+      "bytes": 42970,
+      "metadataPath": "assets/terrain/water/object_10.json"
+    },
+    {
+      "path": "assets/terrain/water/object_27.png",
+      "gitBlobSha1": "ce97e7605acd3a576e4349e8c148fc8ddbb3a005",
+      "bytes": 37267,
+      "metadataPath": "assets/terrain/water/object_27.json"
+    },
+    {
+      "path": "assets/terrain/water/object_28.png",
+      "gitBlobSha1": "455d301baff2ba35c64f4d319d1492d843e0c4d1",
+      "bytes": 37714,
+      "metadataPath": "assets/terrain/water/object_28.json"
+    }
+  ]
+}

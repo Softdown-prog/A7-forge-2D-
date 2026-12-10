@@ -1,0 +1,120 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/dirt",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/dirt/dirt_base_01.png",
+      "gitBlobSha1": "bc3d6605b600f4e67231133a232ee1ca2495fcb1",
+      "bytes": 60313,
+      "metadataPath": "assets/terrain/dirt/dirt_base_01.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_02.png",
+      "gitBlobSha1": "a6e109262d603df2900f43502e86e4613d19c298",
+      "bytes": 60186,
+      "metadataPath": "assets/terrain/dirt/dirt_base_02.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_03.png",
+      "gitBlobSha1": "699b2c1cd6ac578b6db69914840df0ae90737539",
+      "bytes": 60823,
+      "metadataPath": "assets/terrain/dirt/dirt_base_03.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_04.png",
+      "gitBlobSha1": "e0b71199a16c52a6afce108811568d1e86ddb1c5",
+      "bytes": 61327,
+      "metadataPath": "assets/terrain/dirt/dirt_base_04.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_05.png",
+      "gitBlobSha1": "398b530d5914b551408d989d58d3bf709b0ab43c",
+      "bytes": 60373,
+      "metadataPath": "assets/terrain/dirt/dirt_base_05.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_06.png",
+      "gitBlobSha1": "81213735fe4bb506690891a36468e34c5f4fdaaf",
+      "bytes": 59925,
+      "metadataPath": "assets/terrain/dirt/dirt_base_06.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_07.png",
+      "gitBlobSha1": "28fea84d3aaf61b03991a7162d3f36abf65dee7e",
+      "bytes": 59844,
+      "metadataPath": "assets/terrain/dirt/dirt_base_07.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_base_08.png",
+      "gitBlobSha1": "4dce38066142104191b4f01d0d3e4f8adb30cdd5",
+      "bytes": 10705,
+      "metadataPath": "assets/terrain/dirt/dirt_base_08.json"
+    },
+    {
+      "path": "assets/terrain/dirt/dirt_pebbles_01.png",
+      "gitBlobSha1": "b5ae468ed244449ba95066f7779180d4590fe7b1",
+      "bytes": 9905,
+      "metadataPath": "assets/terrain/dirt/dirt_pebbles_01.json"
+    },
+    {
+      "path": "assets/terrain/dirt/mud_puddles_01.png",
+      "gitBlobSha1": "697dac6743678c1c95d213f829f8800ab03e9efd",
+      "bytes": 6893,
+      "metadataPath": "assets/terrain/dirt/mud_puddles_01.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_004.png",
+      "gitBlobSha1": "68ba0059a714aa3a5ed7a156fb5a3bd66603f689",
+      "bytes": 8522,
+      "metadataPath": "assets/terrain/dirt/object_004.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_008.png",
+      "gitBlobSha1": "4a5b49785a3676df396ac591b6e1be1296ca32f5",
+      "bytes": 5376,
+      "metadataPath": "assets/terrain/dirt/object_008.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_010.png",
+      "gitBlobSha1": "c15d4c4aee870402fc30257cc66d54cf879ddac4",
+      "bytes": 5758,
+      "metadataPath": "assets/terrain/dirt/object_010.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_011.png",
+      "gitBlobSha1": "584a31583550271e4ce230fc55a35b404cd6f30e",
+      "bytes": 5355,
+      "metadataPath": "assets/terrain/dirt/object_011.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_012.png",
+      "gitBlobSha1": "4aefd1e199327c1084fd8f7073a747816f1a67d0",
+      "bytes": 5651,
+      "metadataPath": "assets/terrain/dirt/object_012.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_030.png",
+      "gitBlobSha1": "ea026ce847bb55454e037746c147519076fd3fc2",
+      "bytes": 4603,
+      "metadataPath": "assets/terrain/dirt/object_030.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_033.png",
+      "gitBlobSha1": "789bbfc0d3f7ed9e3a53d32ab4ea08c942e7c34a",
+      "bytes": 4814,
+      "metadataPath": "assets/terrain/dirt/object_033.json"
+    },
+    {
+      "path": "assets/terrain/dirt/object_034.png",
+      "gitBlobSha1": "f84dfbaee8c459d628e7ff29e0b9c3405c829d4c",
+      "bytes": 7623,
+      "metadataPath": "assets/terrain/dirt/object_034.json"
+    }
+  ]
+}

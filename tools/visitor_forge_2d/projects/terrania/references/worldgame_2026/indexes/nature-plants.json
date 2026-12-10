@@ -1,0 +1,138 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "nature/plants",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/nature/plants/fern_01.png",
+      "gitBlobSha1": "4887fe6cbd715739e5f7475b26e580eef66fb73b",
+      "bytes": 85935,
+      "metadataPath": "assets/nature/plants/fern_01.json"
+    },
+    {
+      "path": "assets/nature/plants/fern_02.png",
+      "gitBlobSha1": "a5419d4358d944398361739f7023f90d3d712323",
+      "bytes": 45483,
+      "metadataPath": "assets/nature/plants/fern_02.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_01.png",
+      "gitBlobSha1": "b3ecc874f27a85963de16a91a993b972b4a1cd1e",
+      "bytes": 7069,
+      "metadataPath": "assets/nature/plants/plant_01.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_02.png",
+      "gitBlobSha1": "7c087b4b06798ea21c3bf8d637539545ca2607ec",
+      "bytes": 8142,
+      "metadataPath": "assets/nature/plants/plant_02.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_03.png",
+      "gitBlobSha1": "5798db9e869eca075e2ce604e8bdfa51d81bd0cc",
+      "bytes": 8416,
+      "metadataPath": "assets/nature/plants/plant_03.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_04.png",
+      "gitBlobSha1": "81bca5063aa2a03fc8065568c0e57f038e166739",
+      "bytes": 8504,
+      "metadataPath": "assets/nature/plants/plant_04.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_05.png",
+      "gitBlobSha1": "694c73637104d89b60631e2fe90e9e5f28dbbba3",
+      "bytes": 7461,
+      "metadataPath": "assets/nature/plants/plant_05.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_06.png",
+      "gitBlobSha1": "36ea3af4a8a70768a5bb800cb8a3a72e91122f24",
+      "bytes": 8577,
+      "metadataPath": "assets/nature/plants/plant_06.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_07.png",
+      "gitBlobSha1": "641f9d8727922cd80205e8e2dcf5f39e7a2ee180",
+      "bytes": 7390,
+      "metadataPath": "assets/nature/plants/plant_07.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_08.png",
+      "gitBlobSha1": "11158005203568ba987503d701a2f2c456d70ccb",
+      "bytes": 6118,
+      "metadataPath": "assets/nature/plants/plant_08.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_09.png",
+      "gitBlobSha1": "c43b54c86715a5812e79b3c4c251043d70b00d9c",
+      "bytes": 5513,
+      "metadataPath": "assets/nature/plants/plant_09.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_10.png",
+      "gitBlobSha1": "3470f8da9c2e818d4811c69eb675e225d570c0cd",
+      "bytes": 2399,
+      "metadataPath": "assets/nature/plants/plant_10.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_11.png",
+      "gitBlobSha1": "0d27ce51229be9a274d91fed6d2ccfb56846bad0",
+      "bytes": 1712,
+      "metadataPath": "assets/nature/plants/plant_11.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_12.png",
+      "gitBlobSha1": "746a99367f997c984225204578a562b5588715a2",
+      "bytes": 9064,
+      "metadataPath": "assets/nature/plants/plant_12.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_13.png",
+      "gitBlobSha1": "34a3cbaf845c8f2ad1c7659982ce3a36cc4eb603",
+      "bytes": 10137,
+      "metadataPath": "assets/nature/plants/plant_13.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_14.png",
+      "gitBlobSha1": "1294f0eeac0537acc5908b2e143015c4f6dd92f5",
+      "bytes": 5491,
+      "metadataPath": "assets/nature/plants/plant_14.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_15.png",
+      "gitBlobSha1": "00e1f000137fc5fa1e3906d0473af285d7128025",
+      "bytes": 8553,
+      "metadataPath": "assets/nature/plants/plant_15.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_16.png",
+      "gitBlobSha1": "b26f93e2c78d636ba97428361130ea5b3b69e865",
+      "bytes": 6529,
+      "metadataPath": "assets/nature/plants/plant_16.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_17.png",
+      "gitBlobSha1": "d8d32785221dc8bf8c3e79d9f0d919a1f3aaaf6f",
+      "bytes": 7595,
+      "metadataPath": "assets/nature/plants/plant_17.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_18.png",
+      "gitBlobSha1": "d98f78d7cd0636a5fc5ba4a6d06a5bb790cd6830",
+      "bytes": 6699,
+      "metadataPath": "assets/nature/plants/plant_18.json"
+    },
+    {
+      "path": "assets/nature/plants/plant_19.png",
+      "gitBlobSha1": "1633e4360a5829981aa7c563042bad156c63c516",
+      "bytes": 5259,
+      "metadataPath": "assets/nature/plants/plant_19.json"
+    }
+  ]
+}

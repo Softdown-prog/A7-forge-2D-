@@ -1,0 +1,252 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "creatures/giants",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_01.png",
+      "gitBlobSha1": "a08ec32a2cb4f0ab5cc06eb9209cd1029090c20b",
+      "bytes": 5353,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_02.png",
+      "gitBlobSha1": "e10576093d9b3749a9f62cd68117aba64d06e849",
+      "bytes": 4416,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_03.png",
+      "gitBlobSha1": "cfa12ff3ca594685ec79696078ae2b725531748e",
+      "bytes": 4771,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_04.png",
+      "gitBlobSha1": "275fb3f574ce13abd28760fb33625699f0f492d7",
+      "bytes": 4453,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_05.png",
+      "gitBlobSha1": "75936cc01b9b7e27697b86cf1002d12a326856ee",
+      "bytes": 4761,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_06.png",
+      "gitBlobSha1": "982a5c66e3913291300657aab7effdc9ab92def4",
+      "bytes": 4324,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_07.png",
+      "gitBlobSha1": "93df20e84dda9660b410c1c685818c4efd544974",
+      "bytes": 4371,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e_08.png",
+      "gitBlobSha1": "dc8f1ed851bc6b5aa5bd349b0cc8222d9bb2a68e",
+      "bytes": 4579,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_01.png",
+      "gitBlobSha1": "bbe057951769bf11b8b858d6923aa27e3e1e3b16",
+      "bytes": 6047,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_02.png",
+      "gitBlobSha1": "a97e27f7a0d6eee1fc17174c5ac307a49cbe9bff",
+      "bytes": 6006,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_03.png",
+      "gitBlobSha1": "501bb119e83932e3880f96fab8a1a2b36b848030",
+      "bytes": 5890,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_04.png",
+      "gitBlobSha1": "2e469f89b642200c76024144d84ed80841126bca",
+      "bytes": 5841,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_05.png",
+      "gitBlobSha1": "f1990e01ccf0c5ee173f4d846cb8513661573019",
+      "bytes": 6056,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_06.png",
+      "gitBlobSha1": "d73d47e6b794d8f543b548057268bc582866e9a7",
+      "bytes": 5974,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_07.png",
+      "gitBlobSha1": "cfaa64f7dd4f7000c4992cc544845d5f0ce4e144",
+      "bytes": 6071,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n_08.png",
+      "gitBlobSha1": "2c945cc2ee5647d338f546139e6011b6e471996d",
+      "bytes": 5934,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_01.png",
+      "gitBlobSha1": "322c5b9f36657370a8884d590e1e3793009bc8b4",
+      "bytes": 6091,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_02.png",
+      "gitBlobSha1": "864f53c6ef001683d7d9d1ee4e99dd3e76ebaaa6",
+      "bytes": 5997,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_03.png",
+      "gitBlobSha1": "f881323b736791a6a0aa2be7d2893e4eedb7688f",
+      "bytes": 6117,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_04.png",
+      "gitBlobSha1": "99caf9b8bc1f1cfa586f8cbc44510ab27fe61da5",
+      "bytes": 6062,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_05.png",
+      "gitBlobSha1": "23d2a46a0a36011fb10c6ee9602f7eaf3a470351",
+      "bytes": 6181,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_06.png",
+      "gitBlobSha1": "921ac056fd196f3723917ab34c19178605fd9574",
+      "bytes": 6167,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_07.png",
+      "gitBlobSha1": "93e6791ead7b254c0be0dd5ef76ca57717cd8b0a",
+      "bytes": 6106,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s_08.png",
+      "gitBlobSha1": "3d281f98546702873a769f5cd0b923237acec955",
+      "bytes": 6113,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_01.png",
+      "gitBlobSha1": "78c6d38415d917c0729237ae1e0998dc5714a4ce",
+      "bytes": 6167,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_02.png",
+      "gitBlobSha1": "4e9ecaaf30b4f0bbba0cde36873868f7f62dcb5e",
+      "bytes": 5991,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_03.png",
+      "gitBlobSha1": "75eddd1c170f0f46f50223cd37e2a6e214f5cf39",
+      "bytes": 6057,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_04.png",
+      "gitBlobSha1": "4fbd6ade9451aec14589d53e6f5d53a4b9dcc230",
+      "bytes": 6077,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_05.png",
+      "gitBlobSha1": "c03bdd07302bc291052d8beb02fc1e4053769d41",
+      "bytes": 6301,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_06.png",
+      "gitBlobSha1": "17f62360e2a2c09d9e9017bb45604c6c49129cec",
+      "bytes": 6147,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_07.png",
+      "gitBlobSha1": "f78eedd6cf5e868af2fb05d5b6675736e6a78513",
+      "bytes": 6130,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s_08.png",
+      "gitBlobSha1": "3da3dd660c35f6c73b91afd91eb05b3a3ac6fb2a",
+      "bytes": 6121,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_01.png",
+      "gitBlobSha1": "e655a05636de9ae8a4f432810303d90d3e3a06f2",
+      "bytes": 4823,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_02.png",
+      "gitBlobSha1": "5c163eabd9027bec998d86a6dbaf749968aa3ddc",
+      "bytes": 4410,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_03.png",
+      "gitBlobSha1": "1498212a77a46d5e838f6f14a979e8e70bdcb1cf",
+      "bytes": 3980,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_04.png",
+      "gitBlobSha1": "6c13a39494271a87edb3c9861b61d6093595c7c8",
+      "bytes": 4161,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_05.png",
+      "gitBlobSha1": "a07d9a21fc4dd6caec91927bc6a7614a0a749d6b",
+      "bytes": 4313,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_06.png",
+      "gitBlobSha1": "31ebf2820081b1808b00f473517b45d8bcf834a8",
+      "bytes": 4530,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_07.png",
+      "gitBlobSha1": "60a67a33da139e1505c4207b69ec80e57dbc964e",
+      "bytes": 3953,
+      "metadataPath": null
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w_08.png",
+      "gitBlobSha1": "a4a4ba41cfd08cfe92b71468e214e385ac4097e6",
+      "bytes": 4374,
+      "metadataPath": null
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "objects/detected",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/objects/detected/object_039.png",
+      "gitBlobSha1": "64992ef1ac31078b7bf23ebf21e291d19fe8b75b",
+      "bytes": 16307,
+      "metadataPath": "assets/objects/detected/object_039.json"
+    },
+    {
+      "path": "assets/objects/detected/object_066.png",
+      "gitBlobSha1": "d996d6c1168c06274f1acc3d686d750f9893f362",
+      "bytes": 23618,
+      "metadataPath": "assets/objects/detected/object_066.json"
+    },
+    {
+      "path": "assets/objects/detected/object_075.png",
+      "gitBlobSha1": "af3475db6d8407057d39d1481f580be84a7a0c53",
+      "bytes": 9057,
+      "metadataPath": "assets/objects/detected/object_075.json"
+    }
+  ]
+}

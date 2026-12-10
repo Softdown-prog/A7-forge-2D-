@@ -1,0 +1,270 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/grass",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/grass/grass_base_01.png",
+      "gitBlobSha1": "3dcd3b41613c7a7d534180e7ab42208256895e09",
+      "bytes": 57551,
+      "metadataPath": "assets/terrain/grass/grass_base_01.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_02.png",
+      "gitBlobSha1": "ca59d143b93ba02c2013fcf889434677d8ff277c",
+      "bytes": 56837,
+      "metadataPath": "assets/terrain/grass/grass_base_02.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_03.png",
+      "gitBlobSha1": "b70e072f0188da0bba4b76651cdc0bf77779810f",
+      "bytes": 56157,
+      "metadataPath": "assets/terrain/grass/grass_base_03.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_04.png",
+      "gitBlobSha1": "230a56dfe8869819008ea308a5e5640d8b48c84a",
+      "bytes": 57340,
+      "metadataPath": "assets/terrain/grass/grass_base_04.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_05.png",
+      "gitBlobSha1": "4f0e68c2d95c443018c8bfb177413d812e428832",
+      "bytes": 57712,
+      "metadataPath": "assets/terrain/grass/grass_base_05.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_06.png",
+      "gitBlobSha1": "fac64b288d6d570ffb262fe71b6ebb28b29b8afb",
+      "bytes": 57864,
+      "metadataPath": "assets/terrain/grass/grass_base_06.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_07.png",
+      "gitBlobSha1": "f8661c34c1287cf4e11aa1bb246ced013b2dbb9a",
+      "bytes": 57343,
+      "metadataPath": "assets/terrain/grass/grass_base_07.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_08.png",
+      "gitBlobSha1": "6c2fba024b2e708ecfe5e150df39402955bd135d",
+      "bytes": 57549,
+      "metadataPath": "assets/terrain/grass/grass_base_08.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_09.png",
+      "gitBlobSha1": "6f29009cd4167c1f4fda0dddceaffb617afc9a18",
+      "bytes": 56365,
+      "metadataPath": "assets/terrain/grass/grass_base_09.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_10.png",
+      "gitBlobSha1": "f7e63fb63ff3f5d6e9b6c6bffb02312375b39097",
+      "bytes": 59965,
+      "metadataPath": "assets/terrain/grass/grass_base_10.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_11.png",
+      "gitBlobSha1": "be3446769a330bc6b4a35ff9fd18f0480ea4ad38",
+      "bytes": 59143,
+      "metadataPath": "assets/terrain/grass/grass_base_11.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_12.png",
+      "gitBlobSha1": "d968a7cf8f7c147b32fdc74e9d0c94aef4f9d25d",
+      "bytes": 58129,
+      "metadataPath": "assets/terrain/grass/grass_base_12.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_13.png",
+      "gitBlobSha1": "f600c4b62d19d344fa62843d5b0ce0cff4769168",
+      "bytes": 59687,
+      "metadataPath": "assets/terrain/grass/grass_base_13.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_14.png",
+      "gitBlobSha1": "da0aab38fd88cf80a74f9eaf8a3ecaefcbd041c2",
+      "bytes": 59334,
+      "metadataPath": "assets/terrain/grass/grass_base_14.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_15.png",
+      "gitBlobSha1": "4c59f381cbe02382b974d834bb36812a7e37ef66",
+      "bytes": 58580,
+      "metadataPath": "assets/terrain/grass/grass_base_15.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_16.png",
+      "gitBlobSha1": "fa0a81dcab3d584239e7dc5f92afd121a73c40ff",
+      "bytes": 58682,
+      "metadataPath": "assets/terrain/grass/grass_base_16.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_17.png",
+      "gitBlobSha1": "07fddcc5bf08499510ee85e75927210c6331f396",
+      "bytes": 59637,
+      "metadataPath": "assets/terrain/grass/grass_base_17.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_18.png",
+      "gitBlobSha1": "9468fec243db78b74129b05e384bc9985ffdc198",
+      "bytes": 59595,
+      "metadataPath": "assets/terrain/grass/grass_base_18.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_19.png",
+      "gitBlobSha1": "18ca65bd2feb24ee276ea92c383e54924133fc21",
+      "bytes": 59533,
+      "metadataPath": "assets/terrain/grass/grass_base_19.json"
+    },
+    {
+      "path": "assets/terrain/grass/grass_base_20.png",
+      "gitBlobSha1": "b4b41d8e80109cd2f03b8edeb6eadf0b74b23391",
+      "bytes": 59041,
+      "metadataPath": "assets/terrain/grass/grass_base_20.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_006.png",
+      "gitBlobSha1": "49a08b81f110479991730da31399df2269123602",
+      "bytes": 5879,
+      "metadataPath": "assets/terrain/grass/object_006.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_007.png",
+      "gitBlobSha1": "08ce68b39540a783e426579a80b7e2fcdb23abd4",
+      "bytes": 5494,
+      "metadataPath": "assets/terrain/grass/object_007.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_009.png",
+      "gitBlobSha1": "4718431bf3ab86160e53a9ed8747338e3c8f025f",
+      "bytes": 5338,
+      "metadataPath": "assets/terrain/grass/object_009.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_013.png",
+      "gitBlobSha1": "89c3e24f2ea2fbed2703dd8ec1ba80e2cfe93bda",
+      "bytes": 5518,
+      "metadataPath": "assets/terrain/grass/object_013.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_014.png",
+      "gitBlobSha1": "7004b408414cb08a98b9f59a84f509591d9d59e5",
+      "bytes": 4358,
+      "metadataPath": "assets/terrain/grass/object_014.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_015.png",
+      "gitBlobSha1": "2750594d3038daf5ebbb6213ce3e68bc5b7a2d1e",
+      "bytes": 7036,
+      "metadataPath": "assets/terrain/grass/object_015.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_016.png",
+      "gitBlobSha1": "21d40ead38d1c3f78497a3d53fa6e4cfee0e33e2",
+      "bytes": 4600,
+      "metadataPath": "assets/terrain/grass/object_016.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_017.png",
+      "gitBlobSha1": "6c0de6aeb0806c25cfd6b80e0452735aa72d0951",
+      "bytes": 3790,
+      "metadataPath": "assets/terrain/grass/object_017.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_018.png",
+      "gitBlobSha1": "7d95bc5ae6c619466190beabacb7d319271ecaab",
+      "bytes": 4126,
+      "metadataPath": "assets/terrain/grass/object_018.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_019.png",
+      "gitBlobSha1": "4181dd72f37729418f17ec0a981cfaeefbdd9a07",
+      "bytes": 3542,
+      "metadataPath": "assets/terrain/grass/object_019.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_020.png",
+      "gitBlobSha1": "f854fbd288604769e5bad33f6c2398ad68b40e5f",
+      "bytes": 3489,
+      "metadataPath": "assets/terrain/grass/object_020.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_021.png",
+      "gitBlobSha1": "c0075c86ad5f826cec1807faebbe67a02ce8b8d9",
+      "bytes": 3082,
+      "metadataPath": "assets/terrain/grass/object_021.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_022.png",
+      "gitBlobSha1": "005b5c3ad0d0f0b97eaf07da6731b602174978a9",
+      "bytes": 3046,
+      "metadataPath": "assets/terrain/grass/object_022.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_023.png",
+      "gitBlobSha1": "4ac9395105228f50289a8186611af70b463c140c",
+      "bytes": 3337,
+      "metadataPath": "assets/terrain/grass/object_023.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_024.png",
+      "gitBlobSha1": "0b5423ee4fdcdf42752d3ca495cb77882ed4bfbf",
+      "bytes": 2888,
+      "metadataPath": "assets/terrain/grass/object_024.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_025.png",
+      "gitBlobSha1": "f1b13e9391b99759f6421008524d896d0a9a7721",
+      "bytes": 3540,
+      "metadataPath": "assets/terrain/grass/object_025.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_026.png",
+      "gitBlobSha1": "1dc94bce948f5873ff51b1378b5dfbff5cf29b9b",
+      "bytes": 2840,
+      "metadataPath": "assets/terrain/grass/object_026.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_027.png",
+      "gitBlobSha1": "ac05478d85935da4e756ac3d1b59700193dffed2",
+      "bytes": 3184,
+      "metadataPath": "assets/terrain/grass/object_027.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_032.png",
+      "gitBlobSha1": "8aa50b1fe8ae6660332a75f56bd385abbb09592f",
+      "bytes": 4957,
+      "metadataPath": "assets/terrain/grass/object_032.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_035.png",
+      "gitBlobSha1": "294104c3453a39e74e31e0c1fa02fb2df7105695",
+      "bytes": 3535,
+      "metadataPath": "assets/terrain/grass/object_035.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_11.png",
+      "gitBlobSha1": "3696666c1bb60333949642cb178abcdeb1ad5b81",
+      "bytes": 39920,
+      "metadataPath": "assets/terrain/grass/object_11.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_45.png",
+      "gitBlobSha1": "46390905574f7a008af8277da71ee28c4f0053e6",
+      "bytes": 44015,
+      "metadataPath": "assets/terrain/grass/object_45.json"
+    },
+    {
+      "path": "assets/terrain/grass/object_46.png",
+      "gitBlobSha1": "088ec32c71888229ee24f348a0218f50fe1573fd",
+      "bytes": 41431,
+      "metadataPath": "assets/terrain/grass/object_46.json"
+    }
+  ]
+}

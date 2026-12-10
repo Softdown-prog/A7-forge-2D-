@@ -1,0 +1,60 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/rocky",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/rocky/object_41.png",
+      "gitBlobSha1": "3ea6d92790127f64e5c20ca129891b361f12bc59",
+      "bytes": 46289,
+      "metadataPath": "assets/terrain/rocky/object_41.json"
+    },
+    {
+      "path": "assets/terrain/rocky/object_42.png",
+      "gitBlobSha1": "ccee667015ca5a51734533ab44441a3c36713c2c",
+      "bytes": 46364,
+      "metadataPath": "assets/terrain/rocky/object_42.json"
+    },
+    {
+      "path": "assets/terrain/rocky/object_43.png",
+      "gitBlobSha1": "4ed7bd95f2081c0eb2aacdce7e6285aef0af97a5",
+      "bytes": 45974,
+      "metadataPath": "assets/terrain/rocky/object_43.json"
+    },
+    {
+      "path": "assets/terrain/rocky/object_44.png",
+      "gitBlobSha1": "c5e7b7e9f9205a800b294b43c835c5521aa8a0d8",
+      "bytes": 45101,
+      "metadataPath": "assets/terrain/rocky/object_44.json"
+    },
+    {
+      "path": "assets/terrain/rocky/rocky_ground_01.png",
+      "gitBlobSha1": "f6e98a01d5763377c2c37ff63b7c6b96a8d850a2",
+      "bytes": 43884,
+      "metadataPath": "assets/terrain/rocky/rocky_ground_01.json"
+    },
+    {
+      "path": "assets/terrain/rocky/rocky_ground_02.png",
+      "gitBlobSha1": "5f9c2b8477adf9e4e79dfd43264818639fbd3ee5",
+      "bytes": 46369,
+      "metadataPath": "assets/terrain/rocky/rocky_ground_02.json"
+    },
+    {
+      "path": "assets/terrain/rocky/rocky_ground_03.png",
+      "gitBlobSha1": "314083eac533c6151ae33eea3b78f734ac270c52",
+      "bytes": 45479,
+      "metadataPath": "assets/terrain/rocky/rocky_ground_03.json"
+    },
+    {
+      "path": "assets/terrain/rocky/rocky_ground_04.png",
+      "gitBlobSha1": "2b596d921dbbb012757181a9abfcb9e5399f68c7",
+      "bytes": 53003,
+      "metadataPath": "assets/terrain/rocky/rocky_ground_04.json"
+    }
+  ]
+}

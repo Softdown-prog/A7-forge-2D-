@@ -1,0 +1,138 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/ruins",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/ruins/object_13.png",
+      "gitBlobSha1": "d327f674ca2cf4101c9fb131db3234498d864716",
+      "bytes": 41043,
+      "metadataPath": "assets/terrain/ruins/object_13.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_14.png",
+      "gitBlobSha1": "dcd1651c641c52de81501d436763f76a9ea1adfb",
+      "bytes": 40141,
+      "metadataPath": "assets/terrain/ruins/object_14.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_15.png",
+      "gitBlobSha1": "f950567ca603dca52ee7b238549c33d17e4da8ad",
+      "bytes": 40142,
+      "metadataPath": "assets/terrain/ruins/object_15.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_16.png",
+      "gitBlobSha1": "3f3a2908bdc54e66c37c4011805198fa3dfb134c",
+      "bytes": 39080,
+      "metadataPath": "assets/terrain/ruins/object_16.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_17.png",
+      "gitBlobSha1": "d41c54e6180e745f5d7d51123f05958e6c9cdced",
+      "bytes": 38528,
+      "metadataPath": "assets/terrain/ruins/object_17.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_18.png",
+      "gitBlobSha1": "76e6184841926327610ecd5e2ce450d4f78c090c",
+      "bytes": 38221,
+      "metadataPath": "assets/terrain/ruins/object_18.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_19.png",
+      "gitBlobSha1": "51fb2ef5103e502bb43129d67a2241cf2494cb49",
+      "bytes": 37756,
+      "metadataPath": "assets/terrain/ruins/object_19.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_20.png",
+      "gitBlobSha1": "5a62f2d14d9f1bf7a9dc242989a3c8a4d95d9e3f",
+      "bytes": 33730,
+      "metadataPath": "assets/terrain/ruins/object_20.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_31.png",
+      "gitBlobSha1": "2d5f27579b365af2906589b44b7b80f981a27e52",
+      "bytes": 38820,
+      "metadataPath": "assets/terrain/ruins/object_31.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_32.png",
+      "gitBlobSha1": "ef64319dbaf8929a873a7fa1d2cc7fc20ded2537",
+      "bytes": 38022,
+      "metadataPath": "assets/terrain/ruins/object_32.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_33.png",
+      "gitBlobSha1": "1fb10e73238cba70ab5e11226086b5eea1df865b",
+      "bytes": 37648,
+      "metadataPath": "assets/terrain/ruins/object_33.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_34.png",
+      "gitBlobSha1": "6c98fa671abdf1e3eeb3c49967e082bc4839eafb",
+      "bytes": 38156,
+      "metadataPath": "assets/terrain/ruins/object_34.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_38.png",
+      "gitBlobSha1": "328ff67db52b923fde2b8346a3f2acb4765d2460",
+      "bytes": 36216,
+      "metadataPath": "assets/terrain/ruins/object_38.json"
+    },
+    {
+      "path": "assets/terrain/ruins/object_40.png",
+      "gitBlobSha1": "5e793cf2d76c919a6ee908b74586ce5babf0a076",
+      "bytes": 38682,
+      "metadataPath": "assets/terrain/ruins/object_40.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_floor_01.png",
+      "gitBlobSha1": "426b07d9e1d7541f51450fb0bd8a9200b7d087e6",
+      "bytes": 39092,
+      "metadataPath": "assets/terrain/ruins/ruin_floor_01.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_floor_02.png",
+      "gitBlobSha1": "f08b2b92480a1c4565f9e947be2315d6279cc7fa",
+      "bytes": 34804,
+      "metadataPath": "assets/terrain/ruins/ruin_floor_02.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_floor_03.png",
+      "gitBlobSha1": "28ee7c789905ae79169e40096617ca758e73abe3",
+      "bytes": 35556,
+      "metadataPath": "assets/terrain/ruins/ruin_floor_03.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_floor_04.png",
+      "gitBlobSha1": "617d5f47dbf4c91e4c60c205c595ce37e1a430b4",
+      "bytes": 48068,
+      "metadataPath": "assets/terrain/ruins/ruin_floor_04.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_floor_05.png",
+      "gitBlobSha1": "bc910e6eafadcc6c1c7cf3079d5b56a88838043b",
+      "bytes": 47662,
+      "metadataPath": "assets/terrain/ruins/ruin_floor_05.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_wall_01.png",
+      "gitBlobSha1": "15446552ac3a5505316f21deea940696a814d496",
+      "bytes": 40843,
+      "metadataPath": "assets/terrain/ruins/ruin_wall_01.json"
+    },
+    {
+      "path": "assets/terrain/ruins/ruin_wall_02.png",
+      "gitBlobSha1": "e0b0dd6ddc5d05c681244cf4a5661c3aae35b094",
+      "bytes": 39897,
+      "metadataPath": "assets/terrain/ruins/ruin_wall_02.json"
+    }
+  ]
+}

@@ -1,0 +1,1293 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_METADATA_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "worldSource": {
+    "path": "data/world/world.json",
+    "gitBlobSha1": "d3f211702657df85c3e4d61298f9acd5bc1d1525"
+  },
+  "manifestSource": {
+    "path": "assets/assets_manifest.json",
+    "gitBlobSha1": "a580f115084e7bcf30aa674de8cf9ce4d0904a8c"
+  },
+  "world": {
+    "tileSizeMeters": 2,
+    "regionSizeTiles": 2000,
+    "chunkSizeTiles": 64,
+    "grid": {
+      "half_tile_width": 17,
+      "half_tile_height": 9,
+      "top_down_tile_width": 144,
+      "top_down_tile_height": 160
+    },
+    "regionCount": 4,
+    "assets": [
+      {
+        "id": "grass",
+        "path": "assets/terrain/grass/grass_base_01.png",
+        "gitBlobSha1": "3dcd3b41613c7a7d534180e7ab42208256895e09",
+        "worldAnchor": [
+          8,
+          80
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "grass_alt",
+        "path": "assets/terrain/grass/grass_base_02.png",
+        "gitBlobSha1": "ca59d143b93ba02c2013fcf889434677d8ff277c",
+        "worldAnchor": [
+          8,
+          80
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "path",
+        "path": "assets/terrain/path/path_tile_01.png",
+        "gitBlobSha1": "52a45d4d0c77e66b7b472c96b7bfe64d150da4d8",
+        "worldAnchor": [
+          8,
+          80
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "rock",
+        "path": "assets/nature/rocks/mossy_rock_01.png",
+        "gitBlobSha1": "edfa7c214a64aec00b5035f5a64a1fe67557e2d9",
+        "worldAnchor": [
+          40,
+          71
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "bush",
+        "path": "assets/nature/bushes/flowering_bush_01.png",
+        "gitBlobSha1": "766dd86841c97702d0ea103de2b328bd7445aaae",
+        "worldAnchor": [
+          67,
+          98
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "flowers",
+        "path": "assets/nature/flowers/flower_01.png",
+        "gitBlobSha1": "65a28a927fa81ff46d302bb111f4e21cddae89e6",
+        "worldAnchor": [
+          29,
+          66
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "stump",
+        "path": "assets/nature/stumps/tree_stump_01.png",
+        "gitBlobSha1": "3affca8cd00aecc454a8736ca38fe325953098ce",
+        "worldAnchor": [
+          73,
+          212
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "log",
+        "path": "assets/nature/logs/fallen_log_01.png",
+        "gitBlobSha1": "15200c486783ccce8ae918265c8d5b1c15ace59c",
+        "worldAnchor": [
+          66,
+          208
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "fern",
+        "path": "assets/nature/plants/fern_02.png",
+        "gitBlobSha1": "a5419d4358d944398361739f7023f90d3d712323",
+        "worldAnchor": [
+          61,
+          174
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "mushroom",
+        "path": "assets/objects/decorations/mushroom_01.png",
+        "gitBlobSha1": "d599ca3fd03d27269bda88f6a265be2c2bcfe515",
+        "worldAnchor": [
+          32,
+          64
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "sign",
+        "path": "assets/objects/decorations/signpost_01.png",
+        "gitBlobSha1": "99243cfe7c14f0e6a3e41e53f9a9d7ae91742cc0",
+        "worldAnchor": [
+          62,
+          100
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "ruin",
+        "path": "assets/buildings/special/forest_ruin_01.png",
+        "gitBlobSha1": "52d12474b63687381d77f02b56a223a10bfd0e14",
+        "worldAnchor": [
+          84,
+          205
+        ],
+        "worldScale": 1
+      }
+    ]
+  },
+  "manifestEntries": [
+    {
+      "id": "tree_deciduous_01",
+      "type": "Tile",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/tree_deciduous_01.png",
+      "metadata": "assets/nature/trees/tree_deciduous_01.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_001",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_001.png",
+      "metadata": "assets/terrain/path/object_001.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_002",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_002.png",
+      "metadata": "assets/terrain/path/object_002.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_003",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_003.png",
+      "metadata": "assets/terrain/path/object_003.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_004",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_004.png",
+      "metadata": "assets/terrain/dirt/object_004.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_005",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_005.png",
+      "metadata": "assets/terrain/path/object_005.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_006",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_006.png",
+      "metadata": "assets/terrain/grass/object_006.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_007",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_007.png",
+      "metadata": "assets/terrain/grass/object_007.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_008",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_008.png",
+      "metadata": "assets/terrain/dirt/object_008.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_009",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_009.png",
+      "metadata": "assets/terrain/grass/object_009.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_010",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_010.png",
+      "metadata": "assets/terrain/dirt/object_010.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_011",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_011.png",
+      "metadata": "assets/terrain/dirt/object_011.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_012",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_012.png",
+      "metadata": "assets/terrain/dirt/object_012.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_013",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_013.png",
+      "metadata": "assets/terrain/grass/object_013.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_014",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_014.png",
+      "metadata": "assets/terrain/grass/object_014.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_015",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_015.png",
+      "metadata": "assets/terrain/grass/object_015.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_016",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_016.png",
+      "metadata": "assets/terrain/grass/object_016.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_017",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_017.png",
+      "metadata": "assets/terrain/grass/object_017.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_018",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_018.png",
+      "metadata": "assets/terrain/grass/object_018.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_019",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_019.png",
+      "metadata": "assets/terrain/grass/object_019.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_020",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_020.png",
+      "metadata": "assets/terrain/grass/object_020.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_021",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_021.png",
+      "metadata": "assets/terrain/grass/object_021.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_022",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_022.png",
+      "metadata": "assets/terrain/grass/object_022.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_023",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_023.png",
+      "metadata": "assets/terrain/grass/object_023.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_024",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_024.png",
+      "metadata": "assets/terrain/grass/object_024.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_025",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_025.png",
+      "metadata": "assets/terrain/grass/object_025.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_026",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_026.png",
+      "metadata": "assets/terrain/grass/object_026.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_027",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_027.png",
+      "metadata": "assets/terrain/grass/object_027.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_028",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_028.png",
+      "metadata": "assets/terrain/path/object_028.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_029",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_029.png",
+      "metadata": "assets/terrain/path/object_029.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_030",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_030.png",
+      "metadata": "assets/terrain/dirt/object_030.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_031",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_031.png",
+      "metadata": "assets/terrain/path/object_031.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_032",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_032.png",
+      "metadata": "assets/terrain/grass/object_032.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_033",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_033.png",
+      "metadata": "assets/terrain/dirt/object_033.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_034",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "assets/terrain/dirt/object_034.png",
+      "metadata": "assets/terrain/dirt/object_034.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_035",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "assets/terrain/grass/object_035.png",
+      "metadata": "assets/terrain/grass/object_035.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_036",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_036.png",
+      "metadata": "assets/terrain/path/object_036.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_037",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "assets/terrain/path/object_037.png",
+      "metadata": "assets/terrain/path/object_037.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_038",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_038.png",
+      "metadata": "assets/nature/flowers/object_038.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_039",
+      "type": "Decoration",
+      "category": "objects/detected",
+      "file": "assets/objects/detected/object_039.png",
+      "metadata": "assets/objects/detected/object_039.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_040",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_040.png",
+      "metadata": "assets/nature/flowers/object_040.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_041",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_041.png",
+      "metadata": "assets/nature/flowers/object_041.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_042",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_042.png",
+      "metadata": "assets/nature/flowers/object_042.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_043",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_043.png",
+      "metadata": "assets/nature/flowers/object_043.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_044",
+      "type": "Fence",
+      "category": "objects/fences",
+      "file": "assets/objects/fences/object_044.png",
+      "metadata": "assets/objects/fences/object_044.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_045",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_045.png",
+      "metadata": "assets/nature/flowers/object_045.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_046",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_046.png",
+      "metadata": "assets/nature/flowers/object_046.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_047",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_047.png",
+      "metadata": "assets/nature/flowers/object_047.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_048",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_048.png",
+      "metadata": "assets/nature/flowers/object_048.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_049",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_049.png",
+      "metadata": "assets/nature/flowers/object_049.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_050",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_050.png",
+      "metadata": "assets/nature/flowers/object_050.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_051",
+      "type": "Log",
+      "category": "nature/logs",
+      "file": "assets/nature/logs/object_051.png",
+      "metadata": "assets/nature/logs/object_051.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_052",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_052.png",
+      "metadata": "assets/nature/flowers/object_052.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_053",
+      "type": "Log",
+      "category": "nature/logs",
+      "file": "assets/nature/logs/object_053.png",
+      "metadata": "assets/nature/logs/object_053.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_054",
+      "type": "Rock",
+      "category": "nature/rocks",
+      "file": "assets/nature/rocks/object_054.png",
+      "metadata": "assets/nature/rocks/object_054.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_055",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_055.png",
+      "metadata": "assets/nature/flowers/object_055.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_056",
+      "type": "Bush",
+      "category": "nature/bushes",
+      "file": "assets/nature/bushes/object_056.png",
+      "metadata": "assets/nature/bushes/object_056.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_057",
+      "type": "Rock",
+      "category": "nature/rocks",
+      "file": "assets/nature/rocks/object_057.png",
+      "metadata": "assets/nature/rocks/object_057.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_058",
+      "type": "Fence",
+      "category": "objects/fences",
+      "file": "assets/objects/fences/object_058.png",
+      "metadata": "assets/objects/fences/object_058.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_059",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_059.png",
+      "metadata": "assets/nature/flowers/object_059.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_060",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_060.png",
+      "metadata": "assets/nature/flowers/object_060.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_061",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_061.png",
+      "metadata": "assets/nature/flowers/object_061.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_062",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_062.png",
+      "metadata": "assets/nature/flowers/object_062.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_063",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_063.png",
+      "metadata": "assets/nature/flowers/object_063.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_064",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/object_064.png",
+      "metadata": "assets/nature/trees/object_064.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_065",
+      "type": "Stump",
+      "category": "nature/stumps",
+      "file": "assets/nature/stumps/object_065.png",
+      "metadata": "assets/nature/stumps/object_065.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_066",
+      "type": "Other",
+      "category": "objects/detected",
+      "file": "assets/objects/detected/object_066.png",
+      "metadata": "assets/objects/detected/object_066.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_067",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_067.png",
+      "metadata": "assets/nature/flowers/object_067.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_068",
+      "type": "Decoration",
+      "category": "objects/decorations",
+      "file": "assets/objects/decorations/object_068.png",
+      "metadata": "assets/objects/decorations/object_068.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_069",
+      "type": "Stump",
+      "category": "nature/stumps",
+      "file": "assets/nature/stumps/object_069.png",
+      "metadata": "assets/nature/stumps/object_069.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_070",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/object_070.png",
+      "metadata": "assets/nature/trees/object_070.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_071",
+      "type": "Log",
+      "category": "nature/logs",
+      "file": "assets/nature/logs/object_071.png",
+      "metadata": "assets/nature/logs/object_071.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_072",
+      "type": "Rock",
+      "category": "nature/rocks",
+      "file": "assets/nature/rocks/object_072.png",
+      "metadata": "assets/nature/rocks/object_072.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_073",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/object_073.png",
+      "metadata": "assets/nature/trees/object_073.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_074",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/object_074.png",
+      "metadata": "assets/nature/trees/object_074.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_075",
+      "type": "Other",
+      "category": "objects/detected",
+      "file": "assets/objects/detected/object_075.png",
+      "metadata": "assets/objects/detected/object_075.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_076",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_076.png",
+      "metadata": "assets/nature/flowers/object_076.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_077",
+      "type": "Other",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/object_077.png",
+      "metadata": "assets/nature/trees/object_077.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_078",
+      "type": "Other",
+      "category": "nature/trees",
+      "file": "assets/nature/trees/object_078.png",
+      "metadata": "assets/nature/trees/object_078.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_079",
+      "type": "Other",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_079.png",
+      "metadata": "assets/nature/flowers/object_079.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_080",
+      "type": "Other",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_080.png",
+      "metadata": "assets/nature/flowers/object_080.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_081",
+      "type": "Other",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_081.png",
+      "metadata": "assets/nature/flowers/object_081.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_02",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_02.png",
+      "metadata": "assets/nature/flowers/object_02.json",
+      "fileExists": true,
+      "metadataExists": true
+    },
+    {
+      "id": "object_82",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "assets/nature/flowers/object_82.png",
+      "metadata": "assets/nature/flowers/object_82.json",
+      "fileExists": true,
+      "metadataExists": true
+    }
+  ],
+  "animationMetadataIndex": [
+    {
+      "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e.json",
+      "gitBlobSha1": "0dceb8b0298517c8620198af995e6fc1b1d30d87",
+      "bytes": 1354,
+      "read": true
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/n/hero_01_mounted_ride_n.json",
+      "gitBlobSha1": "dbde0e20a157a5934ba2d28063d54bdf1200790c",
+      "bytes": 1354,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/ne/hero_01_mounted_ride_ne.json",
+      "gitBlobSha1": "8569a0b985df6b0ebde5117d6fb6e21b60a27139",
+      "bytes": 1363,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/nw/hero_01_mounted_ride_nw.json",
+      "gitBlobSha1": "33e26e0be49667cef5abfc2f0165840da0b5f937",
+      "bytes": 1363,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/s/hero_01_mounted_ride_s.json",
+      "gitBlobSha1": "0fd9daa98a97c51d529a9fe0e621a041c51cad8e",
+      "bytes": 1354,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/se/hero_01_mounted_ride_se.json",
+      "gitBlobSha1": "c8d0038f62a631a35034b9d71c4030aa0bc902b7",
+      "bytes": 1364,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw.json",
+      "gitBlobSha1": "eb55cdab0d6420953c0416fca98371435462da67",
+      "bytes": 1363,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w.json",
+      "gitBlobSha1": "bd04fe11cb4b8fcf4dd632b63b0583bfbd849bc7",
+      "bytes": 1354,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/e/hero_01_on_foot_walk_e.json",
+      "gitBlobSha1": "8bf0abbea239d46f66cf10755935fe5168640dbb",
+      "bytes": 1615,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/n/hero_01_on_foot_walk_n.json",
+      "gitBlobSha1": "620a07e64b6f0b1191bc6804262427b67b3a5ff5",
+      "bytes": 1285,
+      "read": false
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s.json",
+      "gitBlobSha1": "d95950f28d7ba691e387998d3e62eae02903956b",
+      "bytes": 1615,
+      "read": true
+    },
+    {
+      "path": "assets/characters/hero_01/on_foot/walk/w/hero_01_on_foot_walk_w.json",
+      "gitBlobSha1": "b12b919cb19854a7fdd929ad9fc360a2666ea4f7",
+      "bytes": 1615,
+      "read": false
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/e/giants_01_ferruria_01_walk_e.json",
+      "gitBlobSha1": "3ffc8f3e434011b1e83acccba25b8d282ec7ac9d",
+      "bytes": 1616,
+      "read": false
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/n/giants_01_ferruria_01_walk_n.json",
+      "gitBlobSha1": "060b529cef8caf90c7f7d7794ec0725ee1e47ae4",
+      "bytes": 1616,
+      "read": false
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_01_walk_s.json",
+      "gitBlobSha1": "90aac4c8edf30b97ff0496e28febad23e2052a76",
+      "bytes": 1616,
+      "read": false
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/s/giants_01_ferruria_walk_s.json",
+      "gitBlobSha1": "e0d2e9315e9a54f8d170de0f998f43619b0d4cf0",
+      "bytes": 1389,
+      "read": false
+    },
+    {
+      "path": "assets/creatures/giants/ferruria_01/walk/w/giants_01_ferruria_01_walk_w.json",
+      "gitBlobSha1": "bd02371f0245f2a3dbaa6803be8e5606483f125b",
+      "bytes": 1616,
+      "read": false
+    }
+  ],
+  "animationSamples": [
+    {
+      "metadataPath": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s.json",
+      "metadataGitBlobSha1": "d95950f28d7ba691e387998d3e62eae02903956b",
+      "declared": {
+        "image_format": "png",
+        "character": "hero_01",
+        "variant": "on_foot",
+        "animation": "walk",
+        "direction": "s",
+        "fps": 8,
+        "loop": true,
+        "projection": "top_down",
+        "canvas": {
+          "width": 256,
+          "height": 256
+        },
+        "origin": {
+          "x": 128,
+          "y": 224
+        },
+        "frames": [
+          {
+            "index": 1,
+            "source_index": 1,
+            "file": "hero_01_on_foot_walk_s_01.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 2,
+            "source_index": 2,
+            "file": "hero_01_on_foot_walk_s_02.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 3,
+            "source_index": 3,
+            "file": "hero_01_on_foot_walk_s_03.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 4,
+            "source_index": 4,
+            "file": "hero_01_on_foot_walk_s_04.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 5,
+            "source_index": 5,
+            "file": "hero_01_on_foot_walk_s_05.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 6,
+            "source_index": 6,
+            "file": "hero_01_on_foot_walk_s_06.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 7,
+            "source_index": 7,
+            "file": "hero_01_on_foot_walk_s_07.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          },
+          {
+            "index": 8,
+            "source_index": 8,
+            "file": "hero_01_on_foot_walk_s_08.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 0.25
+          }
+        ]
+      },
+      "frames": [
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_01.png",
+          "gitBlobSha1": "a9e30efbf235b688fcd8ee8087e6aee421ba376d"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_02.png",
+          "gitBlobSha1": "19f44550648714eb6b35463fe70e09c819b4a230"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_03.png",
+          "gitBlobSha1": "e306002ccc8d1a44370a3f504bf5ca22a4cc00a1"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_04.png",
+          "gitBlobSha1": "f62552a889229d0b1033b2e4b6a80a853f2a0225"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_05.png",
+          "gitBlobSha1": "f6dbc94730a663bc1e1c3a932b6b5a5f69c86821"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_06.png",
+          "gitBlobSha1": "281ed1300d02d90203d6ed5e60a8b4603fb5d31b"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_07.png",
+          "gitBlobSha1": "9e658973bae14d4f7a2f52f1f57c33e848caa844"
+        },
+        {
+          "path": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s_08.png",
+          "gitBlobSha1": "eb615b7a090d0123c12e3a3e6efc7a7a88c38bba"
+        }
+      ]
+    },
+    {
+      "metadataPath": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e.json",
+      "metadataGitBlobSha1": "0dceb8b0298517c8620198af995e6fc1b1d30d87",
+      "declared": {
+        "character": "hero_01",
+        "variant": "mounted",
+        "animation": "ride",
+        "direction": "e",
+        "fps": 8,
+        "loop": true,
+        "canvas": {
+          "width": 256,
+          "height": 256
+        },
+        "origin": {
+          "x": 128,
+          "y": 224
+        },
+        "frames": [
+          {
+            "index": 1,
+            "file": "hero_01_mounted_ride_e_01.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 2,
+            "file": "hero_01_mounted_ride_e_02.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 3,
+            "file": "hero_01_mounted_ride_e_03.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 4,
+            "file": "hero_01_mounted_ride_e_04.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 5,
+            "file": "hero_01_mounted_ride_e_05.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 6,
+            "file": "hero_01_mounted_ride_e_06.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 7,
+            "file": "hero_01_mounted_ride_e_07.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          },
+          {
+            "index": 8,
+            "file": "hero_01_mounted_ride_e_08.png",
+            "offset_x": 0,
+            "offset_y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "frames": [
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_01.png",
+          "gitBlobSha1": "12cde5fc32bea3cba15f50a3d8869d1d8446b60c"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_02.png",
+          "gitBlobSha1": "54b964a753cc32ae1d98d79e7146c61dfffdb33b"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_03.png",
+          "gitBlobSha1": "951188ece73dd1dff2e98bcfe17e924e0ec5b13c"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_04.png",
+          "gitBlobSha1": "83e658e40bd77150a0be1284668e9772ed78f980"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_05.png",
+          "gitBlobSha1": "675ecd208efbab80bd1a84843758e9c3b23c5abe"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_06.png",
+          "gitBlobSha1": "cf2bc55abedb0ffd0a01b11ba50fc5aa781895cc"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_07.png",
+          "gitBlobSha1": "633affa44250b0d68a4b7382f8f70841a41bb92e"
+        },
+        {
+          "path": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e_08.png",
+          "gitBlobSha1": "e09c23760d9897740c11bf1ffa355fbd7298a61c"
+        }
+      ]
+    }
+  ],
+  "staticMetadataSamples": [
+    {
+      "path": "assets/nature/bushes/flowering_bush_01.json",
+      "gitBlobSha1": "f207a166d608c90d4dd60468c255862e30205ae5",
+      "data": {
+        "format_version": 1,
+        "image_format": "png",
+        "id": "flowering_bush_01",
+        "type": "Bush",
+        "category": "nature/bushes",
+        "file": "flowering_bush_01.png",
+        "size": {
+          "width": 134,
+          "height": 99
+        },
+        "origin": {
+          "x": 67,
+          "y": 98
+        },
+        "projection": "top_down"
+      }
+    },
+    {
+      "path": "assets/buildings/special/forest_ruin_01.json",
+      "gitBlobSha1": "1833199a20da4547d1f50d12ba97b7037a8a42de",
+      "data": {
+        "format_version": 1,
+        "image_format": "png",
+        "id": "forest_ruin_01",
+        "type": "Building",
+        "category": "buildings",
+        "file": "forest_ruin_01.png",
+        "size": {
+          "width": 169,
+          "height": 206
+        },
+        "origin": {
+          "x": 84,
+          "y": 205
+        },
+        "projection": "top_down"
+      }
+    }
+  ]
+}

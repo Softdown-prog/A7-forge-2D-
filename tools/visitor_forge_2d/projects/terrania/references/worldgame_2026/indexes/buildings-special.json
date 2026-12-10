@@ -1,0 +1,18 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "buildings/special",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/buildings/special/forest_ruin_01.png",
+      "gitBlobSha1": "52d12474b63687381d77f02b56a223a10bfd0e14",
+      "bytes": 71134,
+      "metadataPath": "assets/buildings/special/forest_ruin_01.json"
+    }
+  ]
+}

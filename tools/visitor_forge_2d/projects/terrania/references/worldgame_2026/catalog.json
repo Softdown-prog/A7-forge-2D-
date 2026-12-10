@@ -1,0 +1,275 @@
+{
+  "contract": "A7_TERRANIA_WORLDGAME_ARCHIVE_V1",
+  "projectId": "terrania",
+  "source": {
+    "repository": "Softdown-prog/2d2",
+    "revision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+    "treeSha1": "40e23bcda5ad13968e5342b54c1d8042b4886e2d"
+  },
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "counts": {
+    "pngFiles": 535,
+    "distinctGitBlobs": 521,
+    "duplicatePaths": 14,
+    "manifestEntries": 84,
+    "animationMetadataIndexed": 17,
+    "animationMetadataRead": 2
+  },
+  "groups": [
+    {
+      "group": "buildings/special",
+      "index": "indexes/buildings-special.json",
+      "count": 1
+    },
+    {
+      "group": "characters/hero_01",
+      "index": "indexes/characters-hero_01.json",
+      "count": 96
+    },
+    {
+      "group": "creatures/giants",
+      "index": "indexes/creatures-giants.json",
+      "count": 40
+    },
+    {
+      "group": "nature/bushes",
+      "index": "indexes/nature-bushes.json",
+      "count": 8
+    },
+    {
+      "group": "nature/flowers",
+      "index": "indexes/nature-flowers.json",
+      "count": 33
+    },
+    {
+      "group": "nature/logs",
+      "index": "indexes/nature-logs.json",
+      "count": 4
+    },
+    {
+      "group": "nature/plants",
+      "index": "indexes/nature-plants.json",
+      "count": 21
+    },
+    {
+      "group": "nature/rocks",
+      "index": "indexes/nature-rocks.json",
+      "count": 20
+    },
+    {
+      "group": "nature/stumps",
+      "index": "indexes/nature-stumps.json",
+      "count": 3
+    },
+    {
+      "group": "nature/trees",
+      "index": "indexes/nature-trees.json",
+      "count": 8
+    },
+    {
+      "group": "objects/decorations",
+      "index": "indexes/objects-decorations.json",
+      "count": 26
+    },
+    {
+      "group": "objects/detected",
+      "index": "indexes/objects-detected.json",
+      "count": 3
+    },
+    {
+      "group": "objects/fences",
+      "index": "indexes/objects-fences.json",
+      "count": 2
+    },
+    {
+      "group": "objects/miscellaneous",
+      "index": "indexes/objects-miscellaneous.json",
+      "count": 3
+    },
+    {
+      "group": "structures/fences",
+      "index": "indexes/structures-fences.json",
+      "count": 2
+    },
+    {
+      "group": "terrain/bridge",
+      "index": "indexes/terrain-bridge.json",
+      "count": 8
+    },
+    {
+      "group": "terrain/cracked",
+      "index": "indexes/terrain-cracked.json",
+      "count": 9
+    },
+    {
+      "group": "terrain/crops",
+      "index": "indexes/terrain-crops.json",
+      "count": 2
+    },
+    {
+      "group": "terrain/dirt",
+      "index": "indexes/terrain-dirt.json",
+      "count": 18
+    },
+    {
+      "group": "terrain/grass",
+      "index": "indexes/terrain-grass.json",
+      "count": 43
+    },
+    {
+      "group": "terrain/grass_detail",
+      "index": "indexes/terrain-grass_detail.json",
+      "count": 17
+    },
+    {
+      "group": "terrain/path",
+      "index": "indexes/terrain-path.json",
+      "count": 56
+    },
+    {
+      "group": "terrain/rocky",
+      "index": "indexes/terrain-rocky.json",
+      "count": 8
+    },
+    {
+      "group": "terrain/ruins",
+      "index": "indexes/terrain-ruins.json",
+      "count": 21
+    },
+    {
+      "group": "terrain/sand",
+      "index": "indexes/terrain-sand.json",
+      "count": 11
+    },
+    {
+      "group": "terrain/sand_detail",
+      "index": "indexes/terrain-sand_detail.json",
+      "count": 10
+    },
+    {
+      "group": "terrain/shore",
+      "index": "indexes/terrain-shore.json",
+      "count": 18
+    },
+    {
+      "group": "terrain/transition",
+      "index": "indexes/terrain-transition.json",
+      "count": 37
+    },
+    {
+      "group": "terrain/water",
+      "index": "indexes/terrain-water.json",
+      "count": 7
+    }
+  ],
+  "duplicateGroups": [
+    {
+      "gitBlobSha1": "58a780cf8a2a734e554531a0cde7e43c73b6d289",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_01.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_01.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "effaa99eb62a221e022baf9ce215ece9adeb60b4",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_02.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_02.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "58fdac0b48ff7788f893a6b2cde6b85f376b3dd5",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_03.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_03.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "831322b3835d58d01893404b9c4c31f3d36c58c6",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_04.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_04.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "99eb7492977ccac3a58101c2daff97e00751cceb",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_05.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_05.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "a2c99af07562fa816746cebfc905edb480c96502",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_06.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_06.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "37e37d4f30d787d09e5b0c4c785203c92eb4ae3f",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_07.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_07.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "99ebac0880a55f345c22bcc63d2f44ac551eb50d",
+      "paths": [
+        "assets/characters/hero_01/mounted/ride/sw/hero_01_mounted_ride_sw_08.png",
+        "assets/characters/hero_01/mounted/ride/w/hero_01_mounted_ride_w_08.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "942c7409cf4c108b7c80acbe334a73f59055207b",
+      "paths": [
+        "assets/nature/flowers/object_02.png",
+        "assets/nature/flowers/object_82.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "64992ef1ac31078b7bf23ebf21e291d19fe8b75b",
+      "paths": [
+        "assets/objects/detected/object_039.png",
+        "assets/objects/miscellaneous/object_039.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "d996d6c1168c06274f1acc3d686d750f9893f362",
+      "paths": [
+        "assets/objects/detected/object_066.png",
+        "assets/objects/miscellaneous/object_066.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "af3475db6d8407057d39d1481f580be84a7a0c53",
+      "paths": [
+        "assets/objects/detected/object_075.png",
+        "assets/objects/miscellaneous/object_075.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "9ed51c4b3b283c7b872587d3312da76a90ef75c5",
+      "paths": [
+        "assets/objects/fences/object_044.png",
+        "assets/structures/fences/object_044.png"
+      ]
+    },
+    {
+      "gitBlobSha1": "f8dcca7f6757fd9329c85391164b95cb54862edd",
+      "paths": [
+        "assets/objects/fences/object_058.png",
+        "assets/structures/fences/object_058.png"
+      ]
+    }
+  ],
+  "metadata": "metadata.json",
+  "calibration": "calibration.json",
+  "limitations": [
+    "Git blob SHA1 identifies exact file bytes, not decoded pixel equality.",
+    "No PNG decoded or masks extracted in this inventory.",
+    "Source metadata is historical, not visual certification or license clearance."
+  ]
+}

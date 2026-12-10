@@ -1,0 +1,168 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "objects/decorations",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/objects/decorations/forest_decoration_01.png",
+      "gitBlobSha1": "956ec4c73173aefddf11d9a3032bd5490a45d9c4",
+      "bytes": 4040,
+      "metadataPath": "assets/objects/decorations/forest_decoration_01.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_02.png",
+      "gitBlobSha1": "c20fcc851d2446d2f40d03c8d940ba9b3d9c24e7",
+      "bytes": 49208,
+      "metadataPath": "assets/objects/decorations/forest_decoration_02.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_03.png",
+      "gitBlobSha1": "835a16f5fea1d9463a1128185f51158800c571fb",
+      "bytes": 2514,
+      "metadataPath": "assets/objects/decorations/forest_decoration_03.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_04.png",
+      "gitBlobSha1": "0dcd1a255a273cbb0804d1df1f705ba27bead9fa",
+      "bytes": 5127,
+      "metadataPath": "assets/objects/decorations/forest_decoration_04.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_05.png",
+      "gitBlobSha1": "72058e265f9ee9f5f7c8681abc14cf93160a7c32",
+      "bytes": 2901,
+      "metadataPath": "assets/objects/decorations/forest_decoration_05.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_06.png",
+      "gitBlobSha1": "018df2111bbeb34e81a5b7b3bc8084341083ade2",
+      "bytes": 2349,
+      "metadataPath": "assets/objects/decorations/forest_decoration_06.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_07.png",
+      "gitBlobSha1": "33ee52f0787ff6f0e0609b04fd1d45cb2b588abe",
+      "bytes": 44761,
+      "metadataPath": "assets/objects/decorations/forest_decoration_07.json"
+    },
+    {
+      "path": "assets/objects/decorations/forest_decoration_08.png",
+      "gitBlobSha1": "49b9b55236b5f9ca9489d14da40293c67ecb8381",
+      "bytes": 31484,
+      "metadataPath": "assets/objects/decorations/forest_decoration_08.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_01.png",
+      "gitBlobSha1": "d599ca3fd03d27269bda88f6a265be2c2bcfe515",
+      "bytes": 9902,
+      "metadataPath": "assets/objects/decorations/mushroom_01.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_02.png",
+      "gitBlobSha1": "93a6af5cd23cb804e336ea1928058b285715bf66",
+      "bytes": 14416,
+      "metadataPath": "assets/objects/decorations/mushroom_02.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_03.png",
+      "gitBlobSha1": "8177dc96a8f376b338b54d97508dce0f0751f587",
+      "bytes": 4836,
+      "metadataPath": "assets/objects/decorations/mushroom_03.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_04.png",
+      "gitBlobSha1": "288eecf7bfdcc554cb3ef37b7bad0b3ee77c45d6",
+      "bytes": 3732,
+      "metadataPath": "assets/objects/decorations/mushroom_04.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_05.png",
+      "gitBlobSha1": "b7f03644c224b88c55d7e53c32bd70d1d2c750b0",
+      "bytes": 3848,
+      "metadataPath": "assets/objects/decorations/mushroom_05.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_06.png",
+      "gitBlobSha1": "247e2db24dc0c62e4677a3a0c7e4267cfbb05876",
+      "bytes": 5247,
+      "metadataPath": "assets/objects/decorations/mushroom_06.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_07.png",
+      "gitBlobSha1": "1bb6c3b71e0ed695f7ed2875efdd24e5e4232670",
+      "bytes": 7463,
+      "metadataPath": "assets/objects/decorations/mushroom_07.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_08.png",
+      "gitBlobSha1": "10338f2601cb389c5f8a4fe5e39f486d1645702a",
+      "bytes": 4125,
+      "metadataPath": "assets/objects/decorations/mushroom_08.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_09.png",
+      "gitBlobSha1": "46acb47153594c6f87588fea4d695cc07acf215a",
+      "bytes": 7275,
+      "metadataPath": "assets/objects/decorations/mushroom_09.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_10.png",
+      "gitBlobSha1": "871e68470c6ceced4b48dd87a7d0b981a03c1731",
+      "bytes": 4146,
+      "metadataPath": "assets/objects/decorations/mushroom_10.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_11.png",
+      "gitBlobSha1": "66e02fc76b9480fc508f5406a89ec3bfdfcb8367",
+      "bytes": 2770,
+      "metadataPath": "assets/objects/decorations/mushroom_11.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_12.png",
+      "gitBlobSha1": "cc9d6f89fe333a1936f0e9b71df6d6787dd5b4e1",
+      "bytes": 3118,
+      "metadataPath": "assets/objects/decorations/mushroom_12.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_13.png",
+      "gitBlobSha1": "42a10abc660f7fc8cbb52e894f8b3c18bbdc5132",
+      "bytes": 3047,
+      "metadataPath": "assets/objects/decorations/mushroom_13.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_14.png",
+      "gitBlobSha1": "2c8dc1138dcc5c79ee30f5cbf2b72e1602de13b5",
+      "bytes": 2800,
+      "metadataPath": "assets/objects/decorations/mushroom_14.json"
+    },
+    {
+      "path": "assets/objects/decorations/mushroom_15.png",
+      "gitBlobSha1": "8b8a9ed7a8f94fd4f9b01b8ef1d20c1f586c9f5b",
+      "bytes": 2329,
+      "metadataPath": "assets/objects/decorations/mushroom_15.json"
+    },
+    {
+      "path": "assets/objects/decorations/object_068.png",
+      "gitBlobSha1": "55e2eec81a285f9c8b9590e24d6433cc93e2f9e9",
+      "bytes": 2618,
+      "metadataPath": "assets/objects/decorations/object_068.json"
+    },
+    {
+      "path": "assets/objects/decorations/signpost_01.png",
+      "gitBlobSha1": "99243cfe7c14f0e6a3e41e53f9a9d7ae91742cc0",
+      "bytes": 20549,
+      "metadataPath": "assets/objects/decorations/signpost_01.json"
+    },
+    {
+      "path": "assets/objects/decorations/signpost_02.png",
+      "gitBlobSha1": "45e7826ff699cfee383c36bf42498d331b29a75b",
+      "bytes": 19918,
+      "metadataPath": "assets/objects/decorations/signpost_02.json"
+    }
+  ]
+}

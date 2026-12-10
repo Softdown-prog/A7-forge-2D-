@@ -1,0 +1,78 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/sand",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/sand/object_49.png",
+      "gitBlobSha1": "a6f6bbefe86c0ab671782f014b794bdae69e220d",
+      "bytes": 37169,
+      "metadataPath": "assets/terrain/sand/object_49.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_01.png",
+      "gitBlobSha1": "c53afc2d199fe5853dd49267c8c9d432f24869e0",
+      "bytes": 44548,
+      "metadataPath": "assets/terrain/sand/sand_base_01.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_02.png",
+      "gitBlobSha1": "fc196c916470a6aee4b22e41f59306e6e2472b21",
+      "bytes": 33094,
+      "metadataPath": "assets/terrain/sand/sand_base_02.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_03.png",
+      "gitBlobSha1": "50dc70fe3d89bdb10a821bb7e2a3e657fd824908",
+      "bytes": 46099,
+      "metadataPath": "assets/terrain/sand/sand_base_03.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_04.png",
+      "gitBlobSha1": "df023ffb5fc20e4cd27bab10dc7ea7a48d0e3b06",
+      "bytes": 47817,
+      "metadataPath": "assets/terrain/sand/sand_base_04.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_05.png",
+      "gitBlobSha1": "c3245cf5460295f1dd489fde179e0f52370e27e3",
+      "bytes": 48789,
+      "metadataPath": "assets/terrain/sand/sand_base_05.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_06.png",
+      "gitBlobSha1": "6e83da2f4bca1d48a7e807674d7a610909fd3dd9",
+      "bytes": 46194,
+      "metadataPath": "assets/terrain/sand/sand_base_06.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_07.png",
+      "gitBlobSha1": "a56579972e85022b2562015b5545354f3d859d02",
+      "bytes": 31358,
+      "metadataPath": "assets/terrain/sand/sand_base_07.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_08.png",
+      "gitBlobSha1": "f4ab21cf53825b253499f98d119cb46ade855b88",
+      "bytes": 39159,
+      "metadataPath": "assets/terrain/sand/sand_base_08.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_09.png",
+      "gitBlobSha1": "ae8cf80f7da6926dbc66921c891795b667606de9",
+      "bytes": 42128,
+      "metadataPath": "assets/terrain/sand/sand_base_09.json"
+    },
+    {
+      "path": "assets/terrain/sand/sand_base_10.png",
+      "gitBlobSha1": "8b35aa210b7e30e9b4f82d8df789742e3e1995a4",
+      "bytes": 45506,
+      "metadataPath": "assets/terrain/sand/sand_base_10.json"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_CALIBRATION_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "historical": {
+    "cameraDescription": "top-down 90 degrees (README); actual raster projection not measured",
+    "tileGrid": {
+      "half_tile_width": 17,
+      "half_tile_height": 9,
+      "top_down_tile_width": 144,
+      "top_down_tile_height": 160
+    },
+    "worldAnchors": [
+      {
+        "id": "grass",
+        "path": "assets/terrain/grass/grass_base_01.png",
+        "gitBlobSha1": "3dcd3b41613c7a7d534180e7ab42208256895e09",
+        "worldAnchor": [
+          8,
+          80
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "grass_alt",
+        "path": "assets/terrain/grass/grass_base_02.png",
+        "gitBlobSha1": "ca59d143b93ba02c2013fcf889434677d8ff277c",
+        "worldAnchor": [
+          8,
+          80
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "path",
+        "path": "assets/terrain/path/path_tile_01.png",
+        "gitBlobSha1": "52a45d4d0c77e66b7b472c96b7bfe64d150da4d8",
+        "worldAnchor": [
+          8,
+          80
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "rock",
+        "path": "assets/nature/rocks/mossy_rock_01.png",
+        "gitBlobSha1": "edfa7c214a64aec00b5035f5a64a1fe67557e2d9",
+        "worldAnchor": [
+          40,
+          71
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "bush",
+        "path": "assets/nature/bushes/flowering_bush_01.png",
+        "gitBlobSha1": "766dd86841c97702d0ea103de2b328bd7445aaae",
+        "worldAnchor": [
+          67,
+          98
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "flowers",
+        "path": "assets/nature/flowers/flower_01.png",
+        "gitBlobSha1": "65a28a927fa81ff46d302bb111f4e21cddae89e6",
+        "worldAnchor": [
+          29,
+          66
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "stump",
+        "path": "assets/nature/stumps/tree_stump_01.png",
+        "gitBlobSha1": "3affca8cd00aecc454a8736ca38fe325953098ce",
+        "worldAnchor": [
+          73,
+          212
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "log",
+        "path": "assets/nature/logs/fallen_log_01.png",
+        "gitBlobSha1": "15200c486783ccce8ae918265c8d5b1c15ace59c",
+        "worldAnchor": [
+          66,
+          208
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "fern",
+        "path": "assets/nature/plants/fern_02.png",
+        "gitBlobSha1": "a5419d4358d944398361739f7023f90d3d712323",
+        "worldAnchor": [
+          61,
+          174
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "mushroom",
+        "path": "assets/objects/decorations/mushroom_01.png",
+        "gitBlobSha1": "d599ca3fd03d27269bda88f6a265be2c2bcfe515",
+        "worldAnchor": [
+          32,
+          64
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "sign",
+        "path": "assets/objects/decorations/signpost_01.png",
+        "gitBlobSha1": "99243cfe7c14f0e6a3e41e53f9a9d7ae91742cc0",
+        "worldAnchor": [
+          62,
+          100
+        ],
+        "worldScale": 1
+      },
+      {
+        "id": "ruin",
+        "path": "assets/buildings/special/forest_ruin_01.png",
+        "gitBlobSha1": "52d12474b63687381d77f02b56a223a10bfd0e14",
+        "worldAnchor": [
+          84,
+          205
+        ],
+        "worldScale": 1
+      }
+    ],
+    "animationSamples": [
+      {
+        "metadataPath": "assets/characters/hero_01/on_foot/walk/s/hero_01_on_foot_walk_s.json",
+        "canvas": {
+          "width": 256,
+          "height": 256
+        },
+        "origin": {
+          "x": 128,
+          "y": 224
+        },
+        "fps": 8,
+        "frameCount": 8,
+        "variant": "on_foot",
+        "direction": "s"
+      },
+      {
+        "metadataPath": "assets/characters/hero_01/mounted/ride/e/hero_01_mounted_ride_e.json",
+        "canvas": {
+          "width": 256,
+          "height": 256
+        },
+        "origin": {
+          "x": 128,
+          "y": 224
+        },
+        "fps": 8,
+        "frameCount": 8,
+        "variant": "mounted",
+        "direction": "e"
+      }
+    ]
+  },
+  "currentProfile": {
+    "source": "../../project.json",
+    "revision": 1,
+    "camera": {
+      "elevation": 28
+    },
+    "lighting": {
+      "direction": [
+        -0.45,
+        -0.55,
+        0.7
+      ],
+      "ambient": 0.39,
+      "diffuse": 0.72,
+      "specular": 0.38,
+      "shadows": true
+    },
+    "export": {
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "referenceHeightsPx": {
+        "humanoid": 96
+      },
+      "formats": [
+        "rgb565",
+        "rgba8888"
+      ],
+      "defaultBudgetBytes": 1000000,
+      "allowBudgetExceptions": true,
+      "requireVisualApproval": true
+    }
+  },
+  "rules": [
+    "Do not replace current camera, dimensions, directions or scale with historical defaults.",
+    "Use declared historical anchors as metadata evidence only; derive and test normalized anchors for new recipes.",
+    "No mirrored missing views, no assumption that historical frames are valid gait.",
+    "Keep source pixels out of generic Dataset Forge and runtime bundle.",
+    "Review provenance and decode/deduplicate pixels before any optional training decision."
+  ],
+  "reviewPriorities": [
+    {
+      "family": "stones and moss",
+      "sourceGroups": [
+        "nature/rocks"
+      ],
+      "target": "irregular support, layered relief, material segmentation"
+    },
+    {
+      "family": "foliage and trees",
+      "sourceGroups": [
+        "nature/trees",
+        "nature/bushes",
+        "nature/plants"
+      ],
+      "target": "branch hierarchy, overlapping leaf masses, coherent light"
+    },
+    {
+      "family": "wood and roots",
+      "sourceGroups": [
+        "nature/stumps",
+        "nature/logs"
+      ],
+      "target": "bark grain, radial roots, cut face and anchor"
+    },
+    {
+      "family": "terrain",
+      "sourceGroups": [
+        "terrain/grass",
+        "terrain/path",
+        "terrain/transition"
+      ],
+      "target": "seam continuity and variation"
+    },
+    {
+      "family": "character animation",
+      "sourceGroups": [
+        "characters/hero_01",
+        "creatures/giants"
+      ],
+      "target": "alpha bounds, temporal alignment and foot contacts"
+    }
+  ],
+  "pixelEvidenceStatus": "not_extracted",
+  "qualityGate": "review original rendered candidates against Terrania-specific references"
+}

@@ -51,3 +51,7 @@ sintética; o arquivo externo é necessário para validação real.
 Os dados servem a calibração e regressão determinísticas, não
 treinamento de rede neural. Nenhuma alteração em receitas atuais,
 motor IK, workflows, Terrania ou arte aprovada.
+
+## Protótipo anterior ao navegador
+
+O catálogo [Worldgame/2d2](../worldgame_2026/README.md) complementa estas referências com inventário e metadados históricos. Uso exclusivo no perfil Terrania; não misturar com treino genérico nem alterar câmera atual.

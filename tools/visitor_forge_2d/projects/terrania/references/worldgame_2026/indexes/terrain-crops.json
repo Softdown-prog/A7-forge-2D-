@@ -1,0 +1,24 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/crops",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/crops/object_29.png",
+      "gitBlobSha1": "e4097a8b17bfc5991bdd1dec4e9d155d7d209d84",
+      "bytes": 39744,
+      "metadataPath": "assets/terrain/crops/object_29.json"
+    },
+    {
+      "path": "assets/terrain/crops/object_30.png",
+      "gitBlobSha1": "5b84f810d6149c2721e003e923a63b508b96c72f",
+      "bytes": 43014,
+      "metadataPath": "assets/terrain/crops/object_30.json"
+    }
+  ]
+}

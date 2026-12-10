@@ -1,0 +1,60 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/bridge",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/bridge/object_37.png",
+      "gitBlobSha1": "13ecfab3daa2c5a1aaf30127b3659d086ea28860",
+      "bytes": 34671,
+      "metadataPath": "assets/terrain/bridge/object_37.json"
+    },
+    {
+      "path": "assets/terrain/bridge/object_39.png",
+      "gitBlobSha1": "5a7a29f6cadfc50a70c0d1501e47a6a22e6dc58d",
+      "bytes": 36116,
+      "metadataPath": "assets/terrain/bridge/object_39.json"
+    },
+    {
+      "path": "assets/terrain/bridge/wood_bridge_01.png",
+      "gitBlobSha1": "b8420df1c63f7cda2a7608832fff6f902b7f2ac5",
+      "bytes": 35478,
+      "metadataPath": "assets/terrain/bridge/wood_bridge_01.json"
+    },
+    {
+      "path": "assets/terrain/bridge/wood_bridge_02.png",
+      "gitBlobSha1": "45eb864392141f9c4ba5ff8e9be847d41a28e50f",
+      "bytes": 41644,
+      "metadataPath": "assets/terrain/bridge/wood_bridge_02.json"
+    },
+    {
+      "path": "assets/terrain/bridge/wood_bridge_shore_01.png",
+      "gitBlobSha1": "03f90f172d3e248182889dbba4cc43410bb844ff",
+      "bytes": 41871,
+      "metadataPath": "assets/terrain/bridge/wood_bridge_shore_01.json"
+    },
+    {
+      "path": "assets/terrain/bridge/wood_bridge_stairs_01.png",
+      "gitBlobSha1": "c0bc3ff376c73a0a1401c5949ebf1f1173b88801",
+      "bytes": 35402,
+      "metadataPath": "assets/terrain/bridge/wood_bridge_stairs_01.json"
+    },
+    {
+      "path": "assets/terrain/bridge/wood_bridge_water_01.png",
+      "gitBlobSha1": "362315f77b102876a212577827abf62d0090c183",
+      "bytes": 34612,
+      "metadataPath": "assets/terrain/bridge/wood_bridge_water_01.json"
+    },
+    {
+      "path": "assets/terrain/bridge/wood_bridge_water_02.png",
+      "gitBlobSha1": "67d55b1962e28e66fd6927675ddc990200424590",
+      "bytes": 35498,
+      "metadataPath": "assets/terrain/bridge/wood_bridge_water_02.json"
+    }
+  ]
+}

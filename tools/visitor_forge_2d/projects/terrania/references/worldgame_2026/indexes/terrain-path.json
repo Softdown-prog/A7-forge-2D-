@@ -1,0 +1,348 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/path",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/path/desert_path_01.png",
+      "gitBlobSha1": "b65d92b74ea93cd39733368dd6ccfea3f7a099c9",
+      "bytes": 42593,
+      "metadataPath": "assets/terrain/path/desert_path_01.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_02.png",
+      "gitBlobSha1": "ed415cc61d94bc8a7c96fcbfefa3534f478a2b59",
+      "bytes": 48236,
+      "metadataPath": "assets/terrain/path/desert_path_02.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_03.png",
+      "gitBlobSha1": "654714428c24d82cd636729fd5632e5af19c5503",
+      "bytes": 35289,
+      "metadataPath": "assets/terrain/path/desert_path_03.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_04.png",
+      "gitBlobSha1": "79456381c9394b3c514da2994e512406ae7b8b02",
+      "bytes": 45131,
+      "metadataPath": "assets/terrain/path/desert_path_04.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_05.png",
+      "gitBlobSha1": "4a11e420ae552c77df0f21f200da35130bf829b8",
+      "bytes": 44270,
+      "metadataPath": "assets/terrain/path/desert_path_05.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_06.png",
+      "gitBlobSha1": "48a23f3779d392b1b46bdd242c74f71a81669370",
+      "bytes": 33022,
+      "metadataPath": "assets/terrain/path/desert_path_06.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_07.png",
+      "gitBlobSha1": "b90c3586a8832653e2c1c447d2ffee46b1091b96",
+      "bytes": 33372,
+      "metadataPath": "assets/terrain/path/desert_path_07.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_08.png",
+      "gitBlobSha1": "37cd0ff0c9070e304510401b3ebbc3da94f86caf",
+      "bytes": 34839,
+      "metadataPath": "assets/terrain/path/desert_path_08.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_09.png",
+      "gitBlobSha1": "1e2b2970ff3e245fa4a2a2481d96b722a30e67e9",
+      "bytes": 41030,
+      "metadataPath": "assets/terrain/path/desert_path_09.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_10.png",
+      "gitBlobSha1": "23607c04b26a20b591a51aa9630f20e7ad5d5387",
+      "bytes": 45998,
+      "metadataPath": "assets/terrain/path/desert_path_10.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_11.png",
+      "gitBlobSha1": "6149ec780d31f7d2fd35a347b86b2b88f84f5e44",
+      "bytes": 37880,
+      "metadataPath": "assets/terrain/path/desert_path_11.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_12.png",
+      "gitBlobSha1": "b3efffd21bdbfc3da42a3ac96bccb17bf74592bf",
+      "bytes": 34826,
+      "metadataPath": "assets/terrain/path/desert_path_12.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_13.png",
+      "gitBlobSha1": "8b50974a43b643cfb36aca62e73957e740ae18be",
+      "bytes": 41323,
+      "metadataPath": "assets/terrain/path/desert_path_13.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_14.png",
+      "gitBlobSha1": "841ee4c7a79773e00b404d8577c6e79706b756f4",
+      "bytes": 37168,
+      "metadataPath": "assets/terrain/path/desert_path_14.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_15.png",
+      "gitBlobSha1": "c8e1c8a951cf84aa5f3ca25c5763c3be00413010",
+      "bytes": 42425,
+      "metadataPath": "assets/terrain/path/desert_path_15.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_16.png",
+      "gitBlobSha1": "126ed263d4ac752f28701ed18eae6d395f9a4ffd",
+      "bytes": 33274,
+      "metadataPath": "assets/terrain/path/desert_path_16.json"
+    },
+    {
+      "path": "assets/terrain/path/desert_path_17.png",
+      "gitBlobSha1": "7bc825340a895f1074b04dda79c4e16ddaa3b631",
+      "bytes": 34410,
+      "metadataPath": "assets/terrain/path/desert_path_17.json"
+    },
+    {
+      "path": "assets/terrain/path/dirt_path_01.png",
+      "gitBlobSha1": "8afed031c135717b549c1bc470b01370675b856b",
+      "bytes": 5299,
+      "metadataPath": "assets/terrain/path/dirt_path_01.json"
+    },
+    {
+      "path": "assets/terrain/path/dirt_path_corner_01.png",
+      "gitBlobSha1": "bdebb518423e6ca38434222c412c4777e0aaa126",
+      "bytes": 38265,
+      "metadataPath": "assets/terrain/path/dirt_path_corner_01.json"
+    },
+    {
+      "path": "assets/terrain/path/dirt_path_corner_02.png",
+      "gitBlobSha1": "c776bf5dc0a335d571540a0a6b3b2ce7afadfb42",
+      "bytes": 34519,
+      "metadataPath": "assets/terrain/path/dirt_path_corner_02.json"
+    },
+    {
+      "path": "assets/terrain/path/dirt_path_straight_01.png",
+      "gitBlobSha1": "f24936f82a2b969b038abc28d24196b2a81828f5",
+      "bytes": 39957,
+      "metadataPath": "assets/terrain/path/dirt_path_straight_01.json"
+    },
+    {
+      "path": "assets/terrain/path/dirt_path_straight_02.png",
+      "gitBlobSha1": "4b18b537df4f81bfee754a38d36c993eeead354d",
+      "bytes": 39318,
+      "metadataPath": "assets/terrain/path/dirt_path_straight_02.json"
+    },
+    {
+      "path": "assets/terrain/path/dirt_path_water_01.png",
+      "gitBlobSha1": "50c4f26b3ef83e882cf96b01a9879c5dbeef36d4",
+      "bytes": 33807,
+      "metadataPath": "assets/terrain/path/dirt_path_water_01.json"
+    },
+    {
+      "path": "assets/terrain/path/object_001.png",
+      "gitBlobSha1": "d35014aad146a1b00fc0bbe7a618eaa2216fbca6",
+      "bytes": 8073,
+      "metadataPath": "assets/terrain/path/object_001.json"
+    },
+    {
+      "path": "assets/terrain/path/object_002.png",
+      "gitBlobSha1": "c810a3120526a4beaf84f64ab8034289e261ef2e",
+      "bytes": 7964,
+      "metadataPath": "assets/terrain/path/object_002.json"
+    },
+    {
+      "path": "assets/terrain/path/object_003.png",
+      "gitBlobSha1": "9732b6f3902d4fd5eb4ed11d8743918e97cb6bf3",
+      "bytes": 6606,
+      "metadataPath": "assets/terrain/path/object_003.json"
+    },
+    {
+      "path": "assets/terrain/path/object_005.png",
+      "gitBlobSha1": "d8823a0fdc647297de5e84c45e99d1c67a05aa2e",
+      "bytes": 6636,
+      "metadataPath": "assets/terrain/path/object_005.json"
+    },
+    {
+      "path": "assets/terrain/path/object_028.png",
+      "gitBlobSha1": "c3e63320a813f72b70c574707b9543e3c2898680",
+      "bytes": 2731,
+      "metadataPath": "assets/terrain/path/object_028.json"
+    },
+    {
+      "path": "assets/terrain/path/object_029.png",
+      "gitBlobSha1": "ecfc0e4feae42046b167aa1084b585df37ee9f22",
+      "bytes": 8174,
+      "metadataPath": "assets/terrain/path/object_029.json"
+    },
+    {
+      "path": "assets/terrain/path/object_031.png",
+      "gitBlobSha1": "d7e64fd5f3e2e9e47912514a1647b1abf2e25150",
+      "bytes": 7284,
+      "metadataPath": "assets/terrain/path/object_031.json"
+    },
+    {
+      "path": "assets/terrain/path/object_036.png",
+      "gitBlobSha1": "a107c360f82a84c4fe002f6cfaf8ee98dd43af7b",
+      "bytes": 7370,
+      "metadataPath": "assets/terrain/path/object_036.json"
+    },
+    {
+      "path": "assets/terrain/path/object_037.png",
+      "gitBlobSha1": "69d75ac9e0fb15026238f40ebe43ac2b1d458eb8",
+      "bytes": 3277,
+      "metadataPath": "assets/terrain/path/object_037.json"
+    },
+    {
+      "path": "assets/terrain/path/object_47.png",
+      "gitBlobSha1": "3fc3e26c10d2221ca678e0332f61619a3a9db519",
+      "bytes": 37155,
+      "metadataPath": "assets/terrain/path/object_47.json"
+    },
+    {
+      "path": "assets/terrain/path/object_48.png",
+      "gitBlobSha1": "7ba0fcfe7e3d1f90402bea0659a20ae790c7fac6",
+      "bytes": 37174,
+      "metadataPath": "assets/terrain/path/object_48.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_01.png",
+      "gitBlobSha1": "52a45d4d0c77e66b7b472c96b7bfe64d150da4d8",
+      "bytes": 58813,
+      "metadataPath": "assets/terrain/path/path_tile_01.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_02.png",
+      "gitBlobSha1": "40f8e13e07df33c1bad5e8d5504fa87bbe5d9999",
+      "bytes": 58675,
+      "metadataPath": "assets/terrain/path/path_tile_02.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_03.png",
+      "gitBlobSha1": "d00ae0283a17ec4435391ff47fbc3478f6d77448",
+      "bytes": 56903,
+      "metadataPath": "assets/terrain/path/path_tile_03.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_04.png",
+      "gitBlobSha1": "f164f8ec2b13c364443cd3ee9377358745a3d2d1",
+      "bytes": 58392,
+      "metadataPath": "assets/terrain/path/path_tile_04.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_05.png",
+      "gitBlobSha1": "edd1ee436b149c77b235473ae6603e81d4c13f7f",
+      "bytes": 58235,
+      "metadataPath": "assets/terrain/path/path_tile_05.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_06.png",
+      "gitBlobSha1": "0673f4e70777a2b69c17dc4134aa6963435ba9ac",
+      "bytes": 56892,
+      "metadataPath": "assets/terrain/path/path_tile_06.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_07.png",
+      "gitBlobSha1": "9d6e5cbf7d7a74d30876ec803a90c7868c9f77f5",
+      "bytes": 57615,
+      "metadataPath": "assets/terrain/path/path_tile_07.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_08.png",
+      "gitBlobSha1": "f4b8c50cbad397db1c5070f3bf1a50caa292a427",
+      "bytes": 57478,
+      "metadataPath": "assets/terrain/path/path_tile_08.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_09.png",
+      "gitBlobSha1": "274c5e425cc5d7ee24d72fe18f58a997c6aa4644",
+      "bytes": 57476,
+      "metadataPath": "assets/terrain/path/path_tile_09.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_10.png",
+      "gitBlobSha1": "705a9da3c2cffc7b0341fa10b48235f41f0405d3",
+      "bytes": 58297,
+      "metadataPath": "assets/terrain/path/path_tile_10.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_11.png",
+      "gitBlobSha1": "07a785c5d8e9b0129d09a3d821c994ee68b0e8a0",
+      "bytes": 59794,
+      "metadataPath": "assets/terrain/path/path_tile_11.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_12.png",
+      "gitBlobSha1": "1bda07952d93e80bcda5306cd57a38efc9cd1614",
+      "bytes": 58784,
+      "metadataPath": "assets/terrain/path/path_tile_12.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_13.png",
+      "gitBlobSha1": "114f6ca5ae5e60c619244b2c9fd7253983313f05",
+      "bytes": 58078,
+      "metadataPath": "assets/terrain/path/path_tile_13.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_14.png",
+      "gitBlobSha1": "d69ed71b12d4aabf7e3e7598ac3cc5e822f59b67",
+      "bytes": 10323,
+      "metadataPath": "assets/terrain/path/path_tile_14.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_15.png",
+      "gitBlobSha1": "8a6da8056fcb358ad50ff7a97f97ab8a2164199e",
+      "bytes": 9791,
+      "metadataPath": "assets/terrain/path/path_tile_15.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_16.png",
+      "gitBlobSha1": "8ce3c16d84f6c59913f2fa8e1f0608f1562b2af4",
+      "bytes": 10276,
+      "metadataPath": "assets/terrain/path/path_tile_16.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_17.png",
+      "gitBlobSha1": "4f1ca8c80aaa9de04d7ca74aa2ca85c3c060de80",
+      "bytes": 10291,
+      "metadataPath": "assets/terrain/path/path_tile_17.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_18.png",
+      "gitBlobSha1": "711c2a7bcd525108a05197ae01b11aadf93cd89f",
+      "bytes": 10331,
+      "metadataPath": "assets/terrain/path/path_tile_18.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_19.png",
+      "gitBlobSha1": "69a628f04b2c635af1b754ce892dba316ed3d779",
+      "bytes": 10485,
+      "metadataPath": "assets/terrain/path/path_tile_19.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_20.png",
+      "gitBlobSha1": "d1a1155f38fbdbe4267e18fab5fe583274343886",
+      "bytes": 10287,
+      "metadataPath": "assets/terrain/path/path_tile_20.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_21.png",
+      "gitBlobSha1": "8c46caec629b045d039da4db77ca200eebe09782",
+      "bytes": 9613,
+      "metadataPath": "assets/terrain/path/path_tile_21.json"
+    },
+    {
+      "path": "assets/terrain/path/path_tile_22.png",
+      "gitBlobSha1": "b22c409a56327d67986aca579f8ad3c9a5046bb6",
+      "bytes": 9705,
+      "metadataPath": "assets/terrain/path/path_tile_22.json"
+    }
+  ]
+}

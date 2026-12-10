@@ -1,0 +1,114 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/grass_detail",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/grass_detail/grass_autumn_leaves_01.png",
+      "gitBlobSha1": "9ae39f7ca49245db9dd54de0d7651854eec324ea",
+      "bytes": 3781,
+      "metadataPath": "assets/terrain/grass_detail/grass_autumn_leaves_01.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_berry_bush_01.png",
+      "gitBlobSha1": "802239ee69c93022ceb53668402a4c4f05ff2c14",
+      "bytes": 39221,
+      "metadataPath": "assets/terrain/grass_detail/grass_berry_bush_01.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_berry_bush_02.png",
+      "gitBlobSha1": "f7f294057a12998294befa42717b2f0ca37fae41",
+      "bytes": 39773,
+      "metadataPath": "assets/terrain/grass_detail/grass_berry_bush_02.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_flower_bush_01.png",
+      "gitBlobSha1": "4f8203588d524dc9dbcd43c712948ce95a390c6a",
+      "bytes": 46307,
+      "metadataPath": "assets/terrain/grass_detail/grass_flower_bush_01.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_flower_bush_02.png",
+      "gitBlobSha1": "c38f4ef66e7d5837ca12d92b38e77ccde3f66317",
+      "bytes": 44892,
+      "metadataPath": "assets/terrain/grass_detail/grass_flower_bush_02.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_flowers_01.png",
+      "gitBlobSha1": "fcf98b7a9d7ed3b991aaa2241a357402573b33ef",
+      "bytes": 8571,
+      "metadataPath": "assets/terrain/grass_detail/grass_flowers_01.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_rocks_01.png",
+      "gitBlobSha1": "9845a2853dd514b19be4e7a80ad466643d8631f3",
+      "bytes": 10349,
+      "metadataPath": "assets/terrain/grass_detail/grass_rocks_01.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_wildflowers_01.png",
+      "gitBlobSha1": "b0ff084a83d433c015cbcd65ab10056831078650",
+      "bytes": 53001,
+      "metadataPath": "assets/terrain/grass_detail/grass_wildflowers_01.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_wildflowers_02.png",
+      "gitBlobSha1": "4a201d3dca3346069d8191928a83624c4c7e4809",
+      "bytes": 52195,
+      "metadataPath": "assets/terrain/grass_detail/grass_wildflowers_02.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/grass_wildflowers_03.png",
+      "gitBlobSha1": "44b132844c6aebafb186f9ad4056d3d7766c28a5",
+      "bytes": 49479,
+      "metadataPath": "assets/terrain/grass_detail/grass_wildflowers_03.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_21.png",
+      "gitBlobSha1": "3e589f36d321bd9f754c3a4668eb845178628929",
+      "bytes": 43618,
+      "metadataPath": "assets/terrain/grass_detail/object_21.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_22.png",
+      "gitBlobSha1": "86a4cfad241da6f89bbefe3058687bcbe9c0a502",
+      "bytes": 45470,
+      "metadataPath": "assets/terrain/grass_detail/object_22.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_23.png",
+      "gitBlobSha1": "af97fecad02037755d6e6e9f0aee416e772330f4",
+      "bytes": 43874,
+      "metadataPath": "assets/terrain/grass_detail/object_23.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_24.png",
+      "gitBlobSha1": "235b2be0f60fe950edeec61f39ea8a396b178301",
+      "bytes": 47521,
+      "metadataPath": "assets/terrain/grass_detail/object_24.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_25.png",
+      "gitBlobSha1": "85e44dbdebcd6a978e6a26b6ad7ce5220c31e558",
+      "bytes": 48021,
+      "metadataPath": "assets/terrain/grass_detail/object_25.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_26.png",
+      "gitBlobSha1": "f2f07127fd8b9dc6ed462ce3329bf4b530498f2b",
+      "bytes": 45875,
+      "metadataPath": "assets/terrain/grass_detail/object_26.json"
+    },
+    {
+      "path": "assets/terrain/grass_detail/object_50.png",
+      "gitBlobSha1": "1781c9791af3699014a8f5654bd982bcfbfeb80a",
+      "bytes": 41936,
+      "metadataPath": "assets/terrain/grass_detail/object_50.json"
+    }
+  ]
+}

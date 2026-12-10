@@ -1,0 +1,234 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/transition",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_01.png",
+      "gitBlobSha1": "cc7bb8cced73b072aeeb2c6ca7cfcbd42a539a53",
+      "bytes": 60798,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_01.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_02.png",
+      "gitBlobSha1": "498124761d737fc8932e3fba92d0da9f09cf940d",
+      "bytes": 60569,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_02.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_03.png",
+      "gitBlobSha1": "831e917118fb0090a9106e7ce1ea176d7e69945b",
+      "bytes": 60754,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_03.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_04.png",
+      "gitBlobSha1": "58ca717fce6052da83e7e86c3d40c077d4493fef",
+      "bytes": 60460,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_04.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_05.png",
+      "gitBlobSha1": "2e0f6f6ab50109fe4d7c2cecaf3f6c310f9e525a",
+      "bytes": 60797,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_05.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_06.png",
+      "gitBlobSha1": "8f27bb7906f78aa790ce186812b747f8e9d946b7",
+      "bytes": 60135,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_06.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_07.png",
+      "gitBlobSha1": "15792869b3d339a1f93362b5a8044258a54a5844",
+      "bytes": 61625,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_07.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_08.png",
+      "gitBlobSha1": "9bbaf22ee842abccfe13e2d9ff6a4600103d77b0",
+      "bytes": 60935,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_08.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_09.png",
+      "gitBlobSha1": "5cc7874f77bf1dfcc2990bb005fab4d123735710",
+      "bytes": 60593,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_09.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_10.png",
+      "gitBlobSha1": "8e3c49ca9a1346b6e14631737cdf6fcc57faf212",
+      "bytes": 60172,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_10.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_11.png",
+      "gitBlobSha1": "b7689eebe60d46c5a8f1ab0b843c8f9f897efb8a",
+      "bytes": 10843,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_11.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_12.png",
+      "gitBlobSha1": "3d40f3765a51c40b0fb51714fc9dbf132e870e76",
+      "bytes": 10418,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_12.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_13.png",
+      "gitBlobSha1": "acb9b66f9ebd2e54f77e8934b3c8a6722e557186",
+      "bytes": 10977,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_13.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_14.png",
+      "gitBlobSha1": "3940aef332e7a29350faf3f31d9616b8cc9517ea",
+      "bytes": 9908,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_14.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_15.png",
+      "gitBlobSha1": "a3949b12a06333f18b3dacc8d0b1dbdec298575f",
+      "bytes": 11306,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_15.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_16.png",
+      "gitBlobSha1": "596289370db0c227276c70c1b4976ae6a1a55fa4",
+      "bytes": 10991,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_16.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_17.png",
+      "gitBlobSha1": "c6f682a609796ad2955ab10be2b4cb78c3ecdd79",
+      "bytes": 10943,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_17.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_18.png",
+      "gitBlobSha1": "9f3df49bd6bf17052fe125fea4a62d404aea3249",
+      "bytes": 10894,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_18.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_19.png",
+      "gitBlobSha1": "555b89e5658801f7015a682573a72242216032d5",
+      "bytes": 11091,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_19.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_20.png",
+      "gitBlobSha1": "bcf34520a8e51df0823c3820939c394bfea83a50",
+      "bytes": 11041,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_20.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_21.png",
+      "gitBlobSha1": "6211cd521e6345ca52ec62be34d7d1c73f5f72ab",
+      "bytes": 10774,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_21.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_22.png",
+      "gitBlobSha1": "62897990ad627a4c0be6673c08a8eeb6c6165364",
+      "bytes": 11321,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_22.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_23.png",
+      "gitBlobSha1": "3179f1304924348c8ec3f226b5baa0df6c02024f",
+      "bytes": 11216,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_23.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_24.png",
+      "gitBlobSha1": "e2604a591a9d3e7ccb5eb366c166fa33b59bd735",
+      "bytes": 11022,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_24.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_25.png",
+      "gitBlobSha1": "1eac81962e522631fa431221ad0a72f87c4ce593",
+      "bytes": 10937,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_25.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_26.png",
+      "gitBlobSha1": "0e047507df6bf686b92d75e0317e43819016e8d7",
+      "bytes": 11132,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_26.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_27.png",
+      "gitBlobSha1": "5a0514127847fa1973bb283e0a58a6ff6768e40e",
+      "bytes": 11250,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_27.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_28.png",
+      "gitBlobSha1": "1588c82f3881159a7357d7c054456077b7f62f2e",
+      "bytes": 11127,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_28.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_29.png",
+      "gitBlobSha1": "50fa70553efda0519ed64d1c0ea1120bb1e3e9a3",
+      "bytes": 10846,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_29.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_30.png",
+      "gitBlobSha1": "2d0afe775a6e8c7fa42e5e10accf203dcfce6219",
+      "bytes": 10891,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_30.json"
+    },
+    {
+      "path": "assets/terrain/transition/grass_dirt_transition_31.png",
+      "gitBlobSha1": "ce2be2a5a140e0037b8d774a212da1984b2d9033",
+      "bytes": 10869,
+      "metadataPath": "assets/terrain/transition/grass_dirt_transition_31.json"
+    },
+    {
+      "path": "assets/terrain/transition/sand_dry_grass_transition_01.png",
+      "gitBlobSha1": "4ec5761260dcfa408249905f2894e0062cd8599a",
+      "bytes": 52447,
+      "metadataPath": "assets/terrain/transition/sand_dry_grass_transition_01.json"
+    },
+    {
+      "path": "assets/terrain/transition/sand_dry_grass_transition_02.png",
+      "gitBlobSha1": "71e3820f6f53ae235afb7e125e74028d5c4dc05b",
+      "bytes": 44216,
+      "metadataPath": "assets/terrain/transition/sand_dry_grass_transition_02.json"
+    },
+    {
+      "path": "assets/terrain/transition/sand_dry_grass_transition_03.png",
+      "gitBlobSha1": "7b258c199073c3a15db9877d243aa5a2a095d39d",
+      "bytes": 44382,
+      "metadataPath": "assets/terrain/transition/sand_dry_grass_transition_03.json"
+    },
+    {
+      "path": "assets/terrain/transition/sand_dry_grass_transition_04.png",
+      "gitBlobSha1": "6688bc8f3a2d4b4328285c2efeca1cab142732e9",
+      "bytes": 33354,
+      "metadataPath": "assets/terrain/transition/sand_dry_grass_transition_04.json"
+    },
+    {
+      "path": "assets/terrain/transition/sand_dry_grass_transition_05.png",
+      "gitBlobSha1": "ab6c0f1ab03c24dc70a5bb70b35476e554a4758e",
+      "bytes": 35382,
+      "metadataPath": "assets/terrain/transition/sand_dry_grass_transition_05.json"
+    },
+    {
+      "path": "assets/terrain/transition/sand_dry_grass_transition_06.png",
+      "gitBlobSha1": "c42f6690d4abb897d37f2e3b0023e16fc9db3ccd",
+      "bytes": 35395,
+      "metadataPath": "assets/terrain/transition/sand_dry_grass_transition_06.json"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/sand_detail",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_01.png",
+      "gitBlobSha1": "a3e01cb9069b410104f871490dec79780b393e41",
+      "bytes": 35653,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_01.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_02.png",
+      "gitBlobSha1": "08cb4a7af712775a0f3deb2123dd368cb04f4812",
+      "bytes": 39305,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_02.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_03.png",
+      "gitBlobSha1": "78e4020bdd3872e84171488a167a823ed4104c89",
+      "bytes": 32586,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_03.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_04.png",
+      "gitBlobSha1": "c7a28b5446f8b056e93d9148067ef9cd544a3566",
+      "bytes": 31844,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_04.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_05.png",
+      "gitBlobSha1": "ab6528beec75c6751f75579c7155560557d8b686",
+      "bytes": 47886,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_05.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_06.png",
+      "gitBlobSha1": "697b97eae0c697386b397fb907ca036b24bcb901",
+      "bytes": 48065,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_06.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_07.png",
+      "gitBlobSha1": "3cb465468cfb01b02698b9437ef1692e46c20eed",
+      "bytes": 46044,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_07.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_08.png",
+      "gitBlobSha1": "b15fc5fa293cb30f822685c8d19400dd144c4d33",
+      "bytes": 49291,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_08.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_09.png",
+      "gitBlobSha1": "380dc1b7ce511786e8db2f41733e5011fe29fadc",
+      "bytes": 45275,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_09.json"
+    },
+    {
+      "path": "assets/terrain/sand_detail/sand_dry_grass_10.png",
+      "gitBlobSha1": "195c8f3c9fc28f5121a4572cf02fc1e743ea174e",
+      "bytes": 32721,
+      "metadataPath": "assets/terrain/sand_detail/sand_dry_grass_10.json"
+    }
+  ]
+}

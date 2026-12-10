@@ -1,0 +1,60 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "nature/trees",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/nature/trees/object_064.png",
+      "gitBlobSha1": "2f0826221314353463a825fa60dc998ec402e870",
+      "bytes": 19419,
+      "metadataPath": "assets/nature/trees/object_064.json"
+    },
+    {
+      "path": "assets/nature/trees/object_070.png",
+      "gitBlobSha1": "547643ed783e5fa0bdb9024df8f73f084b943a0a",
+      "bytes": 15506,
+      "metadataPath": "assets/nature/trees/object_070.json"
+    },
+    {
+      "path": "assets/nature/trees/object_073.png",
+      "gitBlobSha1": "b0e1dc559a17bdff1447a7ab2ce6f22e8002d210",
+      "bytes": 9300,
+      "metadataPath": "assets/nature/trees/object_073.json"
+    },
+    {
+      "path": "assets/nature/trees/object_074.png",
+      "gitBlobSha1": "4d19714b84aaad103703d430a7bdab84911d723d",
+      "bytes": 11117,
+      "metadataPath": "assets/nature/trees/object_074.json"
+    },
+    {
+      "path": "assets/nature/trees/object_077.png",
+      "gitBlobSha1": "0ac3400c96ed7fca8697580f75737c4b364771eb",
+      "bytes": 4741,
+      "metadataPath": "assets/nature/trees/object_077.json"
+    },
+    {
+      "path": "assets/nature/trees/object_078.png",
+      "gitBlobSha1": "983a9a0a1555132c66ead2e1fea72db3f32864aa",
+      "bytes": 3899,
+      "metadataPath": "assets/nature/trees/object_078.json"
+    },
+    {
+      "path": "assets/nature/trees/tree_01.png",
+      "gitBlobSha1": "b7cc967aba04275d9cc68e128bf71a2dceca7437",
+      "bytes": 4019,
+      "metadataPath": "assets/nature/trees/tree_01.json"
+    },
+    {
+      "path": "assets/nature/trees/tree_deciduous_01.png",
+      "gitBlobSha1": "7203a1a4da784790e88b1a72070e2a739ce3d330",
+      "bytes": 11599,
+      "metadataPath": "assets/nature/trees/tree_deciduous_01.json"
+    }
+  ]
+}

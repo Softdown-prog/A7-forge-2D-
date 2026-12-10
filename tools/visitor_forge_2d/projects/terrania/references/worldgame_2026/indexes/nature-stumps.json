@@ -1,0 +1,30 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "nature/stumps",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/nature/stumps/object_065.png",
+      "gitBlobSha1": "728d03e0408464ff1776fd4675dd465e93d303cb",
+      "bytes": 7108,
+      "metadataPath": "assets/nature/stumps/object_065.json"
+    },
+    {
+      "path": "assets/nature/stumps/object_069.png",
+      "gitBlobSha1": "af552c20b52395607262d161bb8b7cc7be107543",
+      "bytes": 2246,
+      "metadataPath": "assets/nature/stumps/object_069.json"
+    },
+    {
+      "path": "assets/nature/stumps/tree_stump_01.png",
+      "gitBlobSha1": "3affca8cd00aecc454a8736ca38fe325953098ce",
+      "bytes": 56001,
+      "metadataPath": "assets/nature/stumps/tree_stump_01.json"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "nature/rocks",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/nature/rocks/large_mossy_rock_01.png",
+      "gitBlobSha1": "ba74850c59e919f911da0b0eea5b619a71ad794e",
+      "bytes": 61851,
+      "metadataPath": "assets/nature/rocks/large_mossy_rock_01.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_01.png",
+      "gitBlobSha1": "edfa7c214a64aec00b5035f5a64a1fe67557e2d9",
+      "bytes": 11948,
+      "metadataPath": "assets/nature/rocks/mossy_rock_01.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_02.png",
+      "gitBlobSha1": "4dbcd1e46811a0ce8953cd62b45ea78b0558da69",
+      "bytes": 5225,
+      "metadataPath": "assets/nature/rocks/mossy_rock_02.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_03.png",
+      "gitBlobSha1": "eb416a7574aeb65ceced2612b0b7685f969de83d",
+      "bytes": 3304,
+      "metadataPath": "assets/nature/rocks/mossy_rock_03.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_04.png",
+      "gitBlobSha1": "2e9df975ee1f6b6e088a91158910b024aa63f955",
+      "bytes": 7293,
+      "metadataPath": "assets/nature/rocks/mossy_rock_04.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_05.png",
+      "gitBlobSha1": "b2b50cf1511a73f9ddeb924ecc7cbfef68307a5c",
+      "bytes": 1707,
+      "metadataPath": "assets/nature/rocks/mossy_rock_05.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_06.png",
+      "gitBlobSha1": "5a4547a03b1ff1e71e178b821e49130a76050b45",
+      "bytes": 10728,
+      "metadataPath": "assets/nature/rocks/mossy_rock_06.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_07.png",
+      "gitBlobSha1": "980f943383ecb2781e9525015b069fe8fe33591e",
+      "bytes": 8462,
+      "metadataPath": "assets/nature/rocks/mossy_rock_07.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_08.png",
+      "gitBlobSha1": "842b53aa7b1e6b0223cb6704ca0df6f77473c16a",
+      "bytes": 10178,
+      "metadataPath": "assets/nature/rocks/mossy_rock_08.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_09.png",
+      "gitBlobSha1": "080f82c7bd387354d9047712079881d0ee880a45",
+      "bytes": 1492,
+      "metadataPath": "assets/nature/rocks/mossy_rock_09.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_10.png",
+      "gitBlobSha1": "8c18941845babc84c457cc0a39b61e5e99b4ffde",
+      "bytes": 5079,
+      "metadataPath": "assets/nature/rocks/mossy_rock_10.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_11.png",
+      "gitBlobSha1": "ae67381f045963af697139a19cbacbf3b88b8fd8",
+      "bytes": 21008,
+      "metadataPath": "assets/nature/rocks/mossy_rock_11.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_12.png",
+      "gitBlobSha1": "b33c54c45c4cec491924b1cd20f0102a69bf3522",
+      "bytes": 2078,
+      "metadataPath": "assets/nature/rocks/mossy_rock_12.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_13.png",
+      "gitBlobSha1": "1c728e30af38d16055dc46a3cd9b5757d286620d",
+      "bytes": 13442,
+      "metadataPath": "assets/nature/rocks/mossy_rock_13.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_14.png",
+      "gitBlobSha1": "f68164e05b2dca45fc036387a45abdaad34ff052",
+      "bytes": 103494,
+      "metadataPath": "assets/nature/rocks/mossy_rock_14.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_15.png",
+      "gitBlobSha1": "7dab08aa5b2d38af8f8c4e161228b2daf02b1030",
+      "bytes": 142124,
+      "metadataPath": "assets/nature/rocks/mossy_rock_15.json"
+    },
+    {
+      "path": "assets/nature/rocks/mossy_rock_16.png",
+      "gitBlobSha1": "c6f05f27f96060af85cb8d13381a8903788f57db",
+      "bytes": 173037,
+      "metadataPath": "assets/nature/rocks/mossy_rock_16.json"
+    },
+    {
+      "path": "assets/nature/rocks/object_054.png",
+      "gitBlobSha1": "ddf3a111c9a2009c7239dbb525cfc8f300adaeb7",
+      "bytes": 2196,
+      "metadataPath": "assets/nature/rocks/object_054.json"
+    },
+    {
+      "path": "assets/nature/rocks/object_057.png",
+      "gitBlobSha1": "a411020f1e95e84da9cd4540512c4c133c423032",
+      "bytes": 1529,
+      "metadataPath": "assets/nature/rocks/object_057.json"
+    },
+    {
+      "path": "assets/nature/rocks/object_072.png",
+      "gitBlobSha1": "724210b0ebd83ff836d40ee40f8ffeaaf097daff",
+      "bytes": 10287,
+      "metadataPath": "assets/nature/rocks/object_072.json"
+    }
+  ]
+}

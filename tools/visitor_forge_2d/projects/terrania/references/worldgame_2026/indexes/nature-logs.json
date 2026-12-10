@@ -1,0 +1,36 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "nature/logs",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/nature/logs/fallen_log_01.png",
+      "gitBlobSha1": "15200c486783ccce8ae918265c8d5b1c15ace59c",
+      "bytes": 41006,
+      "metadataPath": "assets/nature/logs/fallen_log_01.json"
+    },
+    {
+      "path": "assets/nature/logs/object_051.png",
+      "gitBlobSha1": "83a06858c6b03e61cf83e1ca7471f0629a0cc447",
+      "bytes": 2883,
+      "metadataPath": "assets/nature/logs/object_051.json"
+    },
+    {
+      "path": "assets/nature/logs/object_053.png",
+      "gitBlobSha1": "f5ef5693dc45daea7e8f1c098b7b6ba7bd50a812",
+      "bytes": 4165,
+      "metadataPath": "assets/nature/logs/object_053.json"
+    },
+    {
+      "path": "assets/nature/logs/object_071.png",
+      "gitBlobSha1": "07ff8ecf25c0077dd952acc2c52cd0ce57c651b8",
+      "bytes": 2190,
+      "metadataPath": "assets/nature/logs/object_071.json"
+    }
+  ]
+}

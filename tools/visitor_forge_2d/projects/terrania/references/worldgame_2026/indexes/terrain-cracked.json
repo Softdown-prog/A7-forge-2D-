@@ -1,0 +1,66 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/cracked",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/cracked/cracked_earth_01.png",
+      "gitBlobSha1": "1ae8237cd206e35c3fd7e5d3aae183b29cbfc3bc",
+      "bytes": 43681,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_01.json"
+    },
+    {
+      "path": "assets/terrain/cracked/cracked_earth_02.png",
+      "gitBlobSha1": "943e3687b23afbd2f4bc7402a8f120036fe9630f",
+      "bytes": 43709,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_02.json"
+    },
+    {
+      "path": "assets/terrain/cracked/cracked_earth_03.png",
+      "gitBlobSha1": "32f1847f29692e26575c390bb35a31b9a958eaae",
+      "bytes": 44064,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_03.json"
+    },
+    {
+      "path": "assets/terrain/cracked/cracked_earth_04.png",
+      "gitBlobSha1": "cd5512c3ba427e89fb46d3a384de44474b4fb2aa",
+      "bytes": 46197,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_04.json"
+    },
+    {
+      "path": "assets/terrain/cracked/cracked_earth_05.png",
+      "gitBlobSha1": "25a639a9445bfbec02ba4a77e4a736d0f57219e4",
+      "bytes": 48575,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_05.json"
+    },
+    {
+      "path": "assets/terrain/cracked/cracked_earth_06.png",
+      "gitBlobSha1": "e4c4a2115804989e2d71895521527528892bbf74",
+      "bytes": 49944,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_06.json"
+    },
+    {
+      "path": "assets/terrain/cracked/cracked_earth_07.png",
+      "gitBlobSha1": "0d4b87636796bf21b6bb9b9e4ab14de11a0af51f",
+      "bytes": 42284,
+      "metadataPath": "assets/terrain/cracked/cracked_earth_07.json"
+    },
+    {
+      "path": "assets/terrain/cracked/object_35.png",
+      "gitBlobSha1": "98ae2a31c2eaa9aca35c66a56f8fd2be2c9a75f7",
+      "bytes": 43130,
+      "metadataPath": "assets/terrain/cracked/object_35.json"
+    },
+    {
+      "path": "assets/terrain/cracked/object_36.png",
+      "gitBlobSha1": "06303a065c293e7dd01e8f2fbc1bb2bdb6ee5a96",
+      "bytes": 38823,
+      "metadataPath": "assets/terrain/cracked/object_36.json"
+    }
+  ]
+}

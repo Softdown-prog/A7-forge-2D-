@@ -1,0 +1,60 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "nature/bushes",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/nature/bushes/flowering_bush_01.png",
+      "gitBlobSha1": "766dd86841c97702d0ea103de2b328bd7445aaae",
+      "bytes": 29430,
+      "metadataPath": "assets/nature/bushes/flowering_bush_01.json"
+    },
+    {
+      "path": "assets/nature/bushes/flowering_bush_02.png",
+      "gitBlobSha1": "bcc639f72a159b228c0bca9622ae323291b96457",
+      "bytes": 56063,
+      "metadataPath": "assets/nature/bushes/flowering_bush_02.json"
+    },
+    {
+      "path": "assets/nature/bushes/flowering_bush_03.png",
+      "gitBlobSha1": "e167ccfc96a65aa9d0a1d178c71f6a6f7c2fcf0f",
+      "bytes": 7638,
+      "metadataPath": "assets/nature/bushes/flowering_bush_03.json"
+    },
+    {
+      "path": "assets/nature/bushes/flowering_bush_04.png",
+      "gitBlobSha1": "029456a33fa2727a7daff2cf8470efab7f3054e6",
+      "bytes": 13364,
+      "metadataPath": "assets/nature/bushes/flowering_bush_04.json"
+    },
+    {
+      "path": "assets/nature/bushes/flowering_bush_05.png",
+      "gitBlobSha1": "3e916648f4b1d833e88d50ec7064e4658a91889e",
+      "bytes": 8249,
+      "metadataPath": "assets/nature/bushes/flowering_bush_05.json"
+    },
+    {
+      "path": "assets/nature/bushes/flowering_bush_06.png",
+      "gitBlobSha1": "94ac3dd1b13af5e394130b59738815914bb3af5b",
+      "bytes": 1571,
+      "metadataPath": "assets/nature/bushes/flowering_bush_06.json"
+    },
+    {
+      "path": "assets/nature/bushes/flowering_bush_07.png",
+      "gitBlobSha1": "1b7ec35817c29b98315a0429bdf47654de5d4457",
+      "bytes": 2162,
+      "metadataPath": "assets/nature/bushes/flowering_bush_07.json"
+    },
+    {
+      "path": "assets/nature/bushes/object_056.png",
+      "gitBlobSha1": "1f5169348e1caf992057fafc393f37ae341c10d1",
+      "bytes": 853,
+      "metadataPath": "assets/nature/bushes/object_056.json"
+    }
+  ]
+}

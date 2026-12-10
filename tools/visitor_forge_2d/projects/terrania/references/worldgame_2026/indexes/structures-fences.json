@@ -1,0 +1,24 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "structures/fences",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/structures/fences/object_044.png",
+      "gitBlobSha1": "9ed51c4b3b283c7b872587d3312da76a90ef75c5",
+      "bytes": 2510,
+      "metadataPath": "assets/structures/fences/object_044.json"
+    },
+    {
+      "path": "assets/structures/fences/object_058.png",
+      "gitBlobSha1": "f8dcca7f6757fd9329c85391164b95cb54862edd",
+      "bytes": 3288,
+      "metadataPath": "assets/structures/fences/object_058.json"
+    }
+  ]
+}

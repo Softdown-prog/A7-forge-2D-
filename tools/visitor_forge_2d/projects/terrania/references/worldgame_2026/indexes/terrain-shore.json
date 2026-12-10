@@ -1,0 +1,120 @@
+{
+  "contract": "A7_TERRANIA_ARCHIVE_INDEX_V1",
+  "projectId": "terrania",
+  "sourceRevision": "a2ad28e6acec3e905d36a331c7b7a47dde54464c",
+  "group": "terrain/shore",
+  "referenceOnly": true,
+  "trainingEligible": false,
+  "artApproved": false,
+  "runtimePromotion": false,
+  "entries": [
+    {
+      "path": "assets/terrain/shore/object_03.png",
+      "gitBlobSha1": "7d583b35d5c308fa799f73ce74897b6277b03aac",
+      "bytes": 30387,
+      "metadataPath": "assets/terrain/shore/object_03.json"
+    },
+    {
+      "path": "assets/terrain/shore/object_05.png",
+      "gitBlobSha1": "16bf50713d47d485cea6cd297545a1ac482c45e5",
+      "bytes": 35886,
+      "metadataPath": "assets/terrain/shore/object_05.json"
+    },
+    {
+      "path": "assets/terrain/shore/object_06.png",
+      "gitBlobSha1": "8a1e910890c39bff139544dd83adcfa1b08d7248",
+      "bytes": 36054,
+      "metadataPath": "assets/terrain/shore/object_06.json"
+    },
+    {
+      "path": "assets/terrain/shore/object_07.png",
+      "gitBlobSha1": "086faf92431866cccc88571497dcf8600da68388",
+      "bytes": 34378,
+      "metadataPath": "assets/terrain/shore/object_07.json"
+    },
+    {
+      "path": "assets/terrain/shore/object_08.png",
+      "gitBlobSha1": "517f2b3b4b2aed0da2ac1b1ba294deca3716b103",
+      "bytes": 36880,
+      "metadataPath": "assets/terrain/shore/object_08.json"
+    },
+    {
+      "path": "assets/terrain/shore/object_12.png",
+      "gitBlobSha1": "fe33726f145ce8898e26225b3fe9cfa1b647ee1d",
+      "bytes": 40396,
+      "metadataPath": "assets/terrain/shore/object_12.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_01.png",
+      "gitBlobSha1": "6e9b264db90ab8d9582ec97aa29fdb82c3b5ace3",
+      "bytes": 41390,
+      "metadataPath": "assets/terrain/shore/river_island_curve_01.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_02.png",
+      "gitBlobSha1": "1e0da808fd9535db0b811c88081b39238849926b",
+      "bytes": 37638,
+      "metadataPath": "assets/terrain/shore/river_island_curve_02.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_03.png",
+      "gitBlobSha1": "b3e8bf028d94e0998eb02d7f2ca8a94c9e9810f1",
+      "bytes": 38484,
+      "metadataPath": "assets/terrain/shore/river_island_curve_03.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_04.png",
+      "gitBlobSha1": "d3df940ee1b025cb4ad6a00c9af1d96b54890763",
+      "bytes": 40571,
+      "metadataPath": "assets/terrain/shore/river_island_curve_04.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_05.png",
+      "gitBlobSha1": "6949a57ce206d248b5c1459b3eb35d541da08e84",
+      "bytes": 39061,
+      "metadataPath": "assets/terrain/shore/river_island_curve_05.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_06.png",
+      "gitBlobSha1": "d4b5b8d3d2cb07e36e503c7411aea10beb8a9fc3",
+      "bytes": 38017,
+      "metadataPath": "assets/terrain/shore/river_island_curve_06.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_island_curve_07.png",
+      "gitBlobSha1": "948ce6cf417723677417452e0c7a4505b516f8e0",
+      "bytes": 40103,
+      "metadataPath": "assets/terrain/shore/river_island_curve_07.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_shore_curve_01.png",
+      "gitBlobSha1": "4ae86ccbd8ec2ed65c04b46a46a599e22385ed50",
+      "bytes": 38088,
+      "metadataPath": "assets/terrain/shore/river_shore_curve_01.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_shore_curve_02.png",
+      "gitBlobSha1": "fadea2cf87613b75c077a33d51411c9b18e4ca1a",
+      "bytes": 44384,
+      "metadataPath": "assets/terrain/shore/river_shore_curve_02.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_shore_curve_03.png",
+      "gitBlobSha1": "5ec9337faf7225b2d2b4adf26d21d319c4aeefb0",
+      "bytes": 44721,
+      "metadataPath": "assets/terrain/shore/river_shore_curve_03.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_shore_straight_01.png",
+      "gitBlobSha1": "e84c4f54a3f294c351217fe714eb291f38d9cb3f",
+      "bytes": 37076,
+      "metadataPath": "assets/terrain/shore/river_shore_straight_01.json"
+    },
+    {
+      "path": "assets/terrain/shore/river_shore_straight_02.png",
+      "gitBlobSha1": "3000206f8a534a3906384d7ae57fe1f2687d81de",
+      "bytes": 38331,
+      "metadataPath": "assets/terrain/shore/river_shore_straight_02.json"
+    }
+  ]
+}
