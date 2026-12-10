@@ -29,9 +29,9 @@ class LiveProjection(unittest.TestCase):
                 self.assertEqual(json.loads(receipt.read_text())['status'],'queued')
                 with (attempt/'test.log').open('wb') as log:
                     child=subprocess.Popen([sys.executable,'-c',
-                        "import time,sys; print('A7_CI_EVENT checkout start',flush=True); print('A7_CI_EVENT checkout pass',flush=True); print('A7_CI_EVENT unit start',flush=True); print('SECRET=never-publish',flush=True); time.sleep(.7); print('A7_CI_EVENT unit pass' if sys.argv[1]=='0' else '1 failed in 0.70s',flush=True); sys.exit(int(sys.argv[1]))",str(code)],stdout=log)
+                        "import time,sys; print('A7_CI_EVENT checkout start',flush=True); print('A7_CI_EVENT checkout pass',flush=True); print('A7_CI_EVENT unit start',flush=True); print('SECRET=never-publish',flush=True); sys.stdin.read(1); print('A7_CI_EVENT unit pass' if sys.argv[1]=='0' else '1 failed in 0.70s',flush=True); sys.exit(int(sys.argv[1]))",str(code)],stdout=log,stdin=subprocess.PIPE)
                     try:
-                        limit=time.monotonic()+.5
+                        limit=time.monotonic()+10
                         while time.monotonic()<limit:
                             p.snapshot(folder,attempt,started,'queued')
                             active=json.loads(receipt.read_text())
@@ -40,11 +40,14 @@ class LiveProjection(unittest.TestCase):
                             time.sleep(.01)
                         self.assertEqual(active['status'],'running')
                         self.assertEqual(active['currentStage'],'unit')
-                        self.assertEqual(child.wait(timeout=5),code)
+                        child.stdin.write(b'x'); child.stdin.close()
+                        self.assertEqual(child.wait(timeout=10),code)
                     finally:
                         if child.poll() is None:
                             child.kill()
                             child.wait()
+                        if child.stdin and not child.stdin.closed:
+                            child.stdin.close()
                 p.snapshot(folder,attempt,started,'passed' if code==0 else 'failed',code,p.now(),1)
                 final=json.loads(receipt.read_text())
                 self.assertEqual(final['exitCode'],code)
