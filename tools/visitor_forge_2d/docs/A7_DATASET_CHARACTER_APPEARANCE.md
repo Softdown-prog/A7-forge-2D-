@@ -40,3 +40,5 @@ Sem deploy, treinamento, alteração de catálogo ou promoção.
 Testes de composição raster usam imagens sintéticas; homologação
 real do backend e qualidade visual continuam pendentes. A próxima
 V5.2 exige vistas reais, não espelhamento da frente.
+
+Continuação: [projeções direcionais V5.2](A7_DATASET_CHARACTER_VIEWS.md).
