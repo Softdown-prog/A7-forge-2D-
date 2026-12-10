@@ -56,3 +56,5 @@ Testes de contrato usam fixtures de raster e cinemática; não
 comprovam qualidade de movimento real, estabilidade de apoio
 ou integração com pesos treinados. Próximo V5.4: correção
 anatômica/visual, sem apagar falhas originais.
+
+Continuação: [revisão e correção V5.4](A7_DATASET_CHARACTER_MOTION_REVIEW.md).

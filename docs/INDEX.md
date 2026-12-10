@@ -107,3 +107,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Projeções direcionais V5.2](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_VIEWS.md) — quatro vistas 2D independentes.
 
 - [Animações V5.3](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_ANIMATION.md) — clipes 2D com quatro direções.
+
+- [Revisão de movimento V5.4](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MOTION_REVIEW.md) — diagnóstico anatômico e subdivisão temporal.

@@ -1218,3 +1218,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_animation.py)
 - [test_dataset_character_animation.py](../tools/visitor_forge_2d/tests/test_dataset_character_animation.py)
 - [A7_DATASET_CHARACTER_ANIMATION.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_ANIMATION.md)
+
+## Revisão de movimento V5.4
+
+- [dataset_character_motion_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_motion_review.py)
+- [test_dataset_character_motion_review.py](../tools/visitor_forge_2d/tests/test_dataset_character_motion_review.py)
+- [A7_DATASET_CHARACTER_MOTION_REVIEW.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MOTION_REVIEW.md)
