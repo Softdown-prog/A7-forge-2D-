@@ -134,3 +134,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 
 - [Acabamento V7.4](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_FINISH.md).
 - [Pausa temporária do CI](A7_CI_MANUAL_TEMPORARY.md).
+
+## Treinadores orgânicos (CPU)
+
+- [Acabamento de madeira, folhas e pedra](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md) — treinamento explícito e consumo versionado do Dataset Forge; sem promoção automática.

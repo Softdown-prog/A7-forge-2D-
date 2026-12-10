@@ -1297,3 +1297,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [test_dataset_directional_finish.py](../tools/visitor_forge_2d/tests/test_dataset_directional_finish.py)
 - [A7_DATASET_DIRECTIONAL_FINISH.md](../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_FINISH.md)
 - [A7_CI_MANUAL_TEMPORARY.md](A7_CI_MANUAL_TEMPORARY.md)
+
+## Treinamento orgânico V1
+
+- [organic_surface_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_surface_training.py)
+- [test_organic_surface_training.py](../tools/visitor_forge_2d/tests/test_organic_surface_training.py)
+- [A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md)
