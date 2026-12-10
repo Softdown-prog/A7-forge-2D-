@@ -42,3 +42,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [primitive_optimization.py](primitive_optimization.py) — comparação de alternativas compactas e estabilidade multiescala. [Contrato](../../../docs/A7_PRIMITIVE_OPTIMIZATION.md).
 
 - [experimental_composition.py](experimental_composition.py) — composição experimental isolada. [Contrato](../../../docs/A7_EXPERIMENTAL_COMPOSITION.md).
+
+- [dataset_bridge.py](dataset_bridge.py) — interoperabilidade experimental com comandos Dataset Forge. [Contrato](../../../docs/A7_DATASET_BRIDGE.md).

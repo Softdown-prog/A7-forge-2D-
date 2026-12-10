@@ -87,3 +87,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Otimização V3.8](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_OPTIMIZATION.md) — receitas compactas com retenção multiescala.
 
 - [Composição experimental V3.9](../tools/visitor_forge_2d/docs/A7_EXPERIMENTAL_COMPOSITION.md) — recuperação isolada com diagnóstico do asset completo.
+
+- [Ponte Dataset Forge V4.0](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md) — handoff íntegro de comandos analíticos.

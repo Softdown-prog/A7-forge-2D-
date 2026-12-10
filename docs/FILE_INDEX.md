@@ -1158,3 +1158,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [experimental_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/experimental_composition.py)
 - [test_experimental_composition.py](../tools/visitor_forge_2d/tests/test_experimental_composition.py)
 - [A7_EXPERIMENTAL_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_EXPERIMENTAL_COMPOSITION.md)
+
+## Ponte Dataset Forge V4.0
+
+- [dataset_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_bridge.py)
+- [test_dataset_bridge.py](../tools/visitor_forge_2d/tests/test_dataset_bridge.py)
+- [A7_DATASET_BRIDGE.md](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md)
