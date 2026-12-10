@@ -38,3 +38,5 @@ real. Não executar automaticamente em produção ou promover arte.
 Integração com resultados do piloto e pesos reais continua
 dependente de evidências disponíveis. Próxima V6.5: homologação
 integrada com evidência real e avaliação visual.
+
+Continuação: [homologação V6.5](A7_CHARACTER_QUALIFICATION.md).

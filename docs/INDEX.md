@@ -121,3 +121,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 - [Diagnóstico visual V6.3](../tools/visitor_forge_2d/docs/A7_CHARACTER_VISUAL_REVIEW.md) — métricas de raster e conformidade de estilo.
 
 - [Refinamento V6.4](../tools/visitor_forge_2d/docs/A7_CHARACTER_REFINEMENT.md) — correções limitadas, sem alterar pesos.
+
+- [Homologação V6.5](../tools/visitor_forge_2d/docs/A7_CHARACTER_QUALIFICATION.md) — diagnóstico, refinamento e verificação integrada.

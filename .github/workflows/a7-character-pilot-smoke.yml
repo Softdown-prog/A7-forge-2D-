@@ -6,6 +6,9 @@ on:
       - '.github/workflows/a7-character-pilot-smoke.yml'
       - 'tools/visitor_forge_2d/pyproject.toml'
       - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_qualification.py'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_refinement.py'
+      - 'tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_visual_review.py'
 permissions:
   contents: read
 jobs:
@@ -77,12 +80,18 @@ jobs:
         run: |
           sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/pilot.json"))["resultSha256"])')
           python -m visitor_forge_2d.dataset_character_visual_review --pilot-dir pilot-smoke/results --pilot-sha "$sha" --output pilot-smoke/results/visual-review.json
+      - name: Integrated technical qualification and deliberate clipping probe
+        if: always() && hashFiles('pilot-smoke/results/pilot.json') != ''
+        run: |
+          sha=$(python -c 'import json; print(json.load(open("pilot-smoke/results/pilot.json"))["resultSha256"])')
+          python -m visitor_forge_2d.dataset_character_qualification --pilot-dir pilot-smoke/results --pilot-sha "$sha" --dataset-checkout dataset-v062 --output pilot-smoke/qualification --probe-clipping
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: public-synthetic-character-pilot
           path: |
             pilot-smoke/results/
+            pilot-smoke/qualification/
             pilot-smoke/anatomy/report.json
             pilot-smoke/appearance/report.json
           retention-days: 7

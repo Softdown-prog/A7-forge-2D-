@@ -1260,3 +1260,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [dataset_character_refinement.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_refinement.py)
 - [test_dataset_character_refinement.py](../tools/visitor_forge_2d/tests/test_dataset_character_refinement.py)
 - [A7_CHARACTER_REFINEMENT.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_REFINEMENT.md)
+
+## Homologação V6.5
+
+- [dataset_character_qualification.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_qualification.py)
+- [test_dataset_character_qualification.py](../tools/visitor_forge_2d/tests/test_dataset_character_qualification.py)
+- [A7_CHARACTER_QUALIFICATION.md](../tools/visitor_forge_2d/docs/A7_CHARACTER_QUALIFICATION.md)
