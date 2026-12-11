@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1077 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1079 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1118,6 +1118,7 @@ Mapa físico de 1077 arquivos versionados, um link por caminho, incluindo este �
 - [correction_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/correction_learning.py)
 - [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
 - [operator_experience_corpus.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_experience_corpus.py)
+- [operator_decision_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_decision_training.py)
 - [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
 - [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)
 - [organic_surface_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_surface_training.py)
@@ -1271,6 +1272,7 @@ Mapa físico de 1077 arquivos versionados, um link por caminho, incluindo este �
 - [test_faceted_geometry.py](../tools/visitor_forge_2d/tests/test_faceted_geometry.py)
 - [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
 - [test_operator_experience_corpus.py](../tools/visitor_forge_2d/tests/test_operator_experience_corpus.py)
+- [test_operator_decision_training.py](../tools/visitor_forge_2d/tests/test_operator_decision_training.py)
 - [test_knight_ik_pilot.py](../tools/visitor_forge_2d/tests/test_knight_ik_pilot.py)
 - [test_knowledge_component_review.py](../tools/visitor_forge_2d/tests/test_knowledge_component_review.py)
 - [test_knowledge_composition.py](../tools/visitor_forge_2d/tests/test_knowledge_composition.py)

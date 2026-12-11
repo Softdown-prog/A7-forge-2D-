@@ -369,14 +369,62 @@ intenções e notas privadas; guardar fora do Git. Quatro testes sintéticos
 cobrem partição, quarentena, duplicação, vínculos e caminhos. Não treina
 nem altera pesos ou Dataset Forge.
 
+## Incremento V1.8 — treinador experimental de decisão CPU
+
+Módulo operator_decision_training.py. Aprende somente a escolher um
+campo de correção (offset, opacity, parameters, style, visible), para
+uma camada já indicada pela observação. Não aprende coordenadas,
+seleção de família, linguagem natural nem desenho completo. Naive Bayes
+categórico com suavização de Laplace; sem dependência adicional de GPU.
+Entradas: família, categoria única da observação, nomes das métricas,
+visibilidade atual e composição simples/múltipla. Não recebe a nova
+receita, resultado posterior, identificadores ou texto da observação.
+Saída é uma proposta de ação, nunca uma alteração automática do plano.
+Abstém-se para atributo inédito ou margem inferior a 0,10; pontuação
+não calibrada como probabilidade de sucesso artístico.
+
+Reaudita manifesto e inventário V1.7 e exige os hashes canônicos
+de inventário e revisão. A revisão separada A7_OPERATOR_DECISION_REVIEW_V1
+contém inventory_sha256, reviewer e entries: cada entrada com
+sample_sha256, decision (approve/reject), note e quatro booleanos
+source_checked, criteria_predeclared, groups_reviewed, comparison_reviewed.
+Aprovação exige os quatro verdadeiros, source_kind live_claimed,
+duas execuções concluídas, melhoria métrica sem regressão e exatamente
+uma camada/campo alterado. A revisão humana deve verificar origem real,
+critério anterior ao retry, agrupamento semântico e comparação; o
+software não autentica o revisor nem prova essas declarações. Sintéticos,
+desconhecidos e itens sem revisão ficam excluídos. Inventário não é
+modificado ou promovido. Não fabricar aprovações para liberar o piloto.
+
+Mínimos experimentais: 16/6/6 exemplos e 8/3/3 grupos independentes
+em treino/validação/teste; duas classes de ação no treino e dois grupos
+por classe. Ajuste apenas no treino, comparação da validação contra
+maioria e regras fixas; contabiliza cobertura, acerto total e acerto
+condicional à decisão. Teste reservado, sem avaliação nesta etapa.
+Mínimos são gates do piloto, não garantias de generalização.
+A comparação avalia imitação de ações revisadas, não melhora visual
+causada pelo modelo. Não há integração automática à execução.
+
+```sh
+python -m visitor_forge_2d.operator_decision_training \
+  --root evidence --manifest manifest.json --review review.json \
+  --inventory-sha HASH_CANONICO_INVENTARIO --review-sha HASH_CANONICO_REVISAO \
+  --output decision-pilot
+```
+
+Saída exclusiva model.json e report.json, com hashes, classes,
+contagens e métricas. Não alterar checkpoints anteriores ou publicar
+pesos automaticamente. Três testes sintéticos de unidade; acerto do
+algoritmo em exemplos de teste unitário não comprova generalização.
+Nenhum corpus real, treino ou homologação é fornecido neste incremento.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
 - Reutilizar o planejador atual onde o contrato for compatível, sem
   converter atributos de relevo em geometria arbitrária.
 - Vincular preparação e estados intermediários auditados; registrar critérios congelados e revisão comparativa independente; revisar o inventário em lote real, com critérios pré-declarados e aprovação independente antes de liberar corpus.
-- Adicionar seleção aprendida de ferramentas e avaliação independente
-  contra planos determinísticos, antes de treinar ou promover.
+- Homologar piloto de decisão com experiências reais revisadas; avaliar teste retido e comparar propostas executadas contra regras. Depois ampliar para seleção de ferramentas.
 - Integrar modelos existentes via adaptadores com identidade de checkpoint.
 
 Testes usam transporte e PNG sintéticos, não pesos reais. Não declaram
