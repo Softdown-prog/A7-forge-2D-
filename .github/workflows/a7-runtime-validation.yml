@@ -17,10 +17,15 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - name: Validate provenance, queue and updater
-        run: python3 -m unittest discover -s tests -v
-      - name: Build and test the installed runtime
-        if: github.event_name == 'workflow_dispatch'
+      - name: Build candidate runtime
         run: |
           docker build --platform linux/amd64 -f Dockerfile --build-arg "A7_RUNTIME_SHA=$GITHUB_SHA" -t a7-runtime:ci ..
-          bash tests/smoke.sh a7-runtime:ci
+      - name: Validate provenance, queue, neural modules and updater in installed runtime
+        run: |
+          docker run --rm --network none --read-only \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=64m \
+            --mount "type=bind,source=$PWD/tests,target=/tests,readonly" \
+            --workdir /tmp --entrypoint python \
+            a7-runtime:ci -m unittest discover -s /tests -v
+      - name: Smoke test the same installed runtime
+        run: bash tests/smoke.sh a7-runtime:ci
