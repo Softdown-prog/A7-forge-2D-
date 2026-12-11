@@ -1378,3 +1378,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_mass_2d.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_mass_2d.py)
 - [test_organic_mass_2d.py](../tools/visitor_forge_2d/tests/test_organic_mass_2d.py)
 - [A7_ORGANIC_MASS_2D.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_MASS_2D.md)
+
+## Encaixes orgânicos P1
+- [organic_mass_attachments.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_mass_attachments.py)
+- [test_organic_mass_attachments.py](../tools/visitor_forge_2d/tests/test_organic_mass_attachments.py)
+- [A7_ORGANIC_MASS_ATTACHMENTS.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_MASS_ATTACHMENTS.md)
