@@ -1,45 +1,23 @@
-# docs
+# Documentação técnica do A7
 
-Documentos técnicos do Forge. Alguns descrevem ferramentas antigas removidas; confirme no índice geral se o módulo está ativo.
+Catálogo por responsabilidade. Os oito grupos abaixo indexam 113 documentos de conteúdo existentes nesta revisão, incluindo documentação do pacote, documentos gerais e runbooks. As páginas de encaminhamento não contam como segundo documento. Classificação por assunto principal, não certificação de vigência. Consulte a implementação e AGENTS.md antes de usar documentos de versões anteriores.
 
-## Arquivos desta pasta
+| Área | Documentos | Entrada |
+|---|---:|---|
+| Arquitetura e contratos gerais | 5 | [architecture/](architecture/README.md) |
+| Aprendizado e treinamento | 17 | [learning/](learning/README.md) |
+| Inferência e modelos | 10 | [inference/](inference/README.md) |
+| Motor, desenho e geometria | 35 | [engine/](engine/README.md) |
+| Referências e conhecimento visual | 8 | [reference/](reference/README.md) |
+| Operação, manuais e infraestrutura | 13 | [operations/](operations/README.md) |
+| Avaliação e homologação | 15 | [quality/](quality/README.md) |
+| Histórico e versões anteriores | 10 | [history/](history/README.md) |
 
-- [A7_ABYSSAL_PIRATE_V4.md](A7_ABYSSAL_PIRATE_V4.md)
-- [A7_AREA_SPELLS.md](A7_AREA_SPELLS.md)
-- [A7_ART_PLANNER_V1.md](A7_ART_PLANNER_V1.md)
-- [A7_ASSET_DELIVERY.md](A7_ASSET_DELIVERY.md)
-- [A7_CANVAS_DETAIL.md](A7_CANVAS_DETAIL.md)
-- [A7_COLOR_QA.md](A7_COLOR_QA.md)
-- [A7_DESIGN_FORM.md](A7_DESIGN_FORM.md)
-- [A7_DRAW_ENGINE_V2.md](A7_DRAW_ENGINE_V2.md)
-- [A7_GENERAL_DRAWING.md](A7_GENERAL_DRAWING.md)
-- [A7_LOCALIZED_FINISH.md](A7_LOCALIZED_FINISH.md)
-- [A7_PIRATE_V2.md](A7_PIRATE_V2.md)
-- [A7_PIRATE_V3.md](A7_PIRATE_V3.md)
-- [A7_PIXEL_POLISH.md](A7_PIXEL_POLISH.md)
-- [A7_PROJECTILES.md](A7_PROJECTILES.md)
-- [A7_REFERENCE_EXTRACT.md](A7_REFERENCE_EXTRACT.md)
-- [A7_REFERENCE_FIT.md](A7_REFERENCE_FIT.md)
-- [A7_REFERENCE_STATIC.md](A7_REFERENCE_STATIC.md)
-- [A7_SELECTIVE_CI.md](A7_SELECTIVE_CI.md)
-- [A7_SWORD_TRAILS.md](A7_SWORD_TRAILS.md)
-- [A7_VOLUMETRIC_V1.md](A7_VOLUMETRIC_V1.md)
-- [A7_VOLUME_ANIMATION.md](A7_VOLUME_ANIMATION.md)
-- [A7_VOLUME_IK.md](A7_VOLUME_IK.md)
-- [A7_VOLUME_MASKS.md](A7_VOLUME_MASKS.md)
-- [ACABAMENTO_RENDER_2D.md](ACABAMENTO_RENDER_2D.md)
-- [ANGICO_GOLDEN_V1.md](ANGICO_GOLDEN_V1.md)
-- [ARCHITECTURE.md](ARCHITECTURE.md)
-- [ART_AUTHOR.md](ART_AUTHOR.md)
-- [DESENHO_2D.md](DESENHO_2D.md)
-- [FENCE_SCENERY.md](FENCE_SCENERY.md)
-- [FLOWER_BEDS.md](FLOWER_BEDS.md)
-- [OPEN_SOURCE_REFERENCE_MATRIX.md](OPEN_SOURCE_REFERENCE_MATRIX.md)
-- [OPERACAO_VISUAL.md](OPERACAO_VISUAL.md)
-- [ORGANIC_SCENERY.md](ORGANIC_SCENERY.md)
-- [PROCEDURAL_LAB.md](PROCEDURAL_LAB.md)
-- [REUSABLE_COMPONENT_GALLERY.md](REUSABLE_COMPONENT_GALLERY.md)
-- [TREE_VISUAL_REFERENCE_V1.md](TREE_VISUAL_REFERENCE_V1.md)
-- [WORKERS.md](WORKERS.md)
+## Política de organização
 
-[Índice geral por responsabilidade](../../../docs/INDEX.md) · [Inventário completo de arquivos](../../../docs/FILE_INDEX.md)
+- Novos contratos entram no grupo correspondente; uma fonte canônica por documento. Os índices só apontam para ela.
+- 11 documentos foram movidos fisicamente nesta fase. Os antigos caminhos são páginas de encaminhamento; as seções de primeiro nível foram mantidas quando existiam. Demais arquivos continuam na localização original até auditoria de consumidores; não confundir organização do índice com movimentação física completa.
+- Scripts, caminhos em código e exemplos de terminal continuam relativos ao checkout ou diretório indicado pelo documento, não ao diretório do Markdown. Runbooks permanecem próximos dos serviços.
+- Não renomear identificadores de contratos, não mover evidências binárias e não atualizar política de CI por reorganização.
+
+[Regras de agentes](../../../AGENTS.md) · [Índice geral](../../../docs/INDEX.md) · [Inventário](../../../docs/FILE_INDEX.md).

@@ -298,7 +298,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [A7_VOLUME_MASKS.md](../tools/visitor_forge_2d/docs/A7_VOLUME_MASKS.md)
 - [ACABAMENTO_RENDER_2D.md](../tools/visitor_forge_2d/docs/ACABAMENTO_RENDER_2D.md)
 - [ANGICO_GOLDEN_V1.md](../tools/visitor_forge_2d/docs/ANGICO_GOLDEN_V1.md)
-- [ARCHITECTURE.md](../tools/visitor_forge_2d/docs/ARCHITECTURE.md)
+- [ARCHITECTURE.md](../tools/visitor_forge_2d/docs/ARCHITECTURE.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/history/ARCHITECTURE.md)
 - [ART_AUTHOR.md](../tools/visitor_forge_2d/docs/ART_AUTHOR.md)
 - [DESENHO_2D.md](../tools/visitor_forge_2d/docs/DESENHO_2D.md)
 - [FENCE_SCENERY.md](../tools/visitor_forge_2d/docs/FENCE_SCENERY.md)
@@ -1273,7 +1273,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
 - [test_dataset_inference.py](../tools/visitor_forge_2d/tests/test_dataset_inference.py)
-- [A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md)
+- [A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/inference/A7_DATASET_INFERENCE.md)
 
 ## Planejador Dataset Forge V4.2
 
@@ -1285,7 +1285,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
 - [test_dataset_object_inference.py](../tools/visitor_forge_2d/tests/test_dataset_object_inference.py)
-- [A7_DATASET_OBJECT_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md)
+- [A7_DATASET_OBJECT_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/inference/A7_DATASET_OBJECT_INFERENCE.md)
 
 ## Autocrítica V4.4
 
@@ -1303,7 +1303,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [dataset_anatomy_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_anatomy_inference.py)
 - [test_dataset_anatomy_inference.py](../tools/visitor_forge_2d/tests/test_dataset_anatomy_inference.py)
-- [A7_DATASET_ANATOMY_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md)
+- [A7_DATASET_ANATOMY_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/inference/A7_DATASET_ANATOMY_INFERENCE.md)
 
 ## Aparência V5.1
 
@@ -1339,7 +1339,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [dataset_character_models.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_character_models.py)
 - [test_dataset_character_models.py](../tools/visitor_forge_2d/tests/test_dataset_character_models.py)
-- [A7_DATASET_CHARACTER_MODELS.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MODELS.md)
+- [A7_DATASET_CHARACTER_MODELS.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MODELS.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/inference/A7_DATASET_CHARACTER_MODELS.md)
 
 ## Benchmark de checkpoints V6.1
 
@@ -1406,7 +1406,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [organic_surface_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_surface_training.py)
 - [test_organic_surface_training.py](../tools/visitor_forge_2d/tests/test_organic_surface_training.py)
-- [A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md)
+- [A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_SURFACE_TRAINING.md)
 
 - [organic_surface_application.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_surface_application.py)
 - [test_organic_surface_application.py](../tools/visitor_forge_2d/tests/test_organic_surface_application.py)
@@ -1416,7 +1416,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)
 - [test_organic_geometry_training.py](../tools/visitor_forge_2d/tests/test_organic_geometry_training.py)
-- [A7_ORGANIC_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_GEOMETRY_TRAINING.md)
+- [A7_ORGANIC_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_GEOMETRY_TRAINING.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_GEOMETRY_TRAINING.md)
 
 - [organic_recipe_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_recipe_composition.py)
 - [test_organic_recipe_composition.py](../tools/visitor_forge_2d/tests/test_organic_recipe_composition.py)
@@ -1436,14 +1436,14 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [organic_training_campaign.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_training_campaign.py)
 - [test_organic_training_campaign.py](../tools/visitor_forge_2d/tests/test_organic_training_campaign.py)
-- [A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TRAINING_CAMPAIGN.md)
+- [A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TRAINING_CAMPAIGN.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_TRAINING_CAMPAIGN.md)
 
 - [organic_campaign.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/organic_campaign.py)
 - [ORGANIC_CAMPAIGN_RUNBOOK.md](../tools/visitor_forge_2d/runtime/ORGANIC_CAMPAIGN_RUNBOOK.md)
 - [test_organic_campaign.py](../tools/visitor_forge_2d/runtime/tests/test_organic_campaign.py)
 
 - [primitive_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/primitive_geometry_training.py)
-- [A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md)
+- [A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md)
 - [test_primitive_geometry_training.py](../tools/visitor_forge_2d/tests/test_primitive_geometry_training.py)
 
 - [dev_pool.py](../tools/a7_dev_pool/dev_pool.py)
@@ -1453,12 +1453,12 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
 - [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
-- [A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_FOUNDATION_GEOMETRY_TRAINING.md)
+- [A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_FOUNDATION_GEOMETRY_TRAINING.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/learning/A7_FOUNDATION_GEOMETRY_TRAINING.md)
 
 - [arch_composition_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/arch_composition_training.py)
 - [arch_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_preview.py)
 - [test_arch_composition_training.py](../tools/visitor_forge_2d/tests/test_arch_composition_training.py)
-- [A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ARCH_COMPOSITION_TRAINING.md)
+- [A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ARCH_COMPOSITION_TRAINING.md) — encaminhamento; [canônico](../tools/visitor_forge_2d/docs/learning/A7_ARCH_COMPOSITION_TRAINING.md)
 
 ## Lote 002 — verificação geométrica
 - [canvas_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/canvas_geometry.py)
@@ -1517,3 +1517,26 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [domains/engine/README.md](domains/engine/README.md)
 - [domains/mcp/README.md](domains/mcp/README.md)
 - [domains/operations/README.md](domains/operations/README.md)
+
+## Documentação técnica — grupos da fase 04
+
+- [architecture/README.md](../tools/visitor_forge_2d/docs/architecture/README.md)
+- [learning/README.md](../tools/visitor_forge_2d/docs/learning/README.md)
+- [inference/README.md](../tools/visitor_forge_2d/docs/inference/README.md)
+- [engine/README.md](../tools/visitor_forge_2d/docs/engine/README.md)
+- [reference/README.md](../tools/visitor_forge_2d/docs/reference/README.md)
+- [operations/README.md](../tools/visitor_forge_2d/docs/operations/README.md)
+- [quality/README.md](../tools/visitor_forge_2d/docs/quality/README.md)
+- [history/README.md](../tools/visitor_forge_2d/docs/history/README.md)
+
+- [history/ARCHITECTURE.md](../tools/visitor_forge_2d/docs/history/ARCHITECTURE.md) — canônico
+- [inference/A7_DATASET_ANATOMY_INFERENCE.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_ANATOMY_INFERENCE.md) — canônico
+- [inference/A7_DATASET_CHARACTER_MODELS.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_CHARACTER_MODELS.md) — canônico
+- [inference/A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_INFERENCE.md) — canônico
+- [inference/A7_DATASET_OBJECT_INFERENCE.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_OBJECT_INFERENCE.md) — canônico
+- [learning/A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_ARCH_COMPOSITION_TRAINING.md) — canônico
+- [learning/A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_FOUNDATION_GEOMETRY_TRAINING.md) — canônico
+- [learning/A7_ORGANIC_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_GEOMETRY_TRAINING.md) — canônico
+- [learning/A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_SURFACE_TRAINING.md) — canônico
+- [learning/A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_TRAINING_CAMPAIGN.md) — canônico
+- [learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md) — canônico

@@ -4,6 +4,8 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 
 Para triagem rápida, use o [mapa por responsabilidade](domains/README.md). A [migração incremental](domains/MIGRATION.md) preserva contratos e caminhos durante a transição.
 
+Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/docs/README.md).
+
 ## Qual ferramenta usar
 
 | Tarefa | Entrada de código | Documentação |
@@ -92,17 +94,17 @@ Para triagem rápida, use o [mapa por responsabilidade](domains/README.md). A [m
 
 - [Ponte Dataset Forge V4.0](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md) — handoff íntegro de comandos analíticos.
 
-- [Inferência Dataset Forge V4.1](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md) — previsão experimental de primitivas sem promoção.
+- [Inferência Dataset Forge V4.1](../tools/visitor_forge_2d/docs/inference/A7_DATASET_INFERENCE.md) — previsão experimental de primitivas sem promoção.
 
 - [Planejador Dataset Forge V4.2](../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md) — interpretação controlada de pedidos em português.
 
-- [Geração composta V4.3](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md) — inferência de grafos com contatos validados.
+- [Geração composta V4.3](../tools/visitor_forge_2d/docs/inference/A7_DATASET_OBJECT_INFERENCE.md) — inferência de grafos com contatos validados.
 
 - [Autocrítica V4.4](../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md) — correção topológica sem alvo e avaliação posterior.
 
 - [Personagens V4.5](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_RIG.md) — rig frontal e contatos verificados.
 
-- [Inferência anatômica V5.0](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md) — previsão experimental de rig por pesos.
+- [Inferência anatômica V5.0](../tools/visitor_forge_2d/docs/inference/A7_DATASET_ANATOMY_INFERENCE.md) — previsão experimental de rig por pesos.
 
 - [Aparência V5.1](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_APPEARANCE.md) — roupas e equipamentos procedurais.
 
@@ -114,7 +116,7 @@ Para triagem rápida, use o [mapa por responsabilidade](domains/README.md). A [m
 
 - [Pré-homologação Terrania V5.5](../tools/visitor_forge_2d/docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md) — contrato de atlas e bloqueios de integração.
 
-- [Modelos de personagem V6.0](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MODELS.md) — integração canônica e paridade raster.
+- [Modelos de personagem V6.0](../tools/visitor_forge_2d/docs/inference/A7_DATASET_CHARACTER_MODELS.md) — integração canônica e paridade raster.
 
 - [Benchmark V6.1](../tools/visitor_forge_2d/docs/A7_CHARACTER_CHECKPOINT_BENCHMARK.md) — comparação operacional de checkpoints.
 
@@ -139,7 +141,7 @@ Para triagem rápida, use o [mapa por responsabilidade](domains/README.md). A [m
 
 ## Treinadores orgânicos (CPU)
 
-- [Acabamento de madeira, folhas e pedra](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md) — treinamento explícito e consumo versionado do Dataset Forge; sem promoção automática.
+- [Acabamento de madeira, folhas e pedra](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_SURFACE_TRAINING.md) — treinamento explícito e consumo versionado do Dataset Forge; sem promoção automática.
 
 ## Worker pool de desenvolvimento
 
