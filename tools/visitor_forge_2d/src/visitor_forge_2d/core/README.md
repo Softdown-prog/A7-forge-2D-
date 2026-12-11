@@ -9,3 +9,5 @@ Desenho de formas 2D legado e exportação; manter compatibilidade de receitas e
 - [shape_recipe.py](shape_recipe.py)
 
 [Índice geral por responsabilidade](../../../../../docs/INDEX.md) · [Inventário completo de arquivos](../../../../../docs/FILE_INDEX.md)
+
+- [canvas_geometry.py](canvas_geometry.py) — transformações vetoriais determinísticas e subdivisão Bézier, sem render.
