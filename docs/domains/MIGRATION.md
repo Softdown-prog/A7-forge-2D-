@@ -1,0 +1,20 @@
+# Reorganização do A7 — plano incremental
+
+Baseline `72d9fab9b746425457bcf55b31cbf4ac8dac6d5a`. Na consulta inicial havia nove PRs abertos (#210–#218), vários em desenho e geração. Não rebasear, fechar ou mesclar esses PRs como parte desta etapa. Não mudar comportamento para conseguir organizar pastas.
+
+| Fase | Entrega | Critério de saída |
+|---|---|---|
+| 01 | Inventário e navegação por domínio | Links válidos, nenhuma mudança de implementação |
+| 02 | Separar treino/inferência do desenho no pacote | Mapa de imports, aliases e wheel smoke; manter CLI e imports públicos |
+| 03 | Separar módulos de aprendizado do runtime operacional | Testes de runtime, Docker, checkpoints e fila; preservar paths/formatos externos |
+| 04 | Organizar documentação canônica e histórico | Links internos e externos auditados; sem versões concorrentes de contratos |
+| 05 | MCP e Dev Pool | Escopo A7 validado, revisar referências LHS e testes; manter compatibilidade |
+| 06 | Receitas, catálogos, exemplos e projetos | Manifestos, fixtures e consumidores válidos; manter dados privados fora do Git |
+| 07 | Testes, diagnóstico e CI | Seletores e caminhos atualizados; preservar gates e política CI vigente |
+| 08 | Consolidação e homologação | Inventário atualizado, suíte integral, smoke de wheel/runtime e documentação final |
+
+Proposta física (a confirmar após mapa de dependências): novos grupos de código `learning/` e/ou `inference/` dentro do pacote existente; nomes de módulos públicos intactos. O runtime pode ganhar grupos internos próprios, sem substituir o pacote de autoria. Documentação organizada por domínio, contratos com fonte única. MCP e Dev Pool já têm raízes distintas; não mover só para trocar nomes.
+
+Em cada fase: criar branch sobre main atual, checar PRs concorrentes e referências, mover por responsabilidade sem refatorar comportamento no mesmo diff, atualizar mapa/índice, executar testes relevantes ou registrar explicitamente o bloqueio, abrir PR e não declarar homologação sem evidência. Para mudança de layout Python, checar `__path__`, package-data, wheel, imports relativos, execução `python -m`, scripts, CI e consumidores externos. Não alterar a política de CI manual sem autorização.
+
+Status da fase 01: proposta neste PR; demais fases pendentes. A próxima fase deve começar pelos módulos de treino e inferência de menor acoplamento; verificar PRs concorrentes antes de selecionar arquivos.

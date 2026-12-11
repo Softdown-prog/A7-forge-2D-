@@ -8,7 +8,7 @@ Estado desta revisão: a main anterior retirou a autoria genérica 2D do pacote 
 
 ## Navegação obrigatória
 
-Comece por [docs/INDEX.md](docs/INDEX.md). Ele leva à pasta da ferramenta, README local, contratos, exemplos e testes. Para achar um arquivo específico, consulte [docs/FILE_INDEX.md](docs/FILE_INDEX.md).
+Comece pelo [mapa curto por responsabilidade](docs/domains/README.md) e pelo [plano de migração](docs/domains/MIGRATION.md) antes de reorganizar arquivos. Em seguida consulte [docs/INDEX.md](docs/INDEX.md). Ele leva à pasta da ferramenta, README local, contratos, exemplos e testes. Para achar um arquivo específico, consulte [docs/FILE_INDEX.md](docs/FILE_INDEX.md).
 
 - Código de desenho 2D preservado: core, effects e drawing_2d.
 - Análise de referências: reference_analysis.

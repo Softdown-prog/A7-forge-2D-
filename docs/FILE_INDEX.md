@@ -1418,3 +1418,14 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [components.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/components.tsv)
 - [reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_components.py)
 - [test_reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_components.py)
+
+## docs/domains — navegação por responsabilidade
+
+- [domains/MIGRATION.md](domains/MIGRATION.md)
+- [domains/README.md](domains/README.md)
+- [domains/ai/README.md](domains/ai/README.md)
+- [domains/assets/README.md](domains/assets/README.md)
+- [domains/documentation/README.md](domains/documentation/README.md)
+- [domains/engine/README.md](domains/engine/README.md)
+- [domains/mcp/README.md](domains/mcp/README.md)
+- [domains/operations/README.md](domains/operations/README.md)
