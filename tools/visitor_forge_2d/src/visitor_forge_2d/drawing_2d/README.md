@@ -115,3 +115,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [arch_preview.py](arch_preview.py) — prévia das receitas Canvas do arco.
 
 - [transform_verifier.py](transform_verifier.py) — verificador do Lote 002 oficial. [Contrato](../../../docs/A7_TRANSFORM_VERIFICATION.md).
+
+- [relation_verifier.py](relation_verifier.py) — validação determinística das relações do Lote 003; [contrato](../../../docs/A7_RELATION_VERIFICATION.md).

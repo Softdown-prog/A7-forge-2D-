@@ -1361,3 +1361,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
 - [test_transform_verifier.py](../tools/visitor_forge_2d/tests/test_transform_verifier.py)
 - [A7_TRANSFORM_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md)
+
+## Lote 003 — regiões e interseções
+- [region_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/region_geometry.py)
+- [relation_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/relation_verifier.py)
+- [test_relation_verifier.py](../tools/visitor_forge_2d/tests/test_relation_verifier.py)
+- [A7_RELATION_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_RELATION_VERIFICATION.md)
