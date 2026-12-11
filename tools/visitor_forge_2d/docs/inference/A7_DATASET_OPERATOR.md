@@ -418,6 +418,55 @@ pesos automaticamente. Três testes sintéticos de unidade; acerto do
 algoritmo em exemplos de teste unitário não comprova generalização.
 Nenhum corpus real, treino ou homologação é fornecido neste incremento.
 
+## Incremento V1.9 — inferência de decisão e campanha inicial
+
+O comando propose-correction consome contexto V1.8 (plan, observations,
+criteria), camada explícita e checkpoint identificado por hash canônico.
+Valida contrato, código exato do treinador, contagens de classes,
+vocabulário, identidade das amostras e flags. A proposta contém ação
+ou abstenção, pontuações, regra de referência e hashes. Nunca gera
+valores de parâmetros, modifica o plano ou chama a API. O checkpoint
+não é autenticado só pelo hash; usar apenas artefato de treino confiável.
+
+```sh
+python -m visitor_forge_2d.dataset_operator propose-correction \
+  --context context.json --layer-id shape --model decision-pilot/model.json \
+  --model-sha HASH_CANONICO_MODELO --output proposal.json
+python -m visitor_forge_2d.dataset_operator prepare-decision-campaign \
+  --output campaign.json
+```
+
+A campanha é um roteiro executável por etapas manuais, não evidência.
+20 grupos fixados antes de ver resultados, 40 pares planejados (24 treino,
+8 validação, 8 teste). Cada grupo tem dois estudos de um círculo ou elipse
+com aparência e tamanho próprios: deslocamento para alinhar centro da
+caixa visível e ajuste de raio para corrigir largura. Metas escalares
+e tolerância de 0,025 predefinidas. Alocação deliberada de grupos
+12/4/4 usando split_for, não amostragem proporcional 80/10/10.
+Nenhuma API é chamada na preparação. São casos controlados de autoria
+procedural para execução real no painel, não referências naturais nem
+prova de diversidade artística.
+
+Procedimento por caso: guardar campanha e hash antes da execução; salvar
+plan em arquivo e execute com plan_sha256 e journal exclusivos. Inspecionar
+PNG, conferir observação (não presumir erro), construir feedback revise
+vinculado ao hash de bytes do journal e com proposed_change; construir
+criteria V1.6 com a lista predefinida e hash do feedback. Congelar ambos
+antes do retry; record-feedback gera plano de revisão; execute, link-correction
+e evaluate-correction geram evidências. Manter arquivos em raiz privada,
+montar manifesto V1.7 com grupos intactos e hashes de bytes. Revisar
+resultados e origem de modo independente; não inventar aprovações.
+Se os mínimos de exemplos ou grupos não forem atingidos, ampliar
+campanha após análise, sem alterar gates ou mover grupos entre splits.
+A campanha usa apenas duas ações; regra fixa pode acertar todas.
+O piloto mede funcionamento e imitação; superioridade exige casos
+ambíguos independentes e avaliação em desenhos reais. Não liberar
+teste para ajuste de hiperparâmetros.
+
+Dois testes unitários adicionais (checkpoint/proposta e campanha).
+Sem coleta real ou treinamento nesta revisão. Próxima etapa:
+executar a campanha na VPS e produzir relatório de evidência.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

@@ -63,5 +63,53 @@ class DecisionTests(unittest.TestCase):
             trainer._examples(inventory, review)
 
 
+
+    def test_pinned_model_proposal_and_rejections(self):
+        import hashlib
+        from pathlib import Path
+        stats = trainer._fit_counts(rows() + rows())
+        model = {"schema": trainer.MODEL, "algorithm": "categorical_naive_bayes_v1",
+                 "inventory_sha256": "a"*64, "review_sha256": "b"*64,
+                 "trainer_sha256": hashlib.sha256(Path(trainer.__file__).read_bytes()).hexdigest(),
+                 "train_samples": [f"{i:064x}" for i in range(16)], "stats": stats,
+                 "margin": trainer.MARGIN, "automatic_execution": False,
+                 "reviewer_identity_verified": False, **op.FLAGS}
+        plan = op.prepare_decision_campaign()["cases"][0]["plan"]
+        context = {"plan": plan, "observations": [{"layer_id": "shape", "category": "placement",
+                                                  "note": "Move"}], "criteria": []}
+        original = deepcopy(context)
+        result = op.propose_correction(context, "shape", model, op.digest(model))
+        self.assertEqual(result["action"], "offset")
+        self.assertFalse(result["execution_authorized"])
+        self.assertEqual(context, original)
+        with self.assertRaises(ValueError):
+            op.propose_correction(context, "shape", model, "0"*64)
+        bad = deepcopy(model)
+        bad["stats"]["counts"]["offset"][0]["circle"] += 1
+        with self.assertRaises(ValueError):
+            op.propose_correction(context, "shape", bad, op.digest(bad))
+        bad = deepcopy(model)
+        bad["trainer_sha256"] = "0"*64
+        with self.assertRaises(ValueError):
+            op.propose_correction(context, "shape", bad, op.digest(bad))
+
+    def test_campaign_predeclares_grouped_cases(self):
+        campaign = op.prepare_decision_campaign()
+        self.assertEqual(campaign, op.prepare_decision_campaign())
+        self.assertEqual(campaign["counts"], {"train": 24, "validation": 8, "test": 8})
+        self.assertEqual(len(campaign["cases"]), 40)
+        self.assertFalse(campaign["executed"])
+        self.assertFalse(campaign["training_eligible"])
+        groups = {}
+        for case in campaign["cases"]:
+            self.assertEqual(case["split"], corpus.split_for(case["group_id"]))
+            self.assertEqual(case["plan_sha256"], op.validate(case["plan"]))
+            self.assertEqual(case["case_sha256"], op.digest(
+                {k: v for k, v in case.items() if k != "case_sha256"}))
+            groups.setdefault(case["group_id"], set()).update(case["proposed_change"]["replace"])
+        self.assertEqual(len(groups), 20)
+        self.assertTrue(all(v == {"offset", "parameters"} for v in groups.values()))
+
+
 if __name__ == "__main__":
     unittest.main()

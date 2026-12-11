@@ -814,10 +814,128 @@ def evaluate_correction(raw, feedback, retry_raw, criteria, artifacts=None, retr
     return report
 
 
+
+DECISION_PROPOSAL = "A7_OPERATOR_DECISION_PROPOSAL_V1"
+
+
+def propose_correction(context, layer_id, model, expected_sha):
+    """Use a pinned experimental checkpoint; never apply or invent a patch."""
+    from . import operator_decision_training as trainer
+    require(digest(model) == _hash(expected_sha), "decision model digest mismatch")
+    fields(model, ("schema", "algorithm", "inventory_sha256", "review_sha256",
+                   "trainer_sha256", "train_samples", "stats", "margin",
+                   "automatic_execution", "reviewer_identity_verified", *FLAGS))
+    require(model["schema"] == trainer.MODEL and model["algorithm"] == "categorical_naive_bayes_v1"
+            and model["trainer_sha256"] == hashlib.sha256(Path(trainer.__file__).read_bytes()).hexdigest()
+            and model["margin"] == trainer.MARGIN and model["automatic_execution"] is False
+            and model["reviewer_identity_verified"] is False
+            and all(model[k] is False for k in FLAGS), "incompatible decision model")
+    for key in ("inventory_sha256", "review_sha256"):
+        _hash(model[key])
+    samples = model["train_samples"]
+    require(isinstance(samples, list) and trainer.MIN_ROWS["train"] <= len(samples) <= 256
+            and samples == sorted(set(samples)), "invalid training sample identities")
+    for sha in samples:
+        _hash(sha)
+    stats = model["stats"]
+    fields(stats, ("class_counts", "vocab", "counts"))
+    prior, vocab, counts = stats["class_counts"], stats["vocab"], stats["counts"]
+    require(isinstance(prior, dict) and 2 <= len(prior) <= len(trainer.ACTIONS)
+            and set(prior) <= set(trainer.ACTIONS)
+            and all(type(n) is int and 1 <= n <= len(samples) for n in prior.values())
+            and sum(prior.values()) == len(samples), "invalid class counts")
+    fields(counts, prior)
+    require(isinstance(vocab, list) and len(vocab) == 5, "invalid model vocabulary")
+    allowed = ({f for _, f, _ in ROUTES}, REVIEW_CATEGORIES, None,
+               {"visible", "hidden"}, {"single", "multiple"})
+    for i, values in enumerate(vocab):
+        require(isinstance(values, list) and 1 <= len(values) <= 64
+                and all(isinstance(v, str) for v in values)
+                and values == sorted(set(values)), "invalid vocabulary entries")
+        if i == 2:
+            for value in values:
+                terms = value.split(",")
+                require(value == "none" or (terms == sorted(set(terms))
+                        and set(terms) <= IMAGE_METRICS), "invalid metric vocabulary")
+        else:
+            require(set(values) <= allowed[i], "unexpected vocabulary")
+    for action, vectors in counts.items():
+        require(isinstance(vectors, list) and len(vectors) == 5, "invalid count vectors")
+        for i, vector in enumerate(vectors):
+            require(isinstance(vector, dict) and set(vector) <= set(vocab[i])
+                    and all(type(n) is int and 1 <= n <= prior[action] for n in vector.values())
+                    and sum(vector.values()) == prior[action], "invalid feature counts")
+    for i, values in enumerate(vocab):
+        require(set(values) == set().union(*(set(v[i]) for v in counts.values())),
+                "unused model vocabulary")
+    require(len(canonical(context)) <= 131072, "decision context exceeds budget")
+    x = trainer.features(context, layer_id)
+    result = trainer._predict(stats, x)
+    return {"schema": DECISION_PROPOSAL, "model_sha256": expected_sha,
+            "context_sha256": digest(context), "layer_id": layer_id,
+            "features": list(x), "action": result["action"], "reason": result["reason"],
+            "scores": result["scores"], "fixed_rule_action": trainer.RULES.get(x[1]),
+            "execution_authorized": False, "target_used": False, **FLAGS}
+
+
+def prepare_decision_campaign():
+    """Predeclare a small balanced, deterministic set of real-render experiments."""
+    from . import operator_experience_corpus as corpus
+    # Groups are fixed before seeing outcomes; proportions deliberately oversample holdouts.
+    quotas = {"train": 12, "validation": 4, "test": 4}
+    groups = {s: [] for s in corpus.SPLITS}
+    for i in range(10000):
+        group = f"operator-pilot-01-{i:04d}"
+        split = corpus.split_for(group)
+        if len(groups[split]) < quotas[split]:
+            groups[split].append(group)
+        if all(len(groups[s]) == quotas[s] for s in quotas):
+            break
+    require(all(len(groups[s]) == quotas[s] for s in quotas), "group allocation failed")
+    cases = []
+    for index, (split, group) in enumerate((s, g) for s in corpus.SPLITS for g in groups[s]):
+        family = "circle" if index % 2 == 0 else "ellipse"
+        radius = round(.115 + index * .003, 3)
+        params = ({"center": [.40, .50], "radius": radius} if family == "circle" else
+                  {"center": [.40, .50], "radii": [radius, .095], "angle": 0})
+        plan = {"schema": PLAN, "intent": "controlled geometry correction pilot",
+                "size": 96, "supersample": 2, "layers": [
+                    {"id": "shape", "family": family, "parameters": params,
+                     "style": {"fill": [30 + index * 9, 110, 180, 255],
+                               "stroke": None, "stroke_width": 0},
+                     "offset": [0, 0], "opacity": 1, "visible": True}]}
+        enlarged = strict_json(canonical(params))
+        if family == "circle":
+            enlarged["radius"] = round(radius + .045, 3)
+        else:
+            enlarged["radii"][0] = round(radius + .045, 3)
+        for action, category, replacement, metric, desired in (
+                ("offset", "placement", {"offset": [.20, 0]}, "bbox_center_x", .60),
+                ("parameters", "geometry", {"parameters": enlarged}, "bbox_width",
+                 round(2*(radius+.045), 3))):
+            case = {"id": group + "-" + action, "group_id": group, "split": split,
+                    "plan": plan, "plan_sha256": validate(plan),
+                    "observation": {"layer_id": "shape", "category": category,
+                                    "note": "Controlled requirement mismatch; verify the actual image."},
+                    "proposed_change": {"layer_id": "shape", "replace": replacement},
+                    "criteria": [{"metric": metric, "desired": desired, "tolerance": .025}]}
+            cases.append({**case, "case_sha256": digest(case)})
+    return {"schema": "A7_OPERATOR_DECISION_CAMPAIGN_V1", "cases": cases,
+            "groups": quotas, "counts": {s: 2*n for s, n in quotas.items()},
+            "executed": False, "training_eligible": False, **FLAGS}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check")
+    proposal = sub.add_parser("propose-correction")
+    for key in ("context", "model", "output"):
+        proposal.add_argument("--" + key, type=Path, required=True)
+    proposal.add_argument("--model-sha", required=True)
+    proposal.add_argument("--layer-id", required=True)
+    campaign = sub.add_parser("prepare-decision-campaign")
+    campaign.add_argument("--output", type=Path, required=True)
     audit = sub.add_parser("audit-trajectory")
     audit.add_argument("--journal", type=Path, required=True)
     audit.add_argument("--artifacts", type=Path)
@@ -852,6 +970,18 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
+        if args.command in ("propose-correction", "prepare-decision-campaign"):
+            if args.command == "propose-correction":
+                context = strict_json(_read_bounded(args.context, 131072))
+                model = strict_json(_read_bounded(args.model, 1048576))
+                report = propose_correction(context, args.layer_id, model, args.model_sha)
+            else:
+                report = prepare_decision_campaign()
+            fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(canonical(report) + b"\n")
+            print(json.dumps({"schema": report["schema"], "sha256": digest(report)}))
+            return 0
         if args.command in ("record-feedback", "link-correction", "evaluate-correction"):
             raw = _read_bounded(args.journal, MAX_TRAJECTORY)
             feedback = strict_json(_read_bounded(args.feedback, 65536))
