@@ -39,3 +39,25 @@ ZIP baixado do artefato original, SHA-256 conferido; 200/200 aprovados, zero fal
 Maior erro em todos os checks: 1,4432899320127035e-15 (medidas da subdivisão quadrática); junção posicional 0 nos dois tipos, maior erro de tangente 1,27675647831893e-15. Hashes de splits: treino de9eb614787d1c434cf81425f577481234d5959c508dedff03f2a57a21e0e546, validação 063beaadca45c9fea75d9449416b54e269a490705f086fd05dc3ea00c8c09d68.
 
 O resultado é equivalência numérica neste lote, não aprendizado nem aprovação visual. A verificação de componentes do arco, conectividade, vão livre e área de formas compostas exige adaptação posterior ao contrato do piloto. Sem deploy, alterações de VPS, promoção de pesos ou reativação de workflows.
+
+
+## Consolidação do PR #209 (auditoria opcional do treino)
+
+O PR #208 já entregou o core canônico e o verificador oficial do Lote 002.
+O #209 havia desenvolvido um solver independente para o mesmo contrato,
+com 1.000/1.000 cálculos aprovados e sete testes focados na revisão histórica
+[395fdfb](https://github.com/Softdown-prog/A7-forge-2D-/tree/395fdfb8bc2d5bd720b108b2b759186002889161).
+Essa evidência permanece no histórico, sem duplicar a implementação na main.
+A integração preserva o default (somente 200 cálculos em validation);
+a opção explícita abaixo acrescenta a auditoria matemática dos 800 registros
+train e mantém métricas e falhas separadas em train_audit. Não há ajuste.
+O resultado de validation continua nos campos passed/failed/operations.
+O código de saída 1 também cobre falhas do treino se a opção for utilizada.
+
+```sh
+python3 -m visitor_forge_2d.transform_verifier --artifact "$A7_TRANSFORM_ARTIFACT" --audit-train --report lote002-full-audit.json
+```
+
+A execução histórica do #209 não homologa automaticamente esta consolidação.
+Os testes adicionais e a auditoria consolidada devem ser executados com o
+ZIP oficial antes da aprovação. Sem alteração de runtime ou Dataset.

@@ -77,6 +77,7 @@ class TransformTests(unittest.TestCase):
         report = v.verify(path)
         self.assertEqual((report["passed"],report["failed"],report["unique_inputs"]),(200,0,1000))
         self.assertTrue(all(s["count"]==20 for s in report["operations"].values()))
+        self.assertNotIn("train_audit",report)
         solve = g.solve
         def wrong(source):
             out = solve(source)
@@ -89,3 +90,29 @@ class TransformTests(unittest.TestCase):
         self.assertEqual(bad["failed"],20)
         self.assertEqual(bad["operations"]["translate"]["failed"],20)
         self.assertTrue(all("target" in f["checks"] for f in bad["operations"]["translate"]["failures"]))
+
+    @unittest.skipUnless(os.environ.get("A7_TRANSFORM_ARTIFACT"),"official ZIP not supplied")
+    def test_explicit_train_audit_keeps_validation_separate(self):
+        path = os.environ["A7_TRANSFORM_ARTIFACT"]
+        with patch.object(g,"solve",wraps=g.solve) as mocked:
+            result = v.verify(path,audit_train=True)
+        self.assertEqual(mocked.call_count,1000)
+        self.assertEqual((result["passed"],result["failed"]),(200,0))
+        self.assertEqual(result["split_counts"],{"train_integrity_only":0,"train_audited":800,"validation":200})
+        train = result["train_audit"]
+        self.assertEqual((train["count"],train["passed"],train["failed"]),(800,800,0))
+        self.assertTrue(all(s["count"]==80 for s in train["operations"].values()))
+
+    def test_evaluate_rows_does_not_use_target_for_solve(self):
+        src = {"operation":"translate","source":self.poly,"parameters":{"offset":[.1,.1]}}
+        target = g.solve(src)
+        q = v.polygon(target["program"])
+        measured = {"determinant":1,"source_signed_area":v.area(v.polygon(self.poly)),
+                    "target_signed_area":v.area(q),"orientation_reversed":False}
+        row = {"input":src,"target":copy.deepcopy(target),"measurements":measured,"sample_id":"regression"}
+        row["target"]["matrix"][4] += .01
+        with patch.object(g,"solve",wraps=g.solve) as mocked:
+            report = v.evaluate_rows([row])
+        mocked.assert_called_once_with(src)
+        self.assertEqual(report["translate"]["failed"],1)
+        self.assertIn("target",report["translate"]["failures"][0]["checks"])

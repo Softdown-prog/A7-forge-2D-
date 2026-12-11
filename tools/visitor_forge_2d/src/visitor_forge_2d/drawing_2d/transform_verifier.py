@@ -104,7 +104,29 @@ def checks(source, actual, target, measured):
     return errors
 
 
-def verify(archive):
+def evaluate_rows(rows):
+    stats = {op:{"count":0,"passed":0,"failed":0,"max_abs_error":{},"failures":[]} for op in g.FAMILIES}
+    for row in rows:
+        source = row["input"]
+        s = stats[source["operation"]]
+        s["count"] += 1
+        try:
+            result = g.solve(source)
+            errors = checks(source,result,row["target"],row["measurements"])
+            for k,v in errors.items():
+                s["max_abs_error"][k] = max(s["max_abs_error"].get(k,0),v)
+            failures = [k for k,v in errors.items() if not math.isfinite(v) or v > EPS]
+        except (ValueError, TypeError, KeyError, ArithmeticError) as e:
+            failures = [str(e)]
+        if failures:
+            s["failed"] += 1
+            s["failures"].append({"sample_id":row["sample_id"],"checks":failures})
+        else:
+            s["passed"] += 1
+    return stats
+
+
+def verify(archive, *, audit_train=False):
     path = Path(archive)
     g.require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 2_000_000, "invalid archive")
     raw = path.read_bytes()
@@ -120,7 +142,7 @@ def verify(archive):
         request = {"schema": "A7_TRANSFORM_REQUEST_V1", "train_seeds": SEEDS["train"], "validation_seeds": SEEDS["validation"], "per_family_per_seed": 20}
         g.require(m["schema"] == "A7_TRANSFORM_CORPUS_V1" and m["request"] == request and m["request_sha256"] == digest(canonical(request)) and m["families"] == list(g.FAMILIES) and m["protocol"] == "seed_group_in_domain" and m["count"] == 1000 and set(m["splits"]) == set(SEEDS), "invalid corpus contract")
         g.require(all(m.get(k) is v for k,v in {**FLAGS,"rgb_rendered":False,"png_written":False,"official_test_accessed":False,"exact_duplicates_checked":True}.items()), "invalid corpus flags")
-        ids, inputs, valid = set(), set(), []
+        ids, inputs, valid, training = set(), set(), [], []
         for split,seeds in SEEDS.items():
             manifest = m["splits"][split]
             schedule = [(seed,op,i) for seed in seeds for op in g.FAMILIES for i in range(20)]
@@ -139,39 +161,33 @@ def verify(archive):
                 ids.add(identity); inputs.add(fingerprint)
                 if split == "validation":
                     valid.append(row)
-    stats = {op:{"count":0,"passed":0,"failed":0,"max_abs_error":{},"failures":[]} for op in g.FAMILIES}
-    for row in valid:
-        source = row["input"]
-        s = stats[source["operation"]]
-        s["count"] += 1
-        try:
-            result = g.solve(source)
-            errors = checks(source,result,row["target"],row["measurements"])
-            for k,v in errors.items():
-                s["max_abs_error"][k] = max(s["max_abs_error"].get(k,0),v)
-            failures = [k for k,v in errors.items() if not math.isfinite(v) or v > EPS]
-        except (ValueError, TypeError, KeyError, ArithmeticError) as e:
-            failures = [str(e)]
-        if failures:
-            s["failed"] += 1
-            s["failures"].append({"sample_id":row["sample_id"],"checks":failures})
-        else:
-            s["passed"] += 1
-    return {"schema":"A7_TRANSFORM_VERIFICATION_V1","dataset_revision":REVISION,"zip_sha256":ZIP_SHA,"corpus_sha256":CORPUS_SHA,"split_sha256":{k:v["sha256"] for k,v in m["splits"].items()},"split_counts":{"train_integrity_only":800,"validation":len(valid)},"unique_inputs":len(inputs),"unique_samples":len(ids),"absolute_tolerance":EPS,"passed":sum(s["passed"] for s in stats.values()),"failed":sum(s["failed"] for s in stats.values()),"operations":stats,"art_approved":False,"training_approved":False}
+                elif audit_train:
+                    training.append(row)
+    stats = evaluate_rows(valid)
+    report = {"schema":"A7_TRANSFORM_VERIFICATION_V1","dataset_revision":REVISION,"zip_sha256":ZIP_SHA,"corpus_sha256":CORPUS_SHA,"split_sha256":{k:v["sha256"] for k,v in m["splits"].items()},"split_counts":{"train_integrity_only":800,"validation":len(valid)},"unique_inputs":len(inputs),"unique_samples":len(ids),"absolute_tolerance":EPS,"passed":sum(s["passed"] for s in stats.values()),"failed":sum(s["failed"] for s in stats.values()),"operations":stats,"art_approved":False,"training_approved":False}
+    if audit_train:
+        train_stats = evaluate_rows(training)
+        report["split_counts"] = {"train_integrity_only":0,"train_audited":len(training),"validation":len(valid)}
+        report["train_audit"] = {"count":len(training),"passed":sum(s["passed"] for s in train_stats.values()),"failed":sum(s["failed"] for s in train_stats.values()),"operations":train_stats}
+    return report
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--artifact", required=True)
     p.add_argument("--report", required=True, type=Path)
+    p.add_argument("--audit-train", action="store_true", help="Also calculate train separately; no fitting")
     a = p.parse_args()
     try:
-        report = verify(a.artifact)
+        report = verify(a.artifact, audit_train=a.audit_train)
         with a.report.open("x") as f:
             json.dump(report,f,indent=2,sort_keys=True,allow_nan=False)
             f.write("\n")
         print(f"Validation: {report['passed']} passed, {report['failed']} failed")
-        return 1 if report["failed"] else 0
+        if a.audit_train:
+            train = report["train_audit"]
+            print(f"Train audit: {train['passed']} passed, {train['failed']} failed")
+        return 1 if report["failed"] or report.get("train_audit", {}).get("failed", 0) else 0
     except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile) as e:
         p.exit(2,f"Corpus rejected: {e}\n")
 
