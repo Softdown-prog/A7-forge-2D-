@@ -26,4 +26,6 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 
 - [operator_decision_training.py](operator_decision_training.py) — aprendizado categórico CPU de decisões de correção, com revisão e baselines; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
 
+- [operator_vps_campaign.py](operator_vps_campaign.py) — executor sequencial da campanha e treino revisado; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
+
 [Mapa de IA](../../../../../docs/domains/ai/README.md) · [Mapa do pacote](../README.md).

@@ -467,6 +467,47 @@ Dois testes unitários adicionais (checkpoint/proposta e campanha).
 Sem coleta real ou treinamento nesta revisão. Próxima etapa:
 executar a campanha na VPS e produzir relatório de evidência.
 
+## Incremento V1.10 — execução na VPS existente
+
+Workflow manual a7-operator-vps.yml, sem push, cron ou gatilho por issue.
+Reutiliza runner self-hosted autorizado; não altera os workflows de CI,
+Dataset Forge, Painel, MCP, Docker, serviços ou credenciais. Configuração
+necessária no ambiente GitHub a7-operator-vps (proteger e limitar à main
+antes de usar): variável A7_OPERATOR_ROOT com diretório absoluto privado
+já existente e gravável pelo runner; A7_OPERATOR_PYTHON opcional com
+Python >=3.11 e Pillow já instalados (default python3); A7_OPERATOR_ORIGIN
+com origem autorizada do painel (HTTPS ou HTTP loopback); secret
+A7_PANEL_TOKEN existente/autorizado. Não colocar segredos em inputs,
+issues ou arquivos Git. Não criar nova porta para viabilizar o acesso.
+Confirmar label do runner, armazenamento persistente e disponibilidade
+do painel antes de dispatch. A concorrência do workflow só serializa
+este fluxo, não substitui admissão compartilhada dos outros jobs VPS.
+
+Actions > A7 Operator VPS campaign > Run workflow, main, operation=collect,
+runner_label existente, run_id novo. Coleta 40 pares (80 renderizações),
+sequencialmente, com planos e critérios congelados, journals, PNGs e
+comparações. Gera manifest.json, inventory.json e collection-result.json
+na pasta privada run_id. Guarda falha e histórico; interrompe na primeira
+falha técnica, sem repetir automaticamente e sem reutilizar run_id.
+Não cria revisão humana; live_claimed indica origem declarada, não
+autenticada. Correções predefinidas são controladas e não rótulos
+aprovados. Nenhum dado, imagem ou peso é enviado como artifact Actions.
+Somente contagens/hashes/resumo são registrados no log.
+
+Após inspeção independente, gravar review.json privado pelo operador,
+com as declarações V1.8 verificadas. Executar operation=train, mesmo
+run_id, inventory_sha e review_sha canônicos. Reaudita evidências e
+executa o treinador existente; decision-pilot/model.json e report.json
+ficam no mesmo diretório privado, sem promoção. A coleta não chama fit.
+Não executar treino antes dos mínimos e revisão; não inventar hashes.
+
+Alternativa no terminal autorizado: python -m visitor_forge_2d.operator_vps_campaign
+collect --root DIRETORIO_PRIVADO --run-id pilot-01, com origem e token no
+ambiente. Para train, usar os mesmos parâmetros e os dois hashes.
+Dois testes de contrato sintéticos adicionados; CI não acionado.
+Workflow candidato, sem confirmação de disponibilidade da configuração
+ou execução nesta sessão.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

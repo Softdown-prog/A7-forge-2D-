@@ -2,7 +2,7 @@
 
 Workflows GitHub Actions para motor, browser, áudio e runner. Preserve os contratos de seleção e segurança.
 
-## Workflows por responsabilidade (17)
+## Workflows por responsabilidade (18)
 
 | Workflow | Responsabilidade |
 |---|---|
@@ -10,6 +10,7 @@ Workflows GitHub Actions para motor, browser, áudio e runner. Preserve os contr
 | [a7-character-pilot-smoke.yml](a7-character-pilot-smoke.yml) | Piloto de personagem e Dataset |
 | [a7-dataset-character-parity.yml](a7-dataset-character-parity.yml) | Paridade de modelos Dataset |
 | [a7-dev-pool.yml](a7-dev-pool.yml) | Consulta de contexto autorizada via issue |
+| [a7-operator-vps.yml](a7-operator-vps.yml) | Coleta/treino do operador, manual, runner VPS existente |
 | [a7-directional-review-smoke.yml](a7-directional-review-smoke.yml) | Revisão direcional Dataset |
 | [a7-forge-2d-windows.yml](a7-forge-2d-windows.yml) | Diagnóstico Windows manual |
 | [a7-runtime-release.yml](a7-runtime-release.yml) | Release autorizado, não validação geral |
