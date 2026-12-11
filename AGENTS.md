@@ -50,3 +50,7 @@ nem dispensar os testes obrigatórios do release. Não remover testes.
 ## Pool de desenvolvimento (consulta primeiro)
 
 Para exploração de módulos do Forge, comece por [A7 Dev Pool](tools/a7_dev_pool/README.md): `/a7-dev context NOME_DO_MODULO`. Se a interface remota estiver disponível, envie como corpo de issue ou comentário autorizado e leia a resposta compacta; confira SHA antes de editar. Não confundir workers de consulta com agentes autônomos ou CI. Se não houver resposta confirmada, use o índice e leitura direta do GitHub. Não disparar jobs de produção para simples navegação.
+
+## Direção unificada de aprendizado (11/12/2026)
+
+O objetivo é uma IA geradora de assets de jogos, não geradores independentes por referência. Reutilizar representação de geometria, partes, relações, materiais e composição entre categorias; manter operações exatas determinísticas. Aprender decisões criativas ausentes da entrada, com comparação contra baselines, validação em combinações retidas e revisão artística. Ver [estudo unificado](tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/README.md). Não tratar referências visuais como treinamento aprovado, nem limitar o modelo à estética do Terrania.

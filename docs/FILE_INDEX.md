@@ -1397,3 +1397,24 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_mass_attachments.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_mass_attachments.py)
 - [test_organic_mass_attachments.py](../tools/visitor_forge_2d/tests/test_organic_mass_attachments.py)
 - [A7_ORGANIC_MASS_ATTACHMENTS.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_MASS_ATTACHMENTS.md)
+
+## Estudo unificado de assets Terrania
+- [Catálogo e plano](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/README.md)
+- [catalog.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/catalog.tsv)
+- [reference_catalog.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_catalog.py)
+- [test_reference_catalog.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_catalog.py)
+
+## Representação compartilhada de assets
+- [asset_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph.py)
+- [test_asset_graph.py](../tools/visitor_forge_2d/tests/test_asset_graph.py)
+- [A7_ASSET_GRAPH.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH.md)
+
+## Adaptadores do grafo compartilhado
+- [asset_graph_adapters.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph_adapters.py)
+- [test_asset_graph_adapters.py](../tools/visitor_forge_2d/tests/test_asset_graph_adapters.py)
+- [A7_ASSET_GRAPH_ADAPTERS.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH_ADAPTERS.md)
+
+## Regiões de referência de escudos e efeitos
+- [components.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/components.tsv)
+- [reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_components.py)
+- [test_reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_components.py)
