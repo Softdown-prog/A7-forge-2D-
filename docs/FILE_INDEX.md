@@ -1372,3 +1372,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [asset_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph.py)
 - [test_asset_graph.py](../tools/visitor_forge_2d/tests/test_asset_graph.py)
 - [A7_ASSET_GRAPH.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH.md)
+
+## Adaptadores do grafo compartilhado
+- [asset_graph_adapters.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph_adapters.py)
+- [test_asset_graph_adapters.py](../tools/visitor_forge_2d/tests/test_asset_graph_adapters.py)
+- [A7_ASSET_GRAPH_ADAPTERS.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH_ADAPTERS.md)
