@@ -707,6 +707,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## tools/visitor_forge_2d/runtime/a7_runtime
 
+- [README.md](../tools/visitor_forge_2d/runtime/a7_runtime/README.md)
 - [__init__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__init__.py)
 - [__main__.py](../tools/visitor_forge_2d/runtime/a7_runtime/__main__.py)
 - [artifact.py](../tools/visitor_forge_2d/runtime/a7_runtime/artifact.py)
@@ -719,10 +720,41 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [update.py](../tools/visitor_forge_2d/runtime/a7_runtime/update.py)
 - [worker.py](../tools/visitor_forge_2d/runtime/a7_runtime/worker.py)
 
+## tools/visitor_forge_2d/runtime/a7_runtime/drive
+
+- [__init__.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/__init__.py)
+- [client.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/client.py)
+- [job.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/job.py)
+- [state.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/state.py)
+- [storage.py](../tools/visitor_forge_2d/runtime/a7_runtime/drive/storage.py)
+
+## tools/visitor_forge_2d/runtime/a7_runtime/neural_core
+
+- [README.md](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/README.md)
+- [native_neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/native_neural.py)
+- [neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural.py)
+- [neural_backup.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_backup.py)
+- [neural_engine.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_engine.py)
+- [neural_exchange.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_exchange.py)
+- [neural_incremental.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_incremental.py)
+- [organic_campaign.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/organic_campaign.py)
+- [part_classifier.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/part_classifier.py)
+
 ## tools/visitor_forge_2d/runtime/tests
 
+- [drive_smoke.py](../tools/visitor_forge_2d/runtime/tests/drive_smoke.py)
+- [neural_smoke.py](../tools/visitor_forge_2d/runtime/tests/neural_smoke.py)
+- [part_classifier_smoke.py](../tools/visitor_forge_2d/runtime/tests/part_classifier_smoke.py)
 - [service_probe.py](../tools/visitor_forge_2d/runtime/tests/service_probe.py)
 - [smoke.sh](../tools/visitor_forge_2d/runtime/tests/smoke.sh)
+- [test_drive_queue.py](../tools/visitor_forge_2d/runtime/tests/test_drive_queue.py)
+- [test_native_neural.py](../tools/visitor_forge_2d/runtime/tests/test_native_neural.py)
+- [test_neural_backup.py](../tools/visitor_forge_2d/runtime/tests/test_neural_backup.py)
+- [test_neural_engine.py](../tools/visitor_forge_2d/runtime/tests/test_neural_engine.py)
+- [test_neural_exchange.py](../tools/visitor_forge_2d/runtime/tests/test_neural_exchange.py)
+- [test_neural_incremental.py](../tools/visitor_forge_2d/runtime/tests/test_neural_incremental.py)
+- [test_neural_layout.py](../tools/visitor_forge_2d/runtime/tests/test_neural_layout.py)
+- [test_organic_campaign.py](../tools/visitor_forge_2d/runtime/tests/test_organic_campaign.py)
 - [test_runtime.py](../tools/visitor_forge_2d/runtime/tests/test_runtime.py)
 
 ## tools/visitor_forge_2d/runtime_preview
@@ -1084,18 +1116,18 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Complementos do runtime neural
 
-- [neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural.py)
+- [neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural.py)
 - [neural_smoke.py](../tools/visitor_forge_2d/runtime/tests/neural_smoke.py)
 - [NEURAL_RUNBOOK.md](../tools/visitor_forge_2d/runtime/NEURAL_RUNBOOK.md)
 
 ## Backup neural
 
-- [neural_backup.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_backup.py)
+- [neural_backup.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_backup.py)
 - [test_neural_backup.py](../tools/visitor_forge_2d/runtime/tests/test_neural_backup.py)
 
 ## Aprendizado incremental neural
 
-- [neural_incremental.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_incremental.py)
+- [neural_incremental.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_incremental.py)
 - [test_neural_incremental.py](../tools/visitor_forge_2d/runtime/tests/test_neural_incremental.py)
 
 ## Corpus semântico de partes S1
@@ -1106,12 +1138,12 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Motor neural CPU V2
 
-- [neural_engine.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_engine.py)
+- [neural_engine.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_engine.py)
 - [test_neural_engine.py](../tools/visitor_forge_2d/runtime/tests/test_neural_engine.py)
 
 ## Handoff neural H1
 
-- [neural_exchange.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_exchange.py)
+- [neural_exchange.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_exchange.py)
 - [test_neural_exchange.py](../tools/visitor_forge_2d/runtime/tests/test_neural_exchange.py)
 - [COLAB_RUNBOOK.md](../tools/visitor_forge_2d/runtime/COLAB_RUNBOOK.md)
 
@@ -1129,7 +1161,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Experimento neural nativo V2.5
 
-- [native_neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/native_neural.py)
+- [native_neural.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/native_neural.py)
 - [test_native_neural.py](../tools/visitor_forge_2d/runtime/tests/test_native_neural.py)
 - [A7_NATIVE_NEURAL_RUNBOOK.md](../tools/visitor_forge_2d/runtime/A7_NATIVE_NEURAL_RUNBOOK.md)
 
@@ -1147,7 +1179,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Classificador de partes V2.8
 
-- [part_classifier.py](../tools/visitor_forge_2d/runtime/a7_runtime/part_classifier.py)
+- [part_classifier.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/part_classifier.py)
 - [part_classifier_smoke.py](../tools/visitor_forge_2d/runtime/tests/part_classifier_smoke.py)
 - [A7_PART_CLASSIFIER_RUNBOOK.md](../tools/visitor_forge_2d/runtime/A7_PART_CLASSIFIER_RUNBOOK.md)
 
@@ -1390,7 +1422,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [test_organic_training_campaign.py](../tools/visitor_forge_2d/tests/test_organic_training_campaign.py)
 - [A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TRAINING_CAMPAIGN.md)
 
-- [organic_campaign.py](../tools/visitor_forge_2d/runtime/a7_runtime/organic_campaign.py)
+- [organic_campaign.py](../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/organic_campaign.py)
 - [ORGANIC_CAMPAIGN_RUNBOOK.md](../tools/visitor_forge_2d/runtime/ORGANIC_CAMPAIGN_RUNBOOK.md)
 - [test_organic_campaign.py](../tools/visitor_forge_2d/runtime/tests/test_organic_campaign.py)
 
