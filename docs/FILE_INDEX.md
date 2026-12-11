@@ -1351,6 +1351,11 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
 - [A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_FOUNDATION_GEOMETRY_TRAINING.md)
 
+- [arch_composition_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_composition_training.py)
+- [arch_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_preview.py)
+- [test_arch_composition_training.py](../tools/visitor_forge_2d/tests/test_arch_composition_training.py)
+- [A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ARCH_COMPOSITION_TRAINING.md)
+
 ## Lote 002 — verificação geométrica
 - [canvas_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/canvas_geometry.py)
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)

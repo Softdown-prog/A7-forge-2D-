@@ -13,7 +13,7 @@ python3 -m unittest discover -s tools/visitor_forge_2d/tests -p test_transform_v
 python3 -m visitor_forge_2d.transform_verifier --artifact "$A7_TRANSFORM_ARTIFACT" --report lote002-report.json
 ```
 
-Só stdlib, sem GPU, NumPy, treino, render ou rede no verificador. Código de saída 0: todos passaram; 1: falhas geométricas com relatório por operação e ID; 2: corpus recusado/erro de entrada. O relatório não sobrescreve arquivo existente. Teste com ZIP é pulado explicitamente se a variável de ambiente não estiver presente; não equivale à homologação oficial.
+O cálculo e verificação usam stdlib, sem GPU, NumPy, treino, render ou rede. Use o ambiente do pacote A7 com a dependência Pillow já existente (importada por core/__init__.py). Código de saída 0: todos passaram; 1: falhas geométricas com relatório por operação e ID; 2: corpus recusado/erro de entrada. O relatório não sobrescreve arquivo existente. Teste com ZIP é pulado explicitamente se a variável de ambiente não estiver presente; não equivale à homologação oficial.
 
 Revisão geradora: 46a4f2d20388be705703b5682261e9d78aedd88b. SHA-256 ZIP ac994a1f13baaebe84169b9495f4ea75ce328cb5d6c6a91d856dc2f41ed0ed1a, corpus ca86099dc42d8e8a5246bd9acd8723e2f6a1818c242ec81c32bd08905abd9dd3. Verifica contrato A7_TRANSFORM_CORPUS_V1 e A7_TRANSFORM_SAMPLE_V1, revisão, hashes, request, flags, manifesto, contagem, agenda de famílias/seeds, proveniência e IDs canônicos. Os 800 registros de treino são lidos exclusivamente para integridade e deduplicação; somente os 200 de validação são calculados. Grupos 2001–2004 e 9201 disjuntos; 1000 IDs e 1000 entradas únicas. Sem alegar ausência de similaridade ou generalização OOD.
 
@@ -21,7 +21,7 @@ Matriz Canvas [a,b,c,d,e,f], coordenadas normalizadas Y para baixo, radianos. Co
 
 ## Evidência real — Python 3.13.5 em CPU
 
-ZIP baixado do artefato original, SHA-256 conferido; 200/200 aprovados, zero falhas. Seis testes locais aprovados em 0,309 s, incluindo execução integral, corrupção do ZIP, alvo alterado e injeção de erro de translação: 20 falhas atribuídas somente à translação e 200 chamadas ao solver (não 1000). Sem CI integral/manual A7 acionado. Blobs locais testados: core edbc1fdc9d9ff45e2666c56e4091f712ddc2d990, verificador 375bfef4070b4b9769ac4c4867286253c3602132, testes 6a2791d95ab97943628f1cbb24b68277e8f4de56.
+ZIP baixado do artefato original, SHA-256 conferido; 200/200 aprovados, zero falhas. Seis testes locais aprovados em 0,292 s com os arquivos originais de inicialização do pacote e exporter (Pillow 12.3.0), incluindo execução integral, corrupção do ZIP, alvo alterado e injeção de erro de translação: 20 falhas atribuídas somente à translação e 200 chamadas ao solver (não 1000). Sem CI integral/manual A7 acionado. Blobs locais testados: core edbc1fdc9d9ff45e2666c56e4091f712ddc2d990, verificador 375bfef4070b4b9769ac4c4867286253c3602132, testes 6a2791d95ab97943628f1cbb24b68277e8f4de56.
 
 | Operação | Aprovados | Maior erro absoluto contra alvo |
 |---|---:|---:|
