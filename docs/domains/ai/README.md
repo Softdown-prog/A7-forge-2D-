@@ -20,6 +20,7 @@ Mapa de navegação atualizado na fase 03. Treinamento, inferência e núcleo ne
 - [dataset_character_models.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_character_models.py)
 - [dataset_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
 - [dataset_object_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
+- [dataset_operator.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py) — operador por API, política explícita.
 - [dataset_planner.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
 - [dataset_self_critique.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 
@@ -73,6 +74,7 @@ Catálogos por tema: [treinamento](../../../tools/visitor_forge_2d/docs/learning
 - [A7_DATASET_DIRECTIONAL_SOURCE.md](../../../tools/visitor_forge_2d/docs/A7_DATASET_DIRECTIONAL_SOURCE.md)
 - [A7_DATASET_INFERENCE.md](../../../tools/visitor_forge_2d/docs/inference/A7_DATASET_INFERENCE.md)
 - [A7_DATASET_OBJECT_INFERENCE.md](../../../tools/visitor_forge_2d/docs/inference/A7_DATASET_OBJECT_INFERENCE.md)
+- [A7_DATASET_OPERATOR.md](../../../tools/visitor_forge_2d/docs/inference/A7_DATASET_OPERATOR.md)
 - [A7_DATASET_PLANNER.md](../../../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md)
 - [A7_DATASET_SELF_CRITIQUE.md](../../../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md)
 - [A7_EXPERIMENTAL_COMPOSITION.md](../../../tools/visitor_forge_2d/docs/A7_EXPERIMENTAL_COMPOSITION.md)

@@ -11,6 +11,7 @@ Modelos e adaptadores de inferência, planejamento e geração experimental. Nem
 - [A7_DATASET_CHARACTER_MODELS.md](A7_DATASET_CHARACTER_MODELS.md) — canônico nesta pasta
 - [A7_DATASET_INFERENCE.md](A7_DATASET_INFERENCE.md) — canônico nesta pasta
 - [A7_DATASET_OBJECT_INFERENCE.md](A7_DATASET_OBJECT_INFERENCE.md) — canônico nesta pasta
+- [A7_DATASET_OPERATOR.md](A7_DATASET_OPERATOR.md) — operador experimental por API.
 - [A7_DATASET_PLANNER.md](../A7_DATASET_PLANNER.md)
 - [A7_DATASET_SELF_CRITIQUE.md](../A7_DATASET_SELF_CRITIQUE.md)
 - [A7_EXPERIMENTAL_COMPOSITION.md](../A7_EXPERIMENTAL_COMPOSITION.md)

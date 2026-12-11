@@ -10,6 +10,8 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 
 - [dataset_inference.py](dataset_inference.py) — inferência NumPy experimental com pesos identificados e handoff V4.0. [Contrato](../../../docs/inference/A7_DATASET_INFERENCE.md).
 
+- [dataset_operator.py](dataset_operator.py) — execução experimental de planos pela API Dataset Forge. [Contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
+
 - [dataset_planner.py](dataset_planner.py) — gramática controlada PT-BR e plano verificável para inferência. [Contrato](../../../docs/A7_DATASET_PLANNER.md).
 
 - [dataset_object_inference.py](dataset_object_inference.py) — geração experimental de objetos por grafos. [Contrato](../../../docs/inference/A7_DATASET_OBJECT_INFERENCE.md).

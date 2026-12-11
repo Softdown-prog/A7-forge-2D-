@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1072 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1075 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -469,6 +469,7 @@ Mapa físico de 1072 arquivos versionados, um link por caminho, incluindo este �
 - [A7_DATASET_CHARACTER_MODELS.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_CHARACTER_MODELS.md)
 - [A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_INFERENCE.md)
 - [A7_DATASET_OBJECT_INFERENCE.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_OBJECT_INFERENCE.md)
+- [A7_DATASET_OPERATOR.md](../tools/visitor_forge_2d/docs/inference/A7_DATASET_OPERATOR.md)
 - [README.md](../tools/visitor_forge_2d/docs/inference/README.md)
 
 ## tools/visitor_forge_2d/docs/learning
@@ -1106,6 +1107,7 @@ Mapa físico de 1072 arquivos versionados, um link por caminho, incluindo este �
 - [dataset_character_models.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_character_models.py)
 - [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
 - [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
+- [dataset_operator.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py)
 - [dataset_planner.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
 - [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 
@@ -1257,6 +1259,7 @@ Mapa físico de 1072 arquivos versionados, um link por caminho, incluindo este �
 - [test_dataset_directional_source.py](../tools/visitor_forge_2d/tests/test_dataset_directional_source.py)
 - [test_dataset_inference.py](../tools/visitor_forge_2d/tests/test_dataset_inference.py)
 - [test_dataset_object_inference.py](../tools/visitor_forge_2d/tests/test_dataset_object_inference.py)
+- [test_dataset_operator.py](../tools/visitor_forge_2d/tests/test_dataset_operator.py)
 - [test_dataset_planner.py](../tools/visitor_forge_2d/tests/test_dataset_planner.py)
 - [test_dataset_self_critique.py](../tools/visitor_forge_2d/tests/test_dataset_self_critique.py)
 - [test_effect_area_spells.py](../tools/visitor_forge_2d/tests/test_effect_area_spells.py)
