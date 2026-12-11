@@ -1337,3 +1337,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_campaign.py](../tools/visitor_forge_2d/runtime/a7_runtime/organic_campaign.py)
 - [ORGANIC_CAMPAIGN_RUNBOOK.md](../tools/visitor_forge_2d/runtime/ORGANIC_CAMPAIGN_RUNBOOK.md)
 - [test_organic_campaign.py](../tools/visitor_forge_2d/runtime/tests/test_organic_campaign.py)
+
+- [primitive_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_geometry_training.py)
+- [A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md)
+- [test_primitive_geometry_training.py](../tools/visitor_forge_2d/tests/test_primitive_geometry_training.py)

@@ -106,3 +106,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_tree_composition.py](organic_tree_composition.py) — montagem 2D de árvore, partes aprendidas, contatos e máscaras visíveis. [Contrato](../../../docs/A7_ORGANIC_TREE_COMPOSITION.md).
 
 - [organic_training_campaign.py](organic_training_campaign.py) — executor local sequencial com checkpoints de etapa e logs. [Contrato](../../docs/A7_ORGANIC_TRAINING_CAMPAIGN.md).
+
+- [primitive_geometry_training.py](primitive_geometry_training.py) — classificação e regressão de suporte geométrico 2D. [Contrato](../../docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md).
