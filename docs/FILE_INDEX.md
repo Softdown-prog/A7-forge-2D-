@@ -751,9 +751,65 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/README.md)
 - [animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/animation.py)
+- [arch_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_preview.py)
+- [autonomous_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/autonomous_composition.py)
+- [component_recovery.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/component_recovery.py)
+- [composition_benchmark.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/composition_benchmark.py)
+- [dataset_character_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_animation.py)
+- [dataset_character_appearance.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_appearance.py)
+- [dataset_character_benchmark.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_benchmark.py)
+- [dataset_character_motion_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_motion_review.py)
+- [dataset_character_pilot.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_pilot.py)
+- [dataset_character_qualification.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_qualification.py)
+- [dataset_character_refinement.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_refinement.py)
+- [dataset_character_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_rig.py)
+- [dataset_character_views.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_views.py)
+- [dataset_character_visual_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_visual_review.py)
+- [dataset_directional_depth.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_depth.py)
+- [dataset_directional_detail.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_detail.py)
+- [dataset_directional_finish.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_finish.py)
+- [dataset_directional_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_review.py)
+- [dataset_directional_source.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_directional_source.py)
+- [experimental_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/experimental_composition.py)
 - [knowledge_component_review.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_component_review.py)
 - [knowledge_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_composition.py)
 - [knowledge_correction.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/knowledge_correction.py)
+- [organic_map_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_map_bridge.py)
+- [organic_parameter_distribution.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_parameter_distribution.py)
+- [organic_recipe_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_recipe_composition.py)
+- [organic_render_validation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_render_validation.py)
+- [organic_surface_application.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_surface_application.py)
+- [organic_tree_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_tree_composition.py)
+- [primitive_authoring.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_authoring.py)
+- [primitive_optimization.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_optimization.py)
+- [semantic_attachments.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_attachments.py)
+- [semantic_composition.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_composition.py)
+- [semantic_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/semantic_critique.py)
+- [terrania_character_preflight.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/terrania_character_preflight.py)
+- [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/learning
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/README.md)
+- [arch_composition_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/arch_composition_training.py)
+- [correction_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/correction_learning.py)
+- [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
+- [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
+- [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)
+- [organic_surface_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_surface_training.py)
+- [organic_training_campaign.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_training_campaign.py)
+- [primitive_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/primitive_geometry_training.py)
+
+## tools/visitor_forge_2d/src/visitor_forge_2d/inference
+
+- [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/README.md)
+- [dataset_anatomy_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_anatomy_inference.py)
+- [dataset_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_bridge.py)
+- [dataset_character_models.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_character_models.py)
+- [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
+- [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
+- [dataset_planner.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
+- [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 
 ## tools/visitor_forge_2d/src/visitor_forge_2d/effects
 
@@ -1119,13 +1175,13 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Aprendizado de correções V3.3
 
-- [correction_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/correction_learning.py)
+- [correction_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/correction_learning.py)
 - [test_correction_learning.py](../tools/visitor_forge_2d/tests/test_correction_learning.py)
 - [A7_CORRECTION_LEARNING.md](../tools/visitor_forge_2d/docs/A7_CORRECTION_LEARNING.md)
 
 ## Materiais e tonalidades V3.4
 
-- [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/material_learning.py)
+- [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
 - [test_material_learning.py](../tools/visitor_forge_2d/tests/test_material_learning.py)
 - [A7_MATERIAL_LEARNING.md](../tools/visitor_forge_2d/docs/A7_MATERIAL_LEARNING.md)
 
@@ -1161,31 +1217,31 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Ponte Dataset Forge V4.0
 
-- [dataset_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_bridge.py)
+- [dataset_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_bridge.py)
 - [test_dataset_bridge.py](../tools/visitor_forge_2d/tests/test_dataset_bridge.py)
 - [A7_DATASET_BRIDGE.md](../tools/visitor_forge_2d/docs/A7_DATASET_BRIDGE.md)
 
 ## Inferência Dataset Forge V4.1
 
-- [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_inference.py)
+- [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
 - [test_dataset_inference.py](../tools/visitor_forge_2d/tests/test_dataset_inference.py)
 - [A7_DATASET_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_INFERENCE.md)
 
 ## Planejador Dataset Forge V4.2
 
-- [dataset_planner.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_planner.py)
+- [dataset_planner.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
 - [test_dataset_planner.py](../tools/visitor_forge_2d/tests/test_dataset_planner.py)
 - [A7_DATASET_PLANNER.md](../tools/visitor_forge_2d/docs/A7_DATASET_PLANNER.md)
 
 ## Geração composta V4.3
 
-- [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_object_inference.py)
+- [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
 - [test_dataset_object_inference.py](../tools/visitor_forge_2d/tests/test_dataset_object_inference.py)
 - [A7_DATASET_OBJECT_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_OBJECT_INFERENCE.md)
 
 ## Autocrítica V4.4
 
-- [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_self_critique.py)
+- [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 - [test_dataset_self_critique.py](../tools/visitor_forge_2d/tests/test_dataset_self_critique.py)
 - [A7_DATASET_SELF_CRITIQUE.md](../tools/visitor_forge_2d/docs/A7_DATASET_SELF_CRITIQUE.md)
 
@@ -1197,7 +1253,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Inferência anatômica V5.0
 
-- [dataset_anatomy_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_anatomy_inference.py)
+- [dataset_anatomy_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_anatomy_inference.py)
 - [test_dataset_anatomy_inference.py](../tools/visitor_forge_2d/tests/test_dataset_anatomy_inference.py)
 - [A7_DATASET_ANATOMY_INFERENCE.md](../tools/visitor_forge_2d/docs/A7_DATASET_ANATOMY_INFERENCE.md)
 
@@ -1233,7 +1289,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Modelos de personagem V6.0
 
-- [dataset_character_models.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_models.py)
+- [dataset_character_models.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_character_models.py)
 - [test_dataset_character_models.py](../tools/visitor_forge_2d/tests/test_dataset_character_models.py)
 - [A7_DATASET_CHARACTER_MODELS.md](../tools/visitor_forge_2d/docs/A7_DATASET_CHARACTER_MODELS.md)
 
@@ -1300,7 +1356,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 ## Treinamento orgânico V1
 
-- [organic_surface_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_surface_training.py)
+- [organic_surface_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_surface_training.py)
 - [test_organic_surface_training.py](../tools/visitor_forge_2d/tests/test_organic_surface_training.py)
 - [A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md)
 
@@ -1310,7 +1366,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [organic_map_bridge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_map_bridge.py)
 - [test_organic_expanded_profiles.py](../tools/visitor_forge_2d/tests/test_organic_expanded_profiles.py)
 
-- [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_geometry_training.py)
+- [organic_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)
 - [test_organic_geometry_training.py](../tools/visitor_forge_2d/tests/test_organic_geometry_training.py)
 - [A7_ORGANIC_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_GEOMETRY_TRAINING.md)
 
@@ -1330,7 +1386,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [test_organic_tree_composition.py](../tools/visitor_forge_2d/tests/test_organic_tree_composition.py)
 - [A7_ORGANIC_TREE_COMPOSITION.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TREE_COMPOSITION.md)
 
-- [organic_training_campaign.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_training_campaign.py)
+- [organic_training_campaign.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_training_campaign.py)
 - [test_organic_training_campaign.py](../tools/visitor_forge_2d/tests/test_organic_training_campaign.py)
 - [A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_TRAINING_CAMPAIGN.md)
 
@@ -1338,7 +1394,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [ORGANIC_CAMPAIGN_RUNBOOK.md](../tools/visitor_forge_2d/runtime/ORGANIC_CAMPAIGN_RUNBOOK.md)
 - [test_organic_campaign.py](../tools/visitor_forge_2d/runtime/tests/test_organic_campaign.py)
 
-- [primitive_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_geometry_training.py)
+- [primitive_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/primitive_geometry_training.py)
 - [A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md)
 - [test_primitive_geometry_training.py](../tools/visitor_forge_2d/tests/test_primitive_geometry_training.py)
 
@@ -1347,11 +1403,11 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [A7 Dev Pool](../tools/a7_dev_pool/README.md)
 - [a7-dev-pool.yml](../.github/workflows/a7-dev-pool.yml)
 
-- [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/foundation_geometry_training.py)
+- [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
 - [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
 - [A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_FOUNDATION_GEOMETRY_TRAINING.md)
 
-- [arch_composition_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_composition_training.py)
+- [arch_composition_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/arch_composition_training.py)
 - [arch_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_preview.py)
 - [test_arch_composition_training.py](../tools/visitor_forge_2d/tests/test_arch_composition_training.py)
 - [A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ARCH_COMPOSITION_TRAINING.md)

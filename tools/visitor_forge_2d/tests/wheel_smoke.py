@@ -22,6 +22,8 @@ def main():
         assert any(n.endswith("third_party/libmypaint/NOTICE.txt") for n in names)
         assert any(n.endswith("reference_analysis/semantic_knowledge.sql") for n in names)
         assert any(n.endswith("reference_analysis/knowledge_services.sql") for n in names)
+        for path in ("learning/arch_composition_training.py", "learning/correction_learning.py", "learning/material_learning.py", "learning/foundation_geometry_training.py", "learning/organic_geometry_training.py", "learning/organic_surface_training.py", "learning/primitive_geometry_training.py", "learning/organic_training_campaign.py", "inference/dataset_inference.py", "inference/dataset_anatomy_inference.py", "inference/dataset_object_inference.py", "inference/dataset_character_models.py", "inference/dataset_bridge.py", "inference/dataset_planner.py", "inference/dataset_self_critique.py"):
+            assert "visitor_forge_2d/" + path in names, path
     with tempfile.TemporaryDirectory() as directory:
         target = Path(directory) / "installed"
         subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "--target",
