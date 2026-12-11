@@ -1361,3 +1361,14 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
 - [test_transform_verifier.py](../tools/visitor_forge_2d/tests/test_transform_verifier.py)
 - [A7_TRANSFORM_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md)
+
+## docs/domains — navegação por responsabilidade
+
+- [domains/MIGRATION.md](domains/MIGRATION.md)
+- [domains/README.md](domains/README.md)
+- [domains/ai/README.md](domains/ai/README.md)
+- [domains/assets/README.md](domains/assets/README.md)
+- [domains/documentation/README.md](domains/documentation/README.md)
+- [domains/engine/README.md](domains/engine/README.md)
+- [domains/mcp/README.md](domains/mcp/README.md)
+- [domains/operations/README.md](domains/operations/README.md)

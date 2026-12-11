@@ -2,6 +2,8 @@
 
 Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivamente existente; não confunda documentos históricos com ferramentas instaladas.
 
+Para triagem rápida, use o [mapa por responsabilidade](domains/README.md). A [migração incremental](domains/MIGRATION.md) preserva contratos e caminhos durante a transição.
+
 ## Qual ferramenta usar
 
 | Tarefa | Entrada de código | Documentação |
