@@ -1361,3 +1361,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
 - [test_transform_verifier.py](../tools/visitor_forge_2d/tests/test_transform_verifier.py)
 - [A7_TRANSFORM_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md)
+
+## Estudo unificado de assets Terrania
+- [Catálogo e plano](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/README.md)
+- [catalog.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/catalog.tsv)
+- [reference_catalog.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_catalog.py)
+- [test_reference_catalog.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_catalog.py)
