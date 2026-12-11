@@ -128,5 +128,43 @@ class OperatorTests(unittest.TestCase):
                 op.strict_json(raw)
 
 
+    def test_foundation_preparation(self):
+        from visitor_forge_2d import foundation_geometry_training as trainer
+        from pathlib import Path
+        model = {"schema": trainer.MODEL, "datasetRevisionExpected": trainer.REVISION,
+                 "trainerSha256": trainer.digest(Path(trainer.__file__).read_bytes()),
+                 "corpusSha256": "1" * 64, "trainManifestSha256": "2" * 64,
+                 **trainer.FLAGS, "families": {}}
+        for family in trainer.SUPPORTED:
+            n = len(trainer.BOUNDS[family])
+            model["families"][family] = {"count": 20, "alpha": [3.] * n,
+                                         "beta": [3.] * n,
+                                         "groups": [.25] * 4 if family == "cubic" else [1., 0., 0., 0.]}
+        raw = op.canonical(model)
+        sha = hashlib.sha256(raw).hexdigest()
+        j = plan()
+        j.update(schema=op.FOUNDATION_JOB, seed=729)
+        j["layers"][1]["parameters"] = None
+        before = deepcopy(j)
+        p, report = op.prepare_foundation(j, raw, sha)
+        self.assertEqual(j, before)
+        self.assertEqual(p["layers"][0], j["layers"][0])
+        self.assertEqual(report["decisions"][1]["source"], "foundation_distribution")
+        self.assertEqual(report["model_sha256"], sha)
+        self.assertEqual(report["plan_sha256"], op.validate(p))
+        self.assertFalse(report["learned_tool_selection"])
+        self.assertEqual(op.prepare_foundation(j, raw, sha), (p, report))
+        f = Fixture()
+        receipt, recipe, _ = op.execute(p, report["plan_sha256"], f)
+        self.assertEqual(receipt["plan_sha256"], report["plan_sha256"])
+        self.assertEqual(recipe["layers"][1]["program"]["commands"][0]["args"][:2],
+                         p["layers"][1]["parameters"]["center"])
+        with self.assertRaises(ValueError):
+            op.prepare_foundation(j, raw, "0" * 64)
+        j["layers"][1]["family"] = "triangle"
+        with self.assertRaises(ValueError):
+            op.prepare_foundation(j, raw, sha)
+
+
 if __name__ == "__main__":
     unittest.main()

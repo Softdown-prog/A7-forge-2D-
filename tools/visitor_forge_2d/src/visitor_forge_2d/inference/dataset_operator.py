@@ -192,11 +192,85 @@ def execute(plan, expected_sha, call):
     return receipt, recipe, raw
 
 
+
+FOUNDATION_JOB = "A7_OPERATOR_FOUNDATION_JOB_V1"
+
+
+def prepare_foundation(job, model_raw, expected_model_sha):
+    """Use the existing fitted distribution for unspecified geometry only.
+
+    The caller chooses family, paint, layer order and placement. No policy
+    training or inference of intent; no sampling of explicit parameters.
+    """
+    from . import foundation_geometry_training as trainer
+
+    fields(job, ("schema", "intent", "size", "supersample", "layers", "seed"))
+    require(job["schema"] == FOUNDATION_JOB, "invalid foundation job")
+    require(type(job["seed"]) is int and 0 <= job["seed"] < 2**64, "invalid seed")
+    require(isinstance(job["layers"], list) and 1 <= len(job["layers"]) <= 16,
+            "invalid layer budget")
+    require(isinstance(model_raw, bytes) and len(model_raw) <= 65536
+            and hashlib.sha256(model_raw).hexdigest() == expected_model_sha,
+            "foundation model hash mismatch")
+    model = trainer.checked_model(strict_json(model_raw))
+    job = strict_json(canonical(job))
+    plan = {k: job[k] for k in ("intent", "size", "supersample", "layers")}
+    plan["schema"] = PLAN
+    decisions = []
+    # Validate the complete layer envelope before invoking the sampler.
+    for layer in plan["layers"]:
+        fields(layer, ("id", "family", "parameters", "style", "offset", "opacity", "visible"))
+        require(isinstance(layer["family"], str), "invalid family")
+        if layer["parameters"] is None:
+            require(layer["family"] in trainer.SUPPORTED, "family not learned")
+        else:
+            require(isinstance(layer["parameters"], dict), "invalid explicit parameters")
+    require(any(layer["parameters"] is None for layer in plan["layers"]),
+            "at least one learned layer required")
+    # Keep the original job immutable: plan owns its own layers.
+    plan = strict_json(canonical(plan))
+    for i, layer in enumerate(plan["layers"]):
+        family = layer["family"]
+        if layer["parameters"] is not None:
+            decisions.append({"id": layer["id"], "source": "explicit"})
+            continue
+        # Independent stable seeds; duplicate IDs are still refused by validate().
+        seed = int(digest([job["seed"], layer["id"], i])[:16], 16)
+        program = next(trainer.sample_programs(model, family, 1, seed, method="learned"))
+        trainer.validate(family, program)
+        a = program["commands"][0]["args"]
+        if family == "circle":
+            params = {"center": a[:2], "radius": a[2]}
+        elif family == "ellipse":
+            params = {"center": a[:2], "radii": a[2:4], "angle": a[4]}
+        elif family == "rectangle":
+            params = {"origin": a[:2], "width": a[2], "height": a[3]}
+        elif family == "cubic":
+            b = program["commands"][1]["args"]
+            params = {"control_points": [a, b[:2], b[2:4], b[4:6]]}
+        else:
+            raise ValueError("unsupported learned adapter")
+        layer["parameters"] = params
+        decisions.append({"id": layer["id"], "source": "foundation_distribution",
+                          "seed": seed, "program_sha256": digest(program)})
+    sha = validate(plan)
+    report = {"schema": "A7_OPERATOR_FOUNDATION_PREPARATION_V1",
+              "job_sha256": digest(job), "model_sha256": expected_model_sha,
+              "trainer_sha256": model["trainerSha256"],
+              "plan_sha256": sha, "decisions": decisions,
+              "learned_tool_selection": False, "target_used": False, **FLAGS}
+    return plan, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check")
     run = sub.add_parser("execute")
+    prepare = sub.add_parser("prepare-foundation")
+    for key in ("job", "model", "output"):
+        prepare.add_argument("--" + key, type=Path, required=True)
+    prepare.add_argument("--model-sha", required=True)
     for command in (check, run):
         command.add_argument("--plan", type=Path, required=True)
     run.add_argument("--plan-sha", required=True)
@@ -204,6 +278,16 @@ def main():
     run.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
+        if args.command == "prepare-foundation":
+            from . import foundation_geometry_training as trainer
+            job = strict_json(trainer.read(args.job, 65536))
+            plan, report = prepare_foundation(job, trainer.read(args.model, 65536), args.model_sha)
+            args.output.mkdir(parents=True, exist_ok=False)
+            for name, value in (("job.json", job), ("plan.json", plan),
+                                ("preparation.json", report)):
+                (args.output / name).write_bytes(canonical(value) + b"\n")
+            print(report["plan_sha256"])
+            return 0
         with args.plan.open("rb") as stream:
             plan = strict_json(stream.read(MAX_JSON + 1))
         sha = validate(plan)
@@ -220,7 +304,7 @@ def main():
         (args.output / "candidate.png").write_bytes(raw)
         print(json.dumps({"status": receipt["status"], "png_sha256": receipt["png_sha256"]}))
         return 0
-    except (ValueError, TypeError, KeyError, OSError, RecursionError, IndexError) as exc:
+    except (ValueError, TypeError, KeyError, OSError, RecursionError, IndexError, ImportError, OverflowError) as exc:
         # Never print request headers, credentials or arbitrary remote errors.
         parser.exit(2, "Operator failed (" + type(exc).__name__ + ")\n")
 

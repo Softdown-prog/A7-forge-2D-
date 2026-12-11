@@ -71,6 +71,37 @@ requisição 20 s, máximo 4 MiB JSON por resposta. Saída exclusiva;
 interrupções de escrita exigem novo diretório, sem retomar automaticamente.
 Não usar uma API remota sem autorização. Nenhum token é persistido no recibo.
 
+## Incremento V1.1 — ligação com fundamentos aprendidos
+
+O comando prepare-foundation consome o modelo estatístico existente
+A7_FOUNDATION_DISTRIBUTION_V1, identificado por SHA-256 e validado pelo
+próprio treinador (incluindo hash do código). Não modifica o treinador.
+Use o mesmo formato do plano acima, troque schema por
+A7_OPERATOR_FOUNDATION_JOB_V1, acrescente seed inteiro de 0 a 2^64-1
+e coloque parameters: null nas camadas cuja geometria deseja amostrar.
+Ao menos uma camada deve ser aprendida. Apenas circle, ellipse, rectangle
+e cubic são suportadas pelo modelo V1; as outras camadas podem ser explícitas.
+Para curvas abertas, utilize stroke e fill null conforme o contrato upstream.
+
+```sh
+SHA=$(python -m visitor_forge_2d.dataset_operator prepare-foundation \
+  --job job.json --model model.json --model-sha HASH_REAL_DO_MODELO \
+  --output prepared)
+python -m visitor_forge_2d.dataset_operator execute --plan prepared/plan.json \
+  --plan-sha "$SHA" --origin http://127.0.0.1:8765 --output candidate-out
+```
+
+A preparação produz job.json, plan.json e preparation.json com identidade
+do modelo, treinador, seed por camada aprendida, hashes dos programas e
+plano. Preserve esse diretório junto ao recibo da execução; o hash do plano
+liga os dois, mas não autentica a origem. A execução mantém modo explicit_plan:
+aprendeu parâmetros na preparação, não seleção de ferramentas, topologia,
+materiais ou linguagem. Não reutiliza o planejador de relevo V4.2 porque
+converter silenciosamente seu relevo/material em pintura plana perderia
+informação. Nenhuma referência-alvo nem corpus é lido. Uma amostra inválida
+falha, sem fallback para regras. O teste adicional usa modelo sintético,
+não checkpoint real; homologação visual e comparação direta ainda pendentes.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
