@@ -809,6 +809,10 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/README.md)
 - [volume_abyssal_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_abyssal_rig.py)
+- [planar_articulation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/planar_articulation.py)
+- [articulation_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/articulation_verifier.py)
+- [test_articulation_verifier.py](../tools/visitor_forge_2d/tests/test_articulation_verifier.py)
+- [A7_ARTICULATION_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_ARTICULATION_VERIFICATION.md)
 - [volume_air_phase.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_air_phase.py)
 - [volume_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation.py)
 - [volume_animation_diagnostics.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_diagnostics.py)
