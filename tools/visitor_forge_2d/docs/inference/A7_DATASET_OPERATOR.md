@@ -191,12 +191,41 @@ recompensa, política treinada, exportador de corpus ou verificador de
 trajetórias nesta etapa; são próximos incrementos. Os testes adicionais
 usam transporte injetado e disco temporário.
 
+## Incremento V1.4 — auditoria offline de experiências
+
+O comando audit-trajectory verifica a cadeia, ordem de eventos, tempo
+monotônico, plano congelado, argumentos de autoria reconstruídos do plano,
+identidade das camadas e vínculos de hashes de renderização. Classifica
+prefixo válido sem terminal como incomplete, falha registrada como failed,
+sucesso estrutural como review_required. Corrupção, sequência impossível,
+eventos após terminal e campos extras são rejeitados. Um trecho final
+sem newline é marcado como torn_tail; não promove tentativa incompleta.
+
+```sh
+python -m visitor_forge_2d.dataset_operator audit-trajectory \
+  --journal attempt-001.jsonl --artifacts candidate-out --output audit.json
+```
+
+--artifacts é opcional e só aceito para tentativa com terminal de sucesso:
+confere plano, receita, programas por camada, recibo, trace e PNG RGBA
+não vazio contra a trajetória. Sem essa opção, artifacts_verified=false.
+A auditoria não consulta a rede, não restaura estado, não corrige o
+journal e não altera arquivos existentes. Saída exclusiva. Exit 0 para
+review_required, 3 para failed/incomplete, 2 para rejeição. Limites:
+2 MiB de journal, 100 eventos (V1 tem no máximo 16 camadas); leitura
+de cada artefato até 4 MiB. As trajetórias legítimas do executor atual
+cabem nesses limites. A checagem verifica consistência e integridade,
+não autenticidade de origem, validade artística ou equivalência com
+uma referência. Todos os relatórios permanecem training_eligible=false.
+Não há corpus aprovado nem treino nesta fase. Três testes de contrato
+adicionados (sucesso/artefatos, falha/truncamento e corrupção/reencadeamento).
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
 - Reutilizar o planejador atual onde o contrato for compatível, sem
   converter atributos de relevo em geometria arbitrária.
-- Validar trajetórias, vincular preparação e estados intermediários, registrar correções e feedback.
+- Vincular preparação e estados intermediários auditados, registrar correções e feedback.
 - Adicionar seleção aprendida de ferramentas e avaliação independente
   contra planos determinísticos, antes de treinar ou promover.
 - Integrar modelos existentes via adaptadores com identidade de checkpoint.

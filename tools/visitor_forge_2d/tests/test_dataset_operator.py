@@ -322,5 +322,72 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(events, [])
 
 
+
+    def test_audit_trajectory_and_candidate(self):
+        p = plan()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            journal_path = root / "attempt.jsonl"
+            with op.TrajectoryJournal(journal_path) as journal:
+                receipt, recipe, png = op.execute(p, op.validate(p), Fixture(), journal=journal)
+            raw = journal_path.read_bytes()
+            report = op.audit_trajectory(raw)
+            self.assertEqual(report["status"], "review_required")
+            self.assertEqual(report["verified_layers"], 2)
+            self.assertEqual(report["tool_calls"], 4)
+            self.assertFalse(report["artifacts_verified"])
+            self.assertFalse(report["training_eligible"])
+            for name, data in (("plan.json", p), ("recipe.json", recipe), ("receipt.json", receipt)):
+                (root / name).write_bytes(op.canonical(data))
+            (root / "candidate.png").write_bytes(png)
+            self.assertTrue(op.audit_trajectory(raw, root)["artifacts_verified"])
+            (root / "candidate.png").write_bytes(png + b"x")
+            with self.assertRaises(ValueError):
+                op.audit_trajectory(raw, root)
+
+    def test_audit_partial_and_failure(self):
+        p, f = plan(), Fixture()
+        f.bad = "program"
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "failed.jsonl"
+            with self.assertRaises(ValueError):
+                with op.TrajectoryJournal(path) as journal:
+                    op.execute(p, op.validate(p), f, journal=journal)
+            raw = path.read_bytes()
+            report = op.audit_trajectory(raw)
+            self.assertEqual(report["status"], "failed")
+            self.assertEqual(report["phase"], "author_layer")
+            self.assertEqual(report["verified_layers"], 0)
+            self.assertEqual(report["failure"], "contract_rejected")
+            prefix = b"\n".join(raw.splitlines()[:-1]) + b"\n"
+            self.assertEqual(op.audit_trajectory(prefix)["status"], "incomplete")
+            self.assertTrue(op.audit_trajectory(prefix + b'{"unfinished"')["torn_tail"])
+            self.assertEqual(op.audit_trajectory(b"")["status"], "incomplete")
+            with self.assertRaises(ValueError):
+                op.audit_trajectory(raw + b"trailing")
+
+    def test_audit_rejects_mutation_and_rehashed_invalid_order(self):
+        p = plan()
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "attempt.jsonl"
+            with op.TrajectoryJournal(path) as journal:
+                op.execute(p, op.validate(p), Fixture(), journal=journal)
+            raw = path.read_bytes()
+            with self.assertRaises(ValueError):
+                op.audit_trajectory(raw.replace(b"two-layer study", b"bad-layer study"))
+            rows = [op.strict_json(line) for line in raw.splitlines()]
+            # A maliciously recomputed chain must still obey the event grammar.
+            rows[2]["data"]["endpoint"] = op.RENDER
+            previous = None
+            for row in rows:
+                del row["event_sha256"]
+                row["previous_sha256"] = previous
+                previous = op.digest(row)
+                row["event_sha256"] = previous
+            invalid = b"".join(op.canonical(row) + b"\n" for row in rows)
+            with self.assertRaises(ValueError):
+                op.audit_trajectory(invalid)
+
+
 if __name__ == "__main__":
     unittest.main()

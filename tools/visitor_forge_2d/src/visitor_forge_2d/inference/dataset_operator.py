@@ -437,10 +437,199 @@ def prepare_goal(goal, model_raw=None, expected_model_sha=None):
     return plan, report
 
 
+
+AUDIT = "A7_OPERATOR_TRAJECTORY_AUDIT_V1"
+MAX_TRAJECTORY = 2 * 1024 * 1024
+FAILURES = frozenset(("http_error", "transport_error", "dependency_unavailable",
+                     "io_or_image_error", "contract_rejected", "unexpected_error"))
+
+
+def _hash(value):
+    require(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value),
+            "invalid digest")
+    return value
+
+
+def _read_bounded(path, limit):
+    path = Path(path)
+    require(path.is_file() and not path.is_symlink(), "expected regular input file")
+    with path.open("rb") as stream:
+        raw = stream.read(limit + 1)
+    require(len(raw) <= limit, "input exceeds audit budget")
+    return raw
+
+
+def audit_trajectory(raw, artifacts=None):
+    """Verify a V1 journal as a legal execution prefix, never as a training label.
+
+    A valid chain is not proof that the calls occurred. Optionally cross-check
+    saved candidate files, without contacting the Dataset or writing anything.
+    """
+    require(isinstance(raw, bytes) and len(raw) <= MAX_TRAJECTORY, "invalid journal size")
+    # A torn final line is not a complete event. Never repair or accept it as success.
+    lines = raw.split(b"\n")
+    torn = bool(lines.pop())
+    require(len(lines) <= 100, "too many events")
+    rows = []
+    prev, elapsed = None, -1
+    for i, line in enumerate(lines):
+        require(0 < len(line) < MAX_EVENT, "invalid event size")
+        row = strict_json(line)
+        fields(row, ("schema", "sequence", "previous_sha256", "event",
+                     "elapsed_ns", "data", "training_approved", "event_sha256"))
+        require(row["schema"] == JOURNAL and type(row["sequence"]) is int
+                and row["sequence"] == i and row["previous_sha256"] == prev
+                and row["training_approved"] is False
+                and type(row["elapsed_ns"]) is int and row["elapsed_ns"] >= max(elapsed, 0)
+                and isinstance(row["data"], dict), "invalid journal chain")
+        prev = _hash(row["event_sha256"])
+        require(prev == digest({k: v for k, v in row.items() if k != "event_sha256"}),
+                "event digest mismatch")
+        elapsed = row["elapsed_ns"]
+        rows.append(row)
+
+    result = {"schema": AUDIT, "journal_sha256": hashlib.sha256(raw).hexdigest(),
+              "last_event_sha256": prev, "events": len(rows), "status": "incomplete",
+              "plan_sha256": None, "phase": None, "failure": None,
+              "verified_layers": 0, "tool_calls": 0, "artifacts_verified": False,
+              "torn_tail": torn, "training_eligible": False, "target_used": False, **FLAGS}
+    if not rows:
+        require(artifacts is None, "no candidate can be verified for an empty journal")
+        return result
+    first = rows[0]
+    require(first["event"] == "attempt_started", "missing attempt start")
+    data = first["data"]
+    fields(data, ("plan_sha256", "plan", "learned_policy", "target_used"))
+    plan = data["plan"]
+    sha = validate(plan)
+    require(data["plan_sha256"] == sha and data["learned_policy"] is False
+            and data["target_used"] is False, "invalid attempt start")
+    result.update(plan_sha256=sha, phase="plan_validated")
+    expected = []
+    ordinal = 0
+
+    def step(event, **data):
+        expected.append((event, data))
+
+    def tool(endpoint, request_sha):
+        nonlocal ordinal
+        step("tool_started", ordinal=ordinal, endpoint=endpoint, request_sha256=request_sha)
+        step("tool_returned", ordinal=ordinal, endpoint=endpoint,
+             request_sha256=request_sha, response_sha256=None)
+        ordinal += 1
+
+    step("phase", phase="capabilities")
+    tool(CAPABILITIES, digest(None))
+    step("capabilities_verified", families=sorted({l["family"] for l in plan["layers"]}),
+         size=plan["size"], supersample=plan["supersample"])
+    for layer in plan["layers"]:
+        step("phase", phase="author_layer", layer_id=layer["id"], family=layer["family"])
+        tool(AUTHOR, digest({"schema": GEOMETRY, "kernel": "foundation",
+                            "source": {"family": layer["family"], "parameters": layer["parameters"]}}))
+        step("layer_verified", layer_id=layer["id"], family=layer["family"], program_sha256=None)
+    step("phase", phase="render", recipe_sha256=None)
+    tool(RENDER, None)
+    step("phase", phase="verify_preview")
+    step("preview_verified", size=plan["size"], png_sha256=None, png_bytes=None, recipe_sha256=None)
+    step("attempt_finished", status="review_required", plan_sha256=sha,
+         recipe_sha256=None, png_sha256=None, **FLAGS)
+
+    recipe_sha, png_sha, png_bytes = None, None, None
+    verified_programs, returned = [], []
+    cursor = 0
+    for row in rows[1:]:
+        event, data = row["event"], row["data"]
+        require(result["status"] == "incomplete", "event after terminal")
+        if event == "attempt_failed":
+            fields(data, ("phase", "failure", "plan_sha256", *FLAGS))
+            require(data["phase"] == result["phase"] and data["failure"] in FAILURES
+                    and data["plan_sha256"] == sha
+                    and all(data[k] is False for k in FLAGS), "invalid failure terminal")
+            result.update(status="failed", failure=data["failure"])
+            continue
+        require(cursor < len(expected), "unexpected extra event")
+        name, spec = expected[cursor]
+        require(event == name, "unexpected event order")
+        fields(data, spec)
+        for k, v in spec.items():
+            if v is None and k.endswith("_sha256"):
+                _hash(data[k])
+            elif v is None and k == "png_bytes":
+                require(type(data[k]) is int and 0 < data[k] <= MAX_JSON, "invalid PNG length")
+            else:
+                # Canonical comparison distinguishes booleans from integers.
+                require(canonical(data[k]) == canonical(v), "event data mismatch")
+        cursor += 1
+        if event == "phase":
+            result["phase"] = data["phase"]
+            if data["phase"] == "render":
+                recipe_sha = data["recipe_sha256"]
+        elif event in ("tool_started", "tool_returned"):
+            if data["endpoint"] == RENDER:
+                require(data["request_sha256"] == recipe_sha, "render request mismatch")
+            if event == "tool_started":
+                result["tool_calls"] += 1
+            else:
+                returned.append({k: v for k, v in data.items() if k != "ordinal"})
+        elif event == "layer_verified":
+            verified_programs.append(data["program_sha256"])
+            result["verified_layers"] += 1
+        elif event == "preview_verified":
+            require(data["recipe_sha256"] == recipe_sha, "preview recipe mismatch")
+            png_sha, png_bytes = data["png_sha256"], data["png_bytes"]
+        elif event == "attempt_finished":
+            require(data["recipe_sha256"] == recipe_sha and data["png_sha256"] == png_sha,
+                    "terminal digest mismatch")
+            result["status"] = "review_required"
+
+    if torn:
+        require(result["status"] == "incomplete", "data after terminal")
+    if artifacts is not None:
+        require(result["status"] == "review_required", "candidate requires successful terminal")
+        root = Path(artifacts)
+        require(root.is_dir() and not root.is_symlink(), "invalid candidate directory")
+        saved_plan = strict_json(_read_bounded(root / "plan.json", MAX_JSON))
+        recipe = strict_json(_read_bounded(root / "recipe.json", MAX_JSON))
+        receipt = strict_json(_read_bounded(root / "receipt.json", MAX_JSON))
+        png = _read_bounded(root / "candidate.png", MAX_JSON)
+        require(canonical(saved_plan) == canonical(plan) and digest(recipe) == recipe_sha,
+                "saved plan/recipe mismatch")
+        fields(recipe, ("schema", "size", "supersample", "layers"))
+        require(recipe["schema"] == COMPOSITION and recipe["size"] == plan["size"]
+                and recipe["supersample"] == plan["supersample"]
+                and isinstance(recipe["layers"], list) and len(recipe["layers"]) == len(plan["layers"]),
+                "invalid saved recipe")
+        for layer, source, program_sha in zip(recipe["layers"], plan["layers"], verified_programs):
+            fields(layer, (set(source) - {"parameters"}) | {"program"})
+            require(canonical({k: v for k, v in layer.items() if k != "program"}) ==
+                    canonical({k: v for k, v in source.items() if k != "parameters"})
+                    and digest(layer["program"]) == program_sha, "saved layer mismatch")
+        require(receipt.get("schema") == "A7_DATASET_OPERATOR_RECEIPT_V1"
+                and receipt.get("status") == "review_required" and receipt.get("mode") == "explicit_plan"
+                and receipt.get("learned_policy") is False and receipt.get("target_used") is False
+                and receipt.get("plan_sha256") == sha and receipt.get("recipe_sha256") == recipe_sha
+                and receipt.get("png_sha256") == png_sha and receipt.get("trace") == returned
+                and all(receipt.get(k) is False for k in FLAGS), "saved receipt mismatch")
+        require(len(png) == png_bytes and hashlib.sha256(png).hexdigest() == png_sha,
+                "saved PNG mismatch")
+        from PIL import Image
+        with Image.open(io.BytesIO(png)) as im:
+            require(im.format == "PNG" and im.mode == "RGBA"
+                    and im.size == (plan["size"], plan["size"]), "invalid saved PNG")
+            im.load()
+            require(im.getchannel("A").getbbox() is not None, "empty saved candidate")
+        result["artifacts_verified"] = True
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check")
+    audit = sub.add_parser("audit-trajectory")
+    audit.add_argument("--journal", type=Path, required=True)
+    audit.add_argument("--artifacts", type=Path)
+    audit.add_argument("--output", type=Path, required=True)
     run = sub.add_parser("execute")
     prepare = sub.add_parser("prepare-foundation")
     for key in ("job", "model", "output"):
@@ -459,6 +648,12 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
+        if args.command == "audit-trajectory":
+            report = audit_trajectory(_read_bounded(args.journal, MAX_TRAJECTORY), args.artifacts)
+            with args.output.open("xb") as stream:
+                stream.write(canonical(report) + b"\n")
+            print(json.dumps({"status": report["status"], "artifacts_verified": report["artifacts_verified"]}))
+            return 0 if report["status"] == "review_required" else 3
         if args.command == "prepare-goal":
             with args.goal.open("rb") as stream:
                 goal = strict_json(stream.read(65537))
