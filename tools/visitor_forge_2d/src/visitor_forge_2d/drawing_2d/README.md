@@ -121,3 +121,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [creature_diagnostic.py](creature_diagnostic.py) — [diagnóstico de criaturas 2D](../../../docs/A7_CREATURE_DIAGNOSTIC.md), sem promoção.
 
 - [organic_mass_2d.py](organic_mass_2d.py) — [massas orgânicas 2D](../../../docs/A7_ORGANIC_MASS_2D.md), piloto P0.
+
+- [organic_mass_attachments.py](organic_mass_attachments.py) — [encaixes locais em massas P1](../../../docs/A7_ORGANIC_MASS_ATTACHMENTS.md).
