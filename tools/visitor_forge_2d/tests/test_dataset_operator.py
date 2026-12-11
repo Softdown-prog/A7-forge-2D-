@@ -161,9 +161,99 @@ class OperatorTests(unittest.TestCase):
                          p["layers"][1]["parameters"]["center"])
         with self.assertRaises(ValueError):
             op.prepare_foundation(j, raw, "0" * 64)
+        goal = deepcopy(j)
+        goal["schema"] = op.GOAL
+        for layer, shape in zip(goal["layers"], (
+                {"topology": "closed", "boundary": "linear", "corners": 4, "right_angles": True},
+                {"topology": "closed", "boundary": "elliptic", "axes": "equal"})):
+            del layer["family"]
+            layer["shape"] = shape
+        prepared, routing = op.prepare_goal(goal, raw, sha)
+        self.assertEqual(prepared, p)
+        self.assertEqual(routing["preparation"], report)
+        self.assertEqual(routing["routes"][1]["parameter_source"], "foundation_distribution")
         j["layers"][1]["family"] = "triangle"
         with self.assertRaises(ValueError):
             op.prepare_foundation(j, raw, sha)
+
+
+
+    def test_goal_routing_exact_and_preserved(self):
+        p = plan()
+        g = deepcopy(p)
+        g.update(schema=op.GOAL, seed=2026)
+        for layer, shape in zip(g["layers"], (
+                {"topology": "closed", "boundary": "linear", "corners": 4, "right_angles": True},
+                {"topology": "closed", "boundary": "elliptic", "axes": "equal"})):
+            del layer["family"]
+            layer["shape"] = shape
+        original = deepcopy(g)
+        prepared, routing = op.prepare_goal(g)
+        self.assertEqual(g, original)
+        self.assertEqual(prepared, p)
+        self.assertEqual([r["family"] for r in routing["routes"]], ["rectangle", "circle"])
+        self.assertEqual(routing["plan_sha256"], op.validate(prepared))
+        self.assertEqual(routing["policy"], "topology_rules_v1")
+        self.assertFalse(routing["learned_tool_selection"])
+        f = Fixture()
+        receipt, _, _ = op.execute(prepared, routing["plan_sha256"], f)
+        self.assertEqual(receipt["plan_sha256"], routing["plan_sha256"])
+
+    def test_goal_routing_all_families(self):
+        cases = [
+            ({"topology": "point"}, "point", {"position": [.5, .5]}),
+            ({"topology": "open", "boundary": "linear", "segments": 1},
+             "segment", {"start": [.2, .2], "end": [.8, .8]}),
+            ({"topology": "open", "boundary": "linear", "segments": "multiple"},
+             "polyline", {"vertices": [[.2, .2], [.5, .8], [.8, .2]]}),
+            ({"topology": "open", "boundary": "bezier", "degree": 2},
+             "quadratic", {"control_points": [[.2, .2], [.5, .8], [.8, .2]]}),
+            ({"topology": "open", "boundary": "bezier", "degree": 3},
+             "cubic", {"control_points": [[.2, .2], [.4, .8], [.6, .8], [.8, .2]]}),
+            ({"topology": "closed", "boundary": "elliptic", "axes": "equal"},
+             "circle", {"center": [.5, .5], "radius": .2}),
+            ({"topology": "closed", "boundary": "elliptic", "axes": "independent"},
+             "ellipse", {"center": [.5, .5], "radii": [.2, .1], "angle": 0}),
+            ({"topology": "closed", "boundary": "linear", "corners": 4, "right_angles": True},
+             "rectangle", {"origin": [.2, .2], "width": .5, "height": .5}),
+            ({"topology": "closed", "boundary": "linear", "corners": 3},
+             "triangle", {"vertices": [[.2, .2], [.5, .8], [.8, .2]]}),
+            ({"topology": "closed", "boundary": "linear", "regular": True, "corners": "5-10"},
+             "regular_polygon", {"center": [.5, .5], "radius": .2, "angle": 0, "sides": 6}),
+        ]
+        for shape, family, params in cases:
+            with self.subTest(family=family):
+                g = plan()
+                g.update(schema=op.GOAL, seed=1, layers=g["layers"][:1])
+                layer = g["layers"][0]
+                del layer["family"]
+                layer.update(shape=shape, parameters=params)
+                if shape["topology"] != "closed":
+                    layer["style"] = {"fill": None, "stroke": [255, 0, 0, 255], "stroke_width": 2}
+                prepared, routing = op.prepare_goal(g)
+                self.assertEqual(prepared["layers"][0]["family"], family)
+                self.assertEqual(prepared["layers"][0]["parameters"], params)
+                self.assertEqual(routing["routes"][0]["parameter_source"], "explicit")
+
+    def test_goal_rejects_ambiguity_and_missing_model(self):
+        g = plan()
+        g.update(schema=op.GOAL, seed=1, layers=g["layers"][1:])
+        layer = g["layers"][0]
+        del layer["family"]
+        layer["shape"] = {"topology": "closed", "boundary": "elliptic", "axes": "equal"}
+        for shape in ({"topology": "closed", "boundary": "elliptic"},
+                      {**layer["shape"], "texture": "gold"}):
+            wrong = deepcopy(g)
+            wrong["layers"][0]["shape"] = shape
+            with self.assertRaises(ValueError):
+                op.prepare_goal(wrong)
+        wrong = deepcopy(g)
+        wrong["layers"][0]["parameters"] = {"radius": .2}
+        with self.assertRaises(ValueError):
+            op.prepare_goal(wrong)
+        layer["parameters"] = None
+        with self.assertRaises(ValueError):
+            op.prepare_goal(g)
 
 
 if __name__ == "__main__":

@@ -102,6 +102,53 @@ informação. Nenhuma referência-alvo nem corpus é lido. Uma amostra inválida
 falha, sem fallback para regras. O teste adicional usa modelo sintético,
 não checkpoint real; homologação visual e comparação direta ainda pendentes.
 
+## Incremento V1.2 — política determinística de seleção
+
+A meta estruturada A7_OPERATOR_GEOMETRIC_GOAL_V1 tem os mesmos campos
+do job V1.1, mas cada camada substitui family por shape. O operador
+seleciona uma família e uma fonte de parâmetros por requisitos completos,
+sem ler texto livre, sem adivinhar restrições omitidas e sem acesso a alvo.
+Política base congelada: topology_rules_v1, não treinada.
+
+| shape (campos exatos) | Família selecionada |
+|---|---|
+| topology=point | point |
+| topology=open, boundary=linear, segments=1 | segment |
+| topology=open, boundary=linear, segments=multiple | polyline |
+| topology=open, boundary=bezier, degree=2 | quadratic |
+| topology=open, boundary=bezier, degree=3 | cubic |
+| topology=closed, boundary=elliptic, axes=equal | circle |
+| topology=closed, boundary=elliptic, axes=independent | ellipse |
+| topology=closed, boundary=linear, corners=4, right_angles=true | rectangle |
+| topology=closed, boundary=linear, corners=3 | triangle |
+| topology=closed, boundary=linear, regular=true, corners=5-10 (string) | regular_polygon |
+
+Campos numéricos da tabela são números JSON; right_angles e regular são
+booleanos. Exemplo: substitua family: circle por
+shape: {"topology":"closed","boundary":"elliptic","axes":"equal"}.
+O campo parameters contém todos os argumentos geométricos explícitos ou null.
+Neste último caso somente quatro famílias têm amostrador existente e
+o modelo identificado é obrigatório. Parâmetros parciais, requisitos
+extras, ambiguidade e pintura incompatível bloqueiam a preparação.
+O renderer upstream continua responsável pela validade dos valores
+geométricos, incluindo cardinalidade e limites. A política não certifica
+que uma imagem satisfaz a intenção artística.
+
+```sh
+SHA=$(python -m visitor_forge_2d.dataset_operator prepare-goal \
+  --goal goal.json --output prepared)
+# Para uma camada com parameters:null, acrescente --model e --model-sha.
+python -m visitor_forge_2d.dataset_operator execute --plan prepared/plan.json \
+  --plan-sha "$SHA" --origin http://127.0.0.1:8765 --output candidate-out
+```
+
+routing.json vincula a meta, seleção de família, fonte explícita/estatística,
+endpoint, plano e eventual preparação do modelo. Não contém promoção nem
+marca os dados como treino. Use como baseline de futura política aprendida;
+não como prova de inteligência adquirida. A execução usa os mesmos gates
+do V1 e confirma a disponibilidade da família no painel. Nenhum endpoint
+novo, serviço, peso ou código Dataset Forge alterado.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

@@ -262,6 +262,84 @@ def prepare_foundation(job, model_raw, expected_model_sha):
     return plan, report
 
 
+
+GOAL = "A7_OPERATOR_GEOMETRIC_GOAL_V1"
+# Deterministic policy baseline: topology requirements -> authoring family.
+# Match the complete descriptor. Never silently ignore an extra requirement.
+ROUTES = (
+    ({"topology": "point"}, "point", ("position",)),
+    ({"topology": "open", "boundary": "linear", "segments": 1}, "segment", ("start", "end")),
+    ({"topology": "open", "boundary": "linear", "segments": "multiple"}, "polyline", ("vertices",)),
+    ({"topology": "open", "boundary": "bezier", "degree": 2}, "quadratic", ("control_points",)),
+    ({"topology": "open", "boundary": "bezier", "degree": 3}, "cubic", ("control_points",)),
+    ({"topology": "closed", "boundary": "elliptic", "axes": "equal"}, "circle", ("center", "radius")),
+    ({"topology": "closed", "boundary": "elliptic", "axes": "independent"}, "ellipse",
+     ("center", "radii", "angle")),
+    ({"topology": "closed", "boundary": "linear", "corners": 4, "right_angles": True},
+     "rectangle", ("origin", "width", "height")),
+    ({"topology": "closed", "boundary": "linear", "corners": 3}, "triangle", ("vertices",)),
+    ({"topology": "closed", "boundary": "linear", "regular": True, "corners": "5-10"},
+     "regular_polygon", ("center", "radius", "angle", "sides")),
+)
+LEARNED_FAMILIES = frozenset(("circle", "ellipse", "rectangle", "cubic"))
+
+
+def prepare_goal(goal, model_raw=None, expected_model_sha=None):
+    """Resolve topology and source of geometry; baseline, not a learned policy.
+
+    All exact parameters are preserved, unknown/partial goals fail closed.
+    The goal cannot supply tool names, endpoints, or arbitrary actions.
+    """
+    fields(goal, ("schema", "intent", "size", "supersample", "seed", "layers"))
+    require(goal["schema"] == GOAL, "invalid geometric goal")
+    require(type(goal["seed"]) is int and 0 <= goal["seed"] < 2**64, "invalid seed")
+    require(isinstance(goal["layers"], list) and 1 <= len(goal["layers"]) <= 16,
+            "invalid layer budget")
+    require(len(canonical(goal)) <= 65536, "goal budget exceeded")
+    goal = strict_json(canonical(goal))
+    job = {k: goal[k] for k in ("intent", "size", "supersample", "seed")}
+    job.update(schema=FOUNDATION_JOB, layers=[])
+    routing = []
+    for layer in goal["layers"]:
+        fields(layer, ("id", "shape", "parameters", "style", "offset", "opacity", "visible"))
+        shape = layer["shape"]
+        require(isinstance(shape, dict), "shape requirements must be structured")
+        matches = [(family, keys) for descriptor, family, keys in ROUTES
+                   if canonical(descriptor) == canonical(shape)]
+        require(len(matches) == 1, "unsupported or incomplete shape requirements")
+        family, keys = matches[0]
+        params = layer["parameters"]
+        if params is None:
+            require(family in LEARNED_FAMILIES, "no learned geometry for selected family")
+            source = "foundation_distribution"
+        else:
+            fields(params, keys)
+            source = "explicit"
+        # Paint requirements must not be silently changed for open paths.
+        fields(layer["style"], ("fill", "stroke", "stroke_width"))
+        if shape["topology"] in ("open", "point"):
+            require(layer["style"]["fill"] is None and layer["style"]["stroke"] is not None,
+                    "open geometry requires stroke and no fill")
+        job["layers"].append({**{k: v for k, v in layer.items() if k != "shape"}, "family": family})
+        routing.append({"id": layer["id"], "requirements": shape, "family": family,
+                        "parameter_source": source, "authoring_tool": AUTHOR})
+    needs_model = any(x["parameter_source"] == "foundation_distribution" for x in routing)
+    preparation = None
+    if needs_model:
+        require(model_raw is not None and expected_model_sha is not None, "pinned model required")
+        plan, preparation = prepare_foundation(job, model_raw, expected_model_sha)
+    else:
+        require(model_raw is None and expected_model_sha is None, "model not needed for exact goal")
+        plan = {k: job[k] for k in ("intent", "size", "supersample", "layers")}
+        plan["schema"] = PLAN
+        validate(plan)
+    report = {"schema": "A7_OPERATOR_GOAL_ROUTING_V1", "goal_sha256": digest(goal),
+              "plan_sha256": validate(plan), "policy": "topology_rules_v1",
+              "learned_tool_selection": False, "routes": routing,
+              "render_tool": RENDER, "preparation": preparation, "target_used": False, **FLAGS}
+    return plan, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -271,6 +349,11 @@ def main():
     for key in ("job", "model", "output"):
         prepare.add_argument("--" + key, type=Path, required=True)
     prepare.add_argument("--model-sha", required=True)
+    goal_parser = sub.add_parser("prepare-goal")
+    goal_parser.add_argument("--goal", type=Path, required=True)
+    goal_parser.add_argument("--model", type=Path)
+    goal_parser.add_argument("--model-sha")
+    goal_parser.add_argument("--output", type=Path, required=True)
     for command in (check, run):
         command.add_argument("--plan", type=Path, required=True)
     run.add_argument("--plan-sha", required=True)
@@ -278,6 +361,20 @@ def main():
     run.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
+        if args.command == "prepare-goal":
+            with args.goal.open("rb") as stream:
+                goal = strict_json(stream.read(65537))
+            require((args.model is None) == (args.model_sha is None), "model/hash must be paired")
+            raw = None
+            if args.model is not None:
+                from . import foundation_geometry_training as trainer
+                raw = trainer.read(args.model, 65536)
+            plan, report = prepare_goal(goal, raw, args.model_sha)
+            args.output.mkdir(parents=True, exist_ok=False)
+            for name, value in (("goal.json", goal), ("plan.json", plan), ("routing.json", report)):
+                (args.output / name).write_bytes(canonical(value) + b"\n")
+            print(report["plan_sha256"])
+            return 0
         if args.command == "prepare-foundation":
             from . import foundation_geometry_training as trainer
             job = strict_json(trainer.read(args.job, 65536))
