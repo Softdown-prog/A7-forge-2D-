@@ -23,6 +23,8 @@ Para documentação, comece pelo [catálogo técnico por assunto](tools/visitor_
 
 ## Regras de trabalho
 
+O [relatório de consolidação](docs/domains/FINAL_REVIEW.md) registra a separação física e os bloqueios de homologação. Ao adicionar arquivos, atualize o inventário físico e o README local, sem criar uma segunda implementação. Não declarar homologação a partir de inspeção estática.
+
 - Quando detectar limitação real, propor upgrade genérico, não simplificar receitas nem ocultar falhas.
 - Preservar fonte e parâmetros, distinguir análise, renderização e aprovação visual. Não renderizar itens quando o pedido for apenas inspect.
 - Manter arquivos e responsabilidades agrupados, README de cada ferramenta, índice atualizado; não despejar novos módulos na raiz.

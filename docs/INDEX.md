@@ -4,7 +4,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 
 Para triagem rápida, use o [mapa por responsabilidade](domains/README.md). A [migração incremental](domains/MIGRATION.md) preserva contratos e caminhos durante a transição.
 
-Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/docs/README.md).
+Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/docs/README.md). [Matriz de validação](../tools/visitor_forge_2d/ci/VALIDATION.md) e [relatório de consolidação](domains/FINAL_REVIEW.md).
 
 ## Qual ferramenta usar
 
@@ -20,7 +20,7 @@ Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/do
 | Projetos e entrega | [project_tools](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/README.md) | [Projetos](../tools/visitor_forge_2d/projects/README.md), [entrega](../tools/visitor_forge_2d/docs/A7_ASSET_DELIVERY.md) |
 | Lotes e catálogos | [worker_tools](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/README.md) | [Workers](A7_WORKERS.md), [lote heterogêneo](A7_HETEROGENEOUS_BATCH.md) |
 | Áudio | [a7_audio_lab](../tools/a7_audio_lab/README.md) | README da ferramenta |
-| Análise MCP do LHS | [lhs-mcp](../tools/lhs-mcp/README.md) | README da ferramenta |
+| MCP local do A7 (nome histórico lhs-mcp) | [lhs-mcp](../tools/lhs-mcp/README.md) | README da ferramenta |
 | Infraestrutura e CI | [scripts/ci](../scripts/ci/README.md), [CI do Forge](../tools/visitor_forge_2d/ci/README.md), [workflows](../.github/workflows/README.md) | [VPS](../tools/visitor_forge_2d/ci/vps/README.md) |
 | Banco de conhecimento visual (opt-in PostgreSQL) | [reference_analysis](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/README.md) | [Conhecimento visual](../tools/visitor_forge_2d/docs/A7_VISUAL_KNOWLEDGE.md) |
 | Geometria vetorial de referência 2D (máscara 24×24) | [reference_knowledge.py](../tools/visitor_forge_2d/src/visitor_forge_2d/reference_analysis/reference_knowledge.py) | [Evidência vetorial](../tools/visitor_forge_2d/docs/A7_REFERENCE_KNOWLEDGE.md) |

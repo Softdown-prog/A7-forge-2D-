@@ -1,5 +1,8 @@
-# tools
+# Ferramentas A7
 
-Ferramentas independentes: visitor_forge_2d (assets), a7_audio_lab (áudio), lhs-mcp (análise/MCP). Não misturar dependências ou deploy.
+- [visitor_forge_2d](visitor_forge_2d/README.md): motor, IA, referências e runtime de assets.
+- [a7_audio_lab](a7_audio_lab/README.md): áudio independente.
+- [lhs-mcp](lhs-mcp/README.md): navegação MCP local do A7, nome histórico mantido.
+- [a7_dev_pool](a7_dev_pool/README.md): workers determinísticos de consulta e contexto Python.
 
-[Índice geral por responsabilidade](../docs/INDEX.md) · [Inventário completo de arquivos](../docs/FILE_INDEX.md)
+Não misturar dependências ou deploy. [Mapa por responsabilidade](../docs/domains/README.md) · [Inventário completo](../docs/FILE_INDEX.md).

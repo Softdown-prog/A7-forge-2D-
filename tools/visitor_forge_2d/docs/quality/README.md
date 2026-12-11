@@ -20,4 +20,6 @@ Benchmarks, diagnósticos, revisão de arte e critérios técnicos. Consulte o s
 - [A7_TERRANIA_CHARACTER_PREFLIGHT.md](../A7_TERRANIA_CHARACTER_PREFLIGHT.md)
 - [A7_TRANSFORM_VERIFICATION.md](../A7_TRANSFORM_VERIFICATION.md)
 
+- [A7_CREATURE_DIAGNOSTIC.md](../A7_CREATURE_DIAGNOSTIC.md)
+
 [Catálogo geral](../README.md). Edite o documento apontado, não copie o conteúdo para este índice.

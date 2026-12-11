@@ -2,7 +2,7 @@
 
 Mapa do estado técnico e documentos de design. A direção de autoria procedural 2D antes do Blender não certifica a recuperação de funções removidas. A arquitetura V0.1 está em histórico.
 
-## Estrutura desta branch de reorganização
+## Estrutura da main consolidada
 
 - [Mapa do pacote Python](../../src/visitor_forge_2d/README.md): desenho 2D, aprendizado, inferência e análise de referência.
 - [Runtime operacional](../../runtime/a7_runtime/README.md) e [núcleo neural](../../runtime/a7_runtime/neural_core/README.md): fila e serviços continuam integrados.
@@ -16,5 +16,7 @@ Mapa do estado técnico e documentos de design. A direção de autoria procedura
 - [A7_DRAW_ENGINE_V1.md](../../../../docs/A7_DRAW_ENGINE_V1.md)
 - [A7_DRAW_ENGINE_V2.md](../A7_DRAW_ENGINE_V2.md)
 - [PROCEDURAL_LAB.md](../PROCEDURAL_LAB.md)
+
+- [A7_ASSET_GRAPH.md](../A7_ASSET_GRAPH.md)
 
 [Catálogo geral](../README.md). Edite o documento apontado, não copie o conteúdo para este índice.

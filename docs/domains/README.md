@@ -1,6 +1,6 @@
 # A7 — navegação por responsabilidade
 
-Mapa curto para agentes, complementar ao índice detalhado e ao inventário. Baseline da fase 01: `72d9fab9b746425457bcf55b31cbf4ac8dac6d5a`, 986 arquivos rastreados e 103 subdiretórios Git. Os índices apontam para caminhos reais da baseline, não para uma estrutura futura já implantada.
+Mapa curto para agentes, complementar ao índice detalhado e ao inventário. Baseline da fase 01: `72d9fab9b746425457bcf55b31cbf4ac8dac6d5a`, 986 arquivos rastreados e 103 subdiretórios Git. A baseline é histórica; os índices apontam para a estrutura atual consolidada na fase 08. Veja [relatório de encerramento](FINAL_REVIEW.md).
 
 | Se a tarefa trata de… | Comece por |
 |---|---|
@@ -10,6 +10,7 @@ Mapa curto para agentes, complementar ao índice detalhado e ao inventário. Bas
 | VPS, Docker, fila, workflows, release e serviços | [Operação](operations/README.md) |
 | Receitas, referências, fixtures e projetos de jogo | [Assets](assets/README.md) |
 | Contratos, arquitetura, histórico e documentação | [Documentação](documentation/README.md) |
+| Testes, diagnósticos e CI | [Matriz de validação](../../tools/visitor_forge_2d/ci/VALIDATION.md) |
 
 ## Antes de editar
 
