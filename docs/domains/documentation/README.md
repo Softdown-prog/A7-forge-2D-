@@ -1,9 +1,14 @@
 # Documentação e contratos
 
-Entrada por assunto; os documentos originais continuam onde estão para preservar links e consumidores. A fase de organização física de documentação deve corrigir referências relativas e manter uma única fonte canônica por contrato.
+Entrada canônica: [catálogo técnico por assunto](../../../tools/visitor_forge_2d/docs/README.md). Contém oito grupos, incluindo arquitetura atual, histórico, IA, motor, operação e avaliação. Documentos movidos têm páginas de encaminhamento nos caminhos antigos; editar só o canônico. Demais originais seguem no lugar.
 
-- [Regras para agentes](../../../AGENTS.md), [README raiz](../../../README.md), [índice detalhado](../../INDEX.md), [inventário de caminhos](../../FILE_INDEX.md).
-- [documentação interna](../../../tools/visitor_forge_2d/docs/README.md), [arquitetura do pacote](../../../tools/visitor_forge_2d/docs/ARCHITECTURE.md), [estado do pacote](../../../tools/visitor_forge_2d/README.md).
-- [IA: contratos e runbooks](../ai/README.md), [motor e desenho](../engine/README.md), [operação](../operations/README.md), [MCP](../mcp/README.md), [assets e receitas](../assets/README.md).
+- [Arquitetura e contratos gerais](../../../tools/visitor_forge_2d/docs/architecture/README.md)
+- [Aprendizado e treinamento](../../../tools/visitor_forge_2d/docs/learning/README.md)
+- [Inferência e modelos](../../../tools/visitor_forge_2d/docs/inference/README.md)
+- [Motor, desenho e geometria](../../../tools/visitor_forge_2d/docs/engine/README.md)
+- [Referências e conhecimento visual](../../../tools/visitor_forge_2d/docs/reference/README.md)
+- [Operação, manuais e infraestrutura](../../../tools/visitor_forge_2d/docs/operations/README.md)
+- [Avaliação e homologação](../../../tools/visitor_forge_2d/docs/quality/README.md)
+- [Histórico e versões anteriores](../../../tools/visitor_forge_2d/docs/history/README.md)
 
-Antes de tratar uma página como descrição atual, confirmar implementação e revisão. Relatórios de versões anteriores não são garantias de capacidades presentes. Não duplicar runbooks; linkar a fonte.
+[AGENTS.md](../../../AGENTS.md) · [índice geral](../../INDEX.md) · [inventário](../../FILE_INDEX.md).

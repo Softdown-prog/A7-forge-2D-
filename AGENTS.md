@@ -19,6 +19,8 @@ Comece pelo [mapa curto por responsabilidade](docs/domains/README.md) e pelo [pl
 
 Os módulos Python estão fisicamente agrupados, mas a API pública histórica `visitor_forge_2d.<módulo>` e os comandos `python -m visitor_forge_2d.<módulo>` continuam canônicos. Não use a pasta física como namespace de importação. Não duplique implementações.
 
+Para documentação, comece pelo [catálogo técnico por assunto](tools/visitor_forge_2d/docs/README.md). Não trate histórico como estado ativo; edite o documento canônico, nunca a página de encaminhamento.
+
 ## Regras de trabalho
 
 - Quando detectar limitação real, propor upgrade genérico, não simplificar receitas nem ocultar falhas.

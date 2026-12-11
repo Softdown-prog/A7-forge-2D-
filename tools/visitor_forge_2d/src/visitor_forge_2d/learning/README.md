@@ -10,16 +10,16 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 
 - [material_learning.py](material_learning.py) — aprendizado de aparência e paletas revisadas. [Contrato](../../../docs/A7_MATERIAL_LEARNING.md).
 
-- [organic_surface_training.py](organic_surface_training.py) — treinadores CPU independentes de acabamento para madeira, folhas e pedra. [Contrato](../../../docs/A7_ORGANIC_SURFACE_TRAINING.md).
+- [organic_surface_training.py](organic_surface_training.py) — treinadores CPU independentes de acabamento para madeira, folhas e pedra. [Contrato](../../../docs/learning/A7_ORGANIC_SURFACE_TRAINING.md).
 
-- [organic_geometry_training.py](organic_geometry_training.py) — regressão CPU de parâmetros geométricos a partir de máscara; corpus Dataset V0.8.0. [Contrato](../../../docs/A7_ORGANIC_GEOMETRY_TRAINING.md).
+- [organic_geometry_training.py](organic_geometry_training.py) — regressão CPU de parâmetros geométricos a partir de máscara; corpus Dataset V0.8.0. [Contrato](../../../docs/learning/A7_ORGANIC_GEOMETRY_TRAINING.md).
 
-- [organic_training_campaign.py](organic_training_campaign.py) — executor local sequencial com checkpoints de etapa e logs. [Contrato](../../../docs/A7_ORGANIC_TRAINING_CAMPAIGN.md).
+- [organic_training_campaign.py](organic_training_campaign.py) — executor local sequencial com checkpoints de etapa e logs. [Contrato](../../../docs/learning/A7_ORGANIC_TRAINING_CAMPAIGN.md).
 
-- [primitive_geometry_training.py](primitive_geometry_training.py) — classificação e regressão de suporte geométrico 2D. [Contrato](../../../docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md).
+- [primitive_geometry_training.py](primitive_geometry_training.py) — classificação e regressão de suporte geométrico 2D. [Contrato](../../../docs/learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md).
 
-- [foundation_geometry_training.py](foundation_geometry_training.py) — distribuição de fundamentos Canvas CPU, separada do treinador de silhuetas. [Contrato](../../../docs/A7_FOUNDATION_GEOMETRY_TRAINING.md).
+- [foundation_geometry_training.py](foundation_geometry_training.py) — distribuição de fundamentos Canvas CPU, separada do treinador de silhuetas. [Contrato](../../../docs/learning/A7_FOUNDATION_GEOMETRY_TRAINING.md).
 
-- [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/A7_ARCH_COMPOSITION_TRAINING.md).
+- [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/learning/A7_ARCH_COMPOSITION_TRAINING.md).
 
 [Mapa de IA](../../../../../docs/domains/ai/README.md) · [Mapa do pacote](../README.md).
