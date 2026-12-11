@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Compare the current branch to a fetched remote base; advisory only. */
 import fs from "node:fs";
+import {requireLhsIndex} from "./scope-policy.mjs";
 import path from "node:path";
 import {execFileSync} from "node:child_process";
 import {repositoryRoot,buildIndex,VERSION} from "./catalog.mjs";
@@ -15,6 +16,7 @@ try{
   Array.isArray(saved.files))index=saved;
 }catch{}
 if(!index)index=buildIndex(root,{scope:"."});
+requireLhsIndex(index);
 const report=reviewBranch(index,comparison);
 const output=option("--output","");
 if(output){

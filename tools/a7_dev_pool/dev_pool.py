@@ -129,8 +129,16 @@ def map_worker(entries,parsed,query):
         group="/".join(parts[:2]) if len(parts)>2 else parts[0]
         if "/src/visitor_forge_2d/" in entry.path:
             group="forge/"+entry.path.split("/src/visitor_forge_2d/")[1].split("/")[0]
+        elif "/runtime/a7_runtime/neural_core/" in entry.path:
+            group="forge/runtime/neural_core"
+        elif "/runtime/a7_runtime/drive/" in entry.path:
+            group="forge/runtime/drive"
+        elif "/runtime/tests/" in entry.path:
+            group="forge/runtime/tests"
         elif "/runtime/" in entry.path:
             group="forge/runtime"
+        elif "/tests_browser/" in entry.path:
+            group="forge/tests_browser"
         elif "/tests/" in entry.path:
             group="forge/tests"
         groups[group]+=1
@@ -181,7 +189,7 @@ def contracts_worker(entries,parsed,query):
 def tests_worker(entries,parsed,query):
     results=[]
     for path,info in parsed.items():
-        if not ("/tests/" in path or PurePosixPath(path).name.startswith("test_")):
+        if not ("/tests/" in path or "/tests_browser/" in path or PurePosixPath(path).name.startswith("test_")):
             continue
         reasons=[]
         if match(path,query):reasons.append("filename")

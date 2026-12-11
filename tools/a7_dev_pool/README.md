@@ -58,3 +58,7 @@ Não há agentes autônomos geradores de código nesta versão.
 
 Testes de contrato incluídos. Nenhum teste/CI, deploy ou serviço da VPS
 acionado nesta edição.
+
+## Organização fase 05
+
+O mapa distingue `forge/learning`, `forge/inference`, `forge/runtime/neural_core`, `forge/runtime/drive`, `forge/runtime/tests`, `forge/tests` e `forge/tests_browser`. O worker de testes inclui candidatos Python de testes browser, ainda sem executá-los. A interface e a política de autorização permanecem iguais. Para navegação local por MCP veja [MCP do A7](../lhs-mcp/README.md); não usar os planos históricos de QA do LHS para o motor Python.

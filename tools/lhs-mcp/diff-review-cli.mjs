@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Advisory diff review CLI; never checks out or modifies source files. */
 import fs from "node:fs";
+import {requireLhsIndex} from "./scope-policy.mjs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {buildIndex,repositoryRoot,VERSION} from "./catalog.mjs";
@@ -18,6 +19,7 @@ try{
     cwd:root,encoding:"utf8"}).trim()&&Array.isArray(stored.files))index=stored;
 }catch{}
 if(!index)index=buildIndex(root,{scope:"."});
+requireLhsIndex(index);
 const diff=readGitDiff(root,{base});
 const report={comparison:{base:diff.base,head:index.head,scope:"games/lan_house_simulator"},
  ...reviewDiff(index,diff.changes)};

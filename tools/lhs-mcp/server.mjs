@@ -12,11 +12,13 @@ import {traceFeature} from "./feature-trace.mjs";
 import {planChange} from "./change-plan.mjs";
 import {readGitDiff,reviewDiff} from "./diff-review.mjs";
 import {readBranchComparison,reviewBranch} from "./branch-review.mjs";
+import {defaultScope,requireLhsIndex} from "./scope-policy.mjs";
 
 const args=process.argv.slice(2);
 function option(name,fallback=""){const i=args.indexOf(name);return i<0?fallback:args[i+1]??fallback;}
 const root=repositoryRoot(process.cwd());
-const scope=option("--scope","games/lan_house_simulator");
+const scope=args.includes("--scope")?option("--scope"):defaultScope(git(root,["ls-files","--","tools/visitor_forge_2d/pyproject.toml","games/lan_house_simulator/package.json"]).split("\n"));
+if(!scope)throw Error("Explicit --scope requires a directory");
 const allowWrite=args.includes("--allow-write");
 const indexPath=option("--index");
 let index;
@@ -97,17 +99,18 @@ const properties=(fields)=>({type:"object",additionalProperties:false,properties
 const str=(description)=>({type:"string",description});
 const int={type:"integer",minimum:1,maximum:200};
 const dry={type:"boolean",description:"Preview by default; use false with --allow-write to apply"};
+const legacyTools=new Set(["plan_change","review_diff","review_branch"]);
 const tools=[
  {name:"project_status",description:"Indexed project statistics, commit, scope and local working tree.",inputSchema:properties({})},
  {name:"list_directory",description:"List indexed files and folders without recursively dumping the repository.",inputSchema:properties({prefix:str("Relative folder"),limit:int})},
  {name:"find_files",description:"Rank filenames and paths by search keywords.",inputSchema:{...properties({query:str("Filename or keywords"),prefix:str("Optional folder prefix"),limit:int}),required:["query"]}},
  {name:"find_symbols",description:"Locate declarations across TypeScript, JavaScript, Go, Rust and Python.",inputSchema:{...properties({query:str("Function/class/type name"),prefix:str("Optional folder prefix"),limit:int}),required:["query"]}},
  {name:"search_content",description:"Search code text with line numbers, results limited.",inputSchema:{...properties({query:str("Literal code substring"),prefix:str("Folder prefix"),limit:int,caseSensitive:{type:"boolean"}}),required:["query"]}},
- {name:"search_context",description:"Find modules by purpose in Portuguese or English using ranked source vocabulary, identifiers and documentation; no paid model.",inputSchema:{...properties({query:str("Intent e.g. comprar PS2, salvar partida, fila de clientes"),prefix:str("Optional repo-relative directory"),limit:int}),required:["query"]}},
- {name:"trace_feature",description:"Trace likely implementing modules for a question, direct consumers/imports and bounded reverse impact via static import graph. Evidence only, not proof of ownership.",inputSchema:{...properties({query:str("Intent such as PS2 station, queue or saving"),prefix:str("Optional repo-relative folder"),limit:{type:"integer",minimum:1,maximum:15},depth:{type:"integer",minimum:1,maximum:3}}),required:["query"]}},
- {name:"plan_change",description:"Prepare read-only, evidence-based code change plan: likely owners, related files, affected modules, candidate tests, validation scripts and warnings.",inputSchema:{...properties({query:str("Desired change, e.g. correct PS2 station logic"),prefix:str("Optional directory within game/src"),owners:{type:"integer",minimum:1,maximum:5},depth:{type:"integer",minimum:1,maximum:3},reviewLimit:{type:"integer",minimum:1,maximum:40},testLimit:{type:"integer",minimum:1,maximum:20}}),required:["query"]}},
+ {name:"search_context",description:"Find modules by purpose in Portuguese or English using ranked source vocabulary, identifiers and documentation; no paid model.",inputSchema:{...properties({query:str("Intent or module name, e.g. primitive_geometry_training"),prefix:str("Optional repo-relative directory"),limit:int}),required:["query"]}},
+ {name:"trace_feature",description:"Trace likely implementing modules for a question, direct consumers/imports and bounded reverse impact via static import graph. Evidence only, not proof of ownership.",inputSchema:{...properties({query:str("Intent or module name; graph covers static TS/JS imports only"),prefix:str("Optional repo-relative folder"),limit:{type:"integer",minimum:1,maximum:15},depth:{type:"integer",minimum:1,maximum:3}}),required:["query"]}},
+ {name:"plan_change",description:"Legacy LHS-only: prepare read-only, evidence-based code change plan: likely owners, related files, affected modules, candidate tests, validation scripts and warnings.",inputSchema:{...properties({query:str("Desired change, e.g. correct PS2 station logic"),prefix:str("Optional directory within game/src"),owners:{type:"integer",minimum:1,maximum:5},depth:{type:"integer",minimum:1,maximum:3},reviewLimit:{type:"integer",minimum:1,maximum:40},testLimit:{type:"integer",minimum:1,maximum:20}}),required:["query"]}},
  {name:"review_diff",description:"Read-only impact and test review for committed LHS changes between a restricted Git base and HEAD. Does not modify files or approve commits.",inputSchema:properties({base:{type:"string",description:"HEAD^ (default), or exact 40-char prior commit SHA"},depth:{type:"integer",minimum:1,maximum:4},maxChanged:{type:"integer",minimum:1,maximum:100},maxImpacted:{type:"integer",minimum:1,maximum:100},testLimit:{type:"integer",minimum:1,maximum:30}})},
- {name:"review_branch",description:"Read-only three-dot comparison of HEAD with a local remote base (main by default). Groups Angular, game, test, and site changes; suggests QA; never merges or approves.",inputSchema:properties({baseBranch:str("Remote branch name (default: main); must already be fetched")})},
+ {name:"review_branch",description:"Legacy LHS-only: read-only three-dot comparison of HEAD with a local remote base (main by default). Groups Angular, game, test, and site changes; suggests QA; never merges or approves.",inputSchema:properties({baseBranch:str("Remote branch name (default: main); must already be fetched")})},
  {name:"file_info",description:"File digest, size, symbol declarations and imports.",inputSchema:{...properties({path:str("Repo-relative path")}),required:["path"]}},
  {name:"read_file",description:"Read a bounded line range with SHA256 for safe later edits.",inputSchema:{...properties({path:str("Repo-relative path"),start_line:int,line_count:int}),required:["path"]}},
  {name:"file_dependencies",description:"List resolved local imports and unresolved paths for a tracked file.",inputSchema:{...properties({path:str("Repo-relative path")}),required:["path"]}},
@@ -121,6 +124,7 @@ const tools=[
 ];
 function call(name,a={}){
  if(!a||typeof a!=="object"||Array.isArray(a))throw Error("Arguments must be an object");
+ if(legacyTools.has(name))requireLhsIndex(index);
  switch(name){
   case "project_status":return {scope,head:index.head,...index.statistics,
    writable:allowWrite,changes:git(root,["status","--short","--untracked-files=no"]).split("\n").filter(Boolean).slice(0,80)};
