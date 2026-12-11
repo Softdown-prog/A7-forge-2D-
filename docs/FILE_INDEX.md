@@ -1355,3 +1355,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [arch_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_preview.py)
 - [test_arch_composition_training.py](../tools/visitor_forge_2d/tests/test_arch_composition_training.py)
 - [A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ARCH_COMPOSITION_TRAINING.md)
+
+- [geometry_transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/geometry_transform_verifier.py)
+- [test_geometry_transform_verifier.py](../tools/visitor_forge_2d/tests/test_geometry_transform_verifier.py)
+- [A7_TRANSFORM_VERIFIER.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFIER.md)
