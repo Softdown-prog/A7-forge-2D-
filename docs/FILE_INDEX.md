@@ -779,6 +779,14 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [volume_faceted.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_faceted.py)
 - [volume_game_scale.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_game_scale.py)
 - [volume_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_geometry.py)
+- [orthographic_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/orthographic_geometry.py)
+- [semantic_assembly.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/semantic_assembly.py)
+- [assembly_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/assembly_verifier.py)
+- [test_assembly_verifier.py](../tools/visitor_forge_2d/tests/test_assembly_verifier.py)
+- [A7_ASSEMBLY_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_ASSEMBLY_VERIFICATION.md)
+- [orthographic_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/orthographic_verifier.py)
+- [test_orthographic_verifier.py](../tools/visitor_forge_2d/tests/test_orthographic_verifier.py)
+- [A7_ORTHOGRAPHIC_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_ORTHOGRAPHIC_VERIFICATION.md)
 - [volume_nautical.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_nautical.py)
 - [volume_organic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_organic.py)
 - [volume_polygon_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_polygon_geometry.py)
@@ -1369,6 +1377,12 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
 - [test_transform_verifier.py](../tools/visitor_forge_2d/tests/test_transform_verifier.py)
 - [A7_TRANSFORM_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md)
+
+## Lote 003 — regiões e interseções
+- [region_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/region_geometry.py)
+- [relation_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/relation_verifier.py)
+- [test_relation_verifier.py](../tools/visitor_forge_2d/tests/test_relation_verifier.py)
+- [A7_RELATION_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_RELATION_VERIFICATION.md)
 
 ## Diagnóstico de criaturas
 - [creature_diagnostic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/creature_diagnostic.py)

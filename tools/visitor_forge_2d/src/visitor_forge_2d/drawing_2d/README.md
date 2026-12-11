@@ -116,4 +116,6 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [transform_verifier.py](transform_verifier.py) — verificador do Lote 002 oficial. [Contrato](../../../docs/A7_TRANSFORM_VERIFICATION.md).
 
+- [relation_verifier.py](relation_verifier.py) — validação determinística das relações do Lote 003; [contrato](../../../docs/A7_RELATION_VERIFICATION.md).
+
 - [creature_diagnostic.py](creature_diagnostic.py) — [diagnóstico de criaturas 2D](../../../docs/A7_CREATURE_DIAGNOSTIC.md), sem promoção.
