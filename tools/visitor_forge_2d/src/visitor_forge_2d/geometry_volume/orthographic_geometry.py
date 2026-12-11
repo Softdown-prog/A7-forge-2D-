@@ -85,7 +85,13 @@ def solve(source):
     if expected is not None:require(math.isclose(volume,expected,abs_tol=EPS),'volume mismatch')
     else:
         ideal=math.pi*d['width']*d['depth']*d['height']/6;require(.8*ideal<volume<ideal,'ellipsoid approximation')
-    c=source['camera'];require(set(c)=={'yaw','elevation','scale'} and all(type(x) in (int,float) and math.isfinite(x) for x in c.values()),'invalid camera')
+    view,silhouette=project_mesh(v,faces,normals,areas,source['camera'])
+    return {'schema':'A7_CONVEX_SOLID_PROJECTION_V1','vertices_xyz':v,'faces':faces,'face_normals_xyz':normals,**view},{'mesh_volume':volume,'surface_area':sum(areas),'silhouette_area':silhouette,'visible_face_count':len(view['visible_faces']),'vertex_count':len(v)}
+
+
+def project_mesh(v,faces,normals,areas,c):
+    """Project an already validated convex mesh into Canvas paths."""
+    require(set(c)=={'yaw','elevation','scale'} and all(type(x) in (int,float) and math.isfinite(x) for x in c.values()),'invalid camera')
     yaw,elev,scale=(c[k] for k in ('yaw','elevation','scale'));require(abs(yaw)<=math.pi and 0<=elev<=math.pi/2 and 0<scale<=2,'camera bounds')
     sy,cy,se,ce=math.sin(yaw),math.cos(yaw),math.sin(elev),math.cos(elev)
     right=(cy,-sy,0);down=(sy*se,cy*se,-ce);toward=(sy*ce,cy*ce,se)
@@ -98,4 +104,4 @@ def solve(source):
         commands=[{'op':'moveTo' if k==0 else 'lineTo','args':p} for k,p in enumerate(poly)]+[{'op':'closePath','args':[]}]
         visible.append({'face_id':i,'vertex_ids':face,'normal_xyz':normal,'vertex_depth':[depth[j] for j in face],'program':{'schema':'A7_CANVAS_GEOMETRY_V1','coordinates':'normalized_xy_y_down','commands':commands}})
     outline=hull(xy);silhouette=abs(area(outline));require(visible and math.isclose(total,silhouette,abs_tol=1e-8),'visible coverage mismatch')
-    return {'schema':'A7_CONVEX_SOLID_PROJECTION_V1','vertices_xyz':v,'faces':faces,'face_normals_xyz':normals,'projected_xy':xy,'depth':depth,'visible_faces':visible,'silhouette_xy':outline},{'mesh_volume':volume,'surface_area':sum(areas),'silhouette_area':silhouette,'visible_face_count':len(visible),'vertex_count':len(v)}
+    return {'projected_xy':xy,'depth':depth,'visible_faces':visible,'silhouette_xy':outline},silhouette
