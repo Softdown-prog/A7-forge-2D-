@@ -1,6 +1,6 @@
 # Inteligência artificial e aprendizado
 
-Mapa de navegação atualizado na fase 02. Treinamento e inferência têm pastas físicas separadas; a classificação é de responsabilidade principal para triagem, não uma prova de que cada módulo seja neural. Leia o contrato e o fonte antes de editar. Treino, inferência, avaliação e autoria determinística têm responsabilidades diferentes. Não criar uma segunda implementação.
+Mapa de navegação atualizado na fase 03. Treinamento, inferência e núcleo neural do runtime têm pastas físicas separadas; a classificação é de responsabilidade principal para triagem, não uma prova de que cada módulo seja neural. Leia o contrato e o fonte antes de editar. Treino, inferência, avaliação e autoria determinística têm responsabilidades diferentes. Não criar uma segunda implementação.
 
 ## Treinamento e aprendizado supervisionado / por feedback
 
@@ -25,14 +25,16 @@ Mapa de navegação atualizado na fase 02. Treinamento e inferência têm pastas
 
 ## Runtime de treino, pesos, intercâmbio e campanhas
 
-- [native_neural.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/native_neural.py)
-- [neural.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural.py)
-- [neural_backup.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_backup.py)
-- [neural_engine.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_engine.py)
-- [neural_exchange.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_exchange.py)
-- [neural_incremental.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_incremental.py)
-- [organic_campaign.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/organic_campaign.py)
-- [part_classifier.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/part_classifier.py)
+[README do núcleo neural](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/README.md).
+
+- [native_neural.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/native_neural.py)
+- [neural.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural.py)
+- [neural_backup.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_backup.py)
+- [neural_engine.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_engine.py)
+- [neural_exchange.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_exchange.py)
+- [neural_incremental.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/neural_incremental.py)
+- [organic_campaign.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/organic_campaign.py)
+- [part_classifier.py](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/part_classifier.py)
 
 ## Operação de treino CPU, VPS e Colab
 

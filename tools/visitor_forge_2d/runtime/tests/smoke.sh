@@ -18,6 +18,18 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Check the real Docker build includes all relocated runtime modules before training.
+docker run --rm --network none --entrypoint python "$A7_RUNTIME_IMAGE" -c '
+from importlib.util import find_spec
+from pathlib import Path
+import a7_runtime
+root = Path(a7_runtime.__file__).resolve().parent
+for name in ("native_neural", "neural", "neural_backup", "neural_engine", "neural_exchange", "neural_incremental", "organic_campaign", "part_classifier"):
+    expected = root / "neural_core" / (name + ".py")
+    spec = find_spec("a7_runtime." + name)
+    assert expected.is_file() and spec and Path(spec.origin).resolve() == expected, name
+    assert not (root / (name + ".py")).exists(), name
+'
 # Isolated CPU smoke, no network, with the same memory gate as production training.
 docker run --rm -i --network none --memory 640m --memory-swap 640m --cpus .75 --pids-limit 48 \
     --entrypoint python -e A7_NEURAL_BACKEND=numpy -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \

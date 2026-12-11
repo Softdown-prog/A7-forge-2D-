@@ -6,6 +6,15 @@ Python 3.11, Pillow e o extra `knowledge` com psycopg e boto3. Os entrypoints
 de imagem e geometria usam o código do pacote. A execução dispensa Chromium.
 O console e o Painel usam a infraestrutura de acesso já existente.
 
+## Organização do código
+
+- [Núcleo neural e campanhas](a7_runtime/neural_core/README.md): treino CPU, modelos, checkpoints, intercâmbio e classificação.
+- [Fila e execução](a7_runtime/README.md): agendamento operacional, tarefas, worker, intake, atualização e publicação.
+- [Drive](a7_runtime/drive/): ingestão e estado.
+- [Mapa de IA](../../../docs/domains/ai/README.md) e [operação](../../../docs/domains/operations/README.md).
+
+A organização física não altera a API `a7_runtime.<módulo>`, os comandos `python -m a7_runtime.<módulo>` ou o conteúdo do volume de estado. O worker continua orquestrando treino; não foi criado outro serviço.
+
 ## Tarefas permitidas
 
 Todos os pedidos têm `version: 1`, `key`, `operation` e `preset`.

@@ -8,6 +8,8 @@
 !runtime/
 !runtime/a7_runtime/
 !runtime/a7_runtime/*.py
+!runtime/a7_runtime/neural_core/
+!runtime/a7_runtime/neural_core/*.py
 !runtime/a7_runtime/drive/
 !runtime/a7_runtime/drive/*.py
 !examples/

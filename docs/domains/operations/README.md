@@ -1,6 +1,6 @@
 # Runtime, CI e infraestrutura
 
-Código operacional, não modelo de IA. Treinadores atualmente hospedados no runtime estão no [mapa de IA](../ai/README.md).
+Código operacional, não modelo de IA. O [núcleo neural](../../../tools/visitor_forge_2d/runtime/a7_runtime/neural_core/README.md) está em uma pasta física separada, ainda no mesmo runtime e descrito no [mapa de IA](../ai/README.md). Consulte o [mapa operacional do pacote](../../../tools/visitor_forge_2d/runtime/a7_runtime/README.md).
 
 ## Serviço e runbooks
 
