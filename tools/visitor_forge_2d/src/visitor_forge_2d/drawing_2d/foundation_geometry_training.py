@@ -94,7 +94,7 @@ def validate(f,p):
             x,y,w,h=a;require(w>1e-5 and h>1e-5,"degenerate");bounded(x,y,x+w,y+h)
     require(all(math.dist(a,b)>1e-5 for a,b in zip(points,points[1:])),"degenerate")
     if f in ("triangle","regular_polygon"):
-        area=abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(points,points[1:]+points[:1])))/2
+        area=abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(points,points[1:]+points[:1])))/2
         turns=[(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]) for a,b,c in zip(points,points[1:]+points[:1],points[2:]+points[:2])]
         require(area>.001 and (all(x>0 for x in turns) or all(x<0 for x in turns)),"degenerate or nonconvex polygon")
     return p
