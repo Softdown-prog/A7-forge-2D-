@@ -1383,3 +1383,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [relation_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/relation_verifier.py)
 - [test_relation_verifier.py](../tools/visitor_forge_2d/tests/test_relation_verifier.py)
 - [A7_RELATION_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_RELATION_VERIFICATION.md)
+
+## Diagnóstico de criaturas
+- [creature_diagnostic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/creature_diagnostic.py)
+- [A7_CREATURE_DIAGNOSTIC.md](../tools/visitor_forge_2d/docs/A7_CREATURE_DIAGNOSTIC.md)
