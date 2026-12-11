@@ -4,15 +4,15 @@ on:
     inputs:
       operation:
         type: choice
-        options: [collect, train]
+        options: [preflight, collect, train]
         required: true
-        default: collect
+        default: preflight
       runner_label:
         description: Existing authorized VPS runner label
         type: string
         required: true
       run_id:
-        description: Private campaign ID (new for collect, existing for train)
+        description: Private run ID (new for preflight/collect, existing for train)
         type: string
         required: true
       inventory_sha:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-      - name: Collect controlled candidates or train reviewed decisions
+      - name: Probe panel, collect controlled candidates or train reviewed decisions
         shell: bash
         env:
           OPERATION: ${{ inputs.operation }}
@@ -57,7 +57,7 @@ jobs:
           "$python_bin" -c 'import sys; assert sys.version_info >= (3,11); import PIL'
           args=("$OPERATION" --root "$A7_OPERATOR_ROOT" --run-id "$RUN_ID")
           case "$OPERATION" in
-            collect) ;;
+            preflight|collect) ;;
             train)
               unset A7_PANEL_TOKEN A7_OPERATOR_ORIGIN
               args+=(--inventory-sha "$INVENTORY_SHA" --review-sha "$REVIEW_SHA")

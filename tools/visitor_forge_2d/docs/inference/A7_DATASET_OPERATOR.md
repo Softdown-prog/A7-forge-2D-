@@ -508,6 +508,32 @@ Dois testes de contrato sintéticos adicionados; CI não acionado.
 Workflow candidato, sem confirmação de disponibilidade da configuração
 ou execução nesta sessão.
 
+## Incremento V1.11 — pré-verificação operacional
+
+A inspeção da main Dataset Forge 18fd125 confirmou estaticamente os
+contratos das rotas capabilities, geometry-operation e
+foundation-composition-preview (payload direto), sem testar a origem VPS.
+O workflow agora oferece preflight como opção padrão. Usa run_id novo,
+duas correções controladas (círculo/deslocamento, elipse/largura),
+quatro renderizações ao todo, auditadas com o mesmo executor da campanha.
+Grava preflight-result.json e artefatos privados, sem manifest/inventory
+e sem gerar amostras para treino. Passa se ambas as correções reduzem
+erro, terminam dentro da tolerância e anunciam a mesma versão não vazia
+do Dataset; relatório registra os critérios e hashes. Status review_required
+(exit 3) se os critérios falharem; falha técnica exit 2 com tentativa
+preservada. Transportes sintéticos não qualificam preflight. Não prova
+identidade do renderer, nem aprova coleta automaticamente.
+
+Antes de coletar: abrir Actions > A7 Operator VPS campaign > Run workflow,
+branch main, operation=preflight, label do runner autorizado e run_id
+novo (ex.: operator-probe-01). Não reutilizar o ID para collect.
+Configurar ambiente protegido conforme V1.10, sem inserir segredos
+nos inputs. Se o preflight passar e o responsável confirmar admissão
+e recursos compartilhados, disparar collect com outro ID. O workflow
+não chama collect nem train por conta própria; o status passed não
+substitui revisão humana. Nenhum preflight disparado nesta alteração.
+Dois testes sintéticos adicionados; CI não acionado.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

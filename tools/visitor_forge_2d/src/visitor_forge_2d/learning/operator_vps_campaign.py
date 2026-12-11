@@ -103,9 +103,67 @@ def collect(root, call, *, source_kind):
     return result
 
 
+
+PREFLIGHT = "A7_OPERATOR_VPS_PREFLIGHT_V1"
+
+
+def preflight(root, call, *, source_kind):
+    """Two isolated contract probes; never admitted as campaign training rows."""
+    op.require(source_kind in ("synthetic", "live_claimed"), "invalid source kind")
+    campaign = op.prepare_decision_campaign()
+    cases = []
+    for family, action in (("circle", "offset"), ("ellipse", "parameters")):
+        cases.append(next(c for c in campaign["cases"]
+                          if c["plan"]["layers"][0]["family"] == family
+                          and action in c["proposed_change"]["replace"]))
+    root.mkdir(mode=0o700)
+    results = []
+    active = None
+    try:
+        for case in cases:
+            active = case["id"]
+            entry = collect_case(root, case, call, source_kind)
+            folder = root / active
+            evaluation = op.strict_json(op._read_bounded(folder / "comparison.json", op.MAX_JSON))
+            receipts = [op.strict_json(op._read_bounded(root / entry[k] / "receipt.json", op.MAX_JSON))
+                        for k in ("artifacts", "retry_artifacts")]
+            versions = [receipt["dataset_version"] for receipt in receipts]
+            results.append({"case_id": active, "family": case["plan"]["layers"][0]["family"],
+                            "case_sha256": case["case_sha256"],
+                            "technical_outcome": evaluation["technical_outcome"],
+                            "metric_outcome": evaluation["metric_outcome"],
+                            "metrics": evaluation["metrics"],
+                            "versions": versions,
+                            "comparison_sha256": op.digest(evaluation)})
+    except Exception as exc:
+        save(root / "preflight-result.json",
+             {"schema": PREFLIGHT, "status": "failed", "source_kind": source_kind,
+              "completed_pairs": len(results), "active_case": active,
+              "failure_type": type(exc).__name__, "checks": results,
+              "collection_authorized": False, "training_eligible": False, **op.FLAGS})
+        raise
+    versions = {v for row in results for v in row["versions"] if isinstance(v, str) and v}
+    same_version = len(versions) == 1 and all(
+        isinstance(v, str) and v in versions for row in results for v in row["versions"])
+    criteria_met = all(row["technical_outcome"] == "both_completed"
+                       and row["metric_outcome"] == "improved"
+                       and all(m["after_error"] <= 1e-9 for m in row["metrics"])
+                       for row in results)
+    # Positive metric outcome and stable announced version are necessary,
+    # not proof of renderer identity. Synthetic transport cannot qualify.
+    passed = same_version and criteria_met and source_kind == "live_claimed"
+    result = {"schema": PREFLIGHT, "status": "passed" if passed else "review_required",
+              "source_kind": source_kind, "completed_pairs": len(results),
+              "campaign_sha256": op.digest(campaign), "checks": results,
+              "same_announced_version": same_version, "criteria_met": criteria_met,
+              "collection_authorized": False, "training_eligible": False, **op.FLAGS}
+    save(root / "preflight-result.json", result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("collect", "train"))
+    parser.add_argument("operation", choices=("preflight", "collect", "train"))
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--inventory-sha")
@@ -116,11 +174,15 @@ def main():
         op.require(args.root.is_absolute() and args.root.is_dir()
                    and not args.root.is_symlink(), "existing private root required")
         root = args.root.resolve() / args.run_id
-        if args.operation == "collect":
+        if args.operation in ("preflight", "collect"):
             op.require(args.inventory_sha is None and args.review_sha is None,
                        "unexpected training arguments")
             client = op.DatasetClient(os.environ.get("A7_OPERATOR_ORIGIN", ""),
                                       os.environ.get("A7_PANEL_TOKEN", ""))
+            if args.operation == "preflight":
+                result = preflight(root, client, source_kind="live_claimed")
+                print(json.dumps(result))
+                return 0 if result["status"] == "passed" else 3
             result = collect(root, client, source_kind="live_claimed")
             print(json.dumps(result))
         else:

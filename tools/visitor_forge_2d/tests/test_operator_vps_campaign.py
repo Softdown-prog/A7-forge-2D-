@@ -42,5 +42,32 @@ class VPSCampaignTests(unittest.TestCase):
             self.assertEqual(op.audit_trajectory(journal.read_bytes())["status"], "failed")
 
 
+
+    def test_preflight_does_not_admit_synthetic_or_create_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "probe"
+            result = worker.preflight(root, Fixture(), source_kind="synthetic")
+            self.assertEqual(result["completed_pairs"], 2)
+            self.assertEqual({r["family"] for r in result["checks"]}, {"circle", "ellipse"})
+            self.assertEqual(result["status"], "review_required")
+            self.assertFalse(result["training_eligible"])
+            self.assertFalse(result["collection_authorized"])
+            self.assertTrue((root / "preflight-result.json").is_file())
+            self.assertFalse((root / "manifest.json").exists())
+
+    def test_preflight_records_connection_failure(self):
+        def fail(*args):
+            raise TimeoutError("private details")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "probe"
+            with self.assertRaises(TimeoutError):
+                worker.preflight(root, fail, source_kind="live_claimed")
+            report = op.strict_json((root / "preflight-result.json").read_bytes())
+            self.assertEqual(report["status"], "failed")
+            self.assertEqual(report["completed_pairs"], 0)
+            self.assertNotIn("private details", str(report))
+            self.assertFalse(report["training_eligible"])
+
+
 if __name__ == "__main__":
     unittest.main()
