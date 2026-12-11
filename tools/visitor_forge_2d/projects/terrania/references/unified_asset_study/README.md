@@ -88,3 +88,7 @@ Exemplos de transferência a testar:
 Este PR entrega catálogo e verificação de cobertura, não o contrato
 treinável, o modelo multitarefa, pesos ou geração autônoma. Nenhum
 deploy, treino de produção, merge ou alteração no Dataset/VPS.
+
+## Continuação: representação comum
+
+Piloto do [contrato de intenção e grafo de partes](../../../docs/A7_ASSET_GRAPH.md) implementado, com adaptador P0/P1. Ainda não é corpus treinável nem modelo aprendido.
