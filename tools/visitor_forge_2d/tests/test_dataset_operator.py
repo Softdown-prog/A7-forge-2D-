@@ -389,5 +389,88 @@ class OperatorTests(unittest.TestCase):
                 op.audit_trajectory(invalid)
 
 
+
+    def _feedback_fixture(self, root, p, fail=False):
+        root.mkdir()
+        path = root / "attempt.jsonl"
+        f = Fixture()
+        if fail:
+            f.bad = "program"
+            with self.assertRaises(ValueError):
+                with op.TrajectoryJournal(path) as journal:
+                    op.execute(p, op.validate(p), f, journal=journal)
+        else:
+            with op.TrajectoryJournal(path) as journal:
+                receipt, recipe, png = op.execute(p, op.validate(p), f, journal=journal)
+            for name, value in (("plan.json", p), ("receipt.json", receipt), ("recipe.json", recipe)):
+                (root / name).write_bytes(op.canonical(value))
+            (root / "candidate.png").write_bytes(png)
+        return path.read_bytes()
+
+    def test_feedback_revision_preserves_original_and_links_retry(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p = plan()
+            source = root / "source"
+            raw = self._feedback_fixture(source, p)
+            feedback = {"schema": op.FEEDBACK, "journal_sha256": hashlib.sha256(raw).hexdigest(),
+                        "verdict": "revise", "observations": [
+                            {"layer_id": "gem", "category": "placement", "note": "Move gem right"}],
+                        "changes": [{"layer_id": "gem", "replace": {"offset": [.1, 0]}}]}
+            record = op.record_feedback(raw, feedback, source)
+            revised = record["revision_plan"]
+            self.assertEqual(record["original_plan"], p)
+            self.assertEqual(revised["layers"][0], p["layers"][0])
+            self.assertEqual(revised["layers"][1]["offset"], [.1, 0])
+            self.assertNotEqual(record["source_plan_sha256"], record["revision_plan_sha256"])
+            self.assertFalse(record["training_eligible"])
+            retry_root = root / "retry"
+            retry = self._feedback_fixture(retry_root, revised)
+            pair = op.link_correction(raw, feedback, retry, source, retry_root)
+            self.assertEqual(pair["retry_plan_sha256"], op.validate(revised))
+            self.assertFalse(pair["improvement_verified"])
+            self.assertFalse(pair["training_eligible"])
+            with self.assertRaises(ValueError):
+                op.link_correction(raw, feedback, raw, source, source)
+
+    def test_feedback_rejects_unverified_and_noop_changes(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "source"
+            raw = self._feedback_fixture(root, plan())
+            f = {"schema": op.FEEDBACK, "journal_sha256": hashlib.sha256(raw).hexdigest(),
+                 "verdict": "revise", "observations": [
+                     {"layer_id": "gem", "category": "geometry", "note": "Adjust"}],
+                 "changes": [{"layer_id": "gem", "replace": {"offset": [.1, 0]}}]}
+            with self.assertRaises(ValueError):
+                op.record_feedback(raw, f)
+            for patch in ({"offset": [0, 0]}, {"family": "rectangle"},
+                          {"parameters": {"wrong": 1}}, {"opacity": 2}):
+                bad = op.strict_json(op.canonical(f))
+                bad["changes"][0]["replace"] = patch
+                with self.assertRaises(ValueError):
+                    op.record_feedback(raw, bad, root)
+            f["journal_sha256"] = "0" * 64
+            with self.assertRaises(ValueError):
+                op.record_feedback(raw, f, root)
+
+    def test_failed_attempt_feedback_is_technical_only(self):
+        with TemporaryDirectory() as tmp:
+            raw = self._feedback_fixture(Path(tmp) / "failed", plan(), fail=True)
+            f = {"schema": op.FEEDBACK, "journal_sha256": hashlib.sha256(raw).hexdigest(),
+                 "verdict": "reject", "observations": [
+                     {"layer_id": None, "category": "technical", "note": "Contract failure"}],
+                 "changes": []}
+            record = op.record_feedback(raw, f)
+            self.assertEqual(record["source_status"], "failed")
+            self.assertIsNone(record["revision_plan"])
+            f["verdict"] = "accept"
+            with self.assertRaises(ValueError):
+                op.record_feedback(raw, f)
+            f["verdict"] = "reject"
+            f["observations"][0]["category"] = "paint"
+            with self.assertRaises(ValueError):
+                op.record_feedback(raw, f)
+
+
 if __name__ == "__main__":
     unittest.main()

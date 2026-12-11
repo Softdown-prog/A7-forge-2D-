@@ -622,6 +622,105 @@ def audit_trajectory(raw, artifacts=None):
     return result
 
 
+
+FEEDBACK = "A7_OPERATOR_FEEDBACK_V1"
+FEEDBACK_RECORD = "A7_OPERATOR_FEEDBACK_RECORD_V1"
+CORRECTION = "A7_OPERATOR_CORRECTION_PAIR_V1"
+REVIEW_CATEGORIES = frozenset(("geometry", "placement", "paint", "visibility",
+                               "composition", "technical", "other"))
+
+
+def record_feedback(raw, feedback, artifacts=None):
+    """Bind explicit reviewer observations and a proposed patch to audited evidence.
+
+    No inferred reward, automatic approval, network access or model mutation.
+    A proposed revision is a new plan, never an edit of the original attempt.
+    """
+    audit = audit_trajectory(raw, artifacts)
+    require(audit["status"] in ("failed", "review_required"), "completed attempt required")
+    require(audit["status"] == "failed" or audit["artifacts_verified"],
+            "visual review requires verified candidate files")
+    fields(feedback, ("schema", "journal_sha256", "verdict", "observations", "changes"))
+    require(feedback["schema"] == FEEDBACK and feedback["journal_sha256"] == audit["journal_sha256"],
+            "feedback source mismatch")
+    require(len(canonical(feedback)) <= 65536, "feedback budget exceeded")
+    feedback = strict_json(canonical(feedback))
+    verdict = feedback["verdict"]
+    require(verdict in ("accept", "revise", "reject"), "invalid verdict")
+    require(audit["status"] != "failed" or verdict != "accept", "failed attempt cannot be accepted")
+    plan = strict_json(raw.split(b"\n", 1)[0])["data"]["plan"]
+    original = strict_json(canonical(plan))
+    layers = {l["id"]: l for l in plan["layers"]}
+    observations = feedback["observations"]
+    require(isinstance(observations, list) and 1 <= len(observations) <= 32,
+            "explicit observations required")
+    for obs in observations:
+        fields(obs, ("layer_id", "category", "note"))
+        require(obs["layer_id"] is None or (isinstance(obs["layer_id"], str)
+                and obs["layer_id"] in layers), "unknown observation layer")
+        require(obs["category"] in REVIEW_CATEGORIES, "invalid observation category")
+        require(isinstance(obs["note"], str) and 0 < len(obs["note"].strip()) <= 1000,
+                "invalid observation note")
+        if audit["status"] == "failed":
+            require(obs["category"] == "technical", "failed attempt supports technical feedback only")
+    changes = feedback["changes"]
+    require(isinstance(changes, list) and len(changes) <= 16
+            and bool(changes) == (verdict == "revise"), "revision requires explicit changes")
+    seen = set()
+    allowed = {"parameters", "style", "offset", "opacity", "visible"}
+    for change in changes:
+        fields(change, ("layer_id", "replace"))
+        ident, patch = change["layer_id"], change["replace"]
+        require(isinstance(ident, str) and ident in layers and ident not in seen,
+                "invalid or duplicate correction layer")
+        seen.add(ident)
+        require(isinstance(patch, dict) and patch and set(patch) <= allowed,
+                "unsupported correction fields")
+        layer = layers[ident]
+        require(any(canonical(layer[k]) != canonical(v) for k, v in patch.items()),
+                "no-op correction")
+        layer.update(patch)
+        # Family remains fixed; exact parameter key contract is checked here.
+        keys = next((keys for _, family, keys in ROUTES if family == layer["family"]), None)
+        require(keys is not None, "unsupported correction family")
+        fields(layer["parameters"], keys)
+        if layer["family"] in ("point", "segment", "polyline", "quadratic", "cubic"):
+            require(layer["style"]["fill"] is None and layer["style"]["stroke"] is not None,
+                    "open geometry requires stroke and no fill")
+    revised = plan if verdict == "revise" else None
+    revised_sha = validate(revised) if revised is not None else None
+    require(revised_sha is None or revised_sha != audit["plan_sha256"], "no-op revision")
+    record = {"schema": FEEDBACK_RECORD, "source_journal_sha256": audit["journal_sha256"],
+              "source_plan_sha256": audit["plan_sha256"], "source_audit_sha256": digest(audit),
+              "source_status": audit["status"], "source_artifacts_verified": audit["artifacts_verified"],
+              "feedback_sha256": digest(feedback), "feedback": feedback,
+              "revision_plan_sha256": revised_sha, "original_plan": original,
+              "revision_plan": revised, "reviewer_claim": "explicit_unverified",
+              "training_eligible": False, "target_used": False, **FLAGS}
+    return record
+
+
+def link_correction(raw, feedback, retry_raw, artifacts=None, retry_artifacts=None):
+    """Recompute the original feedback and verify a new attempt of exactly that revision."""
+    record = record_feedback(raw, feedback, artifacts)
+    require(record["revision_plan_sha256"] is not None, "revision feedback required")
+    retry = audit_trajectory(retry_raw, retry_artifacts)
+    require(retry["status"] in ("failed", "review_required"), "completed retry required")
+    require(retry["journal_sha256"] != record["source_journal_sha256"]
+            and retry["plan_sha256"] == record["revision_plan_sha256"], "retry plan mismatch")
+    require(retry["status"] == "failed" or retry["artifacts_verified"],
+            "retry candidate files required")
+    return {"schema": CORRECTION, "feedback_record_sha256": digest(record),
+            "source_journal_sha256": record["source_journal_sha256"],
+            "source_plan_sha256": record["source_plan_sha256"],
+            "retry_journal_sha256": retry["journal_sha256"],
+            "retry_plan_sha256": retry["plan_sha256"], "retry_audit_sha256": digest(retry),
+            "source_status": record["source_status"], "retry_status": retry["status"],
+            "retry_artifacts_verified": retry["artifacts_verified"],
+            "improvement_verified": False, "training_eligible": False,
+            "target_used": False, **FLAGS}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -630,6 +729,15 @@ def main():
     audit.add_argument("--journal", type=Path, required=True)
     audit.add_argument("--artifacts", type=Path)
     audit.add_argument("--output", type=Path, required=True)
+    review = sub.add_parser("record-feedback")
+    pair = sub.add_parser("link-correction")
+    for command in (review, pair):
+        command.add_argument("--journal", type=Path, required=True)
+        command.add_argument("--feedback", type=Path, required=True)
+        command.add_argument("--artifacts", type=Path)
+        command.add_argument("--output", type=Path, required=True)
+    pair.add_argument("--retry-journal", type=Path, required=True)
+    pair.add_argument("--retry-artifacts", type=Path)
     run = sub.add_parser("execute")
     prepare = sub.add_parser("prepare-foundation")
     for key in ("job", "model", "output"):
@@ -648,6 +756,24 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
+        if args.command in ("record-feedback", "link-correction"):
+            raw = _read_bounded(args.journal, MAX_TRAJECTORY)
+            feedback = strict_json(_read_bounded(args.feedback, 65536))
+            if args.command == "record-feedback":
+                report = record_feedback(raw, feedback, args.artifacts)
+                args.output.mkdir(parents=True, exist_ok=False)
+                (args.output / "feedback-record.json").write_bytes(canonical(report) + b"\n")
+                if report["revision_plan"] is not None:
+                    (args.output / "revision-plan.json").write_bytes(
+                        canonical(report["revision_plan"]) + b"\n")
+            else:
+                report = link_correction(raw, feedback,
+                    _read_bounded(args.retry_journal, MAX_TRAJECTORY),
+                    args.artifacts, args.retry_artifacts)
+                with args.output.open("xb") as stream:
+                    stream.write(canonical(report) + b"\n")
+            print(json.dumps({"schema": report["schema"], "training_eligible": False}))
+            return 0
         if args.command == "audit-trajectory":
             report = audit_trajectory(_read_bounded(args.journal, MAX_TRAJECTORY), args.artifacts)
             with args.output.open("xb") as stream:

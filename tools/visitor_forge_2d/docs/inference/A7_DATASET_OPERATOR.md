@@ -220,12 +220,67 @@ uma referência. Todos os relatórios permanecem training_eligible=false.
 Não há corpus aprovado nem treino nesta fase. Três testes de contrato
 adicionados (sucesso/artefatos, falha/truncamento e corrupção/reencadeamento).
 
+## Incremento V1.5 — feedback explícito e pares de correção
+
+O comando record-feedback reaudita a trajetória original. Para revisão
+visual exige os artefatos conferidos; tentativas falhas admitem apenas
+observações técnicas e não podem receber accept. Incompletas não entram.
+Exemplo de feedback.json (substitua o hash pelo SHA-256 dos bytes do journal):
+
+```json
+{
+  "schema": "A7_OPERATOR_FEEDBACK_V1",
+  "journal_sha256": "HASH_REAL_DO_JOURNAL",
+  "verdict": "revise",
+  "observations": [
+    {"layer_id": "gem", "category": "placement", "note": "Mover a gema para a direita"}
+  ],
+  "changes": [
+    {"layer_id": "gem", "replace": {"offset": [0.1, 0]}}
+  ]
+}
+```
+
+Verdict: accept, revise, reject; observações explícitas com categoria
+geometry, placement, paint, visibility, composition, technical ou other.
+layer_id null indica observação global. Apenas revise aceita mudanças.
+Cada camada pode substituir campos completos parameters, style, offset,
+opacity ou visible, mantendo família, identidade, ordem, intenção e
+canvas. Não há alteração silenciosa de campos nem correção automática.
+Revisões sem mudança, campos desconhecidos e parâmetros incompatíveis
+são rejeitados. O servidor permanece responsável pela validade geométrica.
+
+```sh
+python -m visitor_forge_2d.dataset_operator record-feedback \
+  --journal attempt-001.jsonl --artifacts candidate-out \
+  --feedback feedback.json --output feedback-out
+SHA=$(python -m visitor_forge_2d.dataset_operator check --plan feedback-out/revision-plan.json)
+python -m visitor_forge_2d.dataset_operator execute \
+  --plan feedback-out/revision-plan.json --plan-sha "$SHA" \
+  --origin http://127.0.0.1:8765 --output retry-out --journal attempt-002.jsonl
+python -m visitor_forge_2d.dataset_operator link-correction \
+  --journal attempt-001.jsonl --artifacts candidate-out --feedback feedback.json \
+  --retry-journal attempt-002.jsonl --retry-artifacts retry-out --output pair.json
+```
+
+Para tentativas failed omita os artefatos correspondentes. O registro
+A7_OPERATOR_FEEDBACK_RECORD_V1 vincula plano original, auditoria,
+feedback e plano proposto. A7_OPERATOR_CORRECTION_PAIR_V1 exige nova
+trajetória concluída do hash exato do plano proposto, com artefatos
+verificados se houver sucesso. Uma correção também pode falhar.
+O par não prova melhora estética: improvement_verified=false.
+A declaração accept é observação do revisor, não art_approved nem
+autorização de treinamento. Nenhum registro vira rótulo automaticamente;
+identidade do revisor não é autenticada. Saídas exclusivas, sem reescrita
+de histórico, sem chamadas de rede nos dois comandos de feedback.
+Três novos testes com transporte sintético, sem homologação VPS.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
 - Reutilizar o planejador atual onde o contrato for compatível, sem
   converter atributos de relevo em geometria arbitrária.
-- Vincular preparação e estados intermediários auditados, registrar correções e feedback.
+- Vincular preparação e estados intermediários auditados; validar revisão comparativa e curadoria de pares antes de qualquer corpus.
 - Adicionar seleção aprendida de ferramentas e avaliação independente
   contra planos determinísticos, antes de treinar ou promover.
 - Integrar modelos existentes via adaptadores com identidade de checkpoint.
