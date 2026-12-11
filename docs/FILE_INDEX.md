@@ -1369,3 +1369,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
 - [test_transform_verifier.py](../tools/visitor_forge_2d/tests/test_transform_verifier.py)
 - [A7_TRANSFORM_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md)
+
+## Diagnóstico de criaturas
+- [creature_diagnostic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/creature_diagnostic.py)
+- [A7_CREATURE_DIAGNOSTIC.md](../tools/visitor_forge_2d/docs/A7_CREATURE_DIAGNOSTIC.md)
