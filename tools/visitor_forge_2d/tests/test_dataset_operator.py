@@ -390,10 +390,22 @@ class OperatorTests(unittest.TestCase):
 
 
 
-    def _feedback_fixture(self, root, p, fail=False):
+    def _feedback_fixture(self, root, p, fail=False, cropped=False):
         root.mkdir()
         path = root / "attempt.jsonl"
         f = Fixture()
+        def call(endpoint, payload):
+            response = f(endpoint, payload)
+            if cropped and endpoint == op.RENDER:
+                img = Image.new("RGBA", (96, 96))
+                img.paste((10, 20, 30, 255), (24, 24, 72, 72))
+                buf = io.BytesIO()
+                img.save(buf, format="PNG")
+                data = buf.getvalue()
+                response["image"] = {"media_type": "image/png", "bytes": len(data),
+                                     "sha256": hashlib.sha256(data).hexdigest(),
+                                     "png_base64": base64.b64encode(data).decode()}
+            return response
         if fail:
             f.bad = "program"
             with self.assertRaises(ValueError):
@@ -401,7 +413,7 @@ class OperatorTests(unittest.TestCase):
                     op.execute(p, op.validate(p), f, journal=journal)
         else:
             with op.TrajectoryJournal(path) as journal:
-                receipt, recipe, png = op.execute(p, op.validate(p), f, journal=journal)
+                receipt, recipe, png = op.execute(p, op.validate(p), call, journal=journal)
             for name, value in (("plan.json", p), ("receipt.json", receipt), ("recipe.json", recipe)):
                 (root / name).write_bytes(op.canonical(value))
             (root / "candidate.png").write_bytes(png)
@@ -470,6 +482,59 @@ class OperatorTests(unittest.TestCase):
             f["observations"][0]["category"] = "paint"
             with self.assertRaises(ValueError):
                 op.record_feedback(raw, f)
+
+
+
+    def test_comparison_measures_declared_requirements(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, retry = root / "source", root / "retry"
+            raw = self._feedback_fixture(source, plan())
+            f = {"schema": op.FEEDBACK, "journal_sha256": hashlib.sha256(raw).hexdigest(),
+                 "verdict": "revise", "observations": [
+                     {"layer_id": "gem", "category": "geometry", "note": "Reduce coverage"}],
+                 "changes": [{"layer_id": "gem", "replace": {"offset": [.1, 0]}}]}
+            revision = op.record_feedback(raw, f, source)["revision_plan"]
+            retried = self._feedback_fixture(retry, revision, cropped=True)
+            criteria = {"schema": op.CRITERIA, "source_journal_sha256": f["journal_sha256"],
+                        "feedback_sha256": op.digest(f), "metrics": [
+                            {"metric": "alpha_coverage", "desired": .25, "tolerance": 0}]}
+            result = op.evaluate_correction(raw, f, retried, criteria, source, retry)
+            self.assertEqual(result["technical_outcome"], "both_completed")
+            self.assertEqual(result["metric_outcome"], "improved")
+            self.assertEqual(result["metrics"][0]["before"], 1)
+            self.assertEqual(result["metrics"][0]["after"], .25)
+            self.assertEqual(result["image_difference"]["changed_pixel_fraction"], .75)
+            self.assertFalse(result["artistic_improvement_verified"])
+            self.assertFalse(result["training_eligible"])
+            criteria["metrics"].append({"metric": "bbox_width", "desired": 1, "tolerance": 0})
+            self.assertEqual(op.evaluate_correction(raw, f, retried, criteria, source, retry)
+                             ["metric_outcome"], "mixed")
+            criteria["metrics"] = []
+            self.assertEqual(op.evaluate_correction(raw, f, retried, criteria, source, retry)
+                             ["metric_outcome"], "descriptive_only")
+            criteria["feedback_sha256"] = "0" * 64
+            with self.assertRaises(ValueError):
+                op.evaluate_correction(raw, f, retried, criteria, source, retry)
+
+    def test_comparison_technical_recovery_is_not_visual_improvement(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw = self._feedback_fixture(root / "failed", plan(), fail=True)
+            f = {"schema": op.FEEDBACK, "journal_sha256": hashlib.sha256(raw).hexdigest(),
+                 "verdict": "revise", "observations": [
+                     {"layer_id": None, "category": "technical", "note": "Retry revised plan"}],
+                 "changes": [{"layer_id": "gem", "replace": {"offset": [.1, 0]}}]}
+            revision = op.record_feedback(raw, f)["revision_plan"]
+            retry = root / "retry"
+            retried = self._feedback_fixture(retry, revision)
+            criteria = {"schema": op.CRITERIA, "source_journal_sha256": f["journal_sha256"],
+                        "feedback_sha256": op.digest(f), "metrics": []}
+            result = op.evaluate_correction(raw, f, retried, criteria, retry_artifacts=retry)
+            self.assertEqual(result["technical_outcome"], "recovered")
+            self.assertEqual(result["metric_outcome"], "unavailable")
+            self.assertIsNone(result["image_difference"])
+            self.assertFalse(result["artistic_improvement_verified"])
 
 
 if __name__ == "__main__":

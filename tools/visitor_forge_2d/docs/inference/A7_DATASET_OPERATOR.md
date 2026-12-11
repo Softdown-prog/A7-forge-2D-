@@ -275,12 +275,61 @@ identidade do revisor não é autenticada. Saídas exclusivas, sem reescrita
 de histórico, sem chamadas de rede nos dois comandos de feedback.
 Três novos testes com transporte sintético, sem homologação VPS.
 
+## Incremento V1.6 — avaliação comparativa
+
+O comando evaluate-correction revalida o par V1.5 e compara duas
+tentativas vinculadas. Distingue recuperação/regressão técnica de
+mudança visual. Se ambas concluírem com artefatos verificados, mede
+cobertura de alpha não zero, alpha médio, centro e dimensões da caixa
+visível (normalizados de 0 a 1), fração de pixels alterados e MAE RGBA
+premultiplicado normalizado. RGB invisível não conta como mudança.
+As métricas descrevem a imagem inteira, não camadas individuais.
+
+Critérios explícitos, separados do feedback, em criteria.json:
+
+```json
+{
+  "schema": "A7_OPERATOR_CORRECTION_CRITERIA_V1",
+  "source_journal_sha256": "HASH_REAL_DO_JOURNAL",
+  "feedback_sha256": "HASH_CANONICO_DO_FEEDBACK",
+  "metrics": [{"metric": "alpha_coverage", "desired": 0.25, "tolerance": 0.02}]
+}
+```
+
+Hash canônico usa digest(feedback), JSON ordenado e compacto conforme
+contrato Python do operador, não o hash dos bytes do arquivo.
+Métricas permitidas: alpha_coverage, alpha_mean, bbox_center_x,
+bbox_center_y, bbox_width, bbox_height. Sem duplicatas; desired e
+tolerance em [0,1]. Erro = max(0, abs(medida - desired) - tolerance).
+Uma redução superior a 1e-9 é melhoria desse critério; aumento é
+regressão. Resultado mixed se há ganhos e perdas, improved se
+há ganho sem regressões, unchanged se não mudou o erro, regressed se
+há perda sem ganhos. metrics=[] produz apenas descrição. Se uma
+tentativa falhou, metric_outcome=unavailable, sem inventar imagem.
+
+```sh
+python -m visitor_forge_2d.dataset_operator evaluate-correction \
+  --journal attempt-001.jsonl --artifacts candidate-out --feedback feedback.json \
+  --retry-journal attempt-002.jsonl --retry-artifacts retry-out \
+  --criteria criteria.json --output comparison.json
+```
+
+Recomenda-se congelar os critérios antes da nova execução. O hash
+vincula critérios ao par mas não prova a ordem cronológica:
+criteria_precommitted_verified=false. Não confundir meta escalar com
+imagem-alvo; nenhum alvo visual é usado. Não há comprovação de
+causalidade, identidade de renderer, qualidade artística, aprovação ou
+recompensa de treino. O relatório A7_OPERATOR_CORRECTION_EVALUATION_V1
+conserva artistic_improvement_verified=false e training_eligible=false.
+Sem alteração do histórico, rede ou pesos. Dois novos testes sintéticos
+cobrem métricas, trade-off, vínculos e recuperação técnica.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
 - Reutilizar o planejador atual onde o contrato for compatível, sem
   converter atributos de relevo em geometria arbitrária.
-- Vincular preparação e estados intermediários auditados; validar revisão comparativa e curadoria de pares antes de qualquer corpus.
+- Vincular preparação e estados intermediários auditados; registrar critérios congelados e revisão comparativa independente; fazer curadoria de pares antes de qualquer corpus.
 - Adicionar seleção aprendida de ferramentas e avaliação independente
   contra planos determinísticos, antes de treinar ou promover.
 - Integrar modelos existentes via adaptadores com identidade de checkpoint.

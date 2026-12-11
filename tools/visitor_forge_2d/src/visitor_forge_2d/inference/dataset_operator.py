@@ -721,6 +721,99 @@ def link_correction(raw, feedback, retry_raw, artifacts=None, retry_artifacts=No
             "target_used": False, **FLAGS}
 
 
+
+COMPARISON = "A7_OPERATOR_CORRECTION_EVALUATION_V1"
+CRITERIA = "A7_OPERATOR_CORRECTION_CRITERIA_V1"
+IMAGE_METRICS = frozenset(("alpha_coverage", "alpha_mean", "bbox_center_x",
+                           "bbox_center_y", "bbox_width", "bbox_height"))
+
+
+def _candidate_metrics(raw, artifacts):
+    """Read the same PNG bound to the audited terminal, not a replacement image."""
+    from PIL import Image
+    terminal = strict_json(raw.splitlines()[-1])["data"]
+    png = _read_bounded(Path(artifacts) / "candidate.png", MAX_JSON)
+    require(hashlib.sha256(png).hexdigest() == terminal["png_sha256"], "candidate changed")
+    with Image.open(io.BytesIO(png)) as im:
+        require(im.format == "PNG" and im.mode == "RGBA", "invalid comparison image")
+        im.load()
+        alpha = im.getchannel("A")
+        w, h = im.size
+        bounds = alpha.getbbox()
+        require(bounds is not None, "empty comparison image")
+        x0, y0, x1, y1 = bounds
+        hist = alpha.histogram()
+        metrics = {"alpha_coverage": (w*h-hist[0])/(w*h),
+                   "alpha_mean": sum(i*n for i, n in enumerate(hist))/(255*w*h),
+                   "bbox_center_x": (x0+x1)/(2*w), "bbox_center_y": (y0+y1)/(2*h),
+                   "bbox_width": (x1-x0)/w, "bbox_height": (y1-y0)/h}
+        # Premultiplied RGB makes invisible RGB irrelevant to visual differences.
+        pixels = [(r*a, g*a, b*a, a*255) for r, g, b, a in im.getdata()]
+    return metrics, pixels
+
+
+def evaluate_correction(raw, feedback, retry_raw, criteria, artifacts=None, retry_artifacts=None):
+    """Compare an audited revision with explicit scalar requirements, never a target image.
+
+    Technical recovery and measurable geometry are separate. No inferred artistic
+    reward, causal attribution, training approval, or automatic promotion.
+    """
+    pair = link_correction(raw, feedback, retry_raw, artifacts, retry_artifacts)
+    fields(criteria, ("schema", "source_journal_sha256", "feedback_sha256", "metrics"))
+    require(criteria["schema"] == CRITERIA
+            and criteria["source_journal_sha256"] == pair["source_journal_sha256"]
+            and criteria["feedback_sha256"] == digest(feedback), "criteria binding mismatch")
+    rules = criteria["metrics"]
+    require(isinstance(rules, list) and len(rules) <= len(IMAGE_METRICS), "invalid metrics budget")
+    seen = set()
+    for rule in rules:
+        fields(rule, ("metric", "desired", "tolerance"))
+        metric = rule["metric"]
+        require(isinstance(metric, str) and metric in IMAGE_METRICS and metric not in seen,
+                "unsupported or duplicate metric")
+        seen.add(metric)
+        require(all(type(rule[k]) in (int, float) and 0 <= rule[k] <= 1
+                    for k in ("desired", "tolerance")), "invalid metric bounds")
+    source_ok = pair["source_status"] == "review_required"
+    retry_ok = pair["retry_status"] == "review_required"
+    technical = ("both_completed" if source_ok and retry_ok else
+                 "recovered" if retry_ok else "regressed" if source_ok else "both_failed")
+    report = {"schema": COMPARISON, "pair_sha256": digest(pair), "criteria_sha256": digest(criteria),
+              "source_journal_sha256": pair["source_journal_sha256"],
+              "retry_journal_sha256": pair["retry_journal_sha256"],
+              "technical_outcome": technical, "metric_outcome": "unavailable",
+              "metrics": [], "image_difference": None, "source_metrics": None,
+              "retry_metrics": None, "criteria_precommitted_verified": False,
+              "artistic_improvement_verified": False, "training_eligible": False,
+              "target_used": False, **FLAGS}
+    if not (source_ok and retry_ok):
+        return report
+    before, before_pixels = _candidate_metrics(raw, artifacts)
+    after, after_pixels = _candidate_metrics(retry_raw, retry_artifacts)
+    require(len(before_pixels) == len(after_pixels), "comparison size mismatch")
+    report.update(source_metrics=before, retry_metrics=after,
+                  image_difference={
+                      "changed_pixel_fraction": sum(a != b for a, b in zip(before_pixels, after_pixels))/len(before_pixels),
+                      "premultiplied_rgba_mae": sum(abs(x-y) for a, b in zip(before_pixels, after_pixels)
+                                                    for x, y in zip(a, b))/(len(before_pixels)*4*255**2)})
+    if not rules:
+        report["metric_outcome"] = "descriptive_only"
+        return report
+    # Error outside the declared tolerance band. An in-band change is not a gain.
+    for rule in rules:
+        m, desired, tol = rule["metric"], rule["desired"], rule["tolerance"]
+        old = max(0., abs(before[m]-desired)-tol)
+        new = max(0., abs(after[m]-desired)-tol)
+        direction = "improved" if old-new > 1e-9 else "regressed" if new-old > 1e-9 else "unchanged"
+        report["metrics"].append({**rule, "before": before[m], "after": after[m],
+                                  "before_error": old, "after_error": new, "direction": direction})
+    directions = {m["direction"] for m in report["metrics"]}
+    report["metric_outcome"] = ("mixed" if {"improved", "regressed"} <= directions else
+                                "regressed" if "regressed" in directions else
+                                "improved" if "improved" in directions else "unchanged")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -731,13 +824,16 @@ def main():
     audit.add_argument("--output", type=Path, required=True)
     review = sub.add_parser("record-feedback")
     pair = sub.add_parser("link-correction")
-    for command in (review, pair):
+    comparison = sub.add_parser("evaluate-correction")
+    for command in (review, pair, comparison):
         command.add_argument("--journal", type=Path, required=True)
         command.add_argument("--feedback", type=Path, required=True)
         command.add_argument("--artifacts", type=Path)
         command.add_argument("--output", type=Path, required=True)
-    pair.add_argument("--retry-journal", type=Path, required=True)
-    pair.add_argument("--retry-artifacts", type=Path)
+    for command in (pair, comparison):
+        command.add_argument("--retry-journal", type=Path, required=True)
+        command.add_argument("--retry-artifacts", type=Path)
+    comparison.add_argument("--criteria", type=Path, required=True)
     run = sub.add_parser("execute")
     prepare = sub.add_parser("prepare-foundation")
     for key in ("job", "model", "output"):
@@ -756,7 +852,7 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
-        if args.command in ("record-feedback", "link-correction"):
+        if args.command in ("record-feedback", "link-correction", "evaluate-correction"):
             raw = _read_bounded(args.journal, MAX_TRAJECTORY)
             feedback = strict_json(_read_bounded(args.feedback, 65536))
             if args.command == "record-feedback":
@@ -767,9 +863,14 @@ def main():
                     (args.output / "revision-plan.json").write_bytes(
                         canonical(report["revision_plan"]) + b"\n")
             else:
-                report = link_correction(raw, feedback,
-                    _read_bounded(args.retry_journal, MAX_TRAJECTORY),
-                    args.artifacts, args.retry_artifacts)
+                retry_raw = _read_bounded(args.retry_journal, MAX_TRAJECTORY)
+                if args.command == "evaluate-correction":
+                    criteria = strict_json(_read_bounded(args.criteria, 65536))
+                    report = evaluate_correction(raw, feedback, retry_raw, criteria,
+                                                 args.artifacts, args.retry_artifacts)
+                else:
+                    report = link_correction(raw, feedback, retry_raw,
+                                             args.artifacts, args.retry_artifacts)
                 with args.output.open("xb") as stream:
                     stream.write(canonical(report) + b"\n")
             print(json.dumps({"schema": report["schema"], "training_eligible": False}))
