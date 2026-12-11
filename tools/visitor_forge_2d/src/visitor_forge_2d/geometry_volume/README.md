@@ -24,3 +24,5 @@ Geometria e prévia volumétrica opcionais: não confundir com o desenhador proc
 - [A7_DESIGN_FORM.md](../../../docs/A7_DESIGN_FORM.md)
 
 Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).
+
+- [orthographic_geometry.py](orthographic_geometry.py) e [orthographic_verifier.py](orthographic_verifier.py) — [Lote 004, projeção ortográfica](../../../docs/A7_ORTHOGRAPHIC_VERIFICATION.md), auxiliar 2D.
