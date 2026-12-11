@@ -91,4 +91,4 @@ deploy, treino de produção, merge ou alteração no Dataset/VPS.
 
 ## Continuação: representação comum
 
-Piloto do [contrato de intenção e grafo de partes](../../../docs/A7_ASSET_GRAPH.md) implementado, com adaptador P0/P1. Ainda não é corpus treinável nem modelo aprendido.
+Piloto do [contrato de intenção e grafo de partes](../../../../docs/A7_ASSET_GRAPH.md) implementado, com adaptador P0/P1. Ainda não é corpus treinável nem modelo aprendido.
