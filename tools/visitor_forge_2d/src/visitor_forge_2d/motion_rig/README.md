@@ -28,3 +28,7 @@ Rig, cinemática inversa, contato dos pés, skinning e animações volumétricas
 - [A7_VOLUME_IK.md](../../../docs/A7_VOLUME_IK.md)
 
 Use os imports públicos acima; a pasta física não cria outro namespace de execução. Para comandos e testes, veja [índice de agentes](../../../../../docs/INDEX.md).
+
+- [planar_articulation.py](planar_articulation.py) e [articulation_verifier.py](articulation_verifier.py) — [Lote 006, cinemática planar](../../../docs/A7_ARTICULATION_VERIFICATION.md), independente do rig 3D.
+
+- [anatomical_contours.py](anatomical_contours.py) e [contour_verifier.py](contour_verifier.py) — [Lote 007, contornos Bézier](../../../docs/A7_CONTOUR_VERIFICATION.md).

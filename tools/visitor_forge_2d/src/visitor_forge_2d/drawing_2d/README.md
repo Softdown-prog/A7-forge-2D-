@@ -116,6 +116,14 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [transform_verifier.py](transform_verifier.py) — verificador do Lote 002 oficial. [Contrato](../../../docs/A7_TRANSFORM_VERIFICATION.md).
 
+- [relation_verifier.py](relation_verifier.py) — validação determinística das relações do Lote 003; [contrato](../../../docs/A7_RELATION_VERIFICATION.md).
+
+- [creature_diagnostic.py](creature_diagnostic.py) — [diagnóstico de criaturas 2D](../../../docs/A7_CREATURE_DIAGNOSTIC.md), sem promoção.
+
+- [organic_mass_2d.py](organic_mass_2d.py) — [massas orgânicas 2D](../../../docs/A7_ORGANIC_MASS_2D.md), piloto P0.
+
+- [organic_mass_attachments.py](organic_mass_attachments.py) — [encaixes locais em massas P1](../../../docs/A7_ORGANIC_MASS_ATTACHMENTS.md).
+
 - [asset_graph.py](asset_graph.py) — [contrato compartilhado de intenção e partes](../../../docs/A7_ASSET_GRAPH.md), experimental.
 
 - [asset_graph_adapters.py](asset_graph_adapters.py) — [adaptadores 005/007 com evidência preservada](../../../docs/A7_ASSET_GRAPH_ADAPTERS.md).
