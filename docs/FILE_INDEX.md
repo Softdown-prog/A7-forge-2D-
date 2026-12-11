@@ -779,6 +779,14 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [volume_faceted.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_faceted.py)
 - [volume_game_scale.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_game_scale.py)
 - [volume_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_geometry.py)
+- [orthographic_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/orthographic_geometry.py)
+- [semantic_assembly.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/semantic_assembly.py)
+- [assembly_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/assembly_verifier.py)
+- [test_assembly_verifier.py](../tools/visitor_forge_2d/tests/test_assembly_verifier.py)
+- [A7_ASSEMBLY_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_ASSEMBLY_VERIFICATION.md)
+- [orthographic_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/orthographic_verifier.py)
+- [test_orthographic_verifier.py](../tools/visitor_forge_2d/tests/test_orthographic_verifier.py)
+- [A7_ORTHOGRAPHIC_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_ORTHOGRAPHIC_VERIFICATION.md)
 - [volume_nautical.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_nautical.py)
 - [volume_organic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_organic.py)
 - [volume_polygon_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/geometry_volume/volume_polygon_geometry.py)
@@ -801,6 +809,14 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 
 - [README.md](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/README.md)
 - [volume_abyssal_rig.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_abyssal_rig.py)
+- [planar_articulation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/planar_articulation.py)
+- [anatomical_contours.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/anatomical_contours.py)
+- [contour_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/contour_verifier.py)
+- [test_contour_verifier.py](../tools/visitor_forge_2d/tests/test_contour_verifier.py)
+- [A7_CONTOUR_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_CONTOUR_VERIFICATION.md)
+- [articulation_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/articulation_verifier.py)
+- [test_articulation_verifier.py](../tools/visitor_forge_2d/tests/test_articulation_verifier.py)
+- [A7_ARTICULATION_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_ARTICULATION_VERIFICATION.md)
 - [volume_air_phase.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_air_phase.py)
 - [volume_animation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation.py)
 - [volume_animation_diagnostics.py](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/volume_animation_diagnostics.py)
@@ -1361,6 +1377,47 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [transform_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/transform_verifier.py)
 - [test_transform_verifier.py](../tools/visitor_forge_2d/tests/test_transform_verifier.py)
 - [A7_TRANSFORM_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md)
+
+## Lote 003 — regiões e interseções
+- [region_geometry.py](../tools/visitor_forge_2d/src/visitor_forge_2d/core/region_geometry.py)
+- [relation_verifier.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/relation_verifier.py)
+- [test_relation_verifier.py](../tools/visitor_forge_2d/tests/test_relation_verifier.py)
+- [A7_RELATION_VERIFICATION.md](../tools/visitor_forge_2d/docs/A7_RELATION_VERIFICATION.md)
+
+## Diagnóstico de criaturas
+- [creature_diagnostic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/creature_diagnostic.py)
+- [A7_CREATURE_DIAGNOSTIC.md](../tools/visitor_forge_2d/docs/A7_CREATURE_DIAGNOSTIC.md)
+
+## Massas orgânicas P0
+- [organic_mass_2d.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_mass_2d.py)
+- [test_organic_mass_2d.py](../tools/visitor_forge_2d/tests/test_organic_mass_2d.py)
+- [A7_ORGANIC_MASS_2D.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_MASS_2D.md)
+
+## Encaixes orgânicos P1
+- [organic_mass_attachments.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_mass_attachments.py)
+- [test_organic_mass_attachments.py](../tools/visitor_forge_2d/tests/test_organic_mass_attachments.py)
+- [A7_ORGANIC_MASS_ATTACHMENTS.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_MASS_ATTACHMENTS.md)
+
+## Estudo unificado de assets Terrania
+- [Catálogo e plano](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/README.md)
+- [catalog.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/catalog.tsv)
+- [reference_catalog.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_catalog.py)
+- [test_reference_catalog.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_catalog.py)
+
+## Representação compartilhada de assets
+- [asset_graph.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph.py)
+- [test_asset_graph.py](../tools/visitor_forge_2d/tests/test_asset_graph.py)
+- [A7_ASSET_GRAPH.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH.md)
+
+## Adaptadores do grafo compartilhado
+- [asset_graph_adapters.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph_adapters.py)
+- [test_asset_graph_adapters.py](../tools/visitor_forge_2d/tests/test_asset_graph_adapters.py)
+- [A7_ASSET_GRAPH_ADAPTERS.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH_ADAPTERS.md)
+
+## Regiões de referência de escudos e efeitos
+- [components.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/components.tsv)
+- [reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_components.py)
+- [test_reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_components.py)
 
 ## docs/domains — navegação por responsabilidade
 
