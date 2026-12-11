@@ -1,5 +1,7 @@
 # Projetos A7 Forge
 
+Consulte o [catálogo de dados por projeto](../asset_catalog/projects/README.md) antes de buscar receitas ou referências; preserve os caminhos e hashes dos consumidores.
+
 O motor é comum. Cada pasta em `projects/<id>/` tem um `project.json`
 versionado e um `handoff.json` opcional. A raiz é sempre explícita;
 não existe seleção global nem perfil Terrania embutido no motor.

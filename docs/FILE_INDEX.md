@@ -1540,3 +1540,13 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [learning/A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_SURFACE_TRAINING.md) — canônico
 - [learning/A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_TRAINING_CAMPAIGN.md) — canônico
 - [learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md) — canônico
+
+## Catálogo de assets — fase 06
+
+- [inventory.tsv](../tools/visitor_forge_2d/asset_catalog/inventory.tsv)
+- [shared/README.md](../tools/visitor_forge_2d/asset_catalog/shared/README.md)
+- [README.md](../tools/visitor_forge_2d/asset_catalog/README.md)
+- [projects/README.md](../tools/visitor_forge_2d/asset_catalog/projects/README.md)
+- [examples/README.md](../tools/visitor_forge_2d/asset_catalog/examples/README.md)
+- [check_inventory.py](../tools/visitor_forge_2d/asset_catalog/check_inventory.py)
+- [test_inventory.py](../tools/visitor_forge_2d/asset_catalog/test_inventory.py)

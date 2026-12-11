@@ -36,6 +36,8 @@ Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/do
 
 ## Dados, testes e arte
 
+- [Catálogo central de assets](../tools/visitor_forge_2d/asset_catalog/README.md) — conhecimento compartilhado, projetos, referências e exemplos.
+
 - [Mapa de módulos](../tools/visitor_forge_2d/src/visitor_forge_2d/README.md)
 - [Exemplos](../tools/visitor_forge_2d/examples/README.md), [arte](../tools/visitor_forge_2d/art/README.md), [projetos](../tools/visitor_forge_2d/projects/README.md), [poses](../tools/visitor_forge_2d/poses/README.md), [definições](../tools/visitor_forge_2d/definitions/README.md)
 - [Diagnósticos](../tools/visitor_forge_2d/diagnostics/README.md), [testes unitários](../tools/visitor_forge_2d/tests/README.md), [browser](../tools/visitor_forge_2d/tests_browser/README.md), [revisão](../tools/visitor_forge_2d/review/README.md)

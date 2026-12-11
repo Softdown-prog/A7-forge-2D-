@@ -1,5 +1,7 @@
 # examples
 
+Use o [índice por responsabilidade](../asset_catalog/examples/README.md) e [inventário](../asset_catalog/inventory.tsv) para filtrar por família. Caminhos originais preservados.
+
 Receitas de exemplo, estudos de arte, componentes, paletas e pilotos volumétricos. Muitos caminhos são fixtures do CI; não mover sem atualizar consumidores. O índice de arquivos aponta para cada receita; exemplos históricos podem não ter executor ativo.
 
 ## Arquivos desta pasta

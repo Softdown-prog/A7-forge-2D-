@@ -1,5 +1,7 @@
 # Assets, receitas, referências e projetos
 
+Entrada central: [catálogo de assets](../../../tools/visitor_forge_2d/asset_catalog/README.md), com inventário de caminhos, conhecimento compartilhado, exemplos e dados exclusivos de projetos.
+
 Esta área não é sinônimo de modelo de IA: receitas são dados declarativos; referências e fixtures têm proveniência e uso próprios. Catálogos revisados, dados de treinamento e assets de produção não são intercambiáveis.
 
 ## Entradas e contratos
