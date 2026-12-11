@@ -142,3 +142,5 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 ## Worker pool de desenvolvimento
 
 [A7 Dev Pool](../tools/a7_dev_pool/README.md) — mapa, busca de símbolos, análise de impacto, contratos e seleção de testes via comando local ou issue GitHub.
+
+- [Verificador determinístico do Lote 002](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md) — operações afins e Bézier, CPU, sem treino.

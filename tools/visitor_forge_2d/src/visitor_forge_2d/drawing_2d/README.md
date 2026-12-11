@@ -114,4 +114,4 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/A7_ARCH_COMPOSITION_TRAINING.md).
 - [arch_preview.py](arch_preview.py) — prévia das receitas Canvas do arco.
 
-- [geometry_transform_verifier.py](geometry_transform_verifier.py) — operações afins e subdivisão de Bézier, verificação exata sem treino. [Lote 002](../../../docs/A7_TRANSFORM_VERIFIER.md).
+- [transform_verifier.py](transform_verifier.py) — verificador do Lote 002 oficial. [Contrato](../../../docs/A7_TRANSFORM_VERIFICATION.md).
