@@ -1,9 +1,9 @@
 # Estudo unificado de assets — Terrania
 
-23 referências fornecidas pelo proprietário: 12 criaturas, 1 objeto
-natural, 6 cajados e 4 túnicas. O catálogo TSV identifica os originais
-por nome e SHA-256 e anota 27 conceitos visuais, dos quais 17 atravessam
-categorias. As anotações são hipóteses visuais manuais, não medições,
+31 referências fornecidas pelo proprietário: 12 criaturas, 1 objeto
+natural, 6 cajados, 4 túnicas, 4 escudos e 4 projéteis mágicos. O catálogo
+TSV identifica os originais por nome e SHA-256 e anota 34 conceitos
+visuais, dos quais 18 atravessam categorias. As anotações são hipóteses visuais manuais, não medições,
 máscaras segmentadas, materiais físicos ou receitas recuperadas.
 O grupo identifica famílias aproximadas para revisão de vazamento;
 não comprova ausência de variantes correlacionadas.
@@ -25,9 +25,9 @@ python reference_catalog.py
 python reference_catalog.py --sources /data/review/reference-originals
 ~~~
 
-3/3 testes focados passaram; 23/23 originais conferidos por SHA-256.
+5/5 testes focados passaram; 31/31 originais conferidos por SHA-256.
 SHA-256 de catalog.tsv:
-a44d49a4b96d56beb2e2200ef844f7313e1922fdd925e4864d40e898babbe6c7.
+657c35a9487a05b95c26f1442ca4b3a6d04906254fcbf5c239af17175113ef76.
 Sem --sources, verifiedSources=0: apenas integridade estrutural.
 Não é treinamento nem homologação integral.
 
@@ -92,3 +92,43 @@ deploy, treino de produção, merge ou alteração no Dataset/VPS.
 ## Continuação: representação comum
 
 Piloto do [contrato de intenção e grafo de partes](../../../../docs/A7_ASSET_GRAPH.md) implementado, com adaptador P0/P1. Ainda não é corpus treinável nem modelo aprendido.
+
+## Ampliação: escudos e projéteis mágicos
+
+Usar as categorias já previstas no grafo de assets: armor e effect;
+famílias shield e spell_projectile. Quatro escudos (cristal, torre
+de escamas, redondo de madeira, grifo) e quatro projéteis (raio,
+energia arcana, gelo, fogo). Os 23 registros anteriores ficam intactos.
+Sete conceitos adicionais: rim, relief, emblem, core, trail, particles,
+opacity_gradient. Emissão, facetas, madeira, escamas, folhagem, padrões
+e enrolamentos continuam compartilhados, não duplicados por categoria.
+
+components.tsv identifica 24 regiões retangulares anotadas manualmente
+(3 por imagem nova), em coordenadas normalizadas inteiras 0..1000.
+reference_components.py valida identidade, conceito, caixa e hash
+do original antes de exportar recortes RGB via Pillow em diretório novo.
+Não é segmentação automática, alpha recuperado, máscara, mapa de material,
+geometria vetorizada ou receita treinável. Regiões podem sobrepor-se e
+conter fundo ou elementos vizinhos. Não tratar os 24 recortes como
+amostras independentes ou distribuir entre splits. Preservar o original,
+a relação com a fonte e reference_only; não carregar recortes no treino.
+
+~~~sh
+python reference_components.py --sources /data/review/reference-originals --output /data/review/component-crops-001
+~~~
+
+Piloto local: 31 hashes verificados, 5 testes (3 existentes atualizados
+para o inventário e 2 novos), 24 PNG exportados e inspecionados em
+folha de contato. Originais e recortes não adicionados ao Git.
+Sem homologação integral ou treinamento.
+
+Próxima evolução do executor compartilhado: contornos/offsets para
+aros, painéis e relevos; padrões orientados para escamas, madeira e
+bordados; curvas afuniladas, ramificações, partículas e composição
+RGBA com opacidade e emissão para efeitos. O grafo V1 só tem cor RGB
+e caminhos fechados: não simular alpha ou emissão como se estivessem
+implementadas. Versionar extensões e validar em CPU, com comparação
+entre regras e decisões aprendidas, inclusive combinações retidas.
+Animar efeitos e conferir direção, duração e continuidade em etapa
+posterior; não exigir aura externa nos equipamentos ou criaturas.
+Nenhuma alteração nos corpora do Dataset Forge, VPS ou runtime.

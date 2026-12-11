@@ -1377,3 +1377,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [asset_graph_adapters.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/asset_graph_adapters.py)
 - [test_asset_graph_adapters.py](../tools/visitor_forge_2d/tests/test_asset_graph_adapters.py)
 - [A7_ASSET_GRAPH_ADAPTERS.md](../tools/visitor_forge_2d/docs/A7_ASSET_GRAPH_ADAPTERS.md)
+
+## Regiões de referência de escudos e efeitos
+- [components.tsv](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/components.tsv)
+- [reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/reference_components.py)
+- [test_reference_components.py](../tools/visitor_forge_2d/projects/terrania/references/unified_asset_study/test_reference_components.py)

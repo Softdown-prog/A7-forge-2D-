@@ -8,8 +8,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 FIELDS = ['id', 'category', 'group', 'source', 'sha256', 'features']
-FEATURES = frozenset('mass articulation wood foliage branching wrap boundary_attachment tapered_curve layering chitin viscous stone crystal facets metal wear ornament scales pattern translucent emission cutout orb pendant cloth folds leather'.split())
-CATEGORIES = frozenset(('creature', 'natural_object', 'weapon', 'clothing'))
+FEATURES = frozenset('mass articulation wood foliage branching wrap boundary_attachment tapered_curve layering chitin viscous stone crystal facets metal wear ornament scales pattern translucent emission cutout orb pendant cloth folds leather rim relief emblem core trail particles opacity_gradient'.split())
+CATEGORIES = frozenset(('creature', 'natural_object', 'weapon', 'clothing', 'armor', 'effect'))
 TOKEN = re.compile(r'[a-z][a-z0-9_]{0,63}\Z')
 SOURCE = re.compile(r'[A-Za-z0-9_-]{1,100}\.(?:jpg|png)\Z')
 

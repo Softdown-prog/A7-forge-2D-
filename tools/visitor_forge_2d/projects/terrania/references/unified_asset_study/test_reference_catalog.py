@@ -10,9 +10,9 @@ class CatalogTests(unittest.TestCase):
 
     def test_inventory_and_transfer(self):
         report = summarize(read_catalog(self.path))
-        self.assertEqual(report['references'], 23)
-        self.assertEqual(report['categories'], {'creature': 12, 'natural_object': 1, 'weapon': 6, 'clothing': 4})
-        self.assertEqual(set(report['features']['wood']), {'creature', 'natural_object', 'weapon'})
+        self.assertEqual(report['references'], 31)
+        self.assertEqual(report['categories'], {'creature': 12, 'natural_object': 1, 'weapon': 6, 'clothing': 4, 'armor': 4, 'effect': 4})
+        self.assertEqual(set(report['features']['wood']), {'creature', 'natural_object', 'weapon', 'armor'})
         self.assertIn('wrap', report['cross_category_features'])
         self.assertFalse(report['trainingApproved'])
 
