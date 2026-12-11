@@ -1,13 +1,13 @@
 # Testes unitários e de contrato do Forge
 
-162 arquivos test_*.py classificados por responsabilidade principal (não número de casos). O agrupamento é navegacional: mantenha a descoberta pytest, caminhos, fixtures e imports. Não usar um grupo como substituto de suíte completa. Veja [matriz de validação](../ci/VALIDATION.md).
+163 arquivos test_*.py classificados por responsabilidade principal (não número de casos). O agrupamento é navegacional: mantenha a descoberta pytest, caminhos, fixtures e imports. Não usar um grupo como substituto de suíte completa. Veja [matriz de validação](../ci/VALIDATION.md).
 
 ```sh
 python -m pip install -e 'tools/visitor_forge_2d[neural]' pytest
 python -m pytest -q tools/visitor_forge_2d/tests
 ```
 
-## Aprendizado, inferência e composição (42)
+## Aprendizado, inferência e composição (43)
 
 - [test_arch_composition_training.py](test_arch_composition_training.py)
 - [test_autonomous_composition.py](test_autonomous_composition.py)
@@ -34,6 +34,7 @@ python -m pytest -q tools/visitor_forge_2d/tests
 - [test_dataset_directional_source.py](test_dataset_directional_source.py)
 - [test_dataset_inference.py](test_dataset_inference.py)
 - [test_dataset_object_inference.py](test_dataset_object_inference.py)
+- [test_dataset_operator.py](test_dataset_operator.py)
 - [test_dataset_planner.py](test_dataset_planner.py)
 - [test_dataset_self_critique.py](test_dataset_self_critique.py)
 - [test_experimental_composition.py](test_experimental_composition.py)
