@@ -108,3 +108,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [organic_training_campaign.py](organic_training_campaign.py) — executor local sequencial com checkpoints de etapa e logs. [Contrato](../../docs/A7_ORGANIC_TRAINING_CAMPAIGN.md).
 
 - [primitive_geometry_training.py](primitive_geometry_training.py) — classificação e regressão de suporte geométrico 2D. [Contrato](../../docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md).
+
+- [foundation_geometry_training.py](foundation_geometry_training.py) — distribuição de fundamentos Canvas CPU, separada do treinador de silhuetas. [Contrato](../../../docs/A7_FOUNDATION_GEOMETRY_TRAINING.md).

@@ -1346,3 +1346,7 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [test_dev_pool.py](../tools/a7_dev_pool/test_dev_pool.py)
 - [A7 Dev Pool](../tools/a7_dev_pool/README.md)
 - [a7-dev-pool.yml](../.github/workflows/a7-dev-pool.yml)
+
+- [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/foundation_geometry_training.py)
+- [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
+- [A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_FOUNDATION_GEOMETRY_TRAINING.md)
