@@ -119,3 +119,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [relation_verifier.py](relation_verifier.py) — validação determinística das relações do Lote 003; [contrato](../../../docs/A7_RELATION_VERIFICATION.md).
 
 - [creature_diagnostic.py](creature_diagnostic.py) — [diagnóstico de criaturas 2D](../../../docs/A7_CREATURE_DIAGNOSTIC.md), sem promoção.
+
+- [organic_mass_2d.py](organic_mass_2d.py) — [massas orgânicas 2D](../../../docs/A7_ORGANIC_MASS_2D.md), piloto P0.
