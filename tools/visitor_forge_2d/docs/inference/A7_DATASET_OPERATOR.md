@@ -149,12 +149,54 @@ não como prova de inteligência adquirida. A execução usa os mesmos gates
 do V1 e confirma a disponibilidade da família no painel. Nenhum endpoint
 novo, serviço, peso ou código Dataset Forge alterado.
 
+## Incremento V1.3 — memória de execução (trajetórias)
+
+O execute aceita --journal CAMINHO.jsonl opcional. Cada tentativa válida
+cria um arquivo exclusivo com permissão 0600 em sistemas POSIX.
+O journal fica fora do diretório do candidato para sobreviver a falhas.
+Exemplo:
+
+```sh
+python -m visitor_forge_2d.dataset_operator execute --plan prepared/plan.json \
+  --plan-sha "$SHA" --origin http://127.0.0.1:8765 \
+  --output candidate-out --journal attempt-001.jsonl
+```
+
+Contrato A7_OPERATOR_TRAJECTORY_EVENT_V1: sequência crescente a partir
+de zero, hash do evento anterior, SHA-256 do evento sem event_sha256,
+tempo monotônico decorrido, tipo e dados. Cada linha é escrita e
+sincronizada antes de prosseguir. Eventos: attempt_started (plano
+congelado), phase, tool_started (endpoint e hash da entrada),
+tool_returned (hash da resposta, ainda não verificada),
+capabilities_verified, layer_verified (identidade e hash do programa),
+preview_verified, attempt_finished ou attempt_failed. O evento terminal
+de sucesso significa execução validada, não gravação dos arquivos finais
+nem aprovação artística. Falha preserva fase e categoria, sem texto
+arbitrário de exceções, token, headers, URL ou PNG base64. O plano
+contém intenção e parâmetros do usuário: use somente conteúdo destinado
+ao projeto, sem segredos. Não enviar o journal automaticamente a terceiros.
+
+Interrupção ou falha de disco pode deixar arquivo parcial/sem terminal:
+não retomar, não considerar sucesso; iniciar nova tentativa em novo arquivo.
+Validação de plano/hash e inicialização do cliente precedem attempt_started;
+falhas anteriores não produzem trajetória completa. Encadeamento detecta
+alterações acidentais, não prova autoria nem impede reescrita deliberada.
+Esta opção não muda a API execute antiga nem os recibos V1.
+
+Preservar goal.json/routing.json ou job.json/preparation.json junto do
+journal e recibo final para contexto das decisões. O journal registra
+hashes de estados intermediários, não armazena todas as respostas brutas.
+Nenhum evento é aprovado como treino. Não há correções automáticas,
+recompensa, política treinada, exportador de corpus ou verificador de
+trajetórias nesta etapa; são próximos incrementos. Os testes adicionais
+usam transporte injetado e disco temporário.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
 - Reutilizar o planejador atual onde o contrato for compatível, sem
   converter atributos de relevo em geometria arbitrária.
-- Registrar estados intermediários, falhas e correções em contrato separado.
+- Validar trajetórias, vincular preparação e estados intermediários, registrar correções e feedback.
 - Adicionar seleção aprendida de ferramentas e avaliação independente
   contra planos determinísticos, antes de treinar ou promover.
 - Integrar modelos existentes via adaptadores com identidade de checkpoint.

@@ -6,6 +6,9 @@ import io
 import json
 import os
 from pathlib import Path
+from time import monotonic_ns
+from contextlib import nullcontext
+from urllib.error import HTTPError, URLError
 import re
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
@@ -123,21 +126,106 @@ class DatasetClient:
             return strict_json(response.read(MAX_JSON + 1))
 
 
-def execute(plan, expected_sha, call):
+JOURNAL = "A7_OPERATOR_TRAJECTORY_EVENT_V1"
+MAX_EVENT = 131072
+
+
+class TrajectoryJournal:
+    """One opt-in append-only JSONL attempt; never resumes or overwrites."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.stream = None
+        self.seq = 0
+        self.previous = None
+        self.start = None
+
+    def __enter__(self):
+        # Exclusive creation, private permissions even with a permissive umask.
+        fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        self.stream = os.fdopen(fd, "wb")
+        self.start = monotonic_ns()
+        return self
+
+    def __exit__(self, *_):
+        self.stream.close()
+
+    def __call__(self, event, data):
+        row = {"schema": JOURNAL, "sequence": self.seq,
+               "previous_sha256": self.previous, "event": event,
+               "elapsed_ns": monotonic_ns() - self.start, "data": data,
+               "training_approved": False}
+        sha = digest(row)
+        raw = canonical({**row, "event_sha256": sha}) + b"\n"
+        require(len(raw) <= MAX_EVENT, "trajectory event exceeds budget")
+        self.stream.write(raw)
+        self.stream.flush()
+        os.fsync(self.stream.fileno())
+        self.previous = sha
+        self.seq += 1
+
+
+def failure_kind(exc):
+    # Do not persist arbitrary exception text, URLs, headers, or remote bodies.
+    if isinstance(exc, HTTPError):
+        return "http_error"
+    if isinstance(exc, (URLError, TimeoutError, ConnectionError)):
+        return "transport_error"
+    if isinstance(exc, ImportError):
+        return "dependency_unavailable"
+    if isinstance(exc, OSError):
+        return "io_or_image_error"
+    if isinstance(exc, (ValueError, TypeError, KeyError, IndexError, AttributeError,
+                        OverflowError, RecursionError)):
+        return "contract_rejected"
+    return "unexpected_error"
+
+
+def execute(plan, expected_sha, call, *, journal=None):
+    """Preserve the original return contract; optionally persist an attempt."""
+    require(validate(plan) == expected_sha, "plan hash mismatch")
+    frozen = strict_json(canonical(plan))
+    state = {"phase": "plan_validated"}
+
+    def emit(event, **data):
+        if journal is not None:
+            journal(event, data)
+
+    def phase(name, **data):
+        state.update(phase=name)
+        emit("phase", phase=name, **data)
+
+    emit("attempt_started", plan_sha256=expected_sha, plan=frozen,
+         learned_policy=False, target_used=False)
+    try:
+        receipt, recipe, raw = _execute(frozen, expected_sha, call, emit, phase)
+    except Exception as exc:
+        emit("attempt_failed", phase=state["phase"], failure=failure_kind(exc),
+             plan_sha256=expected_sha, **FLAGS)
+        raise
+    emit("attempt_finished", status="review_required", plan_sha256=expected_sha,
+         recipe_sha256=receipt["recipe_sha256"], png_sha256=receipt["png_sha256"],
+         **FLAGS)
+    return receipt, recipe, raw
+
+
+def _execute(plan, expected_sha, call, emit, phase):
     """Run a frozen plan; returns receipt, editable recipe and verified PNG bytes.
     Transport is injectable for offline tests. No retry, learning or promotion.
     """
-    require(validate(plan) == expected_sha, "plan hash mismatch")
-    plan = strict_json(canonical(plan))
     trace = []
     def invoke(endpoint, payload=None):
+        ordinal = len(trace)
+        emit("tool_started", ordinal=ordinal, endpoint=endpoint, request_sha256=digest(payload))
         response = call(endpoint, payload)
         require(isinstance(response, dict), "invalid API response")
         require(len(canonical(response)) <= MAX_JSON, "response budget exceeded")
         trace.append({"endpoint": endpoint, "request_sha256": digest(payload),
                       "response_sha256": digest(response)})
+        emit("tool_returned", ordinal=ordinal, **trace[-1])
         return response
 
+    phase("capabilities")
     cap = invoke(CAPABILITIES)
     require(cap.get("api_version") == 1 and cap.get("automatic_promotion") is False,
             "incompatible API")
@@ -154,8 +242,11 @@ def execute(plan, expected_sha, call):
         family = layer["family"]
         require(family in supported and family in comp["families"]
                 and set(layer["parameters"]) == set(supported[family]), "unsupported family/parameters")
+    emit("capabilities_verified", families=sorted({l["family"] for l in plan["layers"]}),
+         size=plan["size"], supersample=plan["supersample"])
     layers = []
     for layer in plan["layers"]:
+        phase("author_layer", layer_id=layer["id"], family=layer["family"])
         source = {"family": layer["family"], "parameters": layer["parameters"]}
         response = invoke(AUTHOR, {"schema": GEOMETRY, "kernel": "foundation", "source": source})
         require(response.get("schema") == GEOMETRY and response.get("kernel") == "foundation"
@@ -166,9 +257,13 @@ def execute(plan, expected_sha, call):
         require(result["family"] == layer["family"] and program.get("schema") == PROGRAM
                 and result["program_sha256"] == digest(program), "invalid program receipt")
         layers.append({**{k: v for k, v in layer.items() if k != "parameters"}, "program": program})
+        emit("layer_verified", layer_id=layer["id"], family=layer["family"],
+             program_sha256=result["program_sha256"])
     recipe = {"schema": COMPOSITION, "size": plan["size"],
               "supersample": plan["supersample"], "layers": layers}
+    phase("render", recipe_sha256=digest(recipe))
     preview = invoke(RENDER, recipe)
+    phase("verify_preview")
     require(preview.get("schema") == PREVIEW and preview.get("status") == "review_required"
             and all(preview.get(k) is False for k in FLAGS)
             and preview.get("recipe_sha256") == digest(recipe)
@@ -184,6 +279,8 @@ def execute(plan, expected_sha, call):
                 and im.size == (plan["size"], plan["size"]), "invalid PNG dimensions/mode")
         im.load()
         require(im.getchannel("A").getbbox() is not None, "empty candidate")
+    emit("preview_verified", size=plan["size"], png_sha256=image["sha256"],
+         png_bytes=len(raw), recipe_sha256=digest(recipe))
     receipt = {"schema": "A7_DATASET_OPERATOR_RECEIPT_V1", "status": "review_required",
                "mode": "explicit_plan", "dataset_version": cap.get("version"),
                "plan_sha256": expected_sha, "recipe_sha256": digest(recipe),
@@ -359,6 +456,7 @@ def main():
     run.add_argument("--plan-sha", required=True)
     run.add_argument("--origin", required=True)
     run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
         if args.command == "prepare-goal":
@@ -394,14 +492,18 @@ def main():
         require(sha == args.plan_sha, "plan hash mismatch")
         require(not args.output.exists(), "output already exists")
         client = DatasetClient(args.origin, os.environ.get("A7_PANEL_TOKEN", ""))
-        receipt, recipe, raw = execute(plan, sha, client)
+        if args.journal is not None:
+            require(not args.journal.resolve().is_relative_to(args.output.resolve()),
+                    "journal must be outside candidate output")
+        with (TrajectoryJournal(args.journal) if args.journal is not None else nullcontext()) as journal:
+            receipt, recipe, raw = execute(plan, sha, client, journal=journal)
         args.output.mkdir(parents=True, exist_ok=False)
         for name, value in (("plan.json", plan), ("recipe.json", recipe), ("receipt.json", receipt)):
             (args.output / name).write_bytes(canonical(value) + b"\n")
         (args.output / "candidate.png").write_bytes(raw)
         print(json.dumps({"status": receipt["status"], "png_sha256": receipt["png_sha256"]}))
         return 0
-    except (ValueError, TypeError, KeyError, OSError, RecursionError, IndexError, ImportError, OverflowError) as exc:
+    except (ValueError, TypeError, KeyError, OSError, RecursionError, IndexError, AttributeError, ImportError, OverflowError) as exc:
         # Never print request headers, credentials or arbitrary remote errors.
         parser.exit(2, "Operator failed (" + type(exc).__name__ + ")\n")
 

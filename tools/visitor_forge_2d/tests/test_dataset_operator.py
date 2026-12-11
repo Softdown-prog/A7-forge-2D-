@@ -4,6 +4,8 @@ from copy import deepcopy
 import hashlib
 import io
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image
 from visitor_forge_2d import dataset_operator as op
@@ -254,6 +256,70 @@ class OperatorTests(unittest.TestCase):
         layer["parameters"] = None
         with self.assertRaises(ValueError):
             op.prepare_goal(g)
+
+
+
+    def test_trajectory_success_chain_and_no_raw_png(self):
+        p, f = plan(), Fixture()
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "attempt.jsonl"
+            with op.TrajectoryJournal(path) as journal:
+                receipt, recipe, raw = op.execute(p, op.validate(p), f, journal=journal)
+            rows = [op.strict_json(line) for line in path.read_bytes().splitlines()]
+            self.assertEqual(rows[0]["event"], "attempt_started")
+            self.assertEqual(rows[0]["data"]["plan"], p)
+            self.assertEqual(rows[-1]["event"], "attempt_finished")
+            self.assertEqual(rows[-1]["data"]["png_sha256"], receipt["png_sha256"])
+            self.assertEqual([r["data"]["endpoint"] for r in rows if r["event"] == "tool_started"],
+                             f.calls)
+            self.assertEqual([r["data"]["layer_id"] for r in rows if r["event"] == "layer_verified"],
+                             ["base", "gem"])
+            previous = None
+            for i, row in enumerate(rows):
+                self.assertEqual(row["sequence"], i)
+                self.assertEqual(row["previous_sha256"], previous)
+                self.assertFalse(row["training_approved"])
+                previous = row.pop("event_sha256")
+                self.assertEqual(previous, op.digest(row))
+            self.assertNotIn(b"png_base64", path.read_bytes())
+            with self.assertRaises(FileExistsError):
+                with op.TrajectoryJournal(path):
+                    self.fail("journal must not overwrite")
+
+    def test_trajectory_failure_is_persisted(self):
+        p = plan()
+        for failure, phase, kind in (("program", "author_layer", "contract_rejected"),
+                                    ("image", "verify_preview", "contract_rejected"),
+                                    ("transport", "author_layer", "transport_error")):
+            with self.subTest(failure=failure), TemporaryDirectory() as tmp:
+                f = Fixture()
+                f.bad = failure
+                path = Path(tmp) / "attempt.jsonl"
+
+                def call(endpoint, payload):
+                    if failure == "transport" and endpoint == op.AUTHOR:
+                        raise TimeoutError("private endpoint or token must not be logged")
+                    return f(endpoint, payload)
+
+                with self.assertRaises((ValueError, TimeoutError)):
+                    with op.TrajectoryJournal(path) as journal:
+                        op.execute(p, op.validate(p), call, journal=journal)
+                rows = [op.strict_json(line) for line in path.read_bytes().splitlines()]
+                self.assertEqual(rows[-1]["event"], "attempt_failed")
+                self.assertEqual(rows[-1]["data"]["phase"], phase)
+                self.assertEqual(rows[-1]["data"]["failure"], kind)
+                self.assertFalse(rows[-1]["data"]["training_approved"])
+                self.assertNotIn("attempt_finished", [r["event"] for r in rows])
+                self.assertNotIn(b"private endpoint", path.read_bytes())
+                if failure == "program":
+                    self.assertNotIn(op.RENDER, f.calls)
+
+    def test_trajectory_bad_plan_does_not_issue_calls(self):
+        p, f, events = plan(), Fixture(), []
+        with self.assertRaises(ValueError):
+            op.execute(p, "0" * 64, f, journal=lambda *event: events.append(event))
+        self.assertEqual(f.calls, [])
+        self.assertEqual(events, [])
 
 
 if __name__ == "__main__":
