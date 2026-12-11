@@ -32,3 +32,17 @@ def test_relocated_game_scale_remains_selectable():
     result = selector["select"]([path],repo)
     assert result["mode"] == "focused"
     assert result["reason"] == "game_scale"
+
+
+def test_learning_and_inference_have_separate_physical_roots():
+    root = Path(visitor_forge_2d.__file__).resolve().parent
+    expected = {
+        "learning": {"arch_composition_training", "correction_learning", "material_learning", "foundation_geometry_training", "organic_geometry_training", "organic_surface_training", "primitive_geometry_training", "organic_training_campaign"},
+        "inference": {"dataset_inference", "dataset_anatomy_inference", "dataset_object_inference", "dataset_character_models", "dataset_bridge", "dataset_planner", "dataset_self_critique"},
+    }
+    for group, modules in expected.items():
+        assert group in visitor_forge_2d._TOOL_DIRECTORIES
+        assert modules <= {path.stem for path in (root / group).glob('*.py')}
+        for module in modules:
+            assert not (root / 'drawing_2d' / (module + '.py')).exists()
+            assert Path(find_spec('visitor_forge_2d.' + module).origin).resolve() == (root / group / (module + '.py')).resolve()

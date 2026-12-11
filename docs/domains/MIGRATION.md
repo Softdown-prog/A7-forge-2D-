@@ -17,4 +17,4 @@ Proposta física (a confirmar após mapa de dependências): novos grupos de cód
 
 Em cada fase: criar branch sobre main atual, checar PRs concorrentes e referências, mover por responsabilidade sem refatorar comportamento no mesmo diff, atualizar mapa/índice, executar testes relevantes ou registrar explicitamente o bloqueio, abrir PR e não declarar homologação sem evidência. Para mudança de layout Python, checar `__path__`, package-data, wheel, imports relativos, execução `python -m`, scripts, CI e consumidores externos. Não alterar a política de CI manual sem autorização.
 
-Status da fase 01: proposta neste PR; demais fases pendentes. A próxima fase deve começar pelos módulos de treino e inferência de menor acoplamento; verificar PRs concorrentes antes de selecionar arquivos.
+Status: fase 01 no PR #219; fase 02 separa 15 módulos (8 em learning, 7 em inference) com blobs idênticos. Runtime e demais fases pendentes. A fase 02 depende da 01 e requer validação integral de layout, wheel e testes antes de promoção. Não alterar checkpoints.

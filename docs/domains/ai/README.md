@@ -1,27 +1,27 @@
 # Inteligência artificial e aprendizado
 
-Mapa de navegação da fase 01. Os caminhos de implementação ainda são os existentes; a classificação é de responsabilidade principal para triagem, não uma prova de que cada módulo seja neural. Leia o contrato e o fonte antes de editar. Treino, inferência, avaliação e autoria determinística têm responsabilidades diferentes. Não criar uma segunda implementação.
+Mapa de navegação atualizado na fase 02. Treinamento e inferência têm pastas físicas separadas; a classificação é de responsabilidade principal para triagem, não uma prova de que cada módulo seja neural. Leia o contrato e o fonte antes de editar. Treino, inferência, avaliação e autoria determinística têm responsabilidades diferentes. Não criar uma segunda implementação.
 
 ## Treinamento e aprendizado supervisionado / por feedback
 
-- [arch_composition_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_composition_training.py)
-- [correction_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/correction_learning.py)
-- [foundation_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/foundation_geometry_training.py)
-- [material_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/material_learning.py)
-- [organic_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_geometry_training.py)
-- [organic_surface_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_surface_training.py)
-- [organic_training_campaign.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_training_campaign.py)
-- [primitive_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_geometry_training.py)
+- [arch_composition_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/arch_composition_training.py)
+- [correction_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/correction_learning.py)
+- [foundation_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
+- [material_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
+- [organic_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)
+- [organic_surface_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_surface_training.py)
+- [organic_training_campaign.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_training_campaign.py)
+- [primitive_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/primitive_geometry_training.py)
 
 ## Inferência, planejamento e integração com Dataset Forge (nem todos são redes neurais)
 
-- [dataset_anatomy_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_anatomy_inference.py)
-- [dataset_bridge.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_bridge.py)
-- [dataset_character_models.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_character_models.py)
-- [dataset_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_inference.py)
-- [dataset_object_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_object_inference.py)
-- [dataset_planner.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_planner.py)
-- [dataset_self_critique.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/dataset_self_critique.py)
+- [dataset_anatomy_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_anatomy_inference.py)
+- [dataset_bridge.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_bridge.py)
+- [dataset_character_models.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_character_models.py)
+- [dataset_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
+- [dataset_object_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
+- [dataset_planner.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
+- [dataset_self_critique.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 
 ## Runtime de treino, pesos, intercâmbio e campanhas
 

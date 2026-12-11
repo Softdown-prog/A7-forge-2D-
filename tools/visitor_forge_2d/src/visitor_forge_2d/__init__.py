@@ -13,7 +13,7 @@ __all__ = ["FORGE_CONTRACT_VERSION"]
 # entrypoints, including relative imports, without duplicating implementations.
 from pathlib import Path as _Path
 
-_TOOL_DIRECTORIES = ["drawing_2d","geometry_volume","materials_masks","motion_rig","reference_analysis","project_tools","worker_tools"]
+_TOOL_DIRECTORIES = ["drawing_2d","learning","inference","geometry_volume","materials_masks","motion_rig","reference_analysis","project_tools","worker_tools"]
 _package_root = _Path(__file__).resolve().parent
 for _directory in _TOOL_DIRECTORIES:
     __path__.append(str(_package_root / _directory))

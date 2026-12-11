@@ -2,6 +2,8 @@
 
 Composição e empacotamento 2D preservados; a composição guiada por conhecimento usa o renderizador de formas ativo. O desenhador genérico histórico completo continua retirado.
 
+Treinamento foi movido para [learning](../learning/README.md) e inferência/adaptadores para [inference](../inference/README.md). Os comandos públicos continuam iguais.
+
 ## Módulos desta pasta
 
 - [`animation.py`](animation.py) — importação pública `visitor_forge_2d.animation`.
@@ -29,9 +31,7 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [primitive_authoring.py](primitive_authoring.py) — fitting de primitivas 2D com máscara revisada. [Contrato](../../../docs/A7_PRIMITIVE_AUTHORING.md).
 
-- [correction_learning.py](correction_learning.py) — memória de correções revisadas, com retenção geométrica. [Contrato](../../../docs/A7_CORRECTION_LEARNING.md).
 
-- [material_learning.py](material_learning.py) — aprendizado de aparência e paletas revisadas. [Contrato](../../../docs/A7_MATERIAL_LEARNING.md).
 
 - [autonomous_composition.py](autonomous_composition.py) — executor integrado de composição 2D revisada. [Contrato](../../../docs/A7_AUTONOMOUS_COMPOSITION.md).
 
@@ -43,19 +43,13 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [experimental_composition.py](experimental_composition.py) — composição experimental isolada. [Contrato](../../../docs/A7_EXPERIMENTAL_COMPOSITION.md).
 
-- [dataset_bridge.py](dataset_bridge.py) — interoperabilidade experimental com comandos Dataset Forge. [Contrato](../../../docs/A7_DATASET_BRIDGE.md).
 
-- [dataset_inference.py](dataset_inference.py) — inferência NumPy experimental com pesos identificados e handoff V4.0. [Contrato](../../../docs/A7_DATASET_INFERENCE.md).
 
-- [dataset_planner.py](dataset_planner.py) — gramática controlada PT-BR e plano verificável para inferência. [Contrato](../../../docs/A7_DATASET_PLANNER.md).
 
-- [dataset_object_inference.py](dataset_object_inference.py) — geração experimental de objetos por grafos. [Contrato](../../../docs/A7_DATASET_OBJECT_INFERENCE.md).
 
-- [dataset_self_critique.py](dataset_self_critique.py) — correção topológica experimental e avaliação congelada. [Contrato](../../../docs/A7_DATASET_SELF_CRITIQUE.md).
 
 - [dataset_character_rig.py](dataset_character_rig.py) — ponte frontal de rig e aparência explícita. [Contrato](../../../docs/A7_DATASET_CHARACTER_RIG.md).
 
-- [dataset_anatomy_inference.py](dataset_anatomy_inference.py) — inferência NumPy de rig anatômico. [Contrato](../../../docs/A7_DATASET_ANATOMY_INFERENCE.md).
 
 - [dataset_character_appearance.py](dataset_character_appearance.py) — roupas e equipamento local ao rig. [Contrato](../../../docs/A7_DATASET_CHARACTER_APPEARANCE.md).
 
@@ -67,7 +61,6 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [terrania_character_preflight.py](terrania_character_preflight.py) — pré-homologação de atlas locomotor. [Contrato](../../../docs/A7_TERRANIA_CHARACTER_PREFLIGHT.md).
 
-- [dataset_character_models.py](dataset_character_models.py) — inferência canônica de anatomia e aparência V0.7.0.
 
 - [dataset_character_benchmark.py](dataset_character_benchmark.py) — comparação congelada de checkpoints de personagens.
 
@@ -89,13 +82,11 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [dataset_directional_finish.py](dataset_directional_finish.py) — contraste e microtextura V7.4.
 
-- [organic_surface_training.py](organic_surface_training.py) — treinadores CPU independentes de acabamento para madeira, folhas e pedra. [Contrato](../../../docs/A7_ORGANIC_SURFACE_TRAINING.md).
 
 - [organic_surface_application.py](organic_surface_application.py) — aplicação offline de acabamento treinado sobre mapas orgânicos, com baseline analítico e recibo de revisão.
 
 - [organic_map_bridge.py](organic_map_bridge.py) — mapas 2D originais por checkout fixado do Dataset V0.7.8, sem alvo.
 
-- [organic_geometry_training.py](organic_geometry_training.py) — regressão CPU de parâmetros geométricos a partir de máscara; corpus Dataset V0.8.0. [Contrato](../../../docs/A7_ORGANIC_GEOMETRY_TRAINING.md).
 
 - [organic_recipe_composition.py](organic_recipe_composition.py) — composição autoral/geométrica e acabamento sobre mapas 2D. [Contrato](../../../docs/A7_ORGANIC_RECIPE_COMPOSITION.md).
 
@@ -105,13 +96,9 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 
 - [organic_tree_composition.py](organic_tree_composition.py) — montagem 2D de árvore, partes aprendidas, contatos e máscaras visíveis. [Contrato](../../../docs/A7_ORGANIC_TREE_COMPOSITION.md).
 
-- [organic_training_campaign.py](organic_training_campaign.py) — executor local sequencial com checkpoints de etapa e logs. [Contrato](../../docs/A7_ORGANIC_TRAINING_CAMPAIGN.md).
 
-- [primitive_geometry_training.py](primitive_geometry_training.py) — classificação e regressão de suporte geométrico 2D. [Contrato](../../docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md).
 
-- [foundation_geometry_training.py](foundation_geometry_training.py) — distribuição de fundamentos Canvas CPU, separada do treinador de silhuetas. [Contrato](../../../docs/A7_FOUNDATION_GEOMETRY_TRAINING.md).
 
-- [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/A7_ARCH_COMPOSITION_TRAINING.md).
 - [arch_preview.py](arch_preview.py) — prévia das receitas Canvas do arco.
 
 - [transform_verifier.py](transform_verifier.py) — verificador do Lote 002 oficial. [Contrato](../../../docs/A7_TRANSFORM_VERIFICATION.md).

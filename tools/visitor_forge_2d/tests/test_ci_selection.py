@@ -190,3 +190,12 @@ def test_development_documentation_and_policy(development_repo):
     assert result["mode"] == "focused"
     assert result["unit"] == P + selector["SELECTOR_TEST"]
     assert choose(["docs/INDEX.md"], development_repo) == result
+
+
+@pytest.mark.parametrize('relative', [
+    'src/visitor_forge_2d/learning/primitive_geometry_training.py',
+    'src/visitor_forge_2d/inference/dataset_inference.py',
+])
+def test_relocated_learning_sources_conservatively_select_full_suite(development_repo, relative):
+    touch(development_repo, relative)
+    assert selector['select_development']([P + relative], development_repo)['mode'] == 'full'
