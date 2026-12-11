@@ -1373,3 +1373,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 ## Diagnóstico de criaturas
 - [creature_diagnostic.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/creature_diagnostic.py)
 - [A7_CREATURE_DIAGNOSTIC.md](../tools/visitor_forge_2d/docs/A7_CREATURE_DIAGNOSTIC.md)
+
+## Massas orgânicas P0
+- [organic_mass_2d.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/organic_mass_2d.py)
+- [test_organic_mass_2d.py](../tools/visitor_forge_2d/tests/test_organic_mass_2d.py)
+- [A7_ORGANIC_MASS_2D.md](../tools/visitor_forge_2d/docs/A7_ORGANIC_MASS_2D.md)

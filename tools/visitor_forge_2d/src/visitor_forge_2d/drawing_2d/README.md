@@ -117,3 +117,5 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [transform_verifier.py](transform_verifier.py) — verificador do Lote 002 oficial. [Contrato](../../../docs/A7_TRANSFORM_VERIFICATION.md).
 
 - [creature_diagnostic.py](creature_diagnostic.py) — [diagnóstico de criaturas 2D](../../../docs/A7_CREATURE_DIAGNOSTIC.md), sem promoção.
+
+- [organic_mass_2d.py](organic_mass_2d.py) — [massas orgânicas 2D](../../../docs/A7_ORGANIC_MASS_2D.md), piloto P0.
