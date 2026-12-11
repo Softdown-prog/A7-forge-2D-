@@ -1341,3 +1341,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [primitive_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/primitive_geometry_training.py)
 - [A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md)
 - [test_primitive_geometry_training.py](../tools/visitor_forge_2d/tests/test_primitive_geometry_training.py)
+
+- [dev_pool.py](../tools/a7_dev_pool/dev_pool.py)
+- [test_dev_pool.py](../tools/a7_dev_pool/test_dev_pool.py)
+- [A7 Dev Pool](../tools/a7_dev_pool/README.md)
+- [a7-dev-pool.yml](../.github/workflows/a7-dev-pool.yml)

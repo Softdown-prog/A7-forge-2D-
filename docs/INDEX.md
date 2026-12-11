@@ -138,3 +138,7 @@ Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivam
 ## Treinadores orgânicos (CPU)
 
 - [Acabamento de madeira, folhas e pedra](../tools/visitor_forge_2d/docs/A7_ORGANIC_SURFACE_TRAINING.md) — treinamento explícito e consumo versionado do Dataset Forge; sem promoção automática.
+
+## Worker pool de desenvolvimento
+
+[A7 Dev Pool](../tools/a7_dev_pool/README.md) — mapa, busca de símbolos, análise de impacto, contratos e seleção de testes via comando local ou issue GitHub.

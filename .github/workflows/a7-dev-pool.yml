@@ -1,0 +1,83 @@
+name: A7 development worker pool
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  context:
+    if: >-
+      github.event.issue.pull_request == null &&
+      (github.event.sender.type == 'User') &&
+      (github.event_name == 'issues' && startsWith(github.event.issue.body, '/a7-dev ') ||
+       github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/a7-dev ')) &&
+      (github.event.issue.author_association == 'OWNER' ||
+       github.event.issue.author_association == 'MEMBER' ||
+       github.event.issue.author_association == 'COLLABORATOR')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    concurrency:
+      group: a7-dev-pool-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Authorize repository writer
+        id: auth
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.event.sender.login }}
+        run: |
+          set -euo pipefail
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq .permission)
+          case "$permission" in
+            admin|maintain|write) echo 'allowed=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'allowed=false' >> "$GITHUB_OUTPUT" ;;
+          esac
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        if: steps.auth.outputs.allowed == 'true'
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded read-only workers
+        if: steps.auth.outputs.allowed == 'true'
+        env:
+          COMMAND: ${{ github.event.comment.body || github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          if python3 tools/a7_dev_pool/dev_pool.py "$COMMAND" --jobs 3 > "$RUNNER_TEMP/a7-dev-report.json" 2> "$RUNNER_TEMP/a7-dev-error.txt"; then
+            echo success > "$RUNNER_TEMP/a7-dev-status"
+          else
+            echo rejected > "$RUNNER_TEMP/a7-dev-status"
+          fi
+      - name: Return compact result to the requesting issue
+        if: steps.auth.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          status = (root/"a7-dev-status").read_text().strip()
+          if status == "success":
+              data = json.loads((root/"a7-dev-report.json").read_bytes())
+              report = json.dumps(data, indent=2, ensure_ascii=True)
+              if len(report)>24000:
+                  report = json.dumps(data, separators=(",",":"), ensure_ascii=True)
+              if len(report)>54000:
+                  report = json.dumps({"schema":data["schema"],"revision":data["revision"],
+                                       "status":"report_too_large","indexedFiles":data["indexedFiles"]})
+              body = "A7 development pool — read-only result\n\n" + chr(96)*3 + "json\n" + report + "\n" + chr(96)*3
+          else:
+              # Never publish raw subprocess stderr; it may include local details.
+              body = "A7 development pool — rejected command or worker failure. Check the allowlisted syntax and run logs."
+          (root/"a7-dev-comment.json").write_text(json.dumps({"body":body}))
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" --method POST --input "$RUNNER_TEMP/a7-dev-comment.json" --silent
