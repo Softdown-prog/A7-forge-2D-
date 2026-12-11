@@ -2,20 +2,29 @@
 
 Workflows GitHub Actions para motor, browser, áudio e runner. Preserve os contratos de seleção e segurança.
 
-## Arquivos desta pasta
+## Workflows por responsabilidade (17)
 
-- [a7-audio-lab-smoke.yml](a7-audio-lab-smoke.yml)
-- [a7-forge-2d-windows.yml](a7-forge-2d-windows.yml)
-- [a7-runtime-release.yml](a7-runtime-release.yml)
-- [a7-runtime-request.yml](a7-runtime-request.yml)
-- [a7-runtime-validation.yml](a7-runtime-validation.yml)
-- [a7-terrania-south-batch.yml](a7-terrania-south-batch.yml)
-- [a7-volumetric-browser.yml](a7-volumetric-browser.yml)
-- [a7-vps-parallel-validation.yml](a7-vps-parallel-validation.yml)
-- [draw_engine_v1.yml](draw_engine_v1.yml)
-- [lhs-runner-diagnostic.yml](lhs-runner-diagnostic.yml)
-- [lhs-runner-route.yml](lhs-runner-route.yml)
-- [lhs-runner-validation.yml](lhs-runner-validation.yml)
+| Workflow | Responsabilidade |
+|---|---|
+| [a7-audio-lab-smoke.yml](a7-audio-lab-smoke.yml) | Áudio |
+| [a7-character-pilot-smoke.yml](a7-character-pilot-smoke.yml) | Piloto de personagem e Dataset |
+| [a7-dataset-character-parity.yml](a7-dataset-character-parity.yml) | Paridade de modelos Dataset |
+| [a7-dev-pool.yml](a7-dev-pool.yml) | Consulta de contexto autorizada via issue |
+| [a7-directional-review-smoke.yml](a7-directional-review-smoke.yml) | Revisão direcional Dataset |
+| [a7-forge-2d-windows.yml](a7-forge-2d-windows.yml) | Diagnóstico Windows manual |
+| [a7-runtime-release.yml](a7-runtime-release.yml) | Release autorizado, não validação geral |
+| [a7-runtime-request.yml](a7-runtime-request.yml) | Solicitação operacional, não validação geral |
+| [a7-runtime-validation.yml](a7-runtime-validation.yml) | Unittest e smoke Docker |
+| [a7-terrania-inventory-inspect.yml](a7-terrania-inventory-inspect.yml) | Inspeção de fontes Terrania |
+| [a7-terrania-south-batch.yml](a7-terrania-south-batch.yml) | Lote de diagnóstico Terrania |
+| [a7-volumetric-browser.yml](a7-volumetric-browser.yml) | Playwright e preview volumétrico |
+| [a7-vps-parallel-validation.yml](a7-vps-parallel-validation.yml) | Validação paralela de candidato |
+| [draw_engine_v1.yml](draw_engine_v1.yml) | Suíte Forge e wheel |
+| [lhs-runner-diagnostic.yml](lhs-runner-diagnostic.yml) | Diagnóstico runner |
+| [lhs-runner-route.yml](lhs-runner-route.yml) | Roteamento reutilizável |
+| [lhs-runner-validation.yml](lhs-runner-validation.yml) | Política runner |
+
+[Validação por domínio](../../tools/visitor_forge_2d/ci/VALIDATION.md).
 
 [Índice geral por responsabilidade](../../docs/INDEX.md) · [Inventário completo de arquivos](../../docs/FILE_INDEX.md)
 

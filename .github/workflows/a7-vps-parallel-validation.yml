@@ -21,7 +21,7 @@ jobs:
           bash smoke-builder.sh
           bash smoke-poller.sh
       - name: Install pinned worker test dependencies
-        run: python -m pip install -e tools/visitor_forge_2d "pytest==8.4.2" "pytest-xdist==3.8.0" "execnet==2.1.1" "Pillow==11.3.0"
+        run: python -m pip install -e 'tools/visitor_forge_2d[neural]' "pytest==8.4.2" "pytest-xdist==3.8.0" "execnet==2.1.1"
       - name: Verify full unit suite in four processes
         env:
           PYTHONPATH: tools/visitor_forge_2d/src

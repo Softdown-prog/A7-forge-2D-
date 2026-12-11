@@ -1550,3 +1550,9 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [examples/README.md](../tools/visitor_forge_2d/asset_catalog/examples/README.md)
 - [check_inventory.py](../tools/visitor_forge_2d/asset_catalog/check_inventory.py)
 - [test_inventory.py](../tools/visitor_forge_2d/asset_catalog/test_inventory.py)
+
+## Validação por responsabilidade — fase 07
+
+- [ci/VALIDATION.md](../tools/visitor_forge_2d/ci/VALIDATION.md)
+- [Catálogo completo de testes Forge](../tools/visitor_forge_2d/tests/README.md)
+- [Mapa de workflows](../.github/workflows/README.md)

@@ -1,9 +1,5 @@
-# ci
+# CI e validação
 
-Seleção conservadora de testes e CI independente da VPS. Consulte vps/README.md antes de alterar infraestrutura.
+Comece pela [matriz de validação](VALIDATION.md) para localizar a suíte correta. [Seletor](select_tests.py), [testes de seleção](../tests/test_ci_selection.py) e [CI independente da VPS](vps/README.md). A política manual vigente e os gates originais permanecem.
 
-## Arquivos desta pasta
-
-- [select_tests.py](select_tests.py)
-
-[Índice geral por responsabilidade](../../../docs/INDEX.md) · [Inventário completo de arquivos](../../../docs/FILE_INDEX.md)
+[Índice geral por responsabilidade](../../../docs/INDEX.md) · [Inventário completo de arquivos](../../../docs/FILE_INDEX.md).

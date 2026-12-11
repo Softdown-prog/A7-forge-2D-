@@ -50,6 +50,10 @@ um CI focado verde como homologação completa. Antes de uma versão de
 produção, executar as suítes integrais; não alterar os gates de qualidade
 nem dispensar os testes obrigatórios do release. Não remover testes.
 
+## Validação por responsabilidade
+
+Consulte a [matriz de testes](tools/visitor_forge_2d/ci/VALIDATION.md) antes de executar uma suíte. Testes de IA, motor, browser, runtime, MCP e infraestrutura têm executores distintos. Não converter relatório de navegação em aprovação de CI. Preservar a política manual e não usar release/deploy como teste.
+
 ## Pool de desenvolvimento (consulta primeiro)
 
 Para exploração de módulos do Forge, comece por [A7 Dev Pool](tools/a7_dev_pool/README.md): `/a7-dev context NOME_DO_MODULO`. Se a interface remota estiver disponível, envie como corpo de issue ou comentário autorizado e leia a resposta compacta; confira SHA antes de editar. Não confundir workers de consulta com agentes autônomos ou CI. Se não houver resposta confirmada, use o índice e leitura direta do GitHub. Não disparar jobs de produção para simples navegação.

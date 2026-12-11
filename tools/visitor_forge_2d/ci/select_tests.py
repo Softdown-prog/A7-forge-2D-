@@ -118,6 +118,8 @@ def select(paths, root):
 # 2D development. The original selector remains available unchanged.
 DRAWING = "src/visitor_forge_2d/drawing_2d/"
 REFERENCE = "src/visitor_forge_2d/reference_analysis/"
+LEARNING = "src/visitor_forge_2d/learning/"
+INFERENCE = "src/visitor_forge_2d/inference/"
 COMPOSITION_MODULES = (
     "knowledge_component_review", "knowledge_composition", "knowledge_correction",
     "semantic_composition", "semantic_critique", "semantic_attachments",
@@ -169,6 +171,12 @@ def select_development(paths, root):
         if not path.startswith(PREFIX):
             return full("change outside development scope")
         relative = path[len(PREFIX):]
+        # Neural and cross-domain adapters can affect shared composition,
+        # packaging and validation. Do not narrow by filename alone.
+        if relative.startswith((LEARNING, INFERENCE)):
+            return full("learning or inference change requires full suite")
+        if relative.startswith("asset_catalog/"):
+            return full("asset catalog contract requires full suite")
         if re.fullmatch(r"tests/test_[a-zA-Z0-9_]+\.py", relative):
             tests.add(path)
             if Path(relative).stem in COMPOSITION_TESTS:

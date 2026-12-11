@@ -34,6 +34,9 @@ python -m pytest -q "${parallel[@]}" --durations=10 \
   --junitxml=out/unit-review/pytest-durations.xml "${unit[@]}"
 echo 'A7_CI_EVENT unit pass'
 if [[ $mode == full ]]; then
+    # The catalog is outside tests/ and must be checked explicitly.
+    python -m unittest discover -s tools/visitor_forge_2d/asset_catalog -p 'test_*.py' -v
+    python tools/visitor_forge_2d/asset_catalog/check_inventory.py
     echo 'A7_CI_EVENT wheel start'
     python -m pip wheel --no-deps --no-build-isolation tools/visitor_forge_2d -w out/a7-wheel
     python tools/visitor_forge_2d/tests/wheel_smoke.py \

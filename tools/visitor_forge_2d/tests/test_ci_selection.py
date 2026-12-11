@@ -199,3 +199,19 @@ def test_development_documentation_and_policy(development_repo):
 def test_relocated_learning_sources_conservatively_select_full_suite(development_repo, relative):
     touch(development_repo, relative)
     assert selector['select_development']([P + relative], development_repo)['mode'] == 'full'
+
+
+@pytest.mark.parametrize("relative", [
+    "src/visitor_forge_2d/learning/material_learning.py",
+    "src/visitor_forge_2d/inference/dataset_bridge.py",
+    "asset_catalog/inventory.tsv",
+    "asset_catalog/check_inventory.py",
+])
+def test_cross_domain_changes_keep_full_with_effect_leaf(development_repo, relative):
+    touch(development_repo, relative)
+    leaf = P + "examples/projectile_arrow.json"
+    for paths in ([P + relative], [leaf, P + relative], [P + relative, leaf]):
+        result = selector["select_development"](paths, development_repo)
+        assert result["mode"] == "full"
+        assert result["unit"] == P + "tests"
+        assert result["browser"] == P + "tests_browser"
