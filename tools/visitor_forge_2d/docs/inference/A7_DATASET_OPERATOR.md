@@ -324,12 +324,57 @@ conserva artistic_improvement_verified=false e training_eligible=false.
 Sem alteração do histórico, rede ou pesos. Dois novos testes sintéticos
 cobrem métricas, trade-off, vínculos e recuperação técnica.
 
+## Incremento V1.7 — inventário e curadoria de experiências
+
+Módulo learning/operator_experience_corpus.py, import público
+visitor_forge_2d.operator_experience_corpus. Recebe somente evidências
+existentes no disco e um manifesto explícito A7_OPERATOR_EXPERIENCE_MANIFEST_V1.
+Cada entrada requer group_id (minúsculas, dígitos, hífen ou underscore),
+source_kind (synthetic, live_claimed ou unknown), journal, retry_journal,
+feedback, criteria (cada um objeto path relativo à raiz e sha256 dos bytes),
+artifacts e retry_artifacts (diretórios relativos ou null se falhou).
+Não confia em relatórios de avaliação pré-calculados: reexecuta auditoria
+e comparação offline. Caminhos absolutos, traversal, symlinks e hashes
+incorretos são rejeitados. Limite operacional do primeiro lote: 256 pares
+por manifesto; nenhum lote de dados é gerado automaticamente.
+
+```sh
+python -m visitor_forge_2d.operator_experience_corpus \
+  --root evidence --manifest manifest.json --output inventory.json
+```
+
+A partição é estável por group_id com SHA-256, buckets 80/10/10.
+São proporções esperadas, não garantidas em pequenos lotes. Não força
+partições não vazias. Todas as tentativas relacionadas devem compartilhar
+grupo semântico definido pelo curador (mesmo asset, variações, família de
+origem e linhagem). Rejeita transição geométrica duplicada e identidade
+exata de journal, plano, geometria (sem intenção e IDs) ou PNG cruzando
+grupos. Essa proteção vale dentro do manifesto; não substitui auditoria
+global de múltiplos lotes, similaridade perceptual, revisão de agrupamento
+ou controle de vazamento semântico. Não misturar acervos sem reauditoria.
+
+O inventário separa context (plano antes da decisão, observações e
+critérios) de proposed_action (mudanças) e observed_outcome (comparação
+posterior). Resultados posteriores nunca devem ser entradas da política.
+Registra hashes de evidências, transições e amostras, contagens por
+partição e resultado técnico/métrico. Todos os registros ficam em
+quarantine, inclusive os que melhoraram uma métrica. source_kind é
+declaração não autenticada; não há prova de execução real. Critérios
+podem ter sido escolhidos depois da execução. Nenhum rótulo de preferência
+é aprovado e training_ready=false. Não confundir inventário com corpus
+homologado ou seleção de ferramentas aprendida.
+
+Saída exclusiva com permissão 0600 em POSIX. Conteúdo pode incluir
+intenções e notas privadas; guardar fora do Git. Quatro testes sintéticos
+cobrem partição, quarentena, duplicação, vínculos e caminhos. Não treina
+nem altera pesos ou Dataset Forge.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
 - Reutilizar o planejador atual onde o contrato for compatível, sem
   converter atributos de relevo em geometria arbitrária.
-- Vincular preparação e estados intermediários auditados; registrar critérios congelados e revisão comparativa independente; fazer curadoria de pares antes de qualquer corpus.
+- Vincular preparação e estados intermediários auditados; registrar critérios congelados e revisão comparativa independente; revisar o inventário em lote real, com critérios pré-declarados e aprovação independente antes de liberar corpus.
 - Adicionar seleção aprendida de ferramentas e avaliação independente
   contra planos determinísticos, antes de treinar ou promover.
 - Integrar modelos existentes via adaptadores com identidade de checkpoint.

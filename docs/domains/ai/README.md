@@ -7,6 +7,7 @@ Mapa de navegação atualizado na fase 03. Treinamento, inferência e núcleo ne
 - [arch_composition_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/arch_composition_training.py)
 - [correction_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/correction_learning.py)
 - [foundation_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
+- [operator_experience_corpus.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_experience_corpus.py) — curadoria de trajetórias, sem treino ou promoção.
 - [material_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
 - [organic_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)
 - [organic_surface_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_surface_training.py)

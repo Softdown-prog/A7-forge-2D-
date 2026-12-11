@@ -22,4 +22,6 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 
 - [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/learning/A7_ARCH_COMPOSITION_TRAINING.md).
 
+- [operator_experience_corpus.py](operator_experience_corpus.py) — inventário de experiências auditadas, partição por grupo e quarentena; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
+
 [Mapa de IA](../../../../../docs/domains/ai/README.md) · [Mapa do pacote](../README.md).
