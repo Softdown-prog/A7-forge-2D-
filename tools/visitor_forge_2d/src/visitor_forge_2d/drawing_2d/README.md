@@ -110,3 +110,6 @@ Use os imports públicos acima; a pasta física não cria outro namespace de exe
 - [primitive_geometry_training.py](primitive_geometry_training.py) — classificação e regressão de suporte geométrico 2D. [Contrato](../../docs/A7_PRIMITIVE_GEOMETRY_TRAINING.md).
 
 - [foundation_geometry_training.py](foundation_geometry_training.py) — distribuição de fundamentos Canvas CPU, separada do treinador de silhuetas. [Contrato](../../../docs/A7_FOUNDATION_GEOMETRY_TRAINING.md).
+
+- [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/A7_ARCH_COMPOSITION_TRAINING.md).
+- [arch_preview.py](arch_preview.py) — prévia das receitas Canvas do arco.

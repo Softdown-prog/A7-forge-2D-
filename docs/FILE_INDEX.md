@@ -1350,3 +1350,8 @@ Mapa dos arquivos versionados. Para decidir qual ferramenta utilizar, leia [INDE
 - [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/foundation_geometry_training.py)
 - [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
 - [A7_FOUNDATION_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/A7_FOUNDATION_GEOMETRY_TRAINING.md)
+
+- [arch_composition_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_composition_training.py)
+- [arch_preview.py](../tools/visitor_forge_2d/src/visitor_forge_2d/drawing_2d/arch_preview.py)
+- [test_arch_composition_training.py](../tools/visitor_forge_2d/tests/test_arch_composition_training.py)
+- [A7_ARCH_COMPOSITION_TRAINING.md](../tools/visitor_forge_2d/docs/A7_ARCH_COMPOSITION_TRAINING.md)
