@@ -1,4 +1,4 @@
-# A7 Execution Environment — preparação 0.5
+# A7 Execution Environment — preparação 0.6
 
 Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
 universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
@@ -268,6 +268,49 @@ Captura, timeout e excesso de saída exercitam processos Python reais;
 lifecycle Docker, respostas e falhas são simulados. Não há Docker
 disponível neste ambiente. Não houve execução real em container,
 verificação de cgroups/sandbox/AVX, CI ou alteração da VPS.
+
+
+## Exclusão mútua e auditoria de tentativas (0.6)
+
+attempts.py oferece lease não bloqueante via flock Linux no diretório
+privado da tarefa. supervisor.run mantém o lease durante inspeção
+local, criação, execução, remoção e publicação de recibo. Se outro
+supervisor cooperante possui o lease, retorna Busy sem chamar Docker.
+Pressupõe filesystem local com flock funcional, diretório estável e
+supervisor confiável; não é lock distribuído nem segurança de UID.
+
+attempts.audit(workspace) retorna A7_EXECUTION_ATTEMPT_AUDIT_V1:
+status clear ou reconciliation_required, contagens e problemas.
+Verifica nomes, JSON canônico, identidade, vínculo de hashes e
+declaração de remoção confirmada dos pares intent/result. Recusa
+registros inválidos, resultados órfãos, intenções sem resultado,
+symlinks e publicação pendente em evidence. O supervisor bloqueia
+novas operações antes de qualquer chamada Docker se houver problemas.
+
+Clear significa apenas ausência de inconsistências detectadas nesses
+registros locais. Não verifica estado do daemon, autenticidade de
+resultados contra evidência externa, sucesso de tarefa, nem permite
+reexecutar a mesma etapa. Uma tentativa que terminou com erro mas
+possui recibo de remoção pode estar fechada. Não apaga arquivos,
+não encerra containers órfãos, não cria recibos retroativos e não
+autoriza retries. Após queda, flock é liberado pelo kernel, mas
+intenção sem resultado permanece bloqueante. Reconciliação com daemon,
+autorização explícita de nova tentativa, idempotência por etapa e
+scheduler persistente continuam tarefas do motor universal. O scan
+integral por tentativa também precisará de revisão para históricos
+muito grandes; não introduz limite de duração de tarefas.
+
+~~~sh
+cd tools/a7_execution_environment
+python3 -B -m unittest -v test_attempts test_supervisor
+~~~
+
+Validação local 0.6: 8 novos testes e 10 regressões de supervisor
+passaram em Linux, como usuário não-root. O teste multiprocesso usa
+processo independente e interrupção real do detentor do lease; a
+primeira implementação do teste com Event de multiprocessing travou
+na sincronização após kill e foi substituída. Docker continua
+simulado; sem homologação de container, VPS, recuperação remota ou CI.
 
 ## Solaris: reutilização seletiva
 

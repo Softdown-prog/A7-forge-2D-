@@ -13,6 +13,7 @@ import uuid
 import json
 
 import adapters
+import attempts
 from workspace import canonical
 
 DOCKER = "/usr/bin/docker"
@@ -119,7 +120,14 @@ def run(request, workspace, policy):
     """Trusted supervisor entrypoint; policy/workspace are not task parameters."""
     adapters.prepare(request)
     policy.validate()
-    workspace.verify()
+    with attempts.lease(workspace) as task_fd:
+        audit = attempts.scan_locked(task_fd, workspace.identity)
+        if audit["status"] != "clear":
+            raise Blocked("attempt history requires reconciliation")
+        return _run_locked(request, workspace, policy)
+
+
+def _run_locked(request, workspace, policy):
     work = workspace.root / workspace.task_id / "work"
     uid, gid = os.geteuid(), os.getegid()
     name = "a7-check-" + uuid.uuid4().hex
