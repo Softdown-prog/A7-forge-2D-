@@ -1,0 +1,55 @@
+{
+  "schema": "A7_EXECUTION_ENVIRONMENT_PROVENANCE_V1",
+  "sources": [
+    {
+      "repository": "Softdown-prog/Painel",
+      "revision": "a9a634d49d56f2db6af59129fef530f75303c483",
+      "source_path": "operations/dev-toolbox.Dockerfile",
+      "source_blob_sha": "ba92968a369fa05f64548408e9cdbdc624e8c96c",
+      "destination": "Dockerfile",
+      "adaptation": "default core; source label; default numeric non-root user"
+    },
+    {
+      "repository": "Softdown-prog/Painel",
+      "revision": "a9a634d49d56f2db6af59129fef530f75303c483",
+      "source_path": "operations/dev-toolbox/python-requirements.in",
+      "source_blob_sha": "bf86bb834cd8b7e92553a67cdec003d49ba29361",
+      "destination": "dev-toolbox/python-requirements.in",
+      "adaptation": "verbatim"
+    },
+    {
+      "repository": "Softdown-prog/Painel",
+      "revision": "a9a634d49d56f2db6af59129fef530f75303c483",
+      "source_path": "operations/dev-toolbox/smoke.sh",
+      "source_blob_sha": "a0595e5dd29de50cd259d87156643fe59a087b15",
+      "destination": "dev-toolbox/smoke.sh",
+      "adaptation": "verbatim"
+    },
+    {
+      "repository": "Softdown-prog/Softload-engine-v4",
+      "revision": "a6e3b2c57fb3f2efe64ce94b1fa23a0e1dcf94a5",
+      "source_path": "agent/src/core/task-runner.js",
+      "source_blob_sha": "6f7f5defbe074ebc8a250cdf7734f8e6a92bcb50",
+      "destination": "solaris/src/core/task-runner.js",
+      "adaptation": "verbatim"
+    },
+    {
+      "repository": "Softdown-prog/Softload-engine-v4",
+      "revision": "a6e3b2c57fb3f2efe64ce94b1fa23a0e1dcf94a5",
+      "source_path": "agent/src/utils/errors.js",
+      "source_blob_sha": "95d565e05fd7ed36a82081bae775c514f7562803",
+      "destination": "solaris/src/utils/errors.js",
+      "adaptation": "verbatim"
+    },
+    {
+      "repository": "Softdown-prog/Softload-engine-v4",
+      "revision": "a6e3b2c57fb3f2efe64ce94b1fa23a0e1dcf94a5",
+      "source_path": "agent/src/utils/logger.js",
+      "source_blob_sha": "dc974e524ef2dc50a0b4008b99cfd54ae0cd9f52",
+      "destination": "solaris/src/utils/logger.js",
+      "adaptation": "verbatim"
+    }
+  ],
+  "source_repositories_modified": false,
+  "remote_execution_verified": false
+}
