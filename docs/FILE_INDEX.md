@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1084 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1086 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1109,6 +1109,7 @@ Mapa físico de 1084 arquivos versionados, um link por caminho, incluindo este �
 - [dataset_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
 - [dataset_object_inference.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
 - [dataset_operator.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py)
+- [operator_mask_inspection.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/operator_mask_inspection.py)
 - [dataset_planner.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
 - [dataset_self_critique.py](../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 
@@ -1265,6 +1266,7 @@ Mapa físico de 1084 arquivos versionados, um link por caminho, incluindo este �
 - [test_dataset_inference.py](../tools/visitor_forge_2d/tests/test_dataset_inference.py)
 - [test_dataset_object_inference.py](../tools/visitor_forge_2d/tests/test_dataset_object_inference.py)
 - [test_dataset_operator.py](../tools/visitor_forge_2d/tests/test_dataset_operator.py)
+- [test_operator_mask_inspection.py](../tools/visitor_forge_2d/tests/test_operator_mask_inspection.py)
 - [test_dataset_planner.py](../tools/visitor_forge_2d/tests/test_dataset_planner.py)
 - [test_dataset_self_critique.py](../tools/visitor_forge_2d/tests/test_dataset_self_critique.py)
 - [test_effect_area_spells.py](../tools/visitor_forge_2d/tests/test_effect_area_spells.py)

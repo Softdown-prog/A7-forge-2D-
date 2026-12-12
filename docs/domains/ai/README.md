@@ -25,6 +25,7 @@ Mapa de navegação atualizado na fase 03. Treinamento, inferência e núcleo ne
 - [dataset_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_inference.py)
 - [dataset_object_inference.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_object_inference.py)
 - [dataset_operator.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py) — operador por API, política explícita.
+- [operator_mask_inspection.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/operator_mask_inspection.py) — inspeção de máscaras isoladas via renderer Dataset.
 - [dataset_planner.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_planner.py)
 - [dataset_self_critique.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_self_critique.py)
 

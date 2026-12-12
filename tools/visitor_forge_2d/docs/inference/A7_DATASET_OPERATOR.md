@@ -721,6 +721,45 @@ impossibilidade e rejeição de extrapolação para curvas. Nenhum
 teste completo ou CI executado nesta revisão: checkout local
 bloqueado por DNS. Sem treinamento, mudança de VPS ou Dataset Forge.
 
+## Incremento V1.17 — inspeção rasterizada de partes isoladas
+
+Módulo operator_mask_inspection.py. Reutiliza exclusivamente o
+endpoint foundation-composition-preview existente do Dataset Forge
+(revisão consultada 397a2af), sem novo renderer ou alteração upstream.
+Audita o journal e candidato original. Pedido
+A7_OPERATOR_MASK_REQUEST_V1: schema, source_journal_sha256, threshold
+(inteiro 1..255, fixado antes da inspeção), pairs (lista de objetos
+a,b com IDs de camadas distintas). Máximo oito camadas, doze pares
+não repetidos. Renderiza uma receita isolada por camada selecionada,
+mantendo tamanho, supersampling, programa, posição e aparência.
+Não força opacidade, não muda geometria; recusa máscara vazia.
+Exige digest de capabilities idêntico ao journal antes e depois,
+versão anunciada estável e recibos de programa, receita, PNG e bbox.
+
+Mede interseção/união de pixels ocupados (alpha >= threshold), IoU,
+fração de A dentro de B e vice-versa, vizinhança de quatro direções
+entre pixels e toque da máscara no limite do canvas. Resultado
+distingue overlap, adjacent_4 e separate_4. Vizinhança não prova
+tangência contínua, e máscara isolada não prova visibilidade após
+oclusão. Sem inferência de qualidade artística ou aprovação.
+Salva RGBA isolado, PNG L de alpha, pedido e relatório privado
+com hashes e recibos; nenhum peso ou dado enviado ao GitHub.
+Digest estável não autentica o renderer. Não há comparação automática
+antes/depois nem autorização de correção nesta versão.
+
+```sh
+python -m visitor_forge_2d.operator_mask_inspection \
+  --journal attempt.jsonl --artifacts before --request mask-request.json \
+  --origin ORIGEM_AUTORIZADA --output mask-inspection
+```
+
+Usar token A7_PANEL_TOKEN no ambiente. Diretório novo, pai existente.
+Até oito chamadas de render e duas de capabilities. Três testes
+sintéticos adicionados (métricas, recibos e mudança de capabilities).
+Checkout local testado e bloqueado por DNS; testes não executados.
+Nenhum CI acionado, integração VPS não homologada, nenhum treino.
+Dataset Forge, infraestrutura e treinadores preservados.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

@@ -12,6 +12,8 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 
 - [dataset_operator.py](dataset_operator.py) — execução experimental de planos pela API Dataset Forge. [Contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
 
+- [operator_mask_inspection.py](operator_mask_inspection.py) — inspeção de ocupação e relações rasterizadas por camada. [Contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
+
 - [dataset_planner.py](dataset_planner.py) — gramática controlada PT-BR e plano verificável para inferência. [Contrato](../../../docs/A7_DATASET_PLANNER.md).
 
 - [dataset_object_inference.py](dataset_object_inference.py) — geração experimental de objetos por grafos. [Contrato](../../../docs/inference/A7_DATASET_OBJECT_INFERENCE.md).
