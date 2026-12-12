@@ -636,5 +636,73 @@ class OperatorTests(unittest.TestCase):
                 op.propose_relations(raw,before,wrong)
 
 
+
+    def test_v2_containment_preserves_shape_and_margin(self):
+        p = self._relation_plan()
+        p["layers"][1]["parameters"]["center"] = [.46,.45]
+        with TemporaryDirectory() as tmp:
+            before = Path(tmp)/"before"
+            raw = self._feedback_fixture(before,p)
+            request = {**self._relation_request(raw), "schema":op.RELATION_REQUEST_V2,
+                       "relations":[{"anchor_layer":"base","axis":"xy","kind":"inside_rectangle",
+                                     "desired":.01,"tolerance":0}]}
+            result = op.propose_relations(raw,before,request)
+            self.assertEqual(result["status"],"proposal_requires_render")
+            self.assertGreaterEqual(result["predicted_values"][0],.01-1e-9)
+            self.assertEqual(result["candidate_plan"]["layers"][0],p["layers"][0])
+            self.assertEqual(result["candidate_plan"]["layers"][1]["parameters"],
+                             p["layers"][1]["parameters"])
+            after = Path(tmp)/"after"
+            retry = self._feedback_fixture(after,result["candidate_plan"])
+            report = op.evaluate_relations(raw,before,request,retry,after)
+            self.assertTrue(report["constraints_met_in_authored_geometry"])
+            self.assertFalse(report["pixel_relations_verified"])
+            too_large = deepcopy(request)
+            too_large["relations"][0]["desired"] = .08
+            self.assertEqual(op.propose_relations(raw,before,too_large)["status"],
+                             "infeasible_constraints")
+            with self.assertRaises(ValueError):
+                op.propose_relations(raw,before,{**request,"schema":op.RELATION_REQUEST})
+
+    def test_v2_rectangle_overlap_and_edge_contact(self):
+        p = self._relation_plan()
+        p["layers"][1].update(family="rectangle",
+                              parameters={"origin":[.40,.37],"width":.15,"height":.12})
+        with TemporaryDirectory() as tmp:
+            before = Path(tmp)/"before"
+            raw = self._feedback_fixture(before,p)
+            for kind,axis in (("rectangle_overlap","xy"),("rectangle_contact_after","x")):
+                with self.subTest(kind=kind):
+                    request = {**self._relation_request(raw),"schema":op.RELATION_REQUEST_V2,
+                               "relations":[{"anchor_layer":"base","axis":axis,"kind":kind,
+                                             "desired":.04,"tolerance":0}]}
+                    result = op.propose_relations(raw,before,request)
+                    self.assertEqual(result["status"],"proposal_requires_render")
+                    self.assertGreaterEqual(result["predicted_values"][0],.04-1e-9)
+                    after = Path(tmp)/kind
+                    retry = self._feedback_fixture(after,result["candidate_plan"])
+                    report = op.evaluate_relations(raw,before,request,retry,after)
+                    self.assertTrue(report["constraints_met_in_authored_geometry"])
+                    if kind.startswith("rectangle_contact_"):
+                        self.assertAlmostEqual(report["metrics"][0]["after_contact_gap"],0.)
+                    conflict = deepcopy(request)
+                    conflict["relations"][0]["desired"] = .18
+                    self.assertEqual(op.propose_relations(raw,before,conflict)["status"],
+                                     "infeasible_constraints")
+
+    def test_v2_rejects_box_overlap_as_curved_contact(self):
+        with TemporaryDirectory() as tmp:
+            before = Path(tmp)/"before"
+            raw = self._feedback_fixture(before,self._relation_plan())
+            request = {**self._relation_request(raw),"schema":op.RELATION_REQUEST_V2,
+                       "relations":[{"anchor_layer":"base","axis":"xy","kind":"rectangle_overlap",
+                                     "desired":.04,"tolerance":0}]}
+            with self.assertRaises(ValueError):
+                op.propose_relations(raw,before,request)
+            request["relations"][0].update(axis="x",kind="rectangle_contact_after")
+            with self.assertRaises(ValueError):
+                op.propose_relations(raw,before,request)
+
+
 if __name__ == "__main__":
     unittest.main()

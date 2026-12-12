@@ -1032,6 +1032,9 @@ def propose_parameters(raw, artifacts, request):
 
 
 RELATION_REQUEST = "A7_OPERATOR_RELATION_REQUEST_V1"
+RELATION_REQUEST_V2 = "A7_OPERATOR_RELATION_REQUEST_V2"
+AREA_RELATIONS = ("inside_rectangle", "rectangle_overlap", "rectangle_contact_after",
+                  "rectangle_contact_before")
 RELATION_PROPOSAL = "A7_OPERATOR_RELATION_PROPOSAL_V1"
 RELATION_EVALUATION = "A7_OPERATOR_RELATION_EVALUATION_V1"
 
@@ -1096,6 +1099,29 @@ def _relation_boxes(plan, recipe):
     return boxes
 
 
+def _axis_overlap(a, b, i):
+    # Signed shared extent: negative indicates a gap on this axis.
+    return min(a[i+2], b[i+2])-max(a[i], b[i])
+
+
+def _contact_gap(moving, anchor, rule):
+    i = 0 if rule["axis"] == "x" else 1
+    return (moving[i]-anchor[i+2] if rule["kind"] == "rectangle_contact_after"
+            else anchor[i]-moving[i+2])
+
+
+def _relation_error(boxes, request, rule, value):
+    if rule["kind"] not in AREA_RELATIONS:
+        return max(0., abs(value-rule["desired"])-rule["tolerance"])
+    # V2 area relations specify a minimum, never an equality target.
+    minimum = max(0., rule["desired"]-rule["tolerance"])
+    error = max(0., minimum-value)
+    if rule["kind"].startswith("rectangle_contact_"):
+        error = max(error, abs(_contact_gap(boxes[request["moving_layer"]],
+                                           boxes[rule["anchor_layer"]], rule)))
+    return error
+
+
 def _relation_values(boxes, request):
     moving = boxes[request["moving_layer"]]
     values = []
@@ -1106,8 +1132,15 @@ def _relation_values(boxes, request):
             value = (moving[i]+moving[i+2]-anchor[i]-anchor[i+2])/2
         elif rule["kind"] == "gap_after":
             value = moving[i]-anchor[i+2]
-        else:  # positive gap means moving lies before the anchor
+        elif rule["kind"] == "gap_before":
             value = anchor[i]-moving[i+2]
+        elif rule["kind"] == "inside_rectangle":
+            value = min(moving[0]-anchor[0], moving[1]-anchor[1],
+                        anchor[2]-moving[2], anchor[3]-moving[3])
+        elif rule["kind"] == "rectangle_overlap":
+            value = min(_axis_overlap(moving,anchor,j) for j in (0,1))
+        else:
+            value = _axis_overlap(moving,anchor,1-i)
         values.append(value)
     return values
 
@@ -1117,7 +1150,7 @@ def propose_relations(raw, artifacts, request):
     audit = audit_trajectory(raw, artifacts)
     require(audit["artifacts_verified"], "verified source candidate required")
     fields(request, ("schema", "source_journal_sha256", "moving_layer", "relations"))
-    require(request["schema"] == RELATION_REQUEST
+    require(request["schema"] in (RELATION_REQUEST, RELATION_REQUEST_V2)
             and request["source_journal_sha256"] == audit["journal_sha256"],
             "relation request binding mismatch")
     plan = strict_json(raw.splitlines()[0])["data"]["plan"]
@@ -1131,12 +1164,26 @@ def propose_relations(raw, artifacts, request):
     rules = request["relations"]
     require(isinstance(rules,list) and 1 <= len(rules) <= 12, "invalid relation budget")
     seen = set()
+    families = {l["id"]: l["family"] for l in plan["layers"]}
     for rule in rules:
         fields(rule, ("anchor_layer", "axis", "kind", "desired", "tolerance"))
         anchor,axis,kind = rule["anchor_layer"],rule["axis"],rule["kind"]
-        require(isinstance(anchor,str) and anchor in boxes and anchor != moving
-                and axis in ("x","y") and kind in ("center_delta","gap_after","gap_before"),
-                "unsupported relation")
+        require(isinstance(anchor,str) and anchor in boxes and anchor != moving,
+                "unknown relation anchor")
+        if kind in AREA_RELATIONS:
+            require(request["schema"] == RELATION_REQUEST_V2 and families[anchor] == "rectangle",
+                    "area relation requires V2 and rectangular anchor")
+            if kind == "inside_rectangle":
+                require(axis == "xy", "containment requires both axes")
+            elif kind == "rectangle_overlap":
+                require(axis == "xy" and families[moving] == "rectangle",
+                        "exact overlap requires two rectangles and both axes")
+            else:
+                require(axis in ("x","y") and families[moving] == "rectangle",
+                        "edge contact requires two rectangles and contact axis")
+        else:
+            require(axis in ("x","y") and kind in ("center_delta","gap_after","gap_before"),
+                    "unsupported relation")
         key = (anchor,axis,kind)
         require(key not in seen, "duplicate relation")
         seen.add(key)
@@ -1144,6 +1191,9 @@ def propose_relations(raw, artifacts, request):
                 and (-1 if kind == "center_delta" else 0) <= rule["desired"] <= 1
                 and type(rule["tolerance"]) in (int,float) and 0 <= rule["tolerance"] <= .1,
                 "invalid relation target")
+        if kind in AREA_RELATIONS and kind != "inside_rectangle":
+            require(rule["desired"] > rule["tolerance"],
+                    "overlap/contact requires strictly positive shared extent")
     values = _relation_values(boxes,request)
     margin = 2/plan["size"]
     box = boxes[moving]
@@ -1151,16 +1201,49 @@ def propose_relations(raw, artifacts, request):
     # Intersect constraints with authoring bounds, offset domain and step budget.
     limits = [[max(-.25,margin-box[i],-1-layer["offset"][i]),
                min(.25,1-margin-box[i+2],1-layer["offset"][i])] for i in (0,1)]
+    def restrict(i, lo, hi):
+        limits[i][0] = max(limits[i][0],lo)
+        limits[i][1] = min(limits[i][1],hi)
+
+    def overlap_interval(anchor, i, minimum):
+        # If either rectangle is narrower than the requested shared extent,
+        # no translation can satisfy the requirement.
+        if min(box[i+2]-box[i],anchor[i+2]-anchor[i]) < minimum-1e-12:
+            restrict(i,1.,-1.)
+        else:
+            restrict(i,anchor[i]+minimum-box[i+2],anchor[i+2]-minimum-box[i])
+
     for rule,value in zip(rules,values):
         i = 0 if rule["axis"] == "x" else 1
-        sign = -1 if rule["kind"] == "gap_before" else 1
-        center = sign*(rule["desired"]-value)
-        tol = rule["tolerance"]
-        limits[i][0] = max(limits[i][0],center-tol)
-        limits[i][1] = min(limits[i][1],center+tol)
+        kind = rule["kind"]
+        anchor = boxes[rule["anchor_layer"]]
+        minimum = max(0.,rule["desired"]-rule["tolerance"])
+        if kind == "inside_rectangle":
+            for j in (0,1):
+                restrict(j,anchor[j]+minimum-box[j],anchor[j+2]-minimum-box[j+2])
+        elif kind == "rectangle_overlap":
+            for j in (0,1):
+                overlap_interval(anchor,j,minimum)
+        elif kind.startswith("rectangle_contact_"):
+            gap = _contact_gap(box,anchor,rule)
+            shift = -gap if kind == "rectangle_contact_after" else gap
+            restrict(i,shift,shift)
+            overlap_interval(anchor,1-i,minimum)
+        else:
+            sign = -1 if kind == "gap_before" else 1
+            center = sign*(rule["desired"]-value)
+            tol = rule["tolerance"]
+            restrict(i,center-tol,center+tol)
+    # Exact boundary constraints can differ by floating-point roundoff.
+    # Only collapse numerical noise, never a substantive conflict.
+    if request["schema"] == RELATION_REQUEST_V2:
+        for interval in limits:
+            if 0 < interval[0]-interval[1] <= 1e-12:
+                interval[:] = [(interval[0]+interval[1])/2]*2
     report = {"schema": RELATION_PROPOSAL, "source_journal_sha256": audit["journal_sha256"],
               "source_plan_sha256": audit["plan_sha256"], "request_sha256": digest(request),
-              "method": "analytic_translation_band_v1", "source_boxes": boxes,
+              "method": ("analytic_translation_band_v2" if request["schema"] == RELATION_REQUEST_V2
+                         else "analytic_translation_band_v1"), "source_boxes": boxes,
               "source_values": values, "translation_intervals": limits,
               "learned_parameters": False, "pixel_relations_verified": False,
               "execution_authorized": False, "training_eligible": False, "target_used": False, **FLAGS}
@@ -1178,9 +1261,10 @@ def propose_relations(raw, artifacts, request):
     authored = strict_json(canonical(recipe))
     next(l for l in authored["layers"] if l["id"] == moving)["offset"] = updated["offset"]
     sha = validate(candidate)
-    predicted = _relation_values(_relation_boxes(candidate,authored),request)
-    require(all(abs(v-r["desired"]) <= r["tolerance"]+1e-9 for v,r in zip(predicted,rules)),
-            "inconsistent constraint solution")
+    predicted_boxes = _relation_boxes(candidate,authored)
+    predicted = _relation_values(predicted_boxes,request)
+    require(all(_relation_error(predicted_boxes,request,r,v) <= 1e-9
+                for v,r in zip(predicted,rules)), "inconsistent constraint solution")
     return {**report, "status": "proposal_requires_render",
             "change": {"layer_id": moving,"replace": {"offset": updated["offset"]}},
             "candidate_plan": candidate, "candidate_plan_sha256": sha,
@@ -1198,13 +1282,20 @@ def evaluate_relations(raw, artifacts, request, retry_raw, retry_artifacts):
     recipe = strict_json(_read_bounded(Path(retry_artifacts)/"recipe.json",MAX_JSON))
     require(digest(recipe) == strict_json(retry_raw.splitlines()[-1])["data"]["recipe_sha256"],
             "retry recipe changed after audit")
-    values = _relation_values(_relation_boxes(plan,recipe),request)
+    boxes = _relation_boxes(plan,recipe)
+    values = _relation_values(boxes,request)
     comparisons = []
     for rule,before,after in zip(request["relations"],proposal["source_values"],values):
-        old = max(0.,abs(before-rule["desired"])-rule["tolerance"])
-        new = max(0.,abs(after-rule["desired"])-rule["tolerance"])
-        comparisons.append({**rule,"before":before,"after":after,
-                            "before_error":old,"after_error":new})
+        old = _relation_error(proposal["source_boxes"],request,rule,before)
+        new = _relation_error(boxes,request,rule,after)
+        comparison = {**rule,"before":before,"after":after,
+                      "before_error":old,"after_error":new}
+        if rule["kind"].startswith("rectangle_contact_"):
+            moving,anchor = request["moving_layer"],rule["anchor_layer"]
+            comparison.update(before_contact_gap=_contact_gap(proposal["source_boxes"][moving],
+                                                               proposal["source_boxes"][anchor],rule),
+                              after_contact_gap=_contact_gap(boxes[moving],boxes[anchor],rule))
+        comparisons.append(comparison)
     met = all(m["after_error"] <= 1e-9 for m in comparisons)
     return {"schema": RELATION_EVALUATION, "proposal_sha256": digest(proposal),
             "retry_journal_sha256": retry["journal_sha256"], "retry_plan_sha256": retry["plan_sha256"],

@@ -681,6 +681,46 @@ sintéticos cobrem alinhamento, espaçamento, retry e conflitos.
 Não executados nesta sessão. Sem alteração de infraestrutura,
 modelos, treinador ou Dataset Forge.
 
+## Incremento V1.16 — contenção, sobreposição e encaixe de borda
+
+A7_OPERATOR_RELATION_REQUEST_V2 usa os mesmos campos e comandos CLI
+da V1; V1 conserva os tipos e as metas de igualdade anteriores.
+V2 acrescenta quatro tipos, com metas de mínimo:
+desired - tolerance (limitado inferiormente a zero). As restrições
+novas compartilham os intervalos de translação com as anteriores.
+
+- inside_rectangle, axis xy: toda a forma móvel (retângulo,
+  círculo ou elipse sem rotação) deve permanecer dentro de uma
+  âncora retangular, com a folga mínima em cada borda.
+- rectangle_overlap, axis xy: dois retângulos devem compartilhar
+  uma extensão mínima positiva em ambos os eixos. Não se trata
+  de área-alvo de interseção.
+- rectangle_contact_after / rectangle_contact_before, axis x/y:
+  dois retângulos devem encostar as bordas no eixo indicado
+  (distância zero), com extensão compartilhada mínima positiva
+  no eixo perpendicular; contato apenas por um vértice não basta.
+
+Sobreposição e contato exigem desired > tolerance. Não aceita
+círculo/elipse nessas duas relações: caixas sobrepostas não provam
+contato curvo. As relações são exatas no modelo contínuo suportado,
+com tolerância numérica de 1e-9 na avaliação; não representam
+máscaras rasterizadas ou visibilidade após sobreposição. A métrica
+de contato registra também a distância assinada entre bordas.
+Não redimensiona, não recorta, não cria operação booleana nem
+disfarça impossibilidade: interseção vazia de intervalos significa
+infeasible_constraints. Mantém âncoras e demais partes intocadas.
+
+O Dataset Forge já oferece region_geometry (álgebra retangular
+em grade e relações de círculos) e foundation_shape_boolean
+(pertinência amostrada em grade supersampled). Não replicar
+esses motores no operador. V1.16 resolve restrições de translação,
+não uma operação de união/interseção vetorial; integração de
+contornos curvos e máscaras por camada permanece futura.
+Três testes adicionados, abrangendo contenção, encaixe, sobreposição,
+impossibilidade e rejeição de extrapolação para curvas. Nenhum
+teste completo ou CI executado nesta revisão: checkout local
+bloqueado por DNS. Sem treinamento, mudança de VPS ou Dataset Forge.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
