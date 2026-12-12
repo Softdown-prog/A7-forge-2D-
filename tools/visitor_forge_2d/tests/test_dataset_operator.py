@@ -77,6 +77,72 @@ class Fixture:
 
 
 class OperatorTests(unittest.TestCase):
+    def test_graphics_receipt_and_editable_attachment(self):
+        layers = [{"id": name, "kind": "path", "opacity": 1, "visible": True,
+                   "path": [["M", .1, .1], ["L", .4, .1], ["L", .1, .4], ["Z"]],
+                   "fill": {"kind": "solid", "rgba": [10,20,30,255]}, "stroke": None}
+                  for name in ("base", "gem", "background")]
+        scene = {"schema": op.GRAPHICS, "size": 96, "layers": layers}
+        request = {"schema": op.ATTACHMENT, "scene": scene, "parent_layers": ["base"],
+                   "child_layers": ["gem"], "socket": [.1,.1], "plug": [.1,.1],
+                   "pose": {"rotation_deg": 0, "translation": [0,0]}}
+        caps = {"api_version": 1, "automatic_promotion": False, "version": "fixture",
+                "graphics_core": {"schema": op.GRAPHICS, "endpoint": op.GRAPHICS_RENDER,
+                "attachmentEndpoint": op.ATTACHMENT_RENDER, "attachmentSchema": op.ATTACHMENT,
+                "editableAttachment": True, "persistent": False, "training": False,
+                "pathBackendAvailable": True, "pathBackend": "skia-cpu", "skiaVersion": "138.0"}}
+        png = io.BytesIO()
+        Image.new("RGBA", (96,96), (10,20,30,255)).save(png, "PNG")
+        raw = png.getvalue()
+        bad = None
+        calls = []
+        def call(endpoint, payload):
+            calls.append(endpoint)
+            if endpoint == op.CAPABILITIES:
+                return caps
+            recipe = deepcopy(scene)
+            if bad == "background":
+                recipe["layers"][-1]["opacity"] = .25
+            if bad == "order":
+                recipe["layers"].reverse()
+            answer = {"schema":"A7_GRAPHICS_PREVIEW_V1", "recipe":recipe,
+                      "recipe_sha256":op.digest(recipe), "status":"review_required",
+                      "backend":"skia-cpu+pillow", "skia_version":"138.0", **op.FLAGS,
+                      "image":{"media_type":"image/png", "bytes":len(raw),
+                               "sha256":hashlib.sha256(raw).hexdigest(),
+                               "png_base64":base64.b64encode(raw).decode()}}
+            if endpoint == op.ATTACHMENT_RENDER:
+                answer["attachment"] = {"schema":op.ATTACHMENT, "anchor":[.1,.1],
+                                        "request":payload, "request_sha256":op.digest(payload)}
+            if bad == "anchor":
+                answer["attachment"]["anchor"] = [.5,.5]
+            if bad == "request":
+                answer["attachment"]["request"]["pose"]["rotation_deg"] = 20
+            if bad == "png":
+                answer["image"]["sha256"] = "0"*64
+            if bad == "flags":
+                answer["training_approved"] = True
+            return answer
+
+        with self.assertRaises(ValueError):
+            op.execute_graphics(request, "0"*64, call)
+        self.assertEqual(calls, [])
+        for item, endpoint in ((scene, op.GRAPHICS_RENDER), (request, op.ATTACHMENT_RENDER)):
+            receipt, recipe, png = op.execute_graphics(item, op.check_graphics(item), call)
+            self.assertEqual(calls[-2:], [op.CAPABILITIES, endpoint])
+            self.assertEqual(receipt["request_sha256"], op.digest(item))
+            self.assertEqual(recipe, scene)
+            self.assertEqual(png, raw)
+            self.assertFalse(receipt["training_eligible"])
+        for bad in ("background", "order", "request", "anchor", "png", "flags"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                op.execute_graphics(request, op.digest(request), call)
+        caps["graphics_core"]["pathBackendAvailable"] = False
+        calls.clear()
+        with self.assertRaises(ValueError):
+            op.execute_graphics(request, op.digest(request), call)
+        self.assertEqual(calls, [op.CAPABILITIES])
+
     def test_two_layers_and_receipt(self):
         p = plan()
         f = Fixture()

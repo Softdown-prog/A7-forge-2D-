@@ -24,6 +24,19 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(scored["group_comparisons"]["fixed_rules"]["ties"], 2)
         self.assertEqual(evaluation.assess(scored, scored)["status"], "not_demonstrated")
 
+    def test_generated_campaign_has_no_headroom_for_learned_gain(self):
+        campaign = op.prepare_decision_campaign()
+        self.assertEqual(campaign["purpose"], "integration_regression")
+        self.assertFalse(campaign["learned_gain_benchmark"])
+        for case in campaign["cases"]:
+            action = next(iter(case["proposed_change"]["replace"]))
+            self.assertEqual(trainer.RULES[case["observation"]["category"]], action)
+        scores = {"policies": {name: {"accuracy_all": 1, "coverage": 1, "macro_recall": 1}
+                               for name in ("majority", "fixed_rules", "learned")}, "unseen_actions": []}
+        result = evaluation.assess(scores, scores)
+        self.assertIn("test:insufficient_headroom_vs_fixed_rules", result["reasons"])
+        self.assertEqual(result["status"], "not_demonstrated")
+
     def test_abstention_is_in_denominator(self):
         stats = trainer._fit_counts([row(c, a, g)
                                     for c, a in (("placement", "offset"), ("geometry", "parameters"))

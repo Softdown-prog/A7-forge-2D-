@@ -4,6 +4,7 @@ import base64
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 from time import monotonic_ns
@@ -21,6 +22,11 @@ PROGRAM = "A7_CANVAS_GEOMETRY_V1"
 CAPABILITIES = "/api/v1/capabilities"
 AUTHOR = "/api/v1/geometry-operation"
 RENDER = "/api/v1/foundation-composition-preview"
+GRAPHICS = "A7_GRAPHICS_SCENE_V1"
+ATTACHMENT = "A7_GRAPHICS_ATTACHMENT_V1"
+GRAPHICS_RENDER = "/api/v1/graphics-preview"
+ATTACHMENT_RENDER = "/api/v1/graphics-attachment-preview"
+MAX_GRAPHICS_RESPONSE = 10 * 1024 * 1024  # 1024² RGBA base64 plus recipe and source
 MAX_JSON = 4 * 1024 * 1024
 FLAGS = {"art_approved": False, "training_approved": False, "runtime_promotion": False}
 
@@ -38,7 +44,7 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def strict_json(raw):
+def strict_json(raw, *, limit=MAX_JSON):
     def pairs(items):
         result = {}
         for k, v in items:
@@ -47,7 +53,7 @@ def strict_json(raw):
         return result
     def invalid(_):
         raise ValueError("nonfinite JSON")
-    require(len(raw) <= MAX_JSON, "JSON budget exceeded")
+    require(len(raw) <= limit, "JSON budget exceeded")
     return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
 
 
@@ -116,14 +122,107 @@ class DatasetClient:
         self.opener = build_opener(ProxyHandler({}), NoRedirect())
 
     def __call__(self, endpoint, payload=None):
-        require(endpoint in (CAPABILITIES, AUTHOR, RENDER), "endpoint not permitted")
+        require(endpoint in (CAPABILITIES, AUTHOR, RENDER, GRAPHICS_RENDER, ATTACHMENT_RENDER), "endpoint not permitted")
         require((endpoint == CAPABILITIES) == (payload is None), "unexpected request method")
         req = Request(self.origin + endpoint, data=None if payload is None else canonical(payload),
                       headers={"Authorization": "Bearer " + self.token,
                                "Content-Type": "application/json", "Accept": "application/json"})
         with self.opener.open(req, timeout=20) as response:
             require(response.headers.get_content_type() == "application/json", "not JSON")
-            return strict_json(response.read(MAX_JSON + 1))
+            limit = MAX_GRAPHICS_RESPONSE if endpoint in (GRAPHICS_RENDER, ATTACHMENT_RENDER) else MAX_JSON
+            return strict_json(response.read(limit + 1), limit=limit)
+
+
+def _verified_png(preview, size):
+    image = preview["image"]
+    require(image["media_type"] == "image/png", "unexpected image format")
+    raw = base64.b64decode(image["png_base64"], validate=True)
+    require(len(raw) == image["bytes"] and hashlib.sha256(raw).hexdigest() == image["sha256"],
+            "image integrity mismatch")
+    from PIL import Image
+    with Image.open(io.BytesIO(raw)) as im:
+        require(im.format == "PNG" and im.mode == "RGBA"
+                and im.size == (size, size), "invalid PNG dimensions/mode")
+        im.load()
+        require(im.getchannel("A").getbbox() is not None, "empty candidate")
+    return raw
+
+
+def check_graphics(request):
+    """Check the local envelope. The Dataset validates native path and paint semantics."""
+    require(isinstance(request, dict) and request.get("schema") in (GRAPHICS, ATTACHMENT),
+            "expected graphics scene or attachment")
+    require(len(canonical(request)) <= 1024 * 1024, "graphics request exceeds panel budget")
+    scene = request
+    if request["schema"] == ATTACHMENT:
+        fields(request, ("schema", "scene", "parent_layers", "child_layers", "socket", "plug", "pose"))
+        scene = request["scene"]
+    fields(scene, ("schema", "size", "layers"))
+    require(scene["schema"] == GRAPHICS and type(scene["size"]) is int
+            and 32 <= scene["size"] <= 1024 and isinstance(scene["layers"], list)
+            and 1 <= len(scene["layers"]) <= 128, "invalid graphics scene")
+    return digest(request)
+
+
+def execute_graphics(request, expected_sha, call):
+    """Keep Studio requests separate from Foundation plans and trajectory training."""
+    require(check_graphics(request) == expected_sha, "graphics request hash mismatch")
+    frozen = strict_json(canonical(request))
+    mounted = frozen["schema"] == ATTACHMENT
+    scene = frozen["scene"] if mounted else frozen
+    endpoint = ATTACHMENT_RENDER if mounted else GRAPHICS_RENDER
+    caps = call(CAPABILITIES, None)
+    core = caps["graphics_core"]
+    require(caps.get("api_version") == 1 and caps.get("automatic_promotion") is False
+            and core.get("schema") == GRAPHICS and core.get("persistent") is False
+            and core.get("training") is False and core.get("endpoint") == GRAPHICS_RENDER,
+            "incompatible graphics capabilities")
+    if mounted:
+        require(core.get("attachmentEndpoint") == endpoint and core.get("attachmentSchema") == ATTACHMENT
+                and core.get("editableAttachment") is True, "editable attachment unavailable")
+    paths = any(layer["kind"] == "path" for layer in scene["layers"])
+    if paths:
+        require(core.get("pathBackendAvailable") is True and core.get("pathBackend") == "skia-cpu"
+                and bool(core.get("skiaVersion")), "Skia unavailable")
+    preview = call(endpoint, strict_json(canonical(frozen)))
+    recipe = preview["recipe"]
+    require(preview.get("schema") == "A7_GRAPHICS_PREVIEW_V1"
+            and preview.get("status") == "review_required" and all(preview.get(k) is False for k in FLAGS)
+            and preview.get("backend") == ("skia-cpu+pillow" if paths else "foundation-pillow")
+            and preview.get("skia_version") == (core.get("skiaVersion") if paths else None)
+            and recipe.get("schema") == GRAPHICS and recipe["size"] == scene["size"]
+            and check_graphics(recipe) == preview.get("recipe_sha256"), "invalid graphics receipt")
+    if mounted:
+        attachment = preview["attachment"]
+        anchor = attachment["anchor"]
+        require(attachment.get("schema") == ATTACHMENT and attachment.get("request_sha256") == expected_sha
+                and canonical(attachment["request"]) == canonical(frozen)
+                and isinstance(anchor, list) and len(anchor) == 2
+                and all(type(v) in (int, float) and -2 <= v <= 3 for v in anchor),
+                "invalid attachment receipt")
+        pose = frozen["pose"]
+        sx, sy = frozen["socket"]
+        px, py = pose.get("pivot", frozen["socket"])
+        tx, ty = pose["translation"]
+        angle = math.radians(pose["rotation_deg"] % 360)
+        c, s = math.cos(angle), math.sin(angle)
+        expected = (px+tx+c*(sx-px)-s*(sy-py), py+ty+s*(sx-px)+c*(sy-py))
+        require(math.dist(anchor, expected) <= 1e-9, "attachment anchor mismatch")
+        moving = set(frozen["parent_layers"] + frozen["child_layers"])
+        for old, new in zip(scene["layers"], recipe["layers"], strict=True):
+            require(old["id"] == new["id"] and old["kind"] == new["kind"]
+                    and (old["id"] in moving or canonical(old) == canonical(new)),
+                    "changed layer order or unrelated layer")
+    else:
+        require(canonical(recipe) == canonical(frozen), "changed graphics scene")
+    raw = _verified_png(preview, scene["size"])
+    receipt = {"schema": "A7_OPERATOR_GRAPHICS_RECEIPT_V1", "status": "review_required",
+               "endpoint": endpoint, "dataset_version": caps["version"], "capabilities_sha256": digest(caps),
+               "backend": preview["backend"], "skia_version": preview["skia_version"],
+               "request_sha256": expected_sha, "recipe_sha256": digest(recipe),
+               "png_sha256": preview["image"]["sha256"], "anchor": anchor if mounted else None,
+               "learned_policy": False, "training_eligible": False, **FLAGS}
+    return receipt, recipe, raw
 
 
 JOURNAL = "A7_OPERATOR_TRAJECTORY_EVENT_V1"
@@ -268,17 +367,8 @@ def _execute(plan, expected_sha, call, emit, phase):
             and all(preview.get(k) is False for k in FLAGS)
             and preview.get("recipe_sha256") == digest(recipe)
             and canonical(preview.get("recipe")) == canonical(recipe), "invalid preview receipt")
+    raw = _verified_png(preview, plan["size"])
     image = preview["image"]
-    require(image["media_type"] == "image/png", "unexpected image format")
-    raw = base64.b64decode(image["png_base64"], validate=True)
-    require(len(raw) == image["bytes"] and hashlib.sha256(raw).hexdigest() == image["sha256"],
-            "image integrity mismatch")
-    from PIL import Image
-    with Image.open(io.BytesIO(raw)) as im:
-        require(im.format == "PNG" and im.mode == "RGBA"
-                and im.size == (plan["size"], plan["size"]), "invalid PNG dimensions/mode")
-        im.load()
-        require(im.getchannel("A").getbbox() is not None, "empty candidate")
     emit("preview_verified", size=plan["size"], png_sha256=image["sha256"],
          png_bytes=len(raw), recipe_sha256=digest(recipe))
     receipt = {"schema": "A7_DATASET_OPERATOR_RECEIPT_V1", "status": "review_required",
@@ -761,7 +851,8 @@ def _candidate_metrics(raw, artifacts):
                    "bbox_center_x": (x0+x1)/(2*w), "bbox_center_y": (y0+y1)/(2*h),
                    "bbox_width": (x1-x0)/w, "bbox_height": (y1-y0)/h}
         # Premultiplied RGB makes invisible RGB irrelevant to visual differences.
-        pixels = [(r*a, g*a, b*a, a*255) for r, g, b, a in im.getdata()]
+        data = im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()
+        pixels = [(r*a, g*a, b*a, a*255) for r, g, b, a in data]
     return metrics, pixels
 
 
@@ -934,6 +1025,7 @@ def prepare_decision_campaign():
                     "criteria": [{"metric": metric, "desired": desired, "tolerance": .025}]}
             cases.append({**case, "case_sha256": digest(case)})
     return {"schema": "A7_OPERATOR_DECISION_CAMPAIGN_V1", "cases": cases,
+            "purpose": "integration_regression", "learned_gain_benchmark": False,
             "groups": quotas, "counts": {s: 2*n for s, n in quotas.items()},
             "executed": False, "training_eligible": False, **FLAGS}
 
@@ -1308,6 +1400,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check")
+    graphics_check = sub.add_parser("check-graphics")
+    graphics_run = sub.add_parser("execute-graphics")
+    for command in (graphics_check, graphics_run):
+        command.add_argument("--request", type=Path, required=True)
+    graphics_run.add_argument("--request-sha", required=True)
+    graphics_run.add_argument("--origin", required=True)
+    graphics_run.add_argument("--output", type=Path, required=True)
     proposal = sub.add_parser("propose-correction")
     for key in ("context", "model", "output"):
         proposal.add_argument("--" + key, type=Path, required=True)
@@ -1359,6 +1458,20 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
+        if args.command in ("check-graphics", "execute-graphics"):
+            request = strict_json(_read_bounded(args.request, MAX_JSON))
+            if args.command == "check-graphics":
+                print(check_graphics(request))
+                return 0
+            require(not args.output.exists(), "output already exists")
+            client = DatasetClient(args.origin, os.environ.get("A7_PANEL_TOKEN", ""))
+            receipt, recipe, raw = execute_graphics(request, args.request_sha, client)
+            args.output.mkdir(mode=0o700, parents=True, exist_ok=False)
+            for name, value in (("request.json", request), ("recipe.json", recipe), ("receipt.json", receipt)):
+                (args.output / name).write_bytes(canonical(value) + b"\n")
+            (args.output / "candidate.png").write_bytes(raw)
+            print(json.dumps({"status": receipt["status"], "png_sha256": receipt["png_sha256"]}))
+            return 0
         if args.command in ("propose-relations", "evaluate-relations"):
             raw = _read_bounded(args.journal,MAX_TRAJECTORY)
             request = strict_json(_read_bounded(args.request,65536))

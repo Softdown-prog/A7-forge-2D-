@@ -65,6 +65,8 @@ def assess(validation, test):
         if result["unseen_actions"]:
             reasons.append(split + ":unseen_action")
         for name in ("majority", "fixed_rules"):
+            if 1 - policies[name]["accuracy_all"] + 1e-12 < PROTOCOL["required_accuracy_gain"]:
+                reasons.append(split + ":insufficient_headroom_vs_" + name)
             if learned["accuracy_all"] - policies[name]["accuracy_all"] + 1e-12 < PROTOCOL["required_accuracy_gain"]:
                 reasons.append(split + ":insufficient_gain_vs_" + name)
             if learned["macro_recall"] + 1e-12 < policies[name]["macro_recall"]:

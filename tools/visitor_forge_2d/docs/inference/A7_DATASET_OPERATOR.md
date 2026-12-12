@@ -890,3 +890,23 @@ contra baseline.
 
 Testes usam transporte e PNG sintéticos, não pesos reais. Não declaram
 qualidade artística, integração real nem homologação VPS.
+
+## Studio 2D e encaixes editáveis
+
+O comando `check-graphics --request montagem.json` verifica o envelope local
+e devolve o hash canônico do pedido. O Dataset valida os caminhos e as pinturas.
+Para executar, use `execute-graphics` com `--request`, `--request-sha`,
+`--origin` e `--output` em diretório novo. A autenticação segue o mesmo
+contrato de `execute`. Os comandos aceitam `A7_GRAPHICS_SCENE_V1` e
+`A7_GRAPHICS_ATTACHMENT_V1` sem converter a cena em primitivas Foundation.
+O encaixe exige que o painel anuncie `editableAttachment`.
+
+O diretório contém o pedido original em `request.json`, a cena resultante em
+`recipe.json`, o recibo em `receipt.json` e a prévia em `candidate.png`.
+Para trocar a pose, parta do pedido original. A operação não alimenta
+o corpus de decisões. A revisão da arte permanece manual.
+
+A campanha de 40 pares é de regressão e integração. As categorias antecipam
+a resposta da regra fixa. A avaliação indica `insufficient_headroom_vs_*`
+quando o ganho exigido supera a margem possível sobre um comparador.
+Preserve os limiares e use casos independentes para avaliar generalização.
