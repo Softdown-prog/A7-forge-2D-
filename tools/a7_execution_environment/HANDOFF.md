@@ -13,6 +13,9 @@ retornam decision_required. Não confundir executor com modelo treinado.
 - tools/a7_execution_environment/workspace.py: A7_EXECUTION_WORKSPACE_V1,
   alocação privada e registros vinculados a hash; reutilizar no supervisor.
   Não montar metadados no sandbox; fila, lock e recuperação ainda faltam.
+- tools/a7_execution_environment/adapters.py: cinco operações tipadas,
+  A7_EXECUTION_TOOL_REQUEST_V1 / A7_EXECUTION_TOOL_RESULT_V1. Reutilizar
+  prepare e execute com runner confiável; não implementar shell genérico.
 - solaris/src/core/task-runner.js: despacho unitário do Solaris.
 - tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py:
   autoria, execução e journals visuais.
