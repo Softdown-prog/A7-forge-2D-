@@ -9,6 +9,7 @@ Mapa de navegação atualizado na fase 03. Treinamento, inferência e núcleo ne
 - [foundation_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
 - [operator_experience_corpus.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_experience_corpus.py) — curadoria de trajetórias, sem treino ou promoção.
 - [operator_decision_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_decision_training.py) — piloto CPU de seleção de campo de correção; exige revisão explícita.
+- [operator_decision_evaluation.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_decision_evaluation.py) — avaliação retida do checkpoint, sem promoção.
 - [operator_vps_campaign.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_vps_campaign.py) — coleta controlada e treino revisado na VPS.
 - [material_learning.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
 - [organic_geometry_training.py](../../../tools/visitor_forge_2d/src/visitor_forge_2d/learning/organic_geometry_training.py)

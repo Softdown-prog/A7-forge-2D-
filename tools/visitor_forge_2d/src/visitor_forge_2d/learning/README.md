@@ -28,4 +28,6 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 
 - [operator_vps_campaign.py](operator_vps_campaign.py) — executor sequencial da campanha e treino revisado; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
 
+- [operator_decision_evaluation.py](operator_decision_evaluation.py) — comparação do checkpoint congelado com baselines e teste retido; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
+
 [Mapa de IA](../../../../../docs/domains/ai/README.md) · [Mapa do pacote](../README.md).

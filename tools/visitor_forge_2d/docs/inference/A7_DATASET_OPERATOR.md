@@ -534,6 +534,49 @@ não chama collect nem train por conta própria; o status passed não
 substitui revisão humana. Nenhum preflight disparado nesta alteração.
 Dois testes sintéticos adicionados; CI não acionado.
 
+## Incremento V1.12 — avaliação retida de decisão
+
+Módulo independente operator_decision_evaluation.py; não modifica bytes
+do treinador V1.8, checkpoints, workflow ou integração VPS. Requer
+manifesto, revisão humana, inventário, modelo e relatório com identidades
+canônicas congeladas. Reaudita as evidências, reconstrói deterministicamente
+as contagens de treino e exige igualdade integral dos dois artefatos
+antes de medir validação/teste. Não atualiza modelo, não ajusta margem
+ou outros hiperparâmetros e não usa rótulos de teste para ajuste.
+A reserva é lógica por grupo, não armazenamento de teste selado: cabe ao
+responsável impedir consultas repetidas para escolher modelos.
+
+Compara os três métodos nos mesmos casos: Naive Bayes, maioria do treino,
+regras fixas. Mede cobertura, acerto incluindo abstenções, acerto entre
+decisões emitidas, recall por classe, média de recall e matriz de confusão.
+Relata vitórias/empates/derrotas por grupo contra cada baseline, sem
+tratar casos relacionados como observações independentes. Sem inferência
+estatística: primeiro lote é pequeno.
+
+Protocolo fixo inicial: cobertura >=80%, ganho absoluto de acerto >=5
+pontos percentuais sobre ambos baselines, nenhuma regressão no recall
+macro e nenhuma classe inédita, em validação e teste. Se faltar qualquer
+condição, not_demonstrated. review_candidate indica só que os gates
+descritivos passaram; jamais aprovação artística ou de implantação.
+Empate com regras fixas não demonstra vantagem do aprendizado.
+O piloto de círculos/elipses pode facilmente empatar; não relaxar gates
+nem mover exemplos após ver resultados.
+
+```sh
+python -m visitor_forge_2d.operator_decision_evaluation \
+  --root evidence --manifest manifest.json --review review.json \
+  --model decision-pilot/model.json --report decision-pilot/report.json \
+  --inventory-sha HASH_INVENTARIO --review-sha HASH_REVISAO \
+  --model-sha HASH_MODELO --report-sha HASH_RELATORIO --output holdout.json
+```
+
+Hashes são os canônicos de op.digest. Saída exclusiva, não sobrescreve
+modelo/relatório; guarda identidade das partições e protocolo. Nenhuma
+chamada à API Dataset ou execução de campanha. Três testes sintéticos
+adicionados. Nenhum treinamento ou avaliação real efetuado; aguardando
+evidências revisadas. A configuração VPS fica pendente por decisão do
+proprietário. Não usar relatórios sintéticos como resultados reais.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
