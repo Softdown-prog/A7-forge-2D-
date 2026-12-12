@@ -12,14 +12,17 @@ retornam decision_required. Não confundir executor com modelo treinado.
   A7_EXECUTION_CAPABILITIES_V1; não equivale à autorização de execução.
 - tools/a7_execution_environment/workspace.py: A7_EXECUTION_WORKSPACE_V1,
   alocação privada e registros vinculados a hash; reutilizar no supervisor.
-  Não montar metadados no sandbox; fila, lock e recuperação ainda faltam.
+  Não montar metadados no sandbox; fila e recuperação ainda faltam.
 - tools/a7_execution_environment/adapters.py: cinco operações tipadas,
   A7_EXECUTION_TOOL_REQUEST_V1 / A7_EXECUTION_TOOL_RESULT_V1. Reutilizar
   prepare e execute com runner confiável; não implementar shell genérico.
 - tools/a7_execution_environment/supervisor.py: runner Docker opt-in,
   A7_EXECUTION_ATTEMPT_V1 / A7_EXECUTION_SUPERVISOR_V1, política externa
   ao plano, intenção e recibo persistidos. Requer homologação Docker real;
-  integrar lock e reconciliação antes de automatizar retries.
+  lease local e auditoria de tentativas em attempts.py (0.6).
+  Integrar reconciliação com daemon e idempotência por etapa antes de retries.
+- tools/a7_execution_environment/attempts.py: A7_EXECUTION_ATTEMPT_AUDIT_V1,
+  bloqueia concorrência e histórico incerto; não resolve órfãos nem retoma jobs.
 - solaris/src/core/task-runner.js: despacho unitário do Solaris.
 - tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py:
   autoria, execução e journals visuais.
