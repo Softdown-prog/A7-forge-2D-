@@ -208,6 +208,40 @@ O contrato V1 e a taxonomia permanecem iguais; recibos antigos não são
 reescritos. Integração de engine e Docker real ainda não reexecutadas,
 pois o checkout direto permanece bloqueado por DNS e Docker indisponível.
 
+### Consulta administrativa de diagnóstico (2.3)
+
+`diagnostic_query.get(root, grant, run, expected_receipt)` e a CLI
+abaixo retornam A7_OPERATOR_DIAGNOSTIC_CONTEXT_V1, somente para a
+administração confiável. Exigem grant externo, identidade da admissão,
+lease, SQLite em leitura, tarefa encerrada (completed, failed ou
+decision_required), nenhuma tentativa aberta, SHA do recibo fixado,
+snapshot íntegro e auditoria de todos os recibos. Não despacham
+ferramentas nem alteram estado. Tarefas canceladas, ativas ou em
+reconciliação são recusadas conservadoramente.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine diagnostic "$ROOT" --grant "$GRANT" \
+  --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA"
+~~~
+
+O contexto contém revisão, hash do plano/snapshot/recibo/experiência,
+tool, step, classificação, diagnóstico limitado e estado de revisão.
+Estados: observed, unrecognized, not_recorded (falha elegível sem
+metadados em recibo antigo), not_applicable (demais resultados).
+Não inclui streams brutos ou conteúdo de código, não declara causa
+raiz e não autoriza patch ou treino. A consulta é local, não endpoint
+público. Não fornece autorização de leitura remota nem substitui
+revisão de privacidade para datasets.
+
+Validação 2.3: nove testes do parser reexecutados e aprovados
+(10,558 s); seis testes unitários do fluxo de consulta passaram
+(0,035 s) em harness local com dependências de integridade simuladas,
+pois checkout direto falha por DNS. Os dois novos blobs foram
+conferidos contra os arquivos locais. Acrescentadas duas regressões
+integradas no motor (CLI, estado inalterado, snapshot e recibo
+adulterado); ainda não executadas. Não contabilizar esses testes
+pendentes como aprovação de integração. Sem Docker real ou CI remoto.
+
 Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros e backlog
 dos treinadores Python/TypeScript (#225, #226, #227). Não há
 treinamento, correção de código, integração remota ou homologação de produção

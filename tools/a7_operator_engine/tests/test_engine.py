@@ -105,6 +105,41 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(self.execute(), data)
         self.assertFalse(self.transport.calls)
 
+    def test_invalid_python_diagnostic_lookup(self):
+        from tools.a7_operator_engine import diagnostic_query
+        self.admit()
+        self.execute()
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        before = journal.status(self.root, "pilot")
+        grant_file = self.root.parent / "grant"
+        grant_file.write_bytes(canonical(self.grant))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            result = diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
+        output = subprocess.check_output([*self.cli, "diagnostic", self.root, "--grant", grant_file,
+                                          "--run", str(row["seq"]), "--receipt-sha256", row["receipt_sha256"]])
+        self.assertEqual(json.loads(output), result)
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(result["diagnostics"]["items"][0]["code"], "SyntaxError")
+        self.assertFalse(result["patch_authorized"])
+        self.assertEqual(journal.status(self.root, "pilot"), before)
+        with self.assertRaises(ValueError):
+            diagnostic_query.get(self.root, self.grant, row["seq"], "0" * 64)
+        (self.task / "work/main.py").write_text("pass\n")
+        with self.assertRaises(ValueError):
+            diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
+
+    def test_invalid_python_diagnostic_tampered_receipt(self):
+        from tools.a7_operator_engine import diagnostic_query
+        self.admit()
+        self.execute()
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        receipt = self.task / "evidence" / ("a7-check-" + row["token"] + ".result.json")
+        doc = json.loads(receipt.read_bytes())
+        doc["supervisor"]["diagnostics"]["items"][0]["line"] = 9
+        receipt.write_bytes(canonical(doc))
+        with self.assertRaises(ValueError):
+            diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
+
     def test_invalid_python_fail_policy(self):
         self.plan["execution"]["on_failure"] = "failed"
         self.admit()

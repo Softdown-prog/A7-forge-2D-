@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1127 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1129 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1486,6 +1486,7 @@ Mapa físico de 1127 arquivos versionados, um link por caminho, incluindo este �
 - [EVOLUTION.md](../tools/a7_operator_engine/EVOLUTION.md)
 - [README.md](../tools/a7_operator_engine/README.md)
 - [__main__.py](../tools/a7_operator_engine/__main__.py)
+- [diagnostic_query.py](../tools/a7_operator_engine/diagnostic_query.py)
 - [engine.py](../tools/a7_operator_engine/engine.py)
 - [evidence.py](../tools/a7_operator_engine/evidence.py)
 - [journal.py](../tools/a7_operator_engine/journal.py)
@@ -1494,4 +1495,5 @@ Mapa físico de 1127 arquivos versionados, um link por caminho, incluindo este �
 - [snapshot.py](../tools/a7_operator_engine/snapshot.py)
 - [tests/fixture.py](../tools/a7_operator_engine/tests/fixture.py)
 - [tests/pilot.json](../tools/a7_operator_engine/tests/pilot.json)
+- [tests/test_diagnostic_query.py](../tools/a7_operator_engine/tests/test_diagnostic_query.py)
 - [tests/test_engine.py](../tools/a7_operator_engine/tests/test_engine.py)

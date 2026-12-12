@@ -48,8 +48,10 @@ Aprovação de modelo exige revisão independente dos relatórios de generaliza�
 
 Expor status e páginas com autorização por tarefa no Painel ou MCP.
 O ciclo 2.1 iniciou diagnósticos privados limitados no recibo, sem guardar
-mensagens brutas. Ampliar cobertura, validar integração e criar propostas
-de patch vinculadas à evidência e ao snapshot antes de admitir escrita.
+mensagens brutas. O ciclo 2.3 acrescenta consulta administrativa por
+grant, snapshot e recibo fixado (A7_OPERATOR_DIAGNOSTIC_CONTEXT_V1).
+Validar integração e criar propostas de patch vinculadas ao contexto
+antes de admitir escrita. O contexto não é uma autorização.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após
