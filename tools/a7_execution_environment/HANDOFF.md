@@ -10,6 +10,9 @@ retornam decision_required. Não confundir executor com modelo treinado.
 - tools/a7_execution_environment/Dockerfile: toolbox portado.
 - tools/a7_execution_environment/probe.py: descoberta local de ferramentas, contrato
   A7_EXECUTION_CAPABILITIES_V1; não equivale à autorização de execução.
+- tools/a7_execution_environment/workspace.py: A7_EXECUTION_WORKSPACE_V1,
+  alocação privada e registros vinculados a hash; reutilizar no supervisor.
+  Não montar metadados no sandbox; fila, lock e recuperação ainda faltam.
 - solaris/src/core/task-runner.js: despacho unitário do Solaris.
 - tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py:
   autoria, execução e journals visuais.

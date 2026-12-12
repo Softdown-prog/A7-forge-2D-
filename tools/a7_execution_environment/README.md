@@ -1,4 +1,4 @@
-# A7 Execution Environment — preparação 0.2
+# A7 Execution Environment — preparação 0.3
 
 Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
 universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
@@ -90,6 +90,68 @@ Execução real da sondagem core no host local retornou profile_mismatch
 AVX e AVX2 presentes nesse host, não na VPS necessariamente.
 Não há Docker neste ambiente e checkout Git direto falhou por DNS.
 Sem build, CI, teste VPS ou execução do operador.
+
+
+## Workspace persistente (0.3)
+
+workspace.py é uma camada Linux stdlib para o supervisor confiável.
+O contrato A7_EXECUTION_WORKSPACE_V1 vincula task_id ao SHA-256 do plano
+fornecido pelo planejador. Não valida nem executa o plano. O motor
+universal deverá congelar o JSON canônico e conferir o digest antes
+de admitir trabalho.
+
+Estrutura em uma raiz absoluta, privada e preexistente:
+
+    task-01/
+        workspace.json
+        inputs/
+        work/
+        outputs/
+        evidence/
+
+Criação exclusiva, diretórios 0700 e registros 0600. A verificação
+reabre o manifesto sem seguir symlinks, exige identidade exata e
+confere as quatro seções. Publicação de registros usa arquivo
+temporário exclusivo, fsync e hardlink sem substituição; devolve
+nome, seção, tamanho e SHA-256. Leitura exige hash esperado e rejeita
+symlinks, hardlinks múltiplos, FIFO, arquivos não regulares e nomes
+com separadores. Não é armazenamento WORM: quem possui o UID do
+supervisor pode alterar arquivos. O hash deve vir de evidência externa
+confiável, não do próprio arquivo que se quer verificar.
+
+~~~sh
+# Raiz escolhida pelo supervisor, sem uso de volumes de produção.
+# Em checkout local, exemplo descartável:
+ROOT="$(mktemp -d)"
+PLAN_SHA="$(printf '%s' exemplo | sha256sum | cut -d' ' -f1)"
+python3 workspace.py create --root "$ROOT" --task-id demo --plan-sha256 "$PLAN_SHA"
+python3 workspace.py verify --root "$ROOT" --task-id demo --plan-sha256 "$PLAN_SHA"
+python3 -m unittest -v test_workspace
+~~~
+
+O supervisor chama Workspace.publish(section,name,bytes) e
+Workspace.read(section,name,expected_sha256) para registros pequenos.
+O limite de 16 MiB vale apenas para registros de controle, não para
+código, assets, datasets ou duração de processamento. Arquivos grandes
+e arbitrários permanecem fora desta API em work/; o futuro supervisor
+deve implementar coleta segura e hash por streaming.
+
+A raiz e seus ancestrais devem ser controlados pelo administrador,
+sem compartilhamento com processos não confiáveis. Não montar o
+diretório completo no sandbox: montar somente work e entradas
+explicitamente aprovadas (somente leitura); reconciliar propriedade
+e UID em integração separada. A camada não fornece isolamento de
+processos, lock de execução, fila, orçamento de disco, autorização de
+rede ou retomada automática. Uma criação interrompida sem manifesto
+fica bloqueada, exigindo diagnóstico do supervisor. Se houver queda
+durante publicação, arquivo temporário ou recibo incerto podem
+permanecer; reconciliar antes de retry. Não limpar automaticamente.
+
+Validação 0.3: 8 testes unitários executados em Linux local (passaram),
+incluindo identidade, separação de tarefas, sobrescrita, adulteração,
+nomes, links, FIFO, permissões, interrupção simulada e concorrência.
+Blobs confrontados com arquivos testados. Não houve teste de queda
+real de energia, container, VPS ou CI.
 
 ## Solaris: reutilização seletiva
 
