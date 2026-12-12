@@ -159,27 +159,228 @@ def inspect(raw, artifacts, request, call):
     return report,files
 
 
+
+CRITIQUE_REQUEST = "A7_OPERATOR_MASK_CRITIQUE_REQUEST_V1"
+CRITIQUE = "A7_OPERATOR_MASK_CRITIQUE_V1"
+CRITIQUE_EVALUATION = "A7_OPERATOR_MASK_CRITIQUE_EVALUATION_V1"
+METRICS = ("iou", "a_inside_b_fraction", "b_inside_a_fraction", "adjacency_fraction")
+EPS = 1e-9
+
+
+def _critique_request(raw, artifacts, request):
+    audit = op.audit_trajectory(raw, artifacts)
+    op.require(audit["artifacts_verified"], "verified source required")
+    op.fields(request, ("schema", "source_journal_sha256", "threshold",
+                        "moving_layer", "step_pixels", "radius_steps", "criteria"))
+    op.require(request["schema"] == CRITIQUE_REQUEST
+               and request["source_journal_sha256"] == audit["journal_sha256"],
+               "critique source mismatch")
+    plan = op.strict_json(raw.splitlines()[0])["data"]["plan"]
+    ids = {layer["id"] for layer in plan["layers"]}
+    moving = request["moving_layer"]
+    op.require(isinstance(moving, str) and moving in ids, "unknown moving layer")
+    op.require(type(request["threshold"]) is int and 1 <= request["threshold"] <= 255,
+               "invalid alpha threshold")
+    op.require(type(request["step_pixels"]) is int and 1 <= request["step_pixels"] <= 8
+               and type(request["radius_steps"]) is int and 1 <= request["radius_steps"] <= 4,
+               "invalid translation search budget")
+    rules = request["criteria"]
+    op.require(isinstance(rules, list) and 1 <= len(rules) <= 12, "invalid criteria budget")
+    pairs, seen = {}, set()
+    for rule in rules:
+        op.fields(rule, ("a", "b", "metric", "minimum", "maximum"))
+        a,b,metric = rule["a"],rule["b"],rule["metric"]
+        op.require(isinstance(a,str) and isinstance(b,str) and a in ids and b in ids
+                   and a != b and moving in (a,b), "criteria must involve moving layer")
+        op.require(metric in METRICS and all(type(rule[k]) in (float,int)
+                   and 0 <= rule[k] <= 1 for k in ("minimum","maximum"))
+                   and rule["minimum"] <= rule["maximum"], "invalid criterion interval")
+        key = tuple(sorted((a,b)))
+        op.require(key not in pairs or pairs[key] == {"a":a,"b":b},
+                   "use consistent pair orientation")
+        op.require((a,b,metric) not in seen, "duplicate criterion")
+        seen.add((a,b,metric))
+        pairs[key] = {"a":a,"b":b}
+    op.require(len({i for pair in pairs for i in pair}) <= MAX_LAYERS,
+               "isolated layer budget exceeded")
+    mask_request = {"schema":REQUEST,"source_journal_sha256":audit["journal_sha256"],
+                    "threshold":request["threshold"],"pairs":list(pairs.values())}
+    return plan, mask_request
+
+
+def _occupancies(report, files):
+    from PIL import Image
+    result = {}
+    for layer in report["layers"]:
+        raw = files[layer["alpha_file"]]
+        op.require(sha(raw) == layer["alpha_sha256"], "alpha digest mismatch")
+        with Image.open(io.BytesIO(raw)) as alpha:
+            op.require(alpha.mode == "L" and alpha.size == (report["size"],)*2,
+                       "invalid alpha image")
+            result[layer["layer_id"]] = {i for i,v in enumerate(alpha.tobytes())
+                                         if v >= report["threshold"]}
+    return result
+
+
+def _scores(occupancies, size, rules):
+    pairs = {}
+    scores = []
+    for rule in rules:
+        a,b = rule["a"],rule["b"]
+        if (a,b) not in pairs:
+            p = measure_pair(occupancies[a],occupancies[b],size)
+            p["adjacency_fraction"] = p["a_nonoverlap_pixels_adjacent_to_b"]/p["a_pixels"]
+            pairs[a,b] = p
+        value = pairs[a,b][rule["metric"]]
+        error = max(0.,rule["minimum"]-value,value-rule["maximum"])
+        scores.append({**rule,"value":value,"error":error})
+    return scores
+
+
+def _improves(before, after):
+    return (all(a["error"] <= b["error"]+EPS for b,a in zip(before,after))
+            and any(a["error"] < b["error"]-EPS for b,a in zip(before,after)))
+
+
+def critique(raw, artifacts, request, call):
+    """Search integer translations of isolated masks; require a fresh render to verify.
+
+    Never render every trial or treat translated masks as final output. Fixed
+    search domain and explicit intervals; preserve the source and all anchors.
+    """
+    plan, mask_request = _critique_request(raw,artifacts,request)
+    report, files = inspect(raw,artifacts,mask_request,call)
+    occ = _occupancies(report,files)
+    size = report["size"]
+    moving = request["moving_layer"]
+    layer = next(l for l in plan["layers"] if l["id"] == moving)
+    info = next(l for l in report["layers"] if l["layer_id"] == moving)
+    op.require(not info["alpha_touches_canvas_border"],
+               "moving layer may already be clipped")
+    rules = request["criteria"]
+    before = _scores(occ,size,rules)
+    result = {"schema":CRITIQUE,"source_journal_sha256":report["source_journal_sha256"],
+              "source_plan_sha256":report["source_plan_sha256"],
+              "request_sha256":op.digest(request),"inspection_sha256":op.digest(report),
+              "capabilities_sha256":report["capabilities_sha256"],"threshold":report["threshold"],
+              "method":"bounded_integer_mask_translation_v1","source_scores":before,
+              "trials_evaluated":0,"candidate_plan":None,"candidate_plan_sha256":None,
+              "change":None,"predicted_scores":None,"translation_pixels":None,
+              "learned_policy":False,"rerender_verified":False,
+              "continuous_contact_verified":False,"execution_authorized":False,
+              "training_eligible":False,"target_used":False,**op.FLAGS}
+    if all(row["error"] <= EPS for row in before):
+        return {**result,"status":"already_within_criteria"},report,files
+    best = None
+    x0,y0,x1,y1 = info["alpha_bbox"]
+    step, radius = request["step_pixels"],request["radius_steps"]
+    for dy in range(-radius*step,radius*step+1,step):
+        for dx in range(-radius*step,radius*step+1,step):
+            if dx == dy == 0:
+                continue
+            # Whole nonzero-alpha support must retain a one-pixel canvas margin.
+            if not (1 <= x0+dx and x1+dx <= size-1
+                    and 1 <= y0+dy and y1+dy <= size-1):
+                continue
+            if max(abs(dx),abs(dy))/size > .25:
+                continue
+            offset = [layer["offset"][0]+dx/size,layer["offset"][1]+dy/size]
+            if not all(-1 <= v <= 1 for v in offset):
+                continue
+            shifted = {**occ,moving:{i+dy*size+dx for i in occ[moving]}}
+            after = _scores(shifted,size,rules)
+            result["trials_evaluated"] += 1
+            if not _improves(before,after):
+                continue
+            rank = (sum(v["error"] for v in after),dx*dx+dy*dy,dy,dx)
+            if best is None or rank < best[0]:
+                best = (rank,dx,dy,offset,after)
+    if best is None:
+        return {**result,"status":"no_improving_translation_found"},report,files
+    _,dx,dy,offset,after = best
+    candidate = op.strict_json(op.canonical(plan))
+    next(l for l in candidate["layers"] if l["id"] == moving)["offset"] = offset
+    result.update(status="proposal_requires_render",
+                  candidate_plan=candidate,candidate_plan_sha256=op.validate(candidate),
+                  change={"layer_id":moving,"replace":{"offset":offset}},
+                  predicted_scores=after,translation_pixels=[dx,dy])
+    return result,report,files
+
+
+def evaluate_critique(raw, artifacts, request, expected_proposal_sha,
+                      retry_raw, retry_artifacts, call):
+    """Reproduce pinned proposal, then inspect actual retry; no automatic approval."""
+    proposal, _, _ = critique(raw,artifacts,request,call)
+    op.require(op.digest(proposal) == op._hash(expected_proposal_sha)
+               and proposal["status"] == "proposal_requires_render",
+               "proposal changed or missing")
+    retry = op.audit_trajectory(retry_raw,retry_artifacts)
+    op.require(retry["artifacts_verified"] and retry["plan_sha256"] == proposal["candidate_plan_sha256"]
+               and retry["journal_sha256"] != proposal["source_journal_sha256"],
+               "retry does not match proposed plan")
+    _, mask_request = _critique_request(raw,artifacts,request)
+    mask_request["source_journal_sha256"] = retry["journal_sha256"]
+    report,files = inspect(retry_raw,retry_artifacts,mask_request,call)
+    op.require(report["capabilities_sha256"] == proposal["capabilities_sha256"],
+               "retry renderer capabilities changed")
+    after = _scores(_occupancies(report,files),report["size"],request["criteria"])
+    before = proposal["source_scores"]
+    improved = _improves(before,after)
+    result = {"schema":CRITIQUE_EVALUATION,"proposal_sha256":expected_proposal_sha,
+              "retry_journal_sha256":retry["journal_sha256"],
+              "retry_plan_sha256":retry["plan_sha256"],
+              "retry_inspection_sha256":op.digest(report),
+              "source_scores":before,"retry_scores":after,
+              "status":"improved_without_regression" if improved else "improvement_not_demonstrated",
+              "all_criteria_met":all(s["error"] <= EPS for s in after),
+              "rerender_verified":True,"continuous_contact_verified":False,
+              "artistic_improvement_verified":False,"training_eligible":False,
+              "execution_authorized":False,"target_used":False,**op.FLAGS}
+    return result,report,files
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("journal","artifacts","request","output"):
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--origin",required=True)
+    parser.add_argument("--operation",choices=("inspect","critique","evaluate"),default="inspect")
+    parser.add_argument("--proposal-sha")
+    parser.add_argument("--retry-journal",type=Path)
+    parser.add_argument("--retry-artifacts",type=Path)
     args = parser.parse_args()
     try:
         op.require(not args.output.exists(),"output already exists")
         raw = op._read_bounded(args.journal,op.MAX_TRAJECTORY)
         request = op.strict_json(op._read_bounded(args.request,65536))
         client = op.DatasetClient(args.origin,os.environ.get("A7_PANEL_TOKEN",""))
-        report,files = inspect(raw,args.artifacts,request,client)
+        extra = {}
+        retry_args = (args.proposal_sha,args.retry_journal,args.retry_artifacts)
+        if args.operation == "evaluate":
+            op.require(all(v is not None for v in retry_args),"retry and pinned proposal required")
+            result,report,files = evaluate_critique(
+                raw,args.artifacts,request,args.proposal_sha,
+                op._read_bounded(args.retry_journal,op.MAX_TRAJECTORY),args.retry_artifacts,client)
+            extra["evaluation.json"] = op.canonical(result)+b"\n"
+        else:
+            op.require(all(v is None for v in retry_args),"unexpected retry arguments")
+            if args.operation == "critique":
+                result,report,files = critique(raw,args.artifacts,request,client)
+                extra["proposal.json"] = op.canonical(result)+b"\n"
+            else:
+                report,files = inspect(raw,args.artifacts,request,client)
+                result = report
         args.output.mkdir(mode=0o700)
+        files.update(extra)
         files.update({"request.json":op.canonical(request)+b"\n",
                       "report.json":op.canonical(report)+b"\n"})
         for name,data in files.items():
             fd = os.open(args.output/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
             with os.fdopen(fd,"wb") as stream:
                 stream.write(data)
-        print(json.dumps({"status":report["status"],"layers":len(report["layers"]),
-                          "pairs":len(report["pairs"]),"report_sha256":op.digest(report)}))
+        print(json.dumps({"status":result["status"],"layers":len(report["layers"]),
+                          "pairs":len(report["pairs"]),"report_sha256":op.digest(report),
+                          "result_sha256":op.digest(result)}))
         return 0
     except (ValueError,TypeError,KeyError,OSError,IndexError,AttributeError,
             ImportError,OverflowError,RecursionError,StopIteration) as exc:

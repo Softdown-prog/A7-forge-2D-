@@ -96,5 +96,60 @@ class MaskTests(unittest.TestCase):
             self.assertEqual(f.calls,[op.CAPABILITIES])
 
 
+
+    def _critique_fixture(self,root):
+        p = plan()
+        p["layers"][0]["parameters"] = {"origin":[.20,.20],"width":.25,"height":.25}
+        p["layers"][1]["parameters"] = {"center":[.49,.32],"radius":.08}
+        f = MaskFixture()
+        raw = worker.attempt(root,p,f)
+        req = {"schema":masks.CRITIQUE_REQUEST,"source_journal_sha256":masks.sha(raw),
+               "threshold":128,"moving_layer":"gem","step_pixels":4,"radius_steps":4,
+               "criteria":[{"a":"gem","b":"base","metric":"a_inside_b_fraction",
+                            "minimum":.9,"maximum":1}]}
+        return p,f,raw,req
+
+    def test_critique_and_actual_retry(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)/"before"
+            p,f,raw,req = self._critique_fixture(source)
+            proposal,_,_ = masks.critique(raw,source,req,f)
+            self.assertEqual(proposal["status"],"proposal_requires_render")
+            self.assertLessEqual(proposal["trials_evaluated"],80)
+            self.assertFalse(proposal["rerender_verified"])
+            candidate = proposal["candidate_plan"]
+            self.assertEqual(candidate["layers"][0],p["layers"][0])
+            self.assertEqual(candidate["layers"][1]["parameters"],p["layers"][1]["parameters"])
+            self.assertEqual(op.validate(candidate),proposal["candidate_plan_sha256"])
+            self.assertEqual(op.strict_json((source/"plan.json").read_bytes()),p)
+            after = Path(tmp)/"after"
+            retry = worker.attempt(after,candidate,f)
+            evaluation,_,_ = masks.evaluate_critique(raw,source,req,op.digest(proposal),retry,after,f)
+            self.assertEqual(evaluation["status"],"improved_without_regression")
+            self.assertTrue(evaluation["all_criteria_met"])
+            self.assertFalse(evaluation["training_eligible"])
+            with self.assertRaises(ValueError):
+                masks.evaluate_critique(raw,source,req,"0"*64,retry,after,f)
+
+    def test_critique_already_satisfied_and_conflicting_intervals(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)/"before"
+            _,f,raw,req = self._critique_fixture(source)
+            satisfied = {**req,"criteria":[{**req["criteria"][0],"minimum":0}]}
+            proposal,_,_ = masks.critique(raw,source,satisfied,f)
+            self.assertEqual(proposal["status"],"already_within_criteria")
+            # One rule requires moving inside, another protects the current IoU
+            # via an upper bound of zero. This deliberately prevents easy gains.
+            conflict = {**req,"criteria":req["criteria"]+[
+                {"a":"gem","b":"base","metric":"iou","minimum":0,"maximum":0}]}
+            proposal,_,_ = masks.critique(raw,source,conflict,f)
+            self.assertEqual(proposal["status"],"no_improving_translation_found")
+            self.assertIsNone(proposal["candidate_plan"])
+            f.calls.clear()
+            with self.assertRaises(ValueError):
+                masks.critique(raw,source,{**req,"radius_steps":5},f)
+            self.assertEqual(f.calls,[])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -760,6 +760,48 @@ Checkout local testado e bloqueado por DNS; testes não executados.
 Nenhum CI acionado, integração VPS não homologada, nenhum treino.
 Dataset Forge, infraestrutura e treinadores preservados.
 
+## Incremento V1.18 — autocrítica baseada em máscaras
+
+O módulo V1.17 passa a oferecer --operation critique (inspect
+continua padrão). Pedido A7_OPERATOR_MASK_CRITIQUE_REQUEST_V1:
+schema, source_journal_sha256, threshold, moving_layer,
+step_pixels (1..8), radius_steps (1..4) e criteria (1..12).
+Cada critério a,b,metric,minimum,maximum usa intervalo [0,1]
+e envolve a camada móvel. Métricas: iou, a_inside_b_fraction,
+b_inside_a_fraction, adjacency_fraction (fração dos pixels de A
+não sobrepostos com vizinho em B). Orientação do par consistente.
+Intervalos explícitos: sobreposição excessiva pode ter máximo,
+contenção ou encaixe amostrado pode ter mínimo. Não interpreta
+intenção artística nem inventa objetivos.
+
+Reusa inspeção V1.17, busca até 80 translações inteiras de máscara
+em grade, com passo e raio declarados, máximo 0,25 do canvas,
+sem recortar suporte alfa e com margem de um pixel. Não faz
+render para cada tentativa, não altera âncoras ou aparência.
+Ordena propostas pelo menor erro total e menor deslocamento,
+exige redução de algum erro sem regressão em qualquer critério.
+Sem solução na grade: no_improving_translation_found (não prova
+impossibilidade geométrica global). Dentro dos intervalos:
+already_within_criteria. Caso contrário salva proposal.json com
+plano candidato, hash, previsão, deslocamento e inspeção original.
+Previsão raster deslocada não é uma nova renderização.
+
+Após revisão e execução explícita do plano candidato, --operation
+evaluate --proposal-sha HASH --retry-journal retry.jsonl
+--retry-artifacts after reconstrói proposta, exige hash original,
+audita execução e reinspeciona máscaras reais da nova receita
+no mesmo contrato de capabilities. Salva evaluation.json com
+medidas anteriores/posteriores e status improved_without_regression
+ou improvement_not_demonstrated. all_criteria_met é separado do
+ganho parcial. Nenhum status autoriza implantação ou treino.
+Verifica apenas métricas amostradas de ocupação, não tangência,
+oclusão ou qualidade artística. Não usa alvo nem aprendizado novo.
+
+Dois testes sintéticos adicionados (busca, retry, proteção de
+critérios e rejeições). Não executados nesta sessão. Não altera
+VPS, workflow, Dataset Forge ou treinadores. Homologação real
+continua pendente.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
