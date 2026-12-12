@@ -572,5 +572,69 @@ class OperatorTests(unittest.TestCase):
             self.assertFalse(result["artistic_improvement_verified"])
 
 
+
+    def _relation_plan(self):
+        p = plan()
+        p["layers"][0]["parameters"] = {"origin": [.15,.20],"width": .20,"height": .20}
+        p["layers"][1]["parameters"] = {"center": [.60,.45],"radius": .075}
+        return p
+
+    def _relation_request(self, raw):
+        return {"schema":op.RELATION_REQUEST,"source_journal_sha256":hashlib.sha256(raw).hexdigest(),
+                "moving_layer":"gem","relations":[
+                    {"anchor_layer":"base","axis":"x","kind":"gap_after","desired":.05,"tolerance":.005},
+                    {"anchor_layer":"base","axis":"y","kind":"center_delta","desired":0,"tolerance":.005}]}
+
+    def test_relation_proposal_and_verified_retry(self):
+        p = self._relation_plan()
+        with TemporaryDirectory() as tmp:
+            before = Path(tmp)/"before"
+            raw = self._feedback_fixture(before,p)
+            request = self._relation_request(raw)
+            result = op.propose_relations(raw,before,request)
+            self.assertEqual(result["status"],"proposal_requires_render")
+            self.assertFalse(result["execution_authorized"])
+            self.assertFalse(result["pixel_relations_verified"])
+            candidate = result["candidate_plan"]
+            self.assertEqual(candidate["layers"][0],p["layers"][0])
+            self.assertEqual(candidate["layers"][1]["parameters"],p["layers"][1]["parameters"])
+            self.assertEqual(result["candidate_plan_sha256"],op.validate(candidate))
+            for value,rule in zip(result["predicted_values"],request["relations"]):
+                self.assertLessEqual(abs(value-rule["desired"]),rule["tolerance"]+1e-9)
+            after = Path(tmp)/"after"
+            retry = self._feedback_fixture(after,candidate)
+            report = op.evaluate_relations(raw,before,request,retry,after)
+            self.assertTrue(report["constraints_met_in_authored_geometry"])
+            self.assertFalse(report["pixel_relations_verified"])
+            self.assertFalse(report["training_eligible"])
+            with self.assertRaises(ValueError):
+                op.evaluate_relations(raw,before,request,raw,before)
+
+    def test_relation_conflict_noop_and_binding(self):
+        p = self._relation_plan()
+        with TemporaryDirectory() as tmp:
+            before = Path(tmp)/"before"
+            raw = self._feedback_fixture(before,p)
+            request = self._relation_request(raw)
+            bad = deepcopy(request)
+            bad["relations"].append({"anchor_layer":"base","axis":"x","kind":"center_delta",
+                                     "desired":0,"tolerance":0})
+            result = op.propose_relations(raw,before,bad)
+            self.assertEqual(result["status"],"infeasible_constraints")
+            self.assertIsNone(result["candidate_plan"])
+            noop = deepcopy(request)
+            noop["relations"][0]["desired"] = .175
+            noop["relations"][1]["desired"] = .15
+            result = op.propose_relations(raw,before,noop)
+            self.assertEqual(result["status"],"already_within_tolerance")
+            self.assertIsNone(result["change"])
+            with self.assertRaises(ValueError):
+                op.propose_relations(raw,before,{**request,"source_journal_sha256":"0"*64})
+            wrong = deepcopy(request)
+            wrong["relations"][0]["anchor_layer"] = "gem"
+            with self.assertRaises(ValueError):
+                op.propose_relations(raw,before,wrong)
+
+
 if __name__ == "__main__":
     unittest.main()

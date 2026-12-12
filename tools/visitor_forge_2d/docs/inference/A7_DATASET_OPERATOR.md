@@ -637,6 +637,50 @@ deslocamento/raio (círculo/elipse), comparação, no-op e rejeições.
 Não executados nesta revisão; sem homologação do painel real,
 sem treino, sem alteração da VPS ou dos modelos anteriores.
 
+## Incremento V1.15 — relações geométricas entre partes
+
+propose-relations recebe journal/artefatos auditados e
+A7_OPERATOR_RELATION_REQUEST_V1 (schema, source_journal_sha256,
+moving_layer, relations). Uma camada móvel, 1..12 restrições,
+referências fixas. Cada restrição: anchor_layer, axis x/y, kind
+center_delta (centro móvel menos centro fixo), gap_after (borda
+inicial móvel menos borda final fixa) ou gap_before (borda inicial
+fixa menos borda final móvel), desired e tolerance. Gap não negativo
+é espaçamento projetado no eixo; gap zero não prova contato real
+entre contornos. Coordenadas normalizadas.
+
+Suporta retângulos, círculos e elipses sem rotação, preenchidos
+opacos, sem traço, sem clipping. Compara comandos do programa
+auditado com a geometria declarada. Calcula a interseção de
+intervalos de deslocamento de cada eixo com domínio, margem
+e passo máximo 0,25. Escolhe a menor translação absoluta que
+satisfaz todos os intervalos. Preserva demais camadas, topologia,
+parâmetros e aparência. Retorna infeasible_constraints se
+incompatíveis; already_within_tolerance quando não precisa mudar;
+proposal_requires_render se há mudança. Não altera o plano original,
+não move âncoras, não resolve interpenetração global ou relações
+de contorno. Nenhuma imagem alvo ou aprendizado.
+
+```sh
+python -m visitor_forge_2d.dataset_operator propose-relations \
+  --journal attempt.jsonl --artifacts before --request relation-request.json \
+  --output relation-proposal.json
+python -m visitor_forge_2d.dataset_operator evaluate-relations \
+  --journal attempt.jsonl --artifacts before --request relation-request.json \
+  --retry-journal retry.jsonl --retry-artifacts after --output relation-evaluation.json
+```
+
+Após revisão e execução explícita do candidato, evaluate-relations
+recalcula proposta, verifica hash e journal/PNG/receita do retry
+e mede restrições na geometria contínua dos comandos. PNG auditado
+não equivale a máscara de cada camada; pixel_relations_verified=false.
+Não confundir espaçamento de caixas com qualidade de composição,
+contato entre contornos ou visibilidade. Resultado não entra
+automaticamente no corpus V1.7 de métricas de imagem. Dois testes
+sintéticos cobrem alinhamento, espaçamento, retry e conflitos.
+Não executados nesta sessão. Sem alteração de infraestrutura,
+modelos, treinador ou Dataset Forge.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

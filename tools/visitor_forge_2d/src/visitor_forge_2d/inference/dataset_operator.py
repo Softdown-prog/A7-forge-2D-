@@ -1030,6 +1030,189 @@ def propose_parameters(raw, artifacts, request):
             "candidate_ideal_geometry": predicted}
 
 
+
+RELATION_REQUEST = "A7_OPERATOR_RELATION_REQUEST_V1"
+RELATION_PROPOSAL = "A7_OPERATOR_RELATION_PROPOSAL_V1"
+RELATION_EVALUATION = "A7_OPERATOR_RELATION_EVALUATION_V1"
+
+
+def _relation_boxes(plan, recipe):
+    """Continuous, axis-aligned bounds, verified against authored commands.
+
+    Bounds describe geometry, not visible pixels, occlusion or surface contact.
+    """
+    boxes = {}
+    for layer, authored in zip(plan["layers"], recipe["layers"]):
+        family, params = layer["family"], layer["parameters"]
+        require(family in ("rectangle", "circle", "ellipse")
+                and layer["visible"] and layer["opacity"] == 1
+                and layer["style"]["fill"] is not None
+                and layer["style"]["fill"][3] == 255
+                and layer["style"]["stroke"] is None,
+                "relation pilot requires opaque filled axis-aligned primitives")
+        def pair(value):
+            require(isinstance(value, list) and len(value) == 2
+                    and all(type(v) in (float, int) and 0 < v < 1 for v in value),
+                    "invalid geometry vector")
+            return value
+        def length(value):
+            require(type(value) in (float, int) and 0 < value < 1, "invalid geometry length")
+            return value
+        if family == "rectangle":
+            fields(params, ("origin", "width", "height"))
+            x,y = pair(params["origin"])
+            w,h = length(params["width"]), length(params["height"])
+            bounds = [x,y,x+w,y+h]
+            commands = [{"op": "rect", "args": [x,y,w,h]}]
+        else:
+            fields(params, ("center", "radius") if family == "circle"
+                   else ("center", "radii", "angle"))
+            x,y = pair(params["center"])
+            if family == "circle":
+                rx = ry = length(params["radius"])
+                args = [x,y,rx,0,6.283185307179586,False]
+                name = "arc"
+            else:
+                require(type(params["angle"]) in (int,float) and params["angle"] == 0,
+                        "rotated ellipse outside relation pilot")
+                rx,ry = pair(params["radii"])
+                args = [x,y,rx,ry,0,0,6.283185307179586,False]
+                name = "ellipse"
+            bounds = [x-rx,y-ry,x+rx,y+ry]
+            commands = [{"op": name, "args": args}, {"op": "closePath", "args": []}]
+        program = authored["program"]
+        fields(program, ("schema", "coordinates", "commands"))
+        require(program["schema"] == PROGRAM
+                and program["coordinates"] == "normalized_xy_y_down"
+                and program["commands"] == commands, "authored program differs from source geometry")
+        require(all(.01 <= v <= .99 for v in bounds), "outside authoring margin")
+        margin = 2/plan["size"]
+        require(bounds[2]-bounds[0] >= 2*margin and bounds[3]-bounds[1] >= 2*margin,
+                "undersized relation geometry")
+        ox,oy = layer["offset"]
+        rendered = [bounds[0]+ox,bounds[1]+oy,bounds[2]+ox,bounds[3]+oy]
+        require(all(margin <= v <= 1-margin for v in rendered), "clipped relation geometry")
+        boxes[layer["id"]] = rendered
+    return boxes
+
+
+def _relation_values(boxes, request):
+    moving = boxes[request["moving_layer"]]
+    values = []
+    for rule in request["relations"]:
+        anchor = boxes[rule["anchor_layer"]]
+        i = 0 if rule["axis"] == "x" else 1
+        if rule["kind"] == "center_delta":
+            value = (moving[i]+moving[i+2]-anchor[i]-anchor[i+2])/2
+        elif rule["kind"] == "gap_after":
+            value = moving[i]-anchor[i+2]
+        else:  # positive gap means moving lies before the anchor
+            value = anchor[i]-moving[i+2]
+        values.append(value)
+    return values
+
+
+def propose_relations(raw, artifacts, request):
+    """One moving layer, fixed anchors; solve the intersection of translation bands."""
+    audit = audit_trajectory(raw, artifacts)
+    require(audit["artifacts_verified"], "verified source candidate required")
+    fields(request, ("schema", "source_journal_sha256", "moving_layer", "relations"))
+    require(request["schema"] == RELATION_REQUEST
+            and request["source_journal_sha256"] == audit["journal_sha256"],
+            "relation request binding mismatch")
+    plan = strict_json(raw.splitlines()[0])["data"]["plan"]
+    recipe = strict_json(_read_bounded(Path(artifacts)/"recipe.json", MAX_JSON))
+    require(digest(recipe) == strict_json(raw.splitlines()[-1])["data"]["recipe_sha256"],
+            "recipe changed after audit")
+    boxes = _relation_boxes(plan, recipe)
+    moving = request["moving_layer"]
+    require(isinstance(moving,str) and moving in boxes and len(boxes) >= 2,
+            "unknown moving layer or missing anchors")
+    rules = request["relations"]
+    require(isinstance(rules,list) and 1 <= len(rules) <= 12, "invalid relation budget")
+    seen = set()
+    for rule in rules:
+        fields(rule, ("anchor_layer", "axis", "kind", "desired", "tolerance"))
+        anchor,axis,kind = rule["anchor_layer"],rule["axis"],rule["kind"]
+        require(isinstance(anchor,str) and anchor in boxes and anchor != moving
+                and axis in ("x","y") and kind in ("center_delta","gap_after","gap_before"),
+                "unsupported relation")
+        key = (anchor,axis,kind)
+        require(key not in seen, "duplicate relation")
+        seen.add(key)
+        require(type(rule["desired"]) in (int,float)
+                and (-1 if kind == "center_delta" else 0) <= rule["desired"] <= 1
+                and type(rule["tolerance"]) in (int,float) and 0 <= rule["tolerance"] <= .1,
+                "invalid relation target")
+    values = _relation_values(boxes,request)
+    margin = 2/plan["size"]
+    box = boxes[moving]
+    layer = next(l for l in plan["layers"] if l["id"] == moving)
+    # Intersect constraints with authoring bounds, offset domain and step budget.
+    limits = [[max(-.25,margin-box[i],-1-layer["offset"][i]),
+               min(.25,1-margin-box[i+2],1-layer["offset"][i])] for i in (0,1)]
+    for rule,value in zip(rules,values):
+        i = 0 if rule["axis"] == "x" else 1
+        sign = -1 if rule["kind"] == "gap_before" else 1
+        center = sign*(rule["desired"]-value)
+        tol = rule["tolerance"]
+        limits[i][0] = max(limits[i][0],center-tol)
+        limits[i][1] = min(limits[i][1],center+tol)
+    report = {"schema": RELATION_PROPOSAL, "source_journal_sha256": audit["journal_sha256"],
+              "source_plan_sha256": audit["plan_sha256"], "request_sha256": digest(request),
+              "method": "analytic_translation_band_v1", "source_boxes": boxes,
+              "source_values": values, "translation_intervals": limits,
+              "learned_parameters": False, "pixel_relations_verified": False,
+              "execution_authorized": False, "training_eligible": False, "target_used": False, **FLAGS}
+    empty = {"change": None, "candidate_plan": None, "candidate_plan_sha256": None,
+             "predicted_values": None}
+    if any(lo > hi for lo,hi in limits):
+        return {**report, **empty, "status": "infeasible_constraints"}
+    # Smallest absolute translation satisfying every declared tolerance.
+    delta = [max(lo,min(0.,hi)) for lo,hi in limits]
+    if all(abs(d) <= 1e-12 for d in delta):
+        return {**report, **empty, "status": "already_within_tolerance"}
+    candidate = strict_json(canonical(plan))
+    updated = next(l for l in candidate["layers"] if l["id"] == moving)
+    updated["offset"] = [v+d for v,d in zip(updated["offset"],delta)]
+    authored = strict_json(canonical(recipe))
+    next(l for l in authored["layers"] if l["id"] == moving)["offset"] = updated["offset"]
+    sha = validate(candidate)
+    predicted = _relation_values(_relation_boxes(candidate,authored),request)
+    require(all(abs(v-r["desired"]) <= r["tolerance"]+1e-9 for v,r in zip(predicted,rules)),
+            "inconsistent constraint solution")
+    return {**report, "status": "proposal_requires_render",
+            "change": {"layer_id": moving,"replace": {"offset": updated["offset"]}},
+            "candidate_plan": candidate, "candidate_plan_sha256": sha,
+            "predicted_values": predicted}
+
+
+def evaluate_relations(raw, artifacts, request, retry_raw, retry_artifacts):
+    """Verify the proposed plan was actually rendered, then measure authored geometry."""
+    proposal = propose_relations(raw,artifacts,request)
+    require(proposal["status"] == "proposal_requires_render", "no proposal to evaluate")
+    retry = audit_trajectory(retry_raw,retry_artifacts)
+    require(retry["artifacts_verified"] and retry["journal_sha256"] != proposal["source_journal_sha256"]
+            and retry["plan_sha256"] == proposal["candidate_plan_sha256"], "retry does not match proposal")
+    plan = strict_json(retry_raw.splitlines()[0])["data"]["plan"]
+    recipe = strict_json(_read_bounded(Path(retry_artifacts)/"recipe.json",MAX_JSON))
+    require(digest(recipe) == strict_json(retry_raw.splitlines()[-1])["data"]["recipe_sha256"],
+            "retry recipe changed after audit")
+    values = _relation_values(_relation_boxes(plan,recipe),request)
+    comparisons = []
+    for rule,before,after in zip(request["relations"],proposal["source_values"],values):
+        old = max(0.,abs(before-rule["desired"])-rule["tolerance"])
+        new = max(0.,abs(after-rule["desired"])-rule["tolerance"])
+        comparisons.append({**rule,"before":before,"after":after,
+                            "before_error":old,"after_error":new})
+    met = all(m["after_error"] <= 1e-9 for m in comparisons)
+    return {"schema": RELATION_EVALUATION, "proposal_sha256": digest(proposal),
+            "retry_journal_sha256": retry["journal_sha256"], "retry_plan_sha256": retry["plan_sha256"],
+            "constraints_met_in_authored_geometry": met, "metrics": comparisons,
+            "pixel_relations_verified": False, "artistic_improvement_verified": False,
+            "training_eligible": False, "target_used": False, **FLAGS}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1039,6 +1222,13 @@ def main():
         proposal.add_argument("--" + key, type=Path, required=True)
     proposal.add_argument("--model-sha", required=True)
     proposal.add_argument("--layer-id", required=True)
+    relations = sub.add_parser("propose-relations")
+    relation_eval = sub.add_parser("evaluate-relations")
+    for command in (relations, relation_eval):
+        for key in ("journal", "artifacts", "request", "output"):
+            command.add_argument("--" + key, type=Path, required=True)
+    for key in ("retry-journal", "retry-artifacts"):
+        relation_eval.add_argument("--" + key, type=Path, required=True)
     parameter = sub.add_parser("propose-parameters")
     for key in ("journal", "artifacts", "request", "output"):
         parameter.add_argument("--" + key, type=Path, required=True)
@@ -1078,6 +1268,19 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
+        if args.command in ("propose-relations", "evaluate-relations"):
+            raw = _read_bounded(args.journal,MAX_TRAJECTORY)
+            request = strict_json(_read_bounded(args.request,65536))
+            report = (propose_relations(raw,args.artifacts,request)
+                      if args.command == "propose-relations" else
+                      evaluate_relations(raw,args.artifacts,request,
+                                         _read_bounded(args.retry_journal,MAX_TRAJECTORY),
+                                         args.retry_artifacts))
+            fd = os.open(args.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            with os.fdopen(fd,"wb") as stream:
+                stream.write(canonical(report)+b"\n")
+            print(json.dumps({"schema":report["schema"],"sha256":digest(report)}))
+            return 0
         if args.command == "propose-parameters":
             report = propose_parameters(_read_bounded(args.journal, MAX_TRAJECTORY),
                                         args.artifacts, strict_json(_read_bounded(args.request, 65536)))
