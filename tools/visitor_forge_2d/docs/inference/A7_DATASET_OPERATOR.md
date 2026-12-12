@@ -840,6 +840,45 @@ explícito. Não mede qualidade artística, não treina, não publica
 asset. Dois testes adicionados para ganho, persistência, orçamento
 e binding, não executados nesta sessão. Integração real pendente.
 
+## Incremento V1.20 — memória de experiências de refinamento
+
+operator_refinement_memory.archive recebe diretório V1.19, candidato
+original auditado, hash canônico do relatório final, grupo e origem
+declarada. Reconstroi recibos do contrato de preview existente,
+máscaras alfa a partir dos PNG RGBA isolados, ocupação, IoU e
+demais métricas. Reutiliza as funções puras extraídas de critique e
+evaluate_critique, sem nova implementação da busca. Verifica proposta,
+retry, critérios congelados, sequência de rodadas e seleção final.
+Não chama API nem reexecuta o renderer. Exige formato de recibo atual
+e bytes alfa reproduzíveis; divergência bloqueia replay, não relaxa
+validação. Não autentica renderer nem prova que o hash fornecido
+foi congelado em data anterior por um terceiro.
+
+A7_OPERATOR_REFINEMENT_MEMORY_V1 contém amostras de ganho medido,
+rejeição medida, ausência de ação e diagnóstico técnico. Contexto
+anterior, ação proposta e desfecho posterior permanecem separados.
+Falhas de orçamento/transporte não são recompensa negativa.
+Relatório bloqueado preserva prefixo verificável e diagnóstico;
+rodada sem proposta completa não vira amostra. Grupo usa partição
+estável V1.7; não é ainda um inventário multi-execução, nem prova
+ausência de duplicatas entre grupos. Todo material fica em
+quarentena, com origem declarada não autenticada. Nenhuma alteração
+nos treinadores ou no corpus V1.7.
+
+```sh
+python -m visitor_forge_2d.operator_refinement_memory \
+  --run refinement-run --source before --report-sha HASH_CANONICO \
+  --group-id grupo-de-composicoes --source-kind live_claimed \
+  --output refinement-memory.json
+```
+
+Dois testes de contrato adicionados: replay e adulteração de máscara,
+bloqueio sem recompensa. Checkout local tentado e impedido por DNS;
+não executados nesta sessão. Sem CI, treino, mudança de VPS ou Dataset
+Forge. Próximo passo: índice multi-execução e recuperação de
+experiências relacionadas, com controle de vazamento e comparação
+contra baseline.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

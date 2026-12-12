@@ -193,5 +193,46 @@ class MaskTests(unittest.TestCase):
             self.assertEqual(report["accepted_rounds"],[])
 
 
+
+    def test_refinement_memory_replay_and_tamper_detection(self):
+        from visitor_forge_2d import operator_refinement_memory as memory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _,f,raw,req = self._critique_fixture(root/"before")
+            request = {"schema":masks.REFINEMENT_REQUEST,"critique":req,
+                       "max_rounds":3,"max_tool_calls":100}
+            result = masks.refine(raw,root/"before",request,op.digest(request),f,root/"run")
+            f.calls.clear()
+            archive = memory.archive(root/"run",root/"before",op.digest(result),
+                                     "fixture-group","synthetic")
+            self.assertEqual(f.calls,[])
+            self.assertTrue(archive["offline_replay_verified"])
+            self.assertGreater(archive["counts"]["measured_gain"],0)
+            self.assertEqual(archive["training_eligible_count"],0)
+            self.assertFalse(archive["training_ready"])
+            with self.assertRaises(ValueError):
+                memory.archive(root/"run",root/"before","0"*64,"fixture-group","synthetic")
+            alpha = root/"run"/"round-01"/"before"/"layer-00.alpha.png"
+            alpha.write_bytes(b"tampered")
+            with self.assertRaises(ValueError):
+                memory.archive(root/"run",root/"before",op.digest(result),"fixture-group","synthetic")
+
+    def test_refinement_memory_blocked_without_reward(self):
+        from visitor_forge_2d import operator_refinement_memory as memory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _,f,raw,req = self._critique_fixture(root/"before")
+            request = {"schema":masks.REFINEMENT_REQUEST,"critique":req,
+                       "max_rounds":2,"max_tool_calls":1}
+            with self.assertRaises(RuntimeError):
+                masks.refine(raw,root/"before",request,op.digest(request),f,root/"run")
+            result = op.strict_json((root/"run"/"refinement.json").read_bytes())
+            archive = memory.archive(root/"run",root/"before",op.digest(result),
+                                     "blocked-group","synthetic")
+            self.assertEqual(archive["status"],"blocked")
+            self.assertEqual(archive["samples"],[])
+            self.assertEqual(archive["technical_failure"]["type"],"RuntimeError")
+
+
 if __name__ == "__main__":
     unittest.main()

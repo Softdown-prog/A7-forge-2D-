@@ -250,6 +250,11 @@ def critique(raw, artifacts, request, call):
     """
     plan, mask_request = _critique_request(raw,artifacts,request)
     report, files = inspect(raw,artifacts,mask_request,call)
+    return _propose_from_inspection(plan,request,report,files)
+
+
+def _propose_from_inspection(plan, request, report, files):
+    """Pure replay of the existing search, after caller audits inspection evidence."""
     occ = _occupancies(report,files)
     size = report["size"]
     moving = request["moving_layer"]
@@ -323,6 +328,12 @@ def evaluate_critique(raw, artifacts, request, expected_proposal_sha,
     report,files = inspect(retry_raw,retry_artifacts,mask_request,call)
     op.require(report["capabilities_sha256"] == proposal["capabilities_sha256"],
                "retry renderer capabilities changed")
+    return _evaluation_from_inspection(proposal,request,retry,report,files)
+
+
+def _evaluation_from_inspection(proposal, request, retry, report, files):
+    """Pure metric comparison after caller audits source and retry evidence."""
+    expected_proposal_sha = op.digest(proposal)
     after = _scores(_occupancies(report,files),report["size"],request["criteria"])
     before = proposal["source_scores"]
     improved = _improves(before,after)

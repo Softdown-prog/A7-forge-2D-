@@ -23,6 +23,7 @@ A pasta é física, não um novo namespace público. Use `visitor_forge_2d.<mód
 - [arch_composition_training.py](arch_composition_training.py) — piloto CPU de composição do arco vazado; [contrato e homologação](../../../docs/learning/A7_ARCH_COMPOSITION_TRAINING.md).
 
 - [operator_experience_corpus.py](operator_experience_corpus.py) — inventário de experiências auditadas, partição por grupo e quarentena; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
+- [operator_refinement_memory.py](operator_refinement_memory.py) — replay offline de experiências de refinamento em quarentena; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
 
 - [operator_decision_training.py](operator_decision_training.py) — aprendizado categórico CPU de decisões de correção, com revisão e baselines; [contrato](../../../docs/inference/A7_DATASET_OPERATOR.md).
 
