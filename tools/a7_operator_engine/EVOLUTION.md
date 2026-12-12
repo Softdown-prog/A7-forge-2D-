@@ -50,8 +50,11 @@ Expor status e páginas com autorização por tarefa no Painel ou MCP.
 O ciclo 2.1 iniciou diagnósticos privados limitados no recibo, sem guardar
 mensagens brutas. O ciclo 2.3 acrescenta consulta administrativa por
 grant, snapshot e recibo fixado (A7_OPERATOR_DIAGNOSTIC_CONTEXT_V1).
-Validar integração e criar propostas de patch vinculadas ao contexto
-antes de admitir escrita. O contexto não é uma autorização.
+O ciclo 2.4 acrescenta a baseline pura A7_OPERATOR_REPAIR_PROPOSAL_V1,
+com regras restritas de Python e TypeScript e abstenção. Vincular bytes
+reais ao snapshot auditado sob lease, validar a proposta e implementar
+aplicação em cópia isolada com autorização separada. Nem o contexto
+nem a proposta são autorizações. Comparar com futuras propostas aprendidas.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após

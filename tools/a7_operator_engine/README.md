@@ -246,3 +246,42 @@ Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros e backlog
 dos treinadores Python/TypeScript (#225, #226, #227). Não há
 treinamento, correção de código, integração remota ou homologação de produção
 nesta entrega.
+
+## Propostas determinísticas de reparo (ciclo 2.4)
+
+[proposals.py](proposals.py) oferece uma baseline pura e sem I/O:
+propose(context, source_bytes), contrato A7_OPERATOR_REPAIR_PROPOSAL_V1.
+A entrada é o contexto administrativo de diagnóstico e os bytes do
+arquivo correspondente, fornecidos pelo chamador confiável. A função
+não lê arquivos, não lança processos, não executa código e não escreve.
+
+Duas regras iniciais, intencionalmente restritas:
+- Python: cabeçalho de função def simples sem dois-pontos, com corpo
+  indentado e tokens de uma única instrução lógica.
+- TypeScript: declaração const numérica de uma única linha/arquivo,
+  sem sinal de atribuição e com TS1005 na posição correspondente.
+
+A saída é proposta ou abstenção explícita. O candidato contém regra,
+caminho, código de diagnóstico, SHA-256 antes/depois e inserções com
+offsets em bytes UTF-8 (intervalo semiaberto). Nenhuma edição é
+aplicada; não há mudança de tipo, suposição de intenção semântica,
+remoção de testes ou relaxamento de critérios. Diagnóstico múltiplo,
+truncado, não registrado, formato não suportado ou regra desconhecida
+levam à abstenção. O orçamento de 256 KiB é exclusivo desta baseline
+de análise de um arquivo, não teto de projeto, treino ou execução.
+
+Os hashes de contexto são carregados da observação, não verificados
+por esta função pura. A vinculação dos bytes ao snapshot aprovado,
+sob lease, permanece uma etapa de integração obrigatória. Os flags
+snapshot_verified, correction_verified, patch_authorized e
+training_approved ficam false. Não consumir uma proposta como grant,
+patch aprovado, experiência aceita ou prova de aprendizado.
+
+Validação: 7 testes locais aprovados, nenhum skip, em 2,098 s.
+Fixtures de Python e TypeScript foram rejeitadas antes e aceitas
+depois da inserção, com compiladores locais reais. O teste de TS usa
+arquivo temporário; não é o futuro aplicador de patches. Testes
+também exercitam UTF-8/CRLF, contexto ambíguo, abstenção e escopo.
+Os dois blobs foram conferidos contra os arquivos testados.
+Checkout direto permanece bloqueado por DNS; integração do motor
+e Docker real ainda não reexecutados. Nenhum treino ou CI remoto.
