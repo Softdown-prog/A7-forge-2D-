@@ -14,11 +14,12 @@ import uuid
 import json
 
 if __package__:
-    from . import adapters, attempts
+    from . import adapters, attempts, diagnostics
     from .workspace import canonical
 else:
     import adapters
     import attempts
+    import diagnostics
     from workspace import canonical
 
 DOCKER = "/usr/bin/docker"
@@ -211,6 +212,10 @@ def _run_locked(request, workspace, policy, name):
                 if not valid:
                     raise Blocked("exit state mismatch; reconcile " + cid)
                 detail["oom_killed"] = data.get("OOMKilled") is True
+                if (observed["code"] != 0 and not detail["oom_killed"]
+                        and request["operation"] in diagnostics.TOOLS):
+                    detail["diagnostics"] = diagnostics.extract(
+                        request, observed["stdout"], observed["stderr"])
             detail["reason"] = reason
             return {"status": {"completed": "completed", "timed_out": "timed_out",
                                "capture_limit": "unavailable"}[reason],

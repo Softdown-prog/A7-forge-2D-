@@ -47,7 +47,9 @@ Aprovação de modelo exige revisão independente dos relatórios de generaliza�
 ## Integração posterior
 
 Expor status e páginas com autorização por tarefa no Painel ou MCP.
-Acrescentar diagnósticos privados e limitados antes de propor patches.
+O ciclo 2.1 iniciou diagnósticos privados limitados no recibo, sem guardar
+mensagens brutas. Ampliar cobertura, validar integração e criar propostas
+de patch vinculadas à evidência e ao snapshot antes de admitir escrita.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após

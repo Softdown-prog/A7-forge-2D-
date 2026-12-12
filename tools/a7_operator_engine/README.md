@@ -139,8 +139,8 @@ Somente timeout com remoção confirmada admite outra tentativa dentro do
 orçamento. O segundo timeout idêntico encerra por falta de progresso.
 Divergência Git, OOM e captura excedida pedem decisão. Erros das verificações
 seguem on_failure, com failed ou decision_required. A classificação indica
-qual verificador falhou. Sem diagnóstico estruturado ela não atribui causa
-específica a tipos, dependências ou regressões. Uma mudança de critérios,
+qual verificador falhou. A observação opcional de diagnóstico abaixo não
+altera essa classificação nem determina a causa raiz. Uma mudança de critérios,
 fontes ou imagem requer nova admissão autorizada com outra identidade.
 
 ## Observação e memória
@@ -161,6 +161,43 @@ rejected ou quarantined. recall(root, task_ids, tool, classification) consulta
 apenas casos aprovados das tarefas indicadas e deduplica pela impressão de
 entradas, revisão, ferramenta, política e saídas. É uma consulta por igualdade
 para revisão humana. Não altera o agendamento ou aprova corpus.
+
+
+### Diagnóstico estruturado — ciclo 2.1
+
+O supervisor acrescenta A7_EXECUTION_DIAGNOSTICS_V1 em
+`supervisor.diagnostics` do recibo privado quando python.syntax ou
+typescript.check termina com código diferente de zero, sem OOM.
+[diagnostics.py](../a7_execution_environment/diagnostics.py) extrai
+metadados dos streams já capturados, sem guardar mensagens, trechos
+de código ou caminhos não pedidos. Campos: código, categoria, caminho
+relativo aprovado (ou null para erro global TS), linha, coluna (null
+em Python) e stream. Deduplica observações TS e limita a 128 itens.
+Desconhecidos ficam unrecognized ou unclassified; complete é sempre
+false, pois não há garantia de cobertura integral ou de causa raiz.
+Não diagnostica timeout, OOM ou interrupção de captura como erro de código.
+
+[evidence.py](evidence.py) valida os campos contra a requisição congelada
+e incorpora os metadados ao fingerprint da experiência quando presentes.
+O SHA do recibo inclui o diagnóstico. Recibos anteriores sem esse campo
+mantêm o fingerprint original. Não há reparse independente dos streams
+descartados: é observação do supervisor, não prova de causa raiz.
+O estado da etapa e os critérios de aprovação permanecem iguais.
+
+Para leitura administrativa, consulte o run no diário e use o token e
+receipt_sha256 fixado para Workspace.read("evidence",
+"a7-check-<token>.result.json", receipt_sha256). Somente após autorizar
+e auditar a tarefa; o status público não inclui esses detalhes. O
+metadado não autoriza patch, execução adicional ou exportação de corpus.
+Um futuro adaptador de correção deverá validar o snapshot e comparar
+resultados antes/depois.
+
+Validação desta entrega: seis testes do parser executados localmente
+com Python 3.13.5 e TypeScript 5.8.3 (fixtures reais, sem skips);
+blobs conferidos por hash. Foram adicionadas regressões no motor
+(uma asserção em caso existente e um caso novo TS), ainda não executadas
+nesta revisão: checkout Git direto bloqueado por DNS. Sem homologação
+Docker, CI remoto, treinamento ou alteração da VPS.
 
 Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros. Não há
 treinamento, correção de código, integração remota ou homologação de produção

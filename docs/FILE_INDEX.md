@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1125 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1127 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1477,6 +1477,9 @@ Mapa físico de 1125 arquivos versionados, um link por caminho, incluindo este �
 
 - [REVIEW.md](../tools/a7_execution_environment/REVIEW.md)
 - [test_integration.py](../tools/a7_execution_environment/test_integration.py)
+
+- [diagnostics.py](../tools/a7_execution_environment/diagnostics.py)
+- [test_diagnostics.py](../tools/a7_execution_environment/test_diagnostics.py)
 
 ## tools/a7_operator_engine
 

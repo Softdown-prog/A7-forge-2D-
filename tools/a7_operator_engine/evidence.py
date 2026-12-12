@@ -1,7 +1,7 @@
 """Acceptance is derived from the frozen request and corroborated observations."""
 import re
 
-from ..a7_execution_environment import adapters, attempts
+from ..a7_execution_environment import adapters, attempts, diagnostics
 from ..a7_execution_environment.workspace import canonical, require
 from .protocol import CHECKS, decode, fields, request
 
@@ -31,13 +31,16 @@ def check(ws, row, plan, step, policy):
         require(type(stream["bytes"]) is int and 0 <= stream["bytes"] <= adapters.MAX_CAPTURE
                 and attempts.SHA.fullmatch(stream["sha256"]), "invalid capture")
     outcome, category = _classify(doc, plan, tool, sup)
-    fingerprint = adapters.fingerprint({
+    observation = {
         "project": plan["project"], "revision": plan["revision"], "snapshot": plan["snapshot_sha256"],
         "request": doc["request_sha256"], "command": doc["command_sha256"],
         "image": policy.image_id, "resources": plan["resources"], "captures": doc["captures"],
         "outcome": outcome, "classification": category, "exit_code": doc["exit_code"],
-    })
-    return outcome, category, fingerprint
+    }
+    # Old receipts keep their original experience fingerprint.
+    if "diagnostics" in sup:
+        observation["diagnostics"] = diagnostics.validate(sup["diagnostics"], req, doc)
+    return outcome, category, adapters.fingerprint(observation)
 
 
 def _classify(doc, plan, tool, sup):

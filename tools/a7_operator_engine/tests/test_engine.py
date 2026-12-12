@@ -77,6 +77,31 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual((data["state"], data["reason"]), ("decision_required", "syntax_failed"))
         self.assertEqual(data["completed"], 1)
         self.assertEqual(data["steps"]["pending"], 3)
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        ws = engine._open(self.root, self.grant)
+        raw = ws.read("evidence", "a7-check-" + row["token"] + ".result.json", row["receipt_sha256"])
+        diag = json.loads(raw)["supervisor"]["diagnostics"]
+        self.assertEqual(diag["schema"], "A7_EXECUTION_DIAGNOSTICS_V1")
+        self.assertEqual(diag["items"], [{"code": "SyntaxError", "category": "syntax",
+                                        "path": "main.py", "line": 1, "column": None,
+                                        "stream": "stderr"}])
+        self.assertFalse(diag["complete"])
+        self.assertEqual(self.execute(), data)
+        self.assertFalse(self.transport.calls)
+
+    def test_typescript_diagnostic_receipt(self):
+        # The administrator separately approves the modified snapshot.
+        (self.source / "main.ts").write_text("const n: number = 'bad';\n")
+        self.plan["snapshot_sha256"] = snapshot.snapshot(self.source)
+        self.admit()
+        data = self.execute()
+        self.assertEqual((data["state"], data["reason"]), ("decision_required", "type_check_failed"))
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        ws = engine._open(self.root, self.grant)
+        raw = ws.read("evidence", "a7-check-" + row["token"] + ".result.json", row["receipt_sha256"])
+        diag = json.loads(raw)["supervisor"]["diagnostics"]
+        self.assertEqual(diag["items"][0]["code"], "TS2322")
+        self.assertEqual(diag["items"][0]["path"], "main.ts")
         self.assertEqual(self.execute(), data)
         self.assertFalse(self.transport.calls)
 
