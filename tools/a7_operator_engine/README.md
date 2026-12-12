@@ -285,3 +285,57 @@ também exercitam UTF-8/CRLF, contexto ambíguo, abstenção e escopo.
 Os dois blobs foram conferidos contra os arquivos testados.
 Checkout direto permanece bloqueado por DNS; integração do motor
 e Docker real ainda não reexecutados. Nenhum treino ou CI remoto.
+
+## Vinculação e preparação privada de candidatos (ciclo 2.5)
+
+[repair_workspace.py](repair_workspace.py) reutiliza a auditoria de
+diagnóstico sob o mesmo lease e transação SQLite somente leitura.
+A consulta existente continua compatível. preview(root, grant, run,
+expected_receipt) seleciona o arquivo indicado pelo diagnóstico,
+lê por descritores sem seguir symlinks, valida o snapshot novamente
+e retorna a proposta determinística com snapshot_verified=true e
+SHA-256 de seu JSON canônico. O limite de leitura é o orçamento da
+regra (256 KiB + 1 byte), não o tamanho máximo de projetos.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-preview "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA"
+~~~
+
+Para preparar uma cópia do arquivo, o administrador confiável deve
+fornecer autorização separada (A7_OPERATOR_REPAIR_GRANT_V1), com
+exatamente schema, task_id, plan_sha256, snapshot_sha256,
+receipt_sha256 e proposal_sha256 vinculados ao resultado da revisão.
+O plano e a proposta não são fontes de autoridade.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-stage "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA" \
+  --repair-grant "$REPAIR_GRANT"
+~~~
+
+stage recalcula a proposta a partir da fonte auditada, compara a
+autorização, os hashes e os offsets, e publica somente os bytes do
+arquivo candidato em outputs/repair-<proposal_sha256>.source, com
+Workspace.publish (privado, sem sobrescrita). Retorna
+A7_OPERATOR_REPAIR_STAGED_V1 com referência e hash do artefato.
+Repetição idêntica observa o mesmo arquivo; artefato adulterado ou
+fonte divergente bloqueia. Não escreve em work/, não lança processos,
+não muda o diário, não publica Git e não aprova treinamento.
+
+O artefato é uma cópia de um arquivo, não uma árvore de projeto
+materializada ou sandbox. A futura avaliação deve construir uma
+árvore separada, confirmar que apenas a edição autorizada mudou,
+repetir os mesmos critérios e vincular evidências antes/depois.
+O supervisor e o UID de administração continuam confiáveis, o
+snapshot deve permanecer quiescente; hashes e lease não protegem
+contra escritor malicioso com o mesmo UID.
+
+Validação local: 7/7 testes novos, sem skips (0,143 s), usando
+Workspace, snapshot e proposals reais conferidos por blob. A
+fronteira de auditoria administrativa foi simulada; o teste de
+cópia utiliza compile Python real, sem executar o programa.
+Os dois novos blobs correspondem aos testados. Acrescentada
+regressão integrada no motor/CLI, ainda não executada nesta
+revisão. Checkout direto indisponível por DNS; sem Docker real,
+CI remoto, promoção, treinamento ou alteração de infraestrutura.

@@ -51,10 +51,12 @@ O ciclo 2.1 iniciou diagnósticos privados limitados no recibo, sem guardar
 mensagens brutas. O ciclo 2.3 acrescenta consulta administrativa por
 grant, snapshot e recibo fixado (A7_OPERATOR_DIAGNOSTIC_CONTEXT_V1).
 O ciclo 2.4 acrescenta a baseline pura A7_OPERATOR_REPAIR_PROPOSAL_V1,
-com regras restritas de Python e TypeScript e abstenção. Vincular bytes
-reais ao snapshot auditado sob lease, validar a proposta e implementar
-aplicação em cópia isolada com autorização separada. Nem o contexto
-nem a proposta são autorizações. Comparar com futuras propostas aprendidas.
+com regras restritas de Python e TypeScript e abstenção. O ciclo 2.5 vincula bytes
+reais ao snapshot auditado sob lease e permite preparar um artefato
+privado de arquivo candidato com grant separado. Nem o contexto nem
+a proposta são autorizações. Próximo: materializar árvore candidata
+isolada e comparar critérios e evidências antes/depois, incluindo
+regressões, com o original preservado. Comparar com futuras propostas aprendidas.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após

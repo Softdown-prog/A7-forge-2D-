@@ -1,4 +1,6 @@
 """Administrative, read-only lookup of a pinned diagnostic observation."""
+from contextlib import contextmanager
+
 from ..a7_execution_environment import attempts, diagnostics
 from ..a7_execution_environment.workspace import require
 from . import engine, evidence, journal, protocol, snapshot
@@ -6,8 +8,9 @@ from . import engine, evidence, journal, protocol, snapshot
 SCHEMA = "A7_OPERATOR_DIAGNOSTIC_CONTEXT_V1"
 
 
-def get(root, grant, run, expected_receipt):
-    """Return metadata only, never dispatch, change the task or authorize a patch."""
+@contextmanager
+def _audited(root, grant, run, expected_receipt):
+    """Private trusted boundary: retain the lease across the caller's operation."""
     protocol.positive(run)
     require(isinstance(expected_receipt, str) and attempts.SHA.fullmatch(expected_receipt),
             "expected receipt hash required")
@@ -37,7 +40,7 @@ def get(root, grant, run, expected_receipt):
             status = "not_recorded"
         else:
             status = "not_applicable"
-        return {"schema": SCHEMA, "status": status, "task_id": ws.task_id,
+        context = {"schema": SCHEMA, "status": status, "task_id": ws.task_id,
                 "plan_sha256": grant["plan_sha256"], "project": plan["project"],
                 "revision": plan["revision"], "snapshot_sha256": plan["snapshot_sha256"],
                 "run": run, "step": row["step"], "tool": row["tool"],
@@ -47,3 +50,11 @@ def get(root, grant, run, expected_receipt):
                 "image_id": policy.image_id, "review": row["review"],
                 "diagnostics": observation, "root_cause_verified": False,
                 "patch_authorized": False, "training_approved": False}
+
+        yield ws, fd, plan, context
+
+
+def get(root, grant, run, expected_receipt):
+    """Return metadata only, never dispatch, change the task or authorize a patch."""
+    with _audited(root, grant, run, expected_receipt) as (_, _, _, context):
+        return context

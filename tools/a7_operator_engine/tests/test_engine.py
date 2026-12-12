@@ -140,6 +140,47 @@ class OperatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
 
+    def test_repair_candidate_private_artifact(self):
+        from tools.a7_operator_engine import repair_workspace
+        original = b"def f()\n    return 1\n"
+        (self.source / "main.py").write_bytes(original)
+        self.plan["snapshot_sha256"] = snapshot.snapshot(self.source)
+        self.admit()
+        self.assertEqual(self.execute()["state"], "decision_required")
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        args = self.root, self.grant, row["seq"], row["receipt_sha256"]
+        before = journal.status(self.root, "pilot")
+        grant_file = self.root.parent / "grant"
+        grant_file.write_bytes(canonical(self.grant))
+        cli_args = [self.root, "--grant", grant_file, "--run", str(row["seq"]),
+                    "--receipt-sha256", row["receipt_sha256"]]
+        preview = repair_workspace.preview(*args)
+        self.assertEqual(json.loads(subprocess.check_output(
+            [*self.cli, "repair-preview", *cli_args])), preview)
+        self.assertEqual(preview["proposal"]["status"], "proposed")
+        self.assertTrue(preview["proposal"]["snapshot_verified"])
+        with self.assertRaises(ValueError):
+            repair_workspace.stage(*args, {})
+        grant = dict(schema=repair_workspace.GRANT, task_id=self.grant["task_id"],
+                     plan_sha256=self.grant["plan_sha256"],
+                     snapshot_sha256=self.plan["snapshot_sha256"],
+                     receipt_sha256=row["receipt_sha256"],
+                     proposal_sha256=preview["proposal_sha256"])
+        repair_grant = self.root.parent / "repair-grant"
+        repair_grant.write_bytes(canonical(grant))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            result = repair_workspace.stage(*args, grant)
+        self.assertEqual(json.loads(subprocess.check_output(
+            [*self.cli, "repair-stage", *cli_args, "--repair-grant", repair_grant])), result)
+        artifact = result["artifact"]
+        ws = engine._open(self.root, self.grant)
+        changed = ws.read("outputs", artifact["name"], artifact["sha256"])
+        self.assertEqual(changed, b"def f():\n    return 1\n")
+        compile(changed, "main.py", "exec")
+        self.assertEqual((self.task / "work/main.py").read_bytes(), original)
+        self.assertEqual(snapshot.snapshot(self.task / "work"), self.plan["snapshot_sha256"])
+        self.assertEqual(journal.status(self.root, "pilot"), before)
+
     def test_invalid_python_fail_policy(self):
         self.plan["execution"]["on_failure"] = "failed"
         self.admit()
