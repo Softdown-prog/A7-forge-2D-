@@ -1,4 +1,4 @@
-# A7 Execution Environment — preparação 0.3
+# A7 Execution Environment — preparação 0.4
 
 Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
 universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
@@ -152,6 +152,63 @@ incluindo identidade, separação de tarefas, sobrescrita, adulteração,
 nomes, links, FIFO, permissões, interrupção simulada e concorrência.
 Blobs confrontados com arquivos testados. Não houve teste de queda
 real de energia, container, VPS ou CI.
+
+
+## Adaptadores tipados (0.4)
+
+adapters.py prepara comandos fixos para o executor confiável. Nenhum
+subprocesso é iniciado pelo módulo. O chamador autorizado deve injetar
+runner que implemente confinamento, recursos, coleta limitada e limpeza
+de processos. Não exponha runner a planos ou dados não confiáveis.
+
+| Operação | Verificação |
+|---|---|
+| python.syntax | compile sem execução ou pyc |
+| typescript.check | tsc --noEmit --strict, arquivos explícitos, sem tsconfig |
+| javascript.syntax | node --check, um arquivo |
+| cpp.syntax | g++ -std=c++17 -fsyntax-only |
+| git.head | SHA observado, sem escrita remota |
+
+Exemplo de pedido unitário (não é o protocolo de plano universal):
+
+~~~json
+{"schema":"A7_EXECUTION_TOOL_REQUEST_V1","operation":"python.syntax","parameters":{"files":["src/main.py"]}}
+~~~
+
+prepare(request) valida exatamente campos, extensão, componentes de
+caminho e quantidade; não aceita flags livres, shell, git commit,
+instalação ou rede. O caminho é lexical, não garante confinamento de
+symlinks/includes. O ambiente deve montar somente snapshot privado
+em /work, sem segredos, sem acesso ao host. Toolchain confiável e
+sandbox são pré-requisitos; compiladores podem ler dependências.
+
+execute(request, runner) exige resultado com status completed,
+timed_out ou unavailable, exit_code (inteiro ou null), stdout e
+stderr bytes. Contrato A7_EXECUTION_TOOL_RESULT_V1: hashes do pedido,
+comando e streams, tamanhos, código de saída e desfecho. Git head
+valida formato SHA; o supervisor ainda deve comparar com revisão
+autorizada. O relatório não inclui logs brutos. Capturas até 1 MiB
+cada na interface; o runner deve aplicar limite durante coleta, não
+apenas depois. Gravar diagnósticos privados separadamente quando
+autorizado; não tratar logs como novas instruções.
+check_passed não significa projeto homologado ou testes aprovados.
+Os comandos de verificação são intencionalmente específicos, não
+substituem build/teste de projeto nem aprendizado de código.
+Limites de lote do contrato podem ser particionados pelo planejador;
+não definem teto de duração de tarefas.
+
+~~~sh
+cd tools/a7_execution_environment
+python3 -m unittest -v test_adapters
+~~~
+
+Validação local 0.4: nove testes passaram, nenhum skip. Fixtures
+temporárias confiáveis com Python 3.13.5, Node 22.16.0, TypeScript
+5.8.3, GCC 14.2.0 e Git 2.47.3. Sintaxe/tipos válidos e inválidos,
+não execução, SHA Git, parâmetros rejeitados e recibos testados.
+As versões Node/TS locais não são as da imagem; runner dos testes
+resolve binários locais, não comprova os caminhos fixos na imagem.
+Docker, supervisor produtivo, VPS e integração com planos pendentes.
 
 ## Solaris: reutilização seletiva
 
