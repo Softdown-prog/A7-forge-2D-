@@ -56,3 +56,20 @@ base, hash da mudança, recibo verificável e consulta do efeito remoto após
 resposta perdida. Se essa consulta for inconclusiva, bloquear nova escrita.
 A permissão de verificar sintaxe jamais concede acesso a GitHub, SAC,
 Docker administrativo ou segredos.
+
+## Backlog de treinadores por linguagem (12/12/2026)
+
+Tarefas registradas a pedido do proprietário, ainda não implementadas:
+
+- [ ] [#225 — Núcleo compartilhado de treinamento](https://github.com/Softdown-prog/A7-forge-2D-/issues/225): corpus, representação, campanhas, checkpoints, recuperação, baselines e avaliação.
+- [ ] [#226 — Treinador Python](https://github.com/Softdown-prog/A7-forge-2D-/issues/226): tokenização/AST, diagnóstico, seleção de ferramentas e, em experimento separado, geração/correção de código.
+- [ ] [#227 — Treinador TypeScript](https://github.com/Softdown-prog/A7-forge-2D-/issues/227): representação de tipos/AST, módulos, diagnóstico, seleção e geração/correção. Confirmar dataset atribuído à Microsoft antes de importar.
+- [ ] Após os pilotos, ampliar para JavaScript, C, C++, Rust, Go, Java, C#, SQL, PHP e Ruby (expansão rastreada em #225).
+
+Separar infraestrutura comum de componentes especializados; avaliar se
+modelos separados ou compartilhados generalizam melhor, sem fixar uma
+arquitetura neural antes de medir baselines. Primeiro concluir o ciclo 2
+(diagnóstico, patches autorizados e avaliação antes/depois), depois
+aprovar corpus e executar pilotos curtos em CPU. Não misturar pesos,
+datasets ou checkpoints do operador com os modelos visuais. Nenhum
+download massivo, campanha ou promoção automática autorizado nesta revisão.

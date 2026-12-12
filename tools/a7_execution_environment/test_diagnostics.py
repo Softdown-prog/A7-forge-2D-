@@ -36,6 +36,42 @@ class DiagnosticsTests(unittest.TestCase):
                          column=None, stream="stderr", category="syntax")])
         self.assertEqual(d.validate(doc, req, receipt(req, proc.stdout, proc.stderr)), doc)
 
+    def test_python_real_indentation(self):
+        with TemporaryDirectory() as tmp:
+            Path(tmp, "bad.py").write_text("def f():\npass\n")
+            proc = subprocess.run([sys.executable, "-I", "-B", "-c",
+                "from pathlib import Path;compile(Path('./bad.py').read_bytes(),'./bad.py','exec')"],
+                cwd=tmp, capture_output=True, timeout=10)
+        self.assertNotEqual(proc.returncode, 0)
+        req = request("python.syntax", "bad.py")
+        doc = d.extract(req, proc.stdout, proc.stderr)
+        self.assertEqual(doc["items"], [dict(code="IndentationError", path="bad.py", line=2,
+                         column=None, stream="stderr", category="indentation")])
+        d.validate(doc, req, receipt(req, proc.stdout, proc.stderr))
+
+    def test_python_does_not_reassign_external_location(self):
+        req = request("python.syntax", "a.py")
+        err = (b'  File "./a.py", line 2\n'
+               b'  File "/outside.py", line 8\nSyntaxError: bad\n')
+        doc = d.extract(req, b"", err)
+        self.assertEqual(doc["status"], "unrecognized")
+        d.validate(doc, req, receipt(req, b"", err))
+
+    def test_typescript_real_multiple_categories(self):
+        tsc = shutil.which("tsc")
+        if not tsc:
+            self.skipTest("tsc unavailable")
+        with TemporaryDirectory() as tmp:
+            Path(tmp, "bad.ts").write_text("import {x} from './missing';\nconst y: number = 'bad';\nunknownName();\n")
+            proc = subprocess.run([tsc, "--noEmit", "--strict", "--pretty", "false", "./bad.ts"],
+                                  cwd=tmp, capture_output=True, timeout=30)
+        self.assertNotEqual(proc.returncode, 0)
+        req = request("typescript.check", "bad.ts")
+        doc = d.extract(req, proc.stdout, proc.stderr)
+        self.assertEqual({(i["code"], i["category"]) for i in doc["items"]},
+                         {("TS2307", "module"), ("TS2322", "type"), ("TS2304", "name")})
+        d.validate(doc, req, receipt(req, proc.stdout, proc.stderr))
+
     def test_typescript_real(self):
         tsc = shutil.which("tsc")
         if not tsc:

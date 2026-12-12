@@ -46,9 +46,13 @@ def extract(request, stdout, stderr):
                 code = error[1]
                 for text in reversed(lines[:-1]):
                     location = PY_LOCATION.fullmatch(text)
-                    if location and _path(location[1], files) is not None:
-                        items.append(_item(code, _path(location[1], files), int(location[2]), None,
-                                           "stderr", PY_CODES[code]))
+                    if location:
+                        path = _path(location[1], files)
+                        if path is not None:
+                            items.append(_item(code, path, int(location[2]), None,
+                                               "stderr", PY_CODES[code]))
+                        # Never attribute an out-of-scope final location to an
+                        # earlier frame simply because that frame was requested.
                         break
     else:
         seen = set()

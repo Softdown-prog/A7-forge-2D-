@@ -199,6 +199,16 @@ blobs conferidos por hash. Foram adicionadas regressões no motor
 nesta revisão: checkout Git direto bloqueado por DNS. Sem homologação
 Docker, CI remoto, treinamento ou alteração da VPS.
 
-Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros. Não há
+Revisão 2.2: o parser Python não reaproveita uma localização anterior
+quando a última localização do traceback está fora dos arquivos pedidos.
+Nove testes do parser passaram localmente (seis anteriores + três novos,
+4,821 s, nenhum skip): indentação real, rejeição de localização externa
+e erros TS2307/TS2322/TS2304 em uma mesma fixture. Blobs conferidos.
+O contrato V1 e a taxonomia permanecem iguais; recibos antigos não são
+reescritos. Integração de engine e Docker real ainda não reexecutadas,
+pois o checkout direto permanece bloqueado por DNS e Docker indisponível.
+
+Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros e backlog
+dos treinadores Python/TypeScript (#225, #226, #227). Não há
 treinamento, correção de código, integração remota ou homologação de produção
 nesta entrega.
