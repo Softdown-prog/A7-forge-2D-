@@ -18,6 +18,7 @@ Treinadores CPU, corpus, pesos, aprendizado por feedback, classificadores e runb
 - [A7_SEMANTIC_PARTS.md](../A7_SEMANTIC_PARTS.md)
 - [A7_SOURCE_PART_DETECTOR.md](../A7_SOURCE_PART_DETECTOR.md)
 - [A7_SOURCE_SEMANTIC_PARTS.md](../A7_SOURCE_SEMANTIC_PARTS.md)
+- [A7_STAFF_EDIT_TRAINING.md](A7_STAFF_EDIT_TRAINING.md) — corpus de decisões de cajado
 - [COLAB_RUNBOOK.md](../../runtime/COLAB_RUNBOOK.md)
 - [NEURAL_RUNBOOK.md](../../runtime/NEURAL_RUNBOOK.md)
 - [ORGANIC_CAMPAIGN_RUNBOOK.md](../../runtime/ORGANIC_CAMPAIGN_RUNBOOK.md)

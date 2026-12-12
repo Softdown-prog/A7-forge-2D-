@@ -1,11 +1,11 @@
 # Documentação técnica do A7
 
-Catálogo por responsabilidade. Os oito grupos abaixo indexam 124 documentos de conteúdo existentes nesta revisão, incluindo documentação do pacote, documentos gerais e runbooks. As páginas de encaminhamento não contam como segundo documento. Classificação por assunto principal, não certificação de vigência. Consulte a implementação e AGENTS.md antes de usar documentos de versões anteriores.
+Catálogo por responsabilidade. Os oito grupos abaixo indexam 125 documentos de conteúdo existentes nesta revisão, incluindo documentação do pacote, documentos gerais e runbooks. As páginas de encaminhamento não contam como segundo documento. Classificação por assunto principal, não certificação de vigência. Consulte a implementação e AGENTS.md antes de usar documentos de versões anteriores.
 
 | Área | Documentos | Entrada |
 |---|---:|---|
 | Arquitetura e contratos gerais | 6 | [architecture/](architecture/README.md) |
-| Aprendizado e treinamento | 17 | [learning/](learning/README.md) |
+| Aprendizado e treinamento | 18 | [learning/](learning/README.md) |
 | Inferência e modelos | 11 | [inference/](inference/README.md) |
 | Motor, desenho e geometria | 43 | [engine/](engine/README.md) |
 | Referências e conhecimento visual | 8 | [reference/](reference/README.md) |

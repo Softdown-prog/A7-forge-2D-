@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1086 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1089 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -481,6 +481,7 @@ Mapa físico de 1086 arquivos versionados, um link por caminho, incluindo este �
 - [A7_ORGANIC_SURFACE_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_SURFACE_TRAINING.md)
 - [A7_ORGANIC_TRAINING_CAMPAIGN.md](../tools/visitor_forge_2d/docs/learning/A7_ORGANIC_TRAINING_CAMPAIGN.md)
 - [A7_PRIMITIVE_GEOMETRY_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_PRIMITIVE_GEOMETRY_TRAINING.md)
+- [A7_STAFF_EDIT_TRAINING.md](../tools/visitor_forge_2d/docs/learning/A7_STAFF_EDIT_TRAINING.md)
 - [README.md](../tools/visitor_forge_2d/docs/learning/README.md)
 
 ## tools/visitor_forge_2d/docs/operations
@@ -1121,6 +1122,7 @@ Mapa físico de 1086 arquivos versionados, um link por caminho, incluindo este �
 - [foundation_geometry_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/foundation_geometry_training.py)
 - [operator_experience_corpus.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_experience_corpus.py)
 - [operator_decision_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_decision_training.py)
+- [staff_edit_training.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/staff_edit_training.py)
 - [operator_decision_evaluation.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_decision_evaluation.py)
 - [operator_vps_campaign.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/operator_vps_campaign.py)
 - [material_learning.py](../tools/visitor_forge_2d/src/visitor_forge_2d/learning/material_learning.py)
@@ -1278,6 +1280,7 @@ Mapa físico de 1086 arquivos versionados, um link por caminho, incluindo este �
 - [test_foundation_geometry_training.py](../tools/visitor_forge_2d/tests/test_foundation_geometry_training.py)
 - [test_operator_experience_corpus.py](../tools/visitor_forge_2d/tests/test_operator_experience_corpus.py)
 - [test_operator_decision_training.py](../tools/visitor_forge_2d/tests/test_operator_decision_training.py)
+- [test_staff_edit_training.py](../tools/visitor_forge_2d/tests/test_staff_edit_training.py)
 - [test_operator_decision_evaluation.py](../tools/visitor_forge_2d/tests/test_operator_decision_evaluation.py)
 - [test_operator_vps_campaign.py](../tools/visitor_forge_2d/tests/test_operator_vps_campaign.py)
 - [test_knight_ik_pilot.py](../tools/visitor_forge_2d/tests/test_knight_ik_pilot.py)
