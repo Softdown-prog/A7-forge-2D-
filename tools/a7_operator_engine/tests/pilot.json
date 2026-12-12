@@ -1,0 +1,30 @@
+{
+  "schema": "A7_TASK_PLAN_V1",
+  "task_id": "pilot",
+  "project": "sample",
+  "objective": "Conferir a revisão e validar os quatro arquivos de exemplo.",
+  "revision": "0000000000000000000000000000000000000000",
+  "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "permissions": ["git.head", "python.syntax", "javascript.syntax", "typescript.check", "cpp.syntax"],
+  "resources": {"memory_mib": 768, "cpus": 1, "pids": 64, "tmpfs_mib": 32, "timeout_seconds": 60},
+  "execution": {
+    "checkpoint": "each_step",
+    "on_failure": "decision_required",
+    "stop": "first_failure",
+    "retry": "confirmed_timeout_only",
+    "max_attempts": 2
+  },
+  "publication": "forbidden",
+  "steps": [
+    {"id": "revision", "tool": "git.head", "depends_on": [], "parameters": {},
+     "accept": "revision_matches", "evidence": "A7_EXECUTION_TOOL_RESULT_V1"},
+    {"id": "python", "tool": "python.syntax", "depends_on": ["revision"],
+     "parameters": {"files": ["main.py"]}, "accept": "check_passed", "evidence": "A7_EXECUTION_TOOL_RESULT_V1"},
+    {"id": "javascript", "tool": "javascript.syntax", "depends_on": ["python"],
+     "parameters": {"files": ["main.js"]}, "accept": "check_passed", "evidence": "A7_EXECUTION_TOOL_RESULT_V1"},
+    {"id": "typescript", "tool": "typescript.check", "depends_on": ["javascript"],
+     "parameters": {"files": ["main.ts"]}, "accept": "check_passed", "evidence": "A7_EXECUTION_TOOL_RESULT_V1"},
+    {"id": "cpp", "tool": "cpp.syntax", "depends_on": ["typescript"],
+     "parameters": {"files": ["main.cpp"]}, "accept": "check_passed", "evidence": "A7_EXECUTION_TOOL_RESULT_V1"}
+  ]
+}

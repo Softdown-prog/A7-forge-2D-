@@ -1,0 +1,56 @@
+# Próximas fronteiras do operador
+
+Especificações propostas. O primeiro ciclo não implementa estes importadores,
+treinadores, adaptadores de escrita ou serviços.
+
+## A7_CODE_SAMPLE_V1
+
+| Campo obrigatório | Valor e validação na futura ingestão |
+|---|---|
+| schema, sample_id | A7_CODE_SAMPLE_V1 e identificador estável |
+| origin, project_family, revision, path | URI sem credenciais, família incluindo forks e derivados, versão imutável e caminho relativo |
+| license, license_evidence | Expressão SPDX revisada e referência ao texto válido na revisão e no arquivo |
+| language, category | Primeiro Python e TypeScript. Categorias de código válido ou inválido, função, classe, algoritmo, estrutura, biblioteca, projeto, teste, bug, refatoração, diagnóstico, chamada ou trajetória |
+| sha256, artifacts | Digest do manifesto canônico de artefatos com papel, SHA-256 dos bytes e referência privada por conteúdo |
+| validation | Ferramentas, versões, imagem, política, resultados observados, evidências e erros esperados para exemplos negativos |
+| privacy_review, approval | Revisão de segredos, dados pessoais e material impróprio, revisor e decisão explícita |
+| group_id, split | Grupo de parentesco e partição train, validation ou test |
+| inputs, targets | Papéis de entrada e alvo separados. Patches de referência e testes ocultos nunca entram na entrada do algoritmo |
+
+Mantenha em quarentena material sem licença confirmada, revisão, hashes ou
+permissão. Remova ou descarte dados sensíveis antes de gerar artefatos de
+treino e recalcule hashes. Una projetos relacionados e duplicatas exatas ou
+aproximadas por tokens e estrutura antes da divisão. Reserve grupos inteiros
+e congele o manifesto de teste antes de ajustar a estratégia. Não importar
+automaticamente a memória operacional. A atribuição à Microsoft e a estimativa
+de 40 mil exemplos de TypeScript continuam sem confirmação.
+
+## Experimento e campanhas
+
+Primeiro compare um seletor por extensão e contrato com recuperação por
+ferramenta e classe de erro e, posteriormente, um classificador treinado.
+Inclua projetos inéditos, entradas incompatíveis e casos que exigem abstenção.
+Separe a escolha da ferramenta, o diagnóstico e a proposta de patch. Avalie
+em cópias isoladas e pareadas com a mesma revisão, limites e testes. Registre
+seleção correta, cobertura, abstenções, calibração, sintaxe, compilação,
+testes, correções válidas, regressões, tempo, memória e intervenções humanas.
+Só conte uma correção quando a falha original desaparecer sem regressão.
+
+Uma campanha A7_OPERATOR_CAMPAIGN_V1 deverá fixar hashes dos manifestos,
+versão do código, configuração e arquitetura, hiperparâmetros, seeds,
+dispositivo, orçamento e métricas por partição. Cada checkpoint atômico
+incluirá pesos, otimizador, estado dos geradores, posição no conjunto,
+histórico e consumo. Verificar hashes na retomada e medir a equivalência
+com execução contínua. Começar em CPU, preservando seleção de backend.
+Aprovação de modelo exige revisão independente dos relatórios de generalização.
+
+## Integração posterior
+
+Expor status e páginas com autorização por tarefa no Painel ou MCP.
+Acrescentar diagnósticos privados e limitados antes de propor patches.
+Para escrita futura, separar a identidade de publicação do processo de
+análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
+base, hash da mudança, recibo verificável e consulta do efeito remoto após
+resposta perdida. Se essa consulta for inconclusiva, bloquear nova escrita.
+A permissão de verificar sintaxe jamais concede acesso a GitHub, SAC,
+Docker administrativo ou segredos.

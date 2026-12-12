@@ -1,0 +1,167 @@
+# A7 Operator Engine · primeiro ciclo
+
+Um processo local executa um DAG congelado de verificações de leitura.
+O plano, os recibos e o diário sobrevivem ao processo. Um serviço autorizado
+poderá invocar a mesma CLI após reiniciar. Este pacote não instala um daemon.
+
+O [ambiente](../a7_execution_environment/README.md) continua independente.
+O motor usa Workspace, o contrato de probe, adapters.prepare, a sessão do
+supervisor Docker e a auditoria de tentativas. O supervisor continua chamando
+adapters.execute. O TaskRunner Solaris atende despacho JS unitário e fica
+fora do agendamento Python, conforme o [handoff](../a7_execution_environment/HANDOFF.md).
+
+## Piloto local reproduzível
+
+Na raiz do checkout, como usuário comum em Linux com Python 3.11+, Git,
+Node, tsc e g++ no PATH, execute
+
+```sh
+python3 -B -m unittest discover -s tools/a7_operator_engine/tests -v
+(cd tools/a7_execution_environment && python3 -B -m unittest discover -v)
+(cd tools/a7_execution_environment/solaris && node --test)
+```
+
+[fixture.py](tests/fixture.py) cria um repositório Git temporário, substitui
+os dois campos zerados do [plano](tests/pilot.json) e aprova somente as
+entradas de teste. O piloto usa Git HEAD, Python, JS, TS e C++ em cadeia.
+A CLI admite o plano. Um processo executa duas etapas e pausa. Outro termina
+as três restantes. A nova invocação deve produzir zero despachos.
+As ferramentas reais conferem fontes constantes e descartáveis. A simulação
+substitui a fronteira Docker, inclusive inspeção, criação e remoção.
+Os testes de queda encerram processos de teste com os._exit em três pontos.
+Nunca use o transporte de teste com entradas de projeto.
+
+## Contrato de entrada e confiança
+
+[protocol.py](protocol.py) valida A7_TASK_PLAN_V1. O exemplo é o formato
+completo. Chaves extras ou repetidas, operações desconhecidas, campos livres
+de comando, dependências ausentes, ciclos e parâmetros incompatíveis falham
+antes da admissão. IDs seguem workspace.ID. A revisão tem 40 ou 64 dígitos
+hexadecimais minúsculos. Cada etapa produz um recibo A7_EXECUTION_TOOL_RESULT_V1.
+As dependências exigem sucesso, sem interpolação de texto de saída.
+
+Os arquivos de entrada são caminhos relativos em parameters.files, sujeitos
+às extensões e aos limites de lote de adapters.SPECS. Git usa parâmetros
+vazios e exige revision_matches. Os demais exigem check_passed. O conjunto
+permissions deve coincidir com as ferramentas pedidas. A publicação é sempre
+forbidden. Não há execução de comandos livres, escrita no projeto, rede,
+credenciais, chamadas a modelos ou promoção.
+
+O operador confiável fornece A7_OPERATOR_GRANT_V1 separadamente na admissão
+e em cada retomada. A lista abaixo explica todos os campos obrigatórios.
+
+| Campo | Regra |
+|---|---|
+| schema | A7_OPERATOR_GRANT_V1 |
+| task_id, project, revision | Identidades aprovadas, iguais às do plano |
+| plan_sha256 | SHA-256 dos bytes de workspace.canonical(plan), incluindo LF |
+| snapshot_sha256 | Hash da árvore explicitamente revisada |
+| tools | Lista autorizada, incluindo cada ferramenta pedida |
+| image_id | ID local imutável sha256 seguido de dois pontos e 64 dígitos hexadecimais |
+| limits | Tetos por chamada para memory_mib, cpus, pids, tmpfs_mib e timeout_seconds |
+| max_attempts | Orçamento por etapa, incluindo a primeira tentativa |
+
+A autoridade está no processo administrador e na origem desse arquivo.
+O JSON não é assinado. Nunca aceite um grant, um caminho de grant ou uma
+raiz de controle do planejador, modelo, projeto ou usuário de API.
+Não exponha a CLI como serviço público. Os hashes de revisão e árvore são
+atestados separadamente pelo administrador. Git HEAD compara a referência,
+sem provar que todos os arquivos pertencem ao commit. Para projetos sem
+Git, o administrador atesta a relação. Use git.head como primeira etapa
+quando precisar da observação.
+
+[snapshot.py](snapshot.py) percorre todos os diretórios, inclusive ocultos,
+recusa links, dispositivos e arquivos com múltiplos links e calcula SHA-256
+do mapa canônico de caminhos para hashes de arquivos ou null para diretórios.
+O conteúdo é copiado por blocos. A árvore precisa estar estável, sem mounts,
+dados privados, tokens, remotes com credenciais ou histórico sensível.
+O hash não sanitiza fontes. A raiz de controle é absoluta, privada, preexistente
+e separada da fonte, em filesystem Linux local com flock e fsync. Proteja
+o UID administrador, ancestrais e banco. Só work/ entra no contêiner, em leitura.
+Os limites de CPU, memória, PIDs, tmpfs e tempo são por ferramenta. A raiz
+privada requer cota de disco externa. Não há limite global de duração no motor.
+
+## Operação administrativa
+
+Use um checkout confiável, um snapshot aprovado e os pré-requisitos do
+[supervisor](../a7_execution_environment/README.md). O comando capabilities
+sem probe mostra ferramentas registradas como unobserved. Uma sondagem
+A7_EXECUTION_CAPABILITIES_V1 da imagem informa versões, sem conceder permissão
+ou provar isolamento. A CLI não constrói nem baixa imagens.
+
+```sh
+python3 -B -m tools.a7_operator_engine capabilities --probe "$PROBE"
+python3 -B -m tools.a7_operator_engine snapshot "$SOURCE"
+python3 -B -m tools.a7_operator_engine validate "$PLAN"
+# Após revisão independente da árvore, do plano, da imagem e dos recursos
+python3 -B -m tools.a7_operator_engine admit "$ROOT" "$PLAN" "$SOURCE" --grant "$GRANT"
+python3 -B -m tools.a7_operator_engine run "$ROOT" --grant "$GRANT" --max-steps 2
+python3 -B -m tools.a7_operator_engine status "$ROOT" "$TASK"
+python3 -B -m tools.a7_operator_engine run "$ROOT" --grant "$GRANT"
+python3 -B -m tools.a7_operator_engine events "$ROOT" "$TASK" --after 0 --limit 20
+python3 -B -m tools.a7_operator_engine runs "$ROOT" "$TASK"
+python3 -B -m tools.a7_operator_engine steps "$ROOT" "$TASK"
+python3 -B -m tools.a7_operator_engine reviews "$ROOT" "$TASK"
+```
+
+run retorna 0 em completed e 1 nas demais respostas de estado, inclusive
+paused. Erros de contrato, acesso ou ocupação retornam 2. max-steps limita
+novos despachos nessa chamada, incluindo retries. Não conta uma validação
+recuperada. Sem esse parâmetro o motor segue até terminar ou encontrar
+bloqueio. Para cancelar, use `python3 -B -m tools.a7_operator_engine cancel "$ROOT" "$TASK"`.
+O cancelamento é cooperativo. A chamada em andamento pode durar até seu
+timeout e limpeza. O processo não mata o supervisor.
+
+## Checkpoints e recuperação
+
+[engine.py](engine.py) usa uma única sessão com o lease existente por tarefa.
+[journal.py](journal.py) mantém SQLite com synchronous FULL fora de work/.
+Não há transação de escrita aberta durante Docker. Um ID vinculado a outro
+hash é recusado. Uma admissão incompleta exige inspeção local. Não apague
+tentativas ou recrie uma tarefa incerta para forçar repetição.
+
+1. O motor escolhe uma etapa em ordem topológica e grava running com UUID.
+2. O supervisor usa esse UUID no nome, publica a intenção antes de criar o
+   contêiner e só publica resultado após confirmar a remoção.
+3. O motor confere a resposta e fixa o hash do recibo em validating.
+4. [evidence.py](evidence.py) verifica intenção, recibo, ferramenta, hashes,
+   imagem, política, saída, OOM, revisão e critério congelado. O motor confere
+   novamente a árvore e grava desfecho, transições e experiência juntos.
+5. Na volta, um recibo fixado permite concluir a validação sem novo processo
+   de ferramenta. Etapas comprovadas são puladas. A ausência de hash após
+   despacho, mesmo com recibo em disco, exige reconciliation_required.
+   Nesse estado o operador deve confrontar o token de runs, arquivos
+   a7-check-UUID em evidence/ e identidade, labels e estado no daemon
+   autorizado. Não há limpeza automática de órfãos nem desbloqueio manual via CLI.
+
+Uma imagem indisponível antes da intenção gera decision_required.
+Somente timeout com remoção confirmada admite outra tentativa dentro do
+orçamento. O segundo timeout idêntico encerra por falta de progresso.
+Divergência Git, OOM e captura excedida pedem decisão. Erros das verificações
+seguem on_failure, com failed ou decision_required. A classificação indica
+qual verificador falhou. Sem diagnóstico estruturado ela não atribui causa
+específica a tipos, dependências ou regressões. Uma mudança de critérios,
+fontes ou imagem requer nova admissão autorizada com outra identidade.
+
+## Observação e memória
+
+A7_OPERATOR_STATUS_V1 resume o último checkpoint e também é o relatório final.
+status consulta o diário. run revalida o material persistido, inclusive ao
+reabrir uma tarefa concluída. Em reconciliação, as contagens são históricas.
+As páginas usam cursor exclusivo e até 500 itens. measured_ms soma o tempo
+monotônico dos despachos medidos, não o tempo pausado. CPU e pico de RAM
+ficam null. O motor não publica streams brutos ou conteúdo de arquivos.
+A leitura de status usa agregações SQL. A auditoria e o hash da árvore ainda
+fazem varreduras integrais, um custo a medir antes de ampliar o volume.
+
+[memory.py](memory.py) mantém as observações em quarentena. A API Python
+review(root, grant, run, expected_receipt, reviewer, decision) exige revisão
+administrativa de recibo fixado e histórico íntegro. As decisões são approved,
+rejected ou quarantined. recall(root, task_ids, tool, classification) consulta
+apenas casos aprovados das tarefas indicadas e deduplica pela impressão de
+entradas, revisão, ferramenta, política e saídas. É uma consulta por igualdade
+para revisão humana. Não altera o agendamento ou aprova corpus.
+
+Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros. Não há
+treinamento, correção de código, integração remota ou homologação de produção
+nesta entrega.

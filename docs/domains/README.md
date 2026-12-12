@@ -7,6 +7,8 @@ Mapa curto para agentes, complementar ao índice detalhado e ao inventário. Bas
 | Modelo, treino, inferência, corpus, pesos e avaliação | [IA](ai/README.md) |
 | Geometria, formas, renderização, composição, rig e animação | [Motor](engine/README.md) |
 | MCP, busca de código, índice e contexto para agentes | [MCP e ferramentas para agentes](mcp/README.md) |
+| Planos, decisões e retomada de tarefas | [A7 Operator Engine](../../tools/a7_operator_engine/README.md) |
+| Ambiente de execução do operador universal | [A7 Execution Environment](../../tools/a7_execution_environment/README.md) |
 | VPS, Docker, fila, workflows, release e serviços | [Operação](operations/README.md) |
 | Receitas, referências, fixtures e projetos de jogo | [Assets](assets/README.md) |
 | Contratos, arquitetura, histórico e documentação | [Documentação](documentation/README.md) |

@@ -5,7 +5,10 @@ import json
 import os
 import re
 
-from workspace import _directory, _read, canonical, digest
+if __package__:
+    from .workspace import _directory, _read, canonical, digest
+else:
+    from workspace import _directory, _read, canonical, digest
 
 SCHEMA = "A7_EXECUTION_ATTEMPT_AUDIT_V1"
 NAME = re.compile(r"(a7-check-[a-f0-9]{32})\.(intent|result)\.json\Z")

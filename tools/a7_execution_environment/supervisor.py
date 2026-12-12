@@ -1,4 +1,5 @@
 """Opt-in local Docker supervisor for typed, read-only checks on Linux."""
+from contextlib import contextmanager
 from dataclasses import dataclass
 import math
 import os
@@ -12,9 +13,13 @@ import time
 import uuid
 import json
 
-import adapters
-import attempts
-from workspace import canonical
+if __package__:
+    from . import adapters, attempts
+    from .workspace import canonical
+else:
+    import adapters
+    import attempts
+    from workspace import canonical
 
 DOCKER = "/usr/bin/docker"
 HOST = "unix:///var/run/docker.sock"
@@ -22,6 +27,10 @@ HOST = "unix:///var/run/docker.sock"
 
 class Blocked(RuntimeError):
     """No successful receipt: inspect named container before retrying."""
+
+
+class ImageUnavailable(Blocked):
+    """Image inspection failed before publication of any container intent."""
 
 
 @dataclass(frozen=True)
@@ -120,17 +129,38 @@ def run(request, workspace, policy):
     """Trusted supervisor entrypoint; policy/workspace are not task parameters."""
     adapters.prepare(request)
     policy.validate()
+    with session(workspace) as (_, dispatch):
+        return dispatch(request, policy)
+
+
+@contextmanager
+def session(workspace):
+    """Keep the same supervisor lease across orchestration and tool calls."""
     with attempts.lease(workspace) as task_fd:
-        audit = attempts.scan_locked(task_fd, workspace.identity)
-        if audit["status"] != "clear":
-            raise Blocked("attempt history requires reconciliation")
-        return _run_locked(request, workspace, policy)
+        active = True
+
+        def dispatch(request, policy, *, attempt_id=None):
+            if not active:
+                raise Blocked("session ended")
+            adapters.prepare(request)
+            policy.validate()
+            audit = attempts.scan_locked(task_fd, workspace.identity)
+            if audit["status"] != "clear":
+                raise Blocked("attempt history requires reconciliation")
+            token = uuid.uuid4().hex if attempt_id is None else attempt_id
+            if not isinstance(token, str) or not re.fullmatch(r"[a-f0-9]{32}", token):
+                raise ValueError("invalid supervisor attempt id")
+            return _run_locked(request, workspace, policy, "a7-check-" + token)
+
+        try:
+            yield task_fd, dispatch
+        finally:
+            active = False
 
 
-def _run_locked(request, workspace, policy):
+def _run_locked(request, workspace, policy, name):
     work = workspace.root / workspace.task_id / "work"
     uid, gid = os.geteuid(), os.getegid()
-    name = "a7-check-" + uuid.uuid4().hex
     command = adapters.prepare(request)
     args = create_args(command, policy, work, name, uid, gid)
     args[1:1] = ["--label", "com.softdown.a7.task=" + workspace.task_id]
@@ -148,9 +178,12 @@ def _run_locked(request, workspace, policy):
         def docker(tail, timeout=30):
             return capture([DOCKER, "--config", config, "--host", HOST, *tail], env, timeout)
 
-        volumes = docker(["image", "inspect", "--format", "{{json .Config.Volumes}}", policy.image_id])
+        try:
+            volumes = docker(["image", "inspect", "--format", "{{json .Config.Volumes}}", policy.image_id])
+        except OSError as exc:
+            raise ImageUnavailable("local Docker unavailable") from exc
         if not _ok(volumes) or volumes["stdout"].strip() not in (b"null", b"{}"):
-            raise Blocked("image unavailable or declares volumes")
+            raise ImageUnavailable("image unavailable or declares volumes")
         # Persist intent before any container creation. Missing final receipt is
         # an uncertain attempt, not permission to replay it.
         intent = workspace.publish("evidence", name + ".intent.json", canonical(attempt))
