@@ -1,0 +1,77 @@
+# A7 Execution Environment — preparação 0.1
+
+Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
+universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
+Dataset Forge, Painel e Solaris originais permanecem independentes.
+
+## Origem e escopo
+
+[PROVENANCE.json](PROVENANCE.json) fixa revisão e blob de cada arquivo
+reaproveitado. Toolbox de Softdown-prog/Painel; TaskRunner de
+Softdown-prog/Softload-engine-v4. A cópia do Dockerfile adapta somente
+default core, label de origem e usuário não-root no default. As camadas
+nomeadas conservam o comportamento de build do original. Não duplica
+serviços, API, instaladores administrativos ou CI.
+
+| Target | Ambiente |
+|---|---|
+| core | Ubuntu 24.04, Node 24, Python 3.13, TypeScript, Git/gh, pnpm, Yarn, gcc/g++, CMake, jq, ripgrep, clientes PostgreSQL/Redis |
+| languages | core + Go, Rust, Java, Ruby, PHP |
+| browser | languages + Playwright 1.56.1 e Chromium |
+| full | browser + ciência de dados, documentos e mídia; dependências ainda não travadas por hash |
+
+Default core; escolha target explicitamente. Imagens upstream fixadas
+por digest herdado; apt e dependências opcionais não são lock completo.
+A imagem ainda precisa de build, teste de compatibilidade sem AVX,
+medição de disco/RAM e revisão de dependências. Não instalar full
+automaticamente. Respeitar os lockfiles dos projetos.
+
+## Validação local (operador humano, sem deploy)
+
+Na raiz do checkout:
+
+~~~sh
+cd tools/a7_execution_environment
+docker build --target core -t a7-execution:core .
+docker run --rm --init --read-only --network none --cap-drop ALL \
+  --security-opt no-new-privileges:true --user 61110:61110 \
+  --pids-limit 128 --memory 1024m --memory-swap 1024m --cpus 2 \
+  --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+  -v "$PWD/dev-toolbox/smoke.sh:/smoke.sh:ro" \
+  a7-execution:core sh /smoke.sh core
+cd solaris
+node --test
+~~~
+
+Exemplo de recursos para smoke, não configuração da VPS nem teto de
+treino. Build exige downloads. Execução offline por padrão, sem
+docker.sock, credenciais, root ou volumes de produção. Para browser,
+usar target browser e --shm-size 384m; smoke herdado usa Chromium
+--no-sandbox, restrito ao teste sintético sem rede no container isolado.
+Não usar esse smoke para aprovar navegação de conteúdo não confiável.
+O Dockerfile não configura sozinho a segurança do host.
+
+## Solaris: reutilização seletiva
+
+solaris/src contém o TaskRunner original e as duas dependências internas
+(errors/logger), sem npm externo nem Gemini. Teste usa capability
+determinística fictícia. O TaskRunner recebe um router confiável por
+injeção, despacha UMA ação, padroniza resultado e mede duração. Erros de
+roteamento propagam; falhas da capability são retornadas como ok:false.
+Não é uma máquina de estados persistente, nem uma política de segurança.
+Não expor o logger legado a erros com credenciais ou dados privados.
+
+Não importados: modo full de permissões, workspace legado (checagem
+textual não resolve symlinks), shell livre, GitHub com credenciais,
+Google Cloud e pipeline que chama Gemini por arquivo. Reaproveitamento
+dessas capacidades requer adaptação isolada e testes próprios.
+
+## Entrega ao Codex
+
+Ler [HANDOFF.md](HANDOFF.md). O futuro motor Python deve usar capacidades
+tipadas e aprovadas, sem depender de Node para executar cada etapa.
+TaskRunner serve como componente de referência para adaptadores JS;
+evitar criar uma segunda orquestração concorrente.
+
+Estado: portabilidade de código-fonte, sem instalação, CI, treino ou
+homologação. Nenhuma execução autônoma em produção habilitada.
