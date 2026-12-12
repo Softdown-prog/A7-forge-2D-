@@ -599,6 +599,44 @@ Checkout local indisponível por DNS. Nenhum workflow, infraestrutura
 VPS, modelo, checkpoint ou Dataset Forge alterado. A primeira campanha
 real permanece pendente.
 
+## Incremento V1.14 — propostas de parâmetros geométricos
+
+propose-parameters usa journal e artefatos auditados da execução
+original, com pedido A7_OPERATOR_PARAMETER_REQUEST_V1: schema,
+source_journal_sha256 (hash de bytes do journal), layer_id, action,
+metric, desired e tolerance. A ação é explícita, podendo vir de uma
+decisão anterior; não é selecionada por este solver. A partir da
+medida do PNG calcula o resíduo até a meta escalar. Para offset
+(bbox_center_x/y), soma o resíduo ao eixo; para parameters
+(bbox_width/height), soma metade do resíduo ao raio correspondente.
+No círculo o ajuste de raio altera ambos os eixos.
+
+Limita piloto a uma camada opaca, preenchida, sem traço, círculo ou
+elipse sem rotação; verifica coerência da geometria e PNG, margens
+da autoria e da área renderizada, raio mínimo de dois pixels,
+passo máximo 0,25 para deslocamento e 0,125 para raio. Recusa
+clipping e casos fora do domínio sem clamp, sem alterar a meta.
+Dentro da tolerância, retorna already_within_tolerance. Fora dela,
+retorna proposal_requires_render, mudança compatível com feedback V1.5,
+plano candidato e hashes, medidas anteriores e previsão geométrica
+contínua. Não confundir previsão com medida de rasterização.
+
+```sh
+python -m visitor_forge_2d.dataset_operator propose-parameters \
+  --journal attempt.jsonl --artifacts candidate-out \
+  --request parameter-request.json --output parameter-proposal.json
+```
+
+O responsável deve revisar a proposta, congelar critérios e feedback,
+executar novo candidato e comparar com evaluate-correction. Não
+autoriza execução automática, não cria aprovação nem aprende valores;
+a fórmula é baseline determinístico para futuros métodos aprendidos.
+Nenhuma imagem-alvo, resultado posterior ou referência privada entra
+no cálculo. Dois testes sintéticos novos cobrem propostas de
+deslocamento/raio (círculo/elipse), comparação, no-op e rejeições.
+Não executados nesta revisão; sem homologação do painel real,
+sem treino, sem alteração da VPS ou dos modelos anteriores.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

@@ -938,6 +938,98 @@ def prepare_decision_campaign():
             "executed": False, "training_eligible": False, **FLAGS}
 
 
+
+PARAMETER_REQUEST = "A7_OPERATOR_PARAMETER_REQUEST_V1"
+PARAMETER_PROPOSAL = "A7_OPERATOR_PARAMETER_PROPOSAL_V1"
+
+
+def propose_parameters(raw, artifacts, request):
+    """One analytic correction from a verified source PNG and a declared scalar goal.
+
+    Limited to one filled, visible, unrotated circle/ellipse. No target image,
+    learned weights, clipping workaround, network request or auto-execution.
+    """
+    audit = audit_trajectory(raw, artifacts)
+    require(audit["artifacts_verified"], "verified source candidate required")
+    fields(request, ("schema", "source_journal_sha256", "layer_id", "action", "metric",
+                     "desired", "tolerance"))
+    require(request["schema"] == PARAMETER_REQUEST
+            and request["source_journal_sha256"] == audit["journal_sha256"],
+            "parameter request binding mismatch")
+    action, metric = request["action"], request["metric"]
+    allowed = {"offset": ("bbox_center_x", "bbox_center_y"),
+               "parameters": ("bbox_width", "bbox_height")}
+    require(action in allowed and metric in allowed[action], "unsupported action/metric")
+    desired, tolerance = request["desired"], request["tolerance"]
+    require(all(type(v) in (int, float) and 0 <= v <= 1 for v in (desired, tolerance)),
+            "invalid scalar requirement")
+    plan = strict_json(raw.splitlines()[0])["data"]["plan"]
+    require(len(plan["layers"]) == 1, "parameter pilot requires a single layer")
+    layer = plan["layers"][0]
+    family = layer["family"]
+    require(layer["id"] == request["layer_id"] and family in ("circle", "ellipse")
+            and layer["visible"] and layer["opacity"] == 1
+            and layer["style"]["fill"] is not None and layer["style"]["stroke"] is None,
+            "unsupported layer for analytic parameter proposal")
+    def geometry(current):
+        params = current["parameters"]
+        fields(params, ("center", "radius") if family == "circle" else ("center", "radii", "angle"))
+        if family == "ellipse":
+            require(type(params["angle"]) in (int, float) and params["angle"] == 0,
+                    "rotated ellipses require another solver")
+        center = params["center"]
+        radii = [params["radius"]]*2 if family == "circle" else params["radii"]
+        for vector in (center, radii):
+            require(isinstance(vector, list) and len(vector) == 2
+                    and all(type(v) in (int, float) and 0 < v < 1 for v in vector),
+                    "invalid normalized geometry")
+        rendered = [c+o for c,o in zip(center, current["offset"])]
+        for c,r,v in zip(center, radii, rendered):
+            require(.01 <= c-r and c+r <= .99, "source geometry outside authoring margin")
+            require(r >= 2/plan["size"] and 2/plan["size"] <= v-r
+                    and v+r <= 1-2/plan["size"], "clipped or undersized geometry")
+        return {"bbox_center_x": rendered[0], "bbox_center_y": rendered[1],
+                "bbox_width": 2*radii[0], "bbox_height": 2*radii[1]}
+
+    ideal = geometry(layer)
+    measured, _ = _candidate_metrics(raw, artifacts)
+    # Refuse unexpected renderer behavior, rather than correcting the wrong object.
+    require(all(abs(measured[k]-v) <= 4/plan["size"] for k,v in ideal.items()),
+            "source PNG inconsistent with supported geometry")
+    report = {"schema": PARAMETER_PROPOSAL, "source_journal_sha256": audit["journal_sha256"],
+              "source_plan_sha256": audit["plan_sha256"], "request_sha256": digest(request),
+              "source_metrics": measured, "source_ideal_geometry": ideal,
+              "method": "analytic_bbox_residual_v1", "learned_parameters": False,
+              "execution_authorized": False, "training_eligible": False,
+              "target_used": False, **FLAGS}
+    residual = desired-measured[metric]
+    if abs(residual) <= tolerance:
+        return {**report, "status": "already_within_tolerance", "change": None,
+                "candidate_plan": None, "candidate_plan_sha256": None,
+                "candidate_ideal_geometry": None}
+    candidate = strict_json(canonical(plan))
+    new = candidate["layers"][0]
+    axis = 0 if metric in ("bbox_center_x", "bbox_width") else 1
+    if action == "offset":
+        require(abs(residual) <= .25, "translation exceeds pilot step; review required")
+        new["offset"][axis] += residual
+    else:
+        delta = residual/2
+        require(abs(delta) <= .125, "radius correction exceeds pilot step; review required")
+        if family == "circle":
+            new["parameters"]["radius"] += delta
+        else:
+            new["parameters"]["radii"][axis] += delta
+    candidate_sha = validate(candidate)
+    predicted = geometry(new)
+    require(abs(predicted[metric]-ideal[metric]-residual) <= 1e-9,
+            "analytic residual inconsistent")
+    change = {"layer_id": layer["id"], "replace": {action: new[action]}}
+    return {**report, "status": "proposal_requires_render", "change": change,
+            "candidate_plan": candidate, "candidate_plan_sha256": candidate_sha,
+            "candidate_ideal_geometry": predicted}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -947,6 +1039,9 @@ def main():
         proposal.add_argument("--" + key, type=Path, required=True)
     proposal.add_argument("--model-sha", required=True)
     proposal.add_argument("--layer-id", required=True)
+    parameter = sub.add_parser("propose-parameters")
+    for key in ("journal", "artifacts", "request", "output"):
+        parameter.add_argument("--" + key, type=Path, required=True)
     campaign = sub.add_parser("prepare-decision-campaign")
     campaign.add_argument("--output", type=Path, required=True)
     audit = sub.add_parser("audit-trajectory")
@@ -983,6 +1078,14 @@ def main():
     run.add_argument("--journal", type=Path, help="new private JSONL outside the output directory")
     args = parser.parse_args()
     try:
+        if args.command == "propose-parameters":
+            report = propose_parameters(_read_bounded(args.journal, MAX_TRAJECTORY),
+                                        args.artifacts, strict_json(_read_bounded(args.request, 65536)))
+            fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(canonical(report) + b"\n")
+            print(json.dumps({"status": report["status"], "sha256": digest(report)}))
+            return 0
         if args.command in ("propose-correction", "prepare-decision-campaign"):
             if args.command == "propose-correction":
                 context = strict_json(_read_bounded(args.context, 131072))

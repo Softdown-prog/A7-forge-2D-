@@ -122,5 +122,68 @@ class VPSCampaignTests(unittest.TestCase):
             self.assertFalse(report["training_eligible"])
 
 
+
+    def test_parameter_proposals_reduce_real_measured_residual_in_fixture(self):
+        campaign = op.prepare_decision_campaign()
+        cases = [next(c for c in campaign["cases"] if
+                      c["plan"]["layers"][0]["family"] == family
+                      and action in c["proposed_change"]["replace"])
+                 for family, action in (("circle", "offset"), ("circle", "parameters"),
+                                        ("ellipse", "parameters"))]
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, case in enumerate(cases):
+                with self.subTest(case=case["id"]):
+                    folder = Path(tmp) / str(index)
+                    folder.mkdir()
+                    before = folder / "before"
+                    raw = worker.attempt(before, case["plan"], GeometricFixture())
+                    action = next(iter(case["proposed_change"]["replace"]))
+                    request = {"schema": op.PARAMETER_REQUEST,
+                               "source_journal_sha256": hashlib.sha256(raw).hexdigest(),
+                               "layer_id": "shape", "action": action, **case["criteria"][0]}
+                    proposal = op.propose_parameters(raw, before, request)
+                    self.assertEqual(proposal["status"], "proposal_requires_render")
+                    self.assertFalse(proposal["learned_parameters"])
+                    self.assertFalse(proposal["execution_authorized"])
+                    revised = proposal["candidate_plan"]
+                    self.assertEqual(op.validate(revised), proposal["candidate_plan_sha256"])
+                    self.assertEqual(op.strict_json((before / "plan.json").read_bytes()), case["plan"])
+                    feedback = {"schema": op.FEEDBACK, "journal_sha256": request["source_journal_sha256"],
+                                "verdict": "revise", "observations": [case["observation"]],
+                                "changes": [proposal["change"]]}
+                    record = op.record_feedback(raw, feedback, before)
+                    self.assertEqual(record["revision_plan"], revised)
+                    criteria = {"schema": op.CRITERIA,
+                                "source_journal_sha256": request["source_journal_sha256"],
+                                "feedback_sha256": op.digest(feedback), "metrics": case["criteria"]}
+                    after = folder / "after"
+                    retry = worker.attempt(after, revised, GeometricFixture())
+                    comparison = op.evaluate_correction(raw, feedback, retry, criteria, before, after)
+                    self.assertEqual(comparison["metric_outcome"], "improved")
+                    self.assertLessEqual(comparison["metrics"][0]["after_error"], 1e-9)
+
+    def test_parameter_noop_and_out_of_scope_rejected(self):
+        case = op.prepare_decision_campaign()["cases"][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            before = Path(tmp) / "before"
+            raw = worker.attempt(before, case["plan"], GeometricFixture())
+            measured, _ = op._candidate_metrics(raw, before)
+            request = {"schema": op.PARAMETER_REQUEST,
+                       "source_journal_sha256": hashlib.sha256(raw).hexdigest(),
+                       "layer_id": "shape", "action": "offset", "metric": "bbox_center_x",
+                       "desired": measured["bbox_center_x"], "tolerance": .025}
+            result = op.propose_parameters(raw, before, request)
+            self.assertEqual(result["status"], "already_within_tolerance")
+            self.assertIsNone(result["candidate_plan"])
+            for patch in ({"source_journal_sha256": "0"*64}, {"action": "style"},
+                          {"desired": .99}, {"layer_id": "other"}):
+                with self.assertRaises(ValueError):
+                    op.propose_parameters(raw, before, {**request, **patch})
+            # PNG tampering fails audit before any geometric proposal.
+            (before / "candidate.png").write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                op.propose_parameters(raw, before, request)
+
+
 if __name__ == "__main__":
     unittest.main()
