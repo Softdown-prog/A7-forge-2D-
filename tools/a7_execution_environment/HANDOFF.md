@@ -5,6 +5,14 @@ persistente na CPU após encerramento da sessão de chat. O ChatGPT planeja
 e revisa; o motor executa operações registradas; decisões inéditas
 retornam decision_required. Não confundir executor com modelo treinado.
 
+## Estado de entrada 0.7
+
+Branch `feat/a7-execution-environment`. Ler [REVIEW.md](REVIEW.md):
+42 testes Python e 3 Solaris aprovados localmente (Docker simulado).
+Não reimplementar workspace, adaptadores ou supervisor já existentes.
+Homologação Docker real e compatibilidade CPU são gates pendentes.
+O commit de revisão não altera modelos, serviços ou workflows.
+
 ## Pontos de entrada locais (não reauditar repositórios inteiros)
 
 - tools/a7_execution_environment/Dockerfile: toolbox portado.
@@ -40,6 +48,15 @@ SAC legado admite jobs de perfis específicos, não shell genérico.
 Não promover essa interface para operação universal sem nova revisão.
 
 ## Engenharia prioritária (não implementada nesta preparação)
+
+O trabalho do Codex começa por esta branch, não pela main anterior.
+Preservar o ambiente importado e reutilizar suas interfaces. A primeira
+entrega deve ser um ciclo persistente de cinco etapas, com autorização
+externa ao plano, sem credenciais do GitHub dentro dos containers.
+O motor pode usar runner simulado nos testes, mas não declarar
+homologação real. Se Docker local estiver disponível e autorizado,
+realizar o gate de REVIEW.md em ambiente descartável. Se não estiver,
+registrar o bloqueio e preservar os gates de qualidade.
 
 1. Módulo independente tools/a7_operator_engine; contrato JSON versionado,
    validação estrita, DAG, inputs/outputs tipados e autorização por tool.

@@ -1,4 +1,4 @@
-# A7 Execution Environment — preparação 0.6
+# A7 Execution Environment — preparação 0.7
 
 Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
 universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
@@ -326,6 +326,13 @@ Não importados: modo full de permissões, workspace legado (checagem
 textual não resolve symlinks), shell livre, GitHub com credenciais,
 Google Cloud e pipeline que chama Gemini por arquivo. Reaproveitamento
 dessas capacidades requer adaptação isolada e testes próprios.
+
+## Revisão integrada (0.7)
+
+[REVIEW.md](REVIEW.md) consolida 42 testes Python e 3 Solaris aprovados
+em Linux local. Inclui duas novas regressões de integração, com
+reabertura de workspace e auditoria de recibos. Docker simulado,
+homologação real pendente. Nenhum comportamento existente alterado.
 
 ## Entrega ao Codex
 
