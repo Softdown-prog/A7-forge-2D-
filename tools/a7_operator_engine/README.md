@@ -339,3 +339,53 @@ Os dois novos blobs correspondem aos testados. Acrescentada
 regressão integrada no motor/CLI, ainda não executada nesta
 revisão. Checkout direto indisponível por DNS; sem Docker real,
 CI remoto, promoção, treinamento ou alteração de infraestrutura.
+
+## Materialização da árvore candidata (ciclo 2.6)
+
+[repair_tree.py](repair_tree.py) materializa uma cópia do snapshot
+admitido em outputs/repair-<proposal_sha256>.tree, sem executar código.
+Exige autorização distinta A7_OPERATOR_REPAIR_TREE_GRANT_V1: os
+mesmos campos do grant de estágio, schema próprio e artifact_sha256
+correspondente ao arquivo candidato já publicado. A autoridade é
+externa e administrativa; nenhum plano gera ou concede o grant.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-tree "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA" \
+  --tree-grant "$TREE_GRANT"
+~~~
+
+Reutiliza auditoria, lease, snapshot, proposta e artefato. A função
+snapshot.manifest expõe o mapa que já fundamentava o hash canônico
+do snapshot (caminhos de arquivos e seus SHA-256, diretórios null);
+snapshot.snapshot mantém o mesmo contrato de hash. A cópia inclui
+arquivos binários e diretórios vazios; não segue symlinks, não aceita
+hardlinks nem preserva metadados de execução/permissões, como já
+ocorria na admissão. Não é checkout Git completo nem sandbox.
+
+O mapa esperado é o original com exatamente um hash substituído.
+Antes de publicar A7_OPERATOR_REPAIR_TREE_V1, compara a árvore
+candidata inteira e confirma o original intacto. A identidade inclui
+hashes do snapshot original/candidato, proposta, recibo anterior
+e artefato, além da lista de caminhos modificados. Recibo canônico
+publicado sem sobrescrita em outputs/repair-<sha>.tree.json.
+Repetição somente aceita árvore íntegra e recibo correspondente;
+não completa ou remove uma árvore parcial após falha. A intervenção
+de reconciliação continua administrativa. A avaliação futura deverá
+montar apenas a árvore autorizada, não outputs/ ou a raiz da tarefa.
+
+Cópia integral consome espaço de disco e faz varreduras completas.
+Pressupõe snapshot privado e quiescente, filesystem Linux e UID
+administrativo confiável. Não preserva metadados não representados
+no manifesto, não garante isolamento de código e não declara
+correção, teste de projeto, publicação ou treino aprovados.
+A equivalência de critérios e os resultados antes/depois são
+a próxima etapa, com autorização e evidência próprias.
+
+Validação local 2.6: 7/7 novos testes e 7/7 regressões de stage
+(14/14, 0,162 s, Linux não-root, nenhum skip). Filesystem, workspace,
+snapshot e proposta reais; auditoria administrativa simulada.
+Teste de interrupção usa falha injetada, não queda de energia.
+Os blobs de repair_tree, testes e snapshot foram conferidos contra
+os arquivos locais. Regressão integrada do motor/CLI ampliada, ainda
+não executada. Sem Docker, CI remoto, treino, deploy ou mudança da VPS.

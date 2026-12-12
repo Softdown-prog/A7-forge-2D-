@@ -179,6 +179,19 @@ class OperatorTests(unittest.TestCase):
         compile(changed, "main.py", "exec")
         self.assertEqual((self.task / "work/main.py").read_bytes(), original)
         self.assertEqual(snapshot.snapshot(self.task / "work"), self.plan["snapshot_sha256"])
+        from tools.a7_operator_engine import repair_tree
+        tree_grant = dict(grant, schema=repair_tree.GRANT, artifact_sha256=artifact["sha256"])
+        tree_file = self.root.parent / "tree-grant"
+        tree_file.write_bytes(canonical(tree_grant))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            tree_result = repair_tree.materialize(*args, tree_grant)
+        self.assertEqual(json.loads(subprocess.check_output(
+            [*self.cli, "repair-tree", *cli_args, "--tree-grant", tree_file])), tree_result)
+        tree = self.task / "outputs" / tree_result["tree"]["name"]
+        self.assertEqual(snapshot.snapshot(tree), tree_result["candidate_snapshot_sha256"])
+        self.assertEqual((tree / "main.py").read_bytes(), changed)
+        self.assertEqual(tree_result["changed_paths"], ["main.py"])
+        self.assertEqual(snapshot.snapshot(self.task / "work"), self.plan["snapshot_sha256"])
         self.assertEqual(journal.status(self.root, "pilot"), before)
 
     def test_invalid_python_fail_policy(self):

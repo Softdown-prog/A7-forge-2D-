@@ -54,9 +54,10 @@ O ciclo 2.4 acrescenta a baseline pura A7_OPERATOR_REPAIR_PROPOSAL_V1,
 com regras restritas de Python e TypeScript e abstenção. O ciclo 2.5 vincula bytes
 reais ao snapshot auditado sob lease e permite preparar um artefato
 privado de arquivo candidato com grant separado. Nem o contexto nem
-a proposta são autorizações. Próximo: materializar árvore candidata
-isolada e comparar critérios e evidências antes/depois, incluindo
-regressões, com o original preservado. Comparar com futuras propostas aprendidas.
+a proposta são autorizações. O ciclo 2.6 materializa a árvore candidata com autorização própria,
+manifesto de delta exato e recibo privado. Próximo: avaliação pareada
+com os mesmos critérios, imagem e política, incluindo regressões,
+sem confundir verificadores de sintaxe com testes comportamentais. Comparar com futuras propostas aprendidas.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após

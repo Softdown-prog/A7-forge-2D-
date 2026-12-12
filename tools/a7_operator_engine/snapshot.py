@@ -7,7 +7,7 @@ import stat
 from ..a7_execution_environment.workspace import READ_FLAGS, canonical, digest, require
 
 
-def snapshot(source, target=None):
+def manifest(source, target=None):
     source = Path(source)
     require(source.is_absolute() and source.resolve(strict=True) == source, "unsafe snapshot root")
     if target is not None:
@@ -48,7 +48,11 @@ def snapshot(source, target=None):
                 os.fsync(dest)
             finally:
                 os.close(dest)
-    return digest(canonical(entries))
+    return entries
+
+
+def snapshot(source, target=None):
+    return digest(canonical(manifest(source, target)))
 
 
 def verify(work, plan):
