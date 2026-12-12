@@ -577,6 +577,28 @@ adicionados. Nenhum treinamento ou avaliação real efetuado; aguardando
 evidências revisadas. A configuração VPS fica pendente por decisão do
 proprietário. Não usar relatórios sintéticos como resultados reais.
 
+## Incremento V1.13 — revisão de contratos e campanha sintética
+
+Corrige o transporte sintético que não anunciava elipses, embora
+preflight V1.11 exija uma. O double específico da campanha desenha
+círculos e elipses sem rotação via Pillow e respeita deslocamento e
+raios; o transporte original de PNG fixo continua para testes de
+integridade. Novo teste percorre os 40 pares em quarentena, verifica
+grupos/partições e resultados métricos; preflight sintético deve atingir
+critérios sem ser aprovado. Não usar esse double como substituto do
+Dataset Forge ou como evidência de treino. Nenhum gate foi reduzido.
+
+prepare_goal passa a exigir cardinalidade coerente com o descritor
+e foundation_authoring: polígono regular 5..10 lados, polilinha 3..6
+vértices, triângulo/quadrática 3 pontos e cúbica 4. Recusa inconsistência
+antes de gerar plano; a validação completa da geometria continua no
+motor upstream. Contratos anteriores de plano/journal preservados.
+
+Revisão estática e dois novos testes; não executados nesta sessão.
+Checkout local indisponível por DNS. Nenhum workflow, infraestrutura
+VPS, modelo, checkpoint ou Dataset Forge alterado. A primeira campanha
+real permanece pendente.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.

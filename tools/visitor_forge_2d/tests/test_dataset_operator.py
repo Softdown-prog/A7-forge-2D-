@@ -35,16 +35,26 @@ class Fixture:
             return {"api_version": 1, "automatic_promotion": False, "version": "fixture",
                     "geometry_authoring": {"schema": op.GEOMETRY, "endpoint": op.AUTHOR,
                         "raster": False, "foundation": {"program": op.PROGRAM, "families": {
-                        "rectangle": ["origin", "width", "height"], "circle": ["center", "radius"]}}},
+                        "rectangle": ["origin", "width", "height"], "circle": ["center", "radius"],
+                        "ellipse": ["center", "radii", "angle"]}}},
                     "foundation_composition": {"schema": op.COMPOSITION, "resultSchema": op.PREVIEW,
-                        "endpoint": op.RENDER, "persistent": False, "families": ["rectangle", "circle"],
+                        "endpoint": op.RENDER, "persistent": False, "families": ["rectangle", "circle", "ellipse"],
                         "sizeRange": [32, 1024], "supersamples": [1, 2, 4]}}
         if endpoint == op.AUTHOR:
             family = payload["source"]["family"]
             params = payload["source"]["parameters"]
-            commands = ([{"op": "rect", "args": params["origin"] + [params["width"], params["height"]]}]
-                        if family == "rectangle" else [{"op": "arc", "args": params["center"] +
-                        [params["radius"], 0, 6.283185307179586, False]}, {"op": "closePath", "args": []}])
+            if family == "rectangle":
+                commands = [{"op": "rect", "args": params["origin"] + [params["width"], params["height"]]}]
+            elif family == "circle":
+                commands = [{"op": "arc", "args": params["center"] +
+                             [params["radius"], 0, 6.283185307179586, False]},
+                            {"op": "closePath", "args": []}]
+            elif family == "ellipse":
+                commands = [{"op": "ellipse", "args": params["center"] + params["radii"] +
+                             [params["angle"], 0, 6.283185307179586, False]},
+                            {"op": "closePath", "args": []}]
+            else:
+                raise ValueError("unsupported fixture family")
             program = {"schema": op.PROGRAM, "coordinates": "normalized_xy_y_down", "commands": commands}
             return {"schema": op.GEOMETRY, "kernel": "foundation", "art_approved": False,
                     "training_approved": False, "result": {"family": family, "program": program,
@@ -236,6 +246,31 @@ class OperatorTests(unittest.TestCase):
                 self.assertEqual(prepared["layers"][0]["family"], family)
                 self.assertEqual(prepared["layers"][0]["parameters"], params)
                 self.assertEqual(routing["routes"][0]["parameter_source"], "explicit")
+
+    def test_goal_rejects_topology_cardinality_mismatch(self):
+        cases = [
+            ({"topology": "closed", "boundary": "linear", "regular": True, "corners": "5-10"},
+             {"center": [.5, .5], "radius": .2, "angle": 0, "sides": 4}),
+            ({"topology": "open", "boundary": "linear", "segments": "multiple"},
+             {"vertices": [[.2, .2], [.8, .8]]}),
+            ({"topology": "open", "boundary": "bezier", "degree": 2},
+             {"control_points": [[.2, .2], [.4, .7], [.6, .7], [.8, .2]]}),
+            ({"topology": "open", "boundary": "bezier", "degree": 3},
+             {"control_points": [[.2, .2], [.5, .8], [.8, .2]]}),
+            ({"topology": "closed", "boundary": "linear", "corners": 3},
+             {"vertices": [[.2, .2], [.2, .8], [.8, .8], [.8, .2]]}),
+        ]
+        for shape, parameters in cases:
+            with self.subTest(shape=shape):
+                g = plan()
+                g.update(schema=op.GOAL, seed=1, layers=g["layers"][:1])
+                layer = g["layers"][0]
+                del layer["family"]
+                layer.update(shape=shape, parameters=parameters)
+                if shape["topology"] == "open":
+                    layer["style"] = {"fill": None, "stroke": [255, 0, 0, 255], "stroke_width": 2}
+                with self.assertRaises(ValueError):
+                    op.prepare_goal(g)
 
     def test_goal_rejects_ambiguity_and_missing_model(self):
         g = plan()

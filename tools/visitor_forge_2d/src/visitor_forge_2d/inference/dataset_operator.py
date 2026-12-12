@@ -411,6 +411,19 @@ def prepare_goal(goal, model_raw=None, expected_model_sha=None):
             source = "foundation_distribution"
         else:
             fields(params, keys)
+            # The descriptor must agree with the actual topology. Keep the
+            # same cardinalities as Dataset Forge's foundation authoring API.
+            if family == "regular_polygon":
+                require(type(params["sides"]) is int and 5 <= params["sides"] <= 10,
+                        "regular polygon requires 5..10 sides")
+            elif family == "polyline":
+                require(isinstance(params["vertices"], list) and 3 <= len(params["vertices"]) <= 6,
+                        "polyline requires 3..6 vertices")
+            elif family in ("quadratic", "cubic", "triangle"):
+                key = "vertices" if family == "triangle" else "control_points"
+                count = 4 if family == "cubic" else 3
+                require(isinstance(params[key], list) and len(params[key]) == count,
+                        "invalid topology cardinality")
             source = "explicit"
         # Paint requirements must not be silently changed for open paths.
         fields(layer["style"], ("fill", "stroke", "stroke_width"))
