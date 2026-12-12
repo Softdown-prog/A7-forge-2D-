@@ -8,6 +8,8 @@ retornam decision_required. Não confundir executor com modelo treinado.
 ## Pontos de entrada locais (não reauditar repositórios inteiros)
 
 - tools/a7_execution_environment/Dockerfile: toolbox portado.
+- tools/a7_execution_environment/probe.py: descoberta local de ferramentas, contrato
+  A7_EXECUTION_CAPABILITIES_V1; não equivale à autorização de execução.
 - solaris/src/core/task-runner.js: despacho unitário do Solaris.
 - tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py:
   autoria, execução e journals visuais.

@@ -1,4 +1,4 @@
-# A7 Execution Environment — preparação 0.1
+# A7 Execution Environment — preparação 0.2
 
 Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
 universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
@@ -50,6 +50,46 @@ usar target browser e --shm-size 384m; smoke herdado usa Chromium
 --no-sandbox, restrito ao teste sintético sem rede no container isolado.
 Não usar esse smoke para aprovar navegação de conteúdo não confiável.
 O Dockerfile não configura sozinho a segurança do host.
+
+
+## Descoberta de capacidades (0.2)
+
+probe.py é uma sondagem Python stdlib, sem chamadas a IA ou instalação.
+A7_EXECUTION_CAPABILITIES_V1 retorna perfil, ferramentas, versão observada
+(quando reconhecível), prefixo esperado, status e flags AVX/AVX2.
+Os perfis são cumulativos; a lista de argumentos e PATH são fixos.
+Não lê código de projetos, não transmite logs brutos ou credenciais.
+Usar somente binários confiáveis da imagem. Timeout de cinco segundos
+aplica-se à consulta de versão, não a tarefas de processamento.
+profile_matches significa apenas que as sondagens passaram; não
+comprova isolamento, treinamento, compilação, render ou integração
+remota. Ausência de flags em plataforma não suportada retorna null.
+Não confundir CPU observada localmente com a VPS.
+
+~~~sh
+cd tools/a7_execution_environment
+python3 -m unittest -v test_probe
+docker run --rm --init --read-only --network none --cap-drop ALL \
+  --security-opt no-new-privileges:true --user 61110:61110 \
+  --pids-limit 128 --memory 1024m --memory-swap 1024m --cpus 2 \
+  --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+  -v "$PWD/probe.py:/probe.py:ro" \
+  a7-execution:core python3 /probe.py --profile core
+~~~
+
+Exit 0: perfil corresponde; 2: divergência ou perfil CLI inválido.
+Uma divergência deve ser reportada ao planejador, não corrigida por
+instalação automática. A prova de capacidade real permanece o smoke
+herdado e a validação específica da ferramenta. A sondagem não consulta
+limites de memória e não substitui o supervisor de recursos.
+
+Validação local da revisão 0.2: cinco testes unitários passaram em
+ambiente Python local, blobs confrontados com os arquivos testados.
+Execução real da sondagem core no host local retornou profile_mismatch
+(exit 2), esperado por ausência de toolbox nas localizações fixas;
+AVX e AVX2 presentes nesse host, não na VPS necessariamente.
+Não há Docker neste ambiente e checkout Git direto falhou por DNS.
+Sem build, CI, teste VPS ou execução do operador.
 
 ## Solaris: reutilização seletiva
 
