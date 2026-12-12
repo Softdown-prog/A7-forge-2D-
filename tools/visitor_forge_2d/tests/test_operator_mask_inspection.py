@@ -151,5 +151,47 @@ class MaskTests(unittest.TestCase):
             self.assertEqual(f.calls,[])
 
 
+
+    def test_refinement_keeps_only_verified_gain(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p,f,raw,req = self._critique_fixture(root/"before")
+            request = {"schema":masks.REFINEMENT_REQUEST,"critique":req,
+                       "max_rounds":3,"max_tool_calls":100}
+            result = masks.refine(raw,root/"before",request,op.digest(request),f,root/"refine")
+            self.assertEqual(result["status"],"criteria_met")
+            self.assertTrue(result["accepted_rounds"])
+            self.assertFalse(result["training_eligible"])
+            self.assertFalse(result["runtime_promotion"])
+            latest = root/"refine"/result["last_verified_candidate"]
+            self.assertEqual(op.validate(op.strict_json((latest/"plan.json").read_bytes())),
+                             result["last_verified_plan_sha256"])
+            self.assertEqual(op.strict_json((root/"before"/"plan.json").read_bytes()),p)
+            self.assertTrue((root/"refine"/"round-01"/"before"/"proposal.json").is_file())
+            self.assertTrue((root/"refine"/"round-01"/"after"/"evaluation.json").is_file())
+            with self.assertRaises(FileExistsError):
+                masks.refine(raw,root/"before",request,op.digest(request),f,root/"refine")
+
+    def test_refinement_budget_and_request_binding(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p,f,raw,req = self._critique_fixture(root/"before")
+            request = {"schema":masks.REFINEMENT_REQUEST,"critique":req,
+                       "max_rounds":2,"max_tool_calls":1}
+            f.calls.clear()
+            with self.assertRaises(ValueError):
+                masks.refine(raw,root/"before",request,"0"*64,f,root/"invalid")
+            self.assertEqual(f.calls,[])
+            self.assertFalse((root/"invalid").exists())
+            with self.assertRaises(RuntimeError):
+                masks.refine(raw,root/"before",request,op.digest(request),f,root/"blocked")
+            report = op.strict_json((root/"blocked"/"refinement.json").read_bytes())
+            self.assertEqual(report["status"],"blocked")
+            self.assertEqual(report["tool_calls"],1)
+            self.assertEqual(report["last_verified_plan_sha256"],op.validate(p))
+            self.assertIsNone(report["last_verified_candidate"])
+            self.assertEqual(report["accepted_rounds"],[])
+
+
 if __name__ == "__main__":
     unittest.main()

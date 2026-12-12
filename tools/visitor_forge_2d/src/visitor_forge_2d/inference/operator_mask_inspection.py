@@ -339,12 +339,140 @@ def evaluate_critique(raw, artifacts, request, expected_proposal_sha,
     return result,report,files
 
 
+
+REFINEMENT_REQUEST = "A7_OPERATOR_REFINEMENT_REQUEST_V1"
+REFINEMENT_REPORT = "A7_OPERATOR_REFINEMENT_REPORT_V1"
+
+
+def _save_evidence(root, values, files=None):
+    """Exclusive evidence directory; no overwrites or promotion."""
+    root.mkdir(mode=0o700)
+    payload = {name:op.canonical(value)+b"\n" for name,value in values.items()}
+    for name,raw in (files or {}).items():
+        op.require(name not in payload and Path(name).name == name, "invalid evidence filename")
+        payload[name] = raw
+    for name,raw in payload.items():
+        fd = os.open(root/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,"wb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+
+
+def refine(raw, artifacts, request, expected_request_sha, call, root):
+    """Explicitly authorized, bounded local refinement; keep last verified gain.
+
+    All criteria remain fixed across rounds. Neither predicted improvement nor
+    successful transport constitutes a verified gain or permission to promote.
+    """
+    from .operator_vps_campaign import attempt, save
+
+    op.fields(request,("schema","critique","max_rounds","max_tool_calls"))
+    op.require(request["schema"] == REFINEMENT_REQUEST
+               and op.digest(request) == op._hash(expected_request_sha),
+               "refinement request binding mismatch")
+    rounds, budget = request["max_rounds"],request["max_tool_calls"]
+    op.require(type(rounds) is int and 1 <= rounds <= 4
+               and type(budget) is int and 1 <= budget <= 256,
+               "invalid refinement budget")
+    frozen = op.strict_json(op.canonical(request["critique"]))
+    original, _ = _critique_request(raw,artifacts,frozen)
+    initial_sha = op.validate(original)
+    root = Path(root)
+    root.mkdir(mode=0o700)
+    save(root/"request.json",request)
+    used = 0
+    def counted(endpoint,payload=None):
+        nonlocal used
+        if used >= budget:
+            raise RuntimeError("refinement tool budget exhausted")
+        used += 1
+        return call(endpoint,payload)
+    current_raw,current_artifacts = raw,Path(artifacts)
+    current_sha = initial_sha
+    current_ref = None
+    accepted = []
+    history = []
+    visited = {initial_sha}
+    status = "round_limit_reached"
+    phase = "initial"
+    try:
+        for index in range(1,rounds+1):
+            folder = root/("round-%02d" % index)
+            folder.mkdir(mode=0o700)
+            active = {**frozen,"source_journal_sha256":sha(current_raw)}
+            save(folder/"critique-request.json",active)
+            phase = "propose"
+            proposal, inspection, files = critique(current_raw,current_artifacts,active,counted)
+            _save_evidence(folder/"before",{"proposal.json":proposal,"report.json":inspection},files)
+            entry = {"round":index,"source_plan_sha256":current_sha,
+                     "proposal_sha256":op.digest(proposal),"status":proposal["status"],
+                     "candidate_plan_sha256":proposal["candidate_plan_sha256"]}
+            history.append(entry)
+            if proposal["status"] == "already_within_criteria":
+                status = "criteria_met"
+                break
+            if proposal["status"] != "proposal_requires_render":
+                status = "no_improving_translation_found"
+                break
+            candidate_sha = proposal["candidate_plan_sha256"]
+            if candidate_sha in visited:
+                status = "repeated_plan"
+                entry["status"] = status
+                break
+            visited.add(candidate_sha)
+            # Proposal and original evidence are already durable before execution.
+            phase = "render"
+            retry_dir = folder/"retry"
+            retry = attempt(retry_dir,proposal["candidate_plan"],counted)
+            phase = "verify"
+            evaluation, measured, retry_files = evaluate_critique(
+                current_raw,current_artifacts,active,entry["proposal_sha256"],
+                retry,retry_dir,counted)
+            _save_evidence(folder/"after",{"evaluation.json":evaluation,
+                                            "report.json":measured},retry_files)
+            entry.update(status=evaluation["status"],evaluation_sha256=op.digest(evaluation),
+                         retry_journal_sha256=sha(retry))
+            if evaluation["status"] != "improved_without_regression":
+                status = "rejected_retry"
+                break
+            current_raw,current_artifacts = retry,retry_dir
+            current_sha = candidate_sha
+            current_ref = retry_dir.relative_to(root).as_posix()
+            accepted.append(index)
+            if evaluation["all_criteria_met"]:
+                status = "criteria_met"
+                break
+    except Exception as exc:
+        # Retain partial journals; never select the unfinished retry.
+        report = {"schema":REFINEMENT_REPORT,"status":"blocked",
+                  "failure_phase":phase,"failure_type":type(exc).__name__,
+                  "request_sha256":expected_request_sha,"source_plan_sha256":initial_sha,
+                  "last_verified_plan_sha256":current_sha,"last_verified_candidate":current_ref,
+                  "last_verified_journal_sha256":sha(current_raw),
+                  "accepted_rounds":accepted,"history":history,"tool_calls":used,
+                  "training_eligible":False,"artistic_improvement_verified":False,
+                  "runtime_promotion":False,"target_used":False,**op.FLAGS}
+        save(root/"refinement.json",report)
+        raise
+    report = {"schema":REFINEMENT_REPORT,"status":status,
+              "request_sha256":expected_request_sha,"source_plan_sha256":initial_sha,
+              "last_verified_plan_sha256":current_sha,"last_verified_candidate":current_ref,
+              "last_verified_journal_sha256":sha(current_raw),
+              "accepted_rounds":accepted,"history":history,"tool_calls":used,
+              "training_eligible":False,"artistic_improvement_verified":False,
+              "target_used":False,**op.FLAGS}
+    save(root/"refinement.json",report)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("journal","artifacts","request","output"):
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--origin",required=True)
-    parser.add_argument("--operation",choices=("inspect","critique","evaluate"),default="inspect")
+    parser.add_argument("--operation",choices=("inspect","critique","evaluate","refine"),default="inspect")
+    parser.add_argument("--request-sha")
     parser.add_argument("--proposal-sha")
     parser.add_argument("--retry-journal",type=Path)
     parser.add_argument("--retry-artifacts",type=Path)
@@ -356,6 +484,15 @@ def main():
         client = op.DatasetClient(args.origin,os.environ.get("A7_PANEL_TOKEN",""))
         extra = {}
         retry_args = (args.proposal_sha,args.retry_journal,args.retry_artifacts)
+        if args.operation == "refine":
+            op.require(all(v is None for v in retry_args) and args.request_sha is not None,
+                       "refinement requires pinned request and no retry arguments")
+            result = refine(raw,args.artifacts,request,args.request_sha,client,args.output)
+            print(json.dumps({"status":result["status"],"tool_calls":result["tool_calls"],
+                              "accepted_rounds":len(result["accepted_rounds"]),
+                              "result_sha256":op.digest(result)}))
+            return 0
+        op.require(args.request_sha is None,"unexpected refinement request hash")
         if args.operation == "evaluate":
             op.require(all(v is not None for v in retry_args),"retry and pinned proposal required")
             result,report,files = evaluate_critique(
@@ -383,7 +520,7 @@ def main():
                           "result_sha256":op.digest(result)}))
         return 0
     except (ValueError,TypeError,KeyError,OSError,IndexError,AttributeError,
-            ImportError,OverflowError,RecursionError,StopIteration) as exc:
+            ImportError,OverflowError,RecursionError,StopIteration,RuntimeError) as exc:
         parser.exit(2,"Mask inspection blocked ("+type(exc).__name__+")\n")
 
 

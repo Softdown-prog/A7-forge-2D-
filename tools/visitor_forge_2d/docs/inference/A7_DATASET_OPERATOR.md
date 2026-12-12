@@ -802,6 +802,44 @@ critérios e rejeições). Não executados nesta sessão. Não altera
 VPS, workflow, Dataset Forge ou treinadores. Homologação real
 continua pendente.
 
+## Incremento V1.19 — ciclo de refinamento limitado e auditável
+
+--operation refine exige A7_OPERATOR_REFINEMENT_REQUEST_V1,
+contendo schema, critique (pedido V1.18 completo congelado),
+max_rounds (1..4) e max_tool_calls (1..256). O chamador fornece
+--request-sha com digest canônico do pedido, autorização explícita
+para executar o ciclo experimental. Não é autorização de promoção.
+
+Cada rodada preserva o pedido, proposta, relatório e máscaras
+originais antes de executar a nova receita. Usa attempt existente
+(journal, receita, recibo e PNG) e evaluate_critique V1.18 para
+verificar ganho sem regressão. Só seleciona o retry se o resultado
+medido melhorar. Mantém todos os critérios, limiar alfa, camada
+móvel e busca congelados; só atualiza o hash do journal de origem.
+Não sobrescreve fontes nem descarta tentativas rejeitadas.
+O orçamento inclui capabilities, autoria e renderização, inclusive
+repetições de inspeção para reproduzir a proposta. Não altera
+limites da VPS nem usa GPU.
+
+```sh
+python -m visitor_forge_2d.operator_mask_inspection \
+  --operation refine --journal attempt.jsonl --artifacts before \
+  --request refinement-request.json --request-sha HASH_CANONICO \
+  --origin ORIGEM_AUTORIZADA --output refinement-run
+```
+
+Interrompe em criteria_met, no_improving_translation_found,
+rejected_retry, repeated_plan ou round_limit_reached. Falha de
+transporte, auditoria ou orçamento gera blocked com etapa e tipo
+de erro e propaga a exceção; diretório parcial permanece para
+diagnóstico. refinement.json referencia apenas o último candidato
+verificado (null indica origem externa), hash e journal, rodadas
+aceitas e histórico. Não há retomada automática nem garantia de
+ótimo global. Uma nova execução exige diretório novo e pedido
+explícito. Não mede qualidade artística, não treina, não publica
+asset. Dois testes adicionados para ganho, persistência, orçamento
+e binding, não executados nesta sessão. Integração real pendente.
+
 ## Próximos incrementos
 
 - Homologar com painel real e comparar receita/PNG com chamada direta.
