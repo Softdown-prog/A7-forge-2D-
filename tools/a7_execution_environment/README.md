@@ -1,4 +1,4 @@
-# A7 Execution Environment — preparação 0.4
+# A7 Execution Environment — preparação 0.5
 
 Ambiente opt-in de execução para futuro A7 Operator Engine. Não é o motor
 universal, serviço de produção ou modelo de linguagem. A7 visual, Audio Lab,
@@ -209,6 +209,65 @@ não execução, SHA Git, parâmetros rejeitados e recibos testados.
 As versões Node/TS locais não são as da imagem; runner dos testes
 resolve binários locais, não comprova os caminhos fixos na imagem.
 Docker, supervisor produtivo, VPS e integração com planos pendentes.
+
+
+## Supervisor Docker opt-in (0.5)
+
+supervisor.py conecta adapters.execute a uma imagem local identificada
+por ID sha256 (não tag mutável), via /usr/bin/docker e socket Unix local.
+Policy é fornecida exclusivamente pelo supervisor confiável, nunca pelo
+plano: CPU, RAM, PIDs, tmpfs e duração por operação configuráveis.
+Timeout de 30 s para comandos administrativos Docker; não é um teto de
+duração de processamento. Não altera recursos do host ou serviços ativos.
+
+Pré-requisitos: daemon Docker local rootful confiável, sem remapeamento
+de UID/GID, administrador que autoriza a conta de serviço a usar Docker,
+imagem previamente construída e revisada (sem volumes declarados),
+workspace privado estável e quiescente, UID/GID não-root do supervisor
+compatíveis com work. A conta com acesso ao Docker é privilegiada em
+relação ao host; nunca conceder esse acesso ao modelo ou ao código
+analisado. Não montar segredos, volumes de produção, diretório inteiro
+da tarefa ou socket Docker no container. Não usar com daemon remoto.
+Políticas do daemon/runtime e conteúdo da imagem precisam de revisão.
+
+run(request, workspace, policy) verifica o pedido e o workspace,
+inspeciona a imagem, publica intenção em evidence/ e cria um container
+com nome único e labels A7. Usa --pull=never, rede none, raiz e montagem
+work somente leitura, bind-recursive=disabled, UID/GID não-root, cap-drop
+ALL, no-new-privileges, tmpfs limitado e limites explícitos de recursos.
+Não aceita shell livre. O CLI recebe ambiente mínimo e config temporária.
+Apenas verificações de leitura nesta versão.
+
+Captura stdout/stderr simultaneamente com limite de 1 MiB por stream,
+sem log persistente do daemon. Timeout/overflow encerra o grupo do CLI
+e exige remoção do container por ID. Em término normal confere estado
+exited e código de saída por inspect. OOM é informado quando observado.
+Resultado só é publicado após remoção confirmada pelo CLI. O relatório
+contém hashes e tamanhos dos streams (prefixos capturados em abortos),
+não seu texto. Não é verificação independente do isolamento.
+
+A7_EXECUTION_ATTEMPT_V1 registra nome do container, vínculo do workspace,
+imagem e hashes antes de create. A7_EXECUTION_SUPERVISOR_V1 acrescenta
+política, ID, motivo, recibo de intenção e confirmação de remoção ao
+resultado do adaptador. O recibo final é armazenado via Workspace.publish.
+Falha de criação, estado ou remoção deixa tentativa incerta, sem
+resultado de sucesso. Não repetir automaticamente; reconciliar nome/ID
+e labels com o daemon. Uma queda abrupta do supervisor ainda pode deixar
+container ativo: lock, reconciliação automatizada, supervisor de serviço
+e recuperação após reinício pertencem à etapa do motor universal.
+
+~~~sh
+cd tools/a7_execution_environment
+# Rodar como usuário não-root, sem Docker necessário para esta suíte.
+python3 -m unittest -v test_supervisor
+~~~
+
+Validação 0.5: dez testes locais passaram em Linux, como usuário
+não-root, com adapters.py e workspace.py conferidos por blob.
+Captura, timeout e excesso de saída exercitam processos Python reais;
+lifecycle Docker, respostas e falhas são simulados. Não há Docker
+disponível neste ambiente. Não houve execução real em container,
+verificação de cgroups/sandbox/AVX, CI ou alteração da VPS.
 
 ## Solaris: reutilização seletiva
 

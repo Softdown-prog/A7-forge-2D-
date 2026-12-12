@@ -16,6 +16,10 @@ retornam decision_required. Não confundir executor com modelo treinado.
 - tools/a7_execution_environment/adapters.py: cinco operações tipadas,
   A7_EXECUTION_TOOL_REQUEST_V1 / A7_EXECUTION_TOOL_RESULT_V1. Reutilizar
   prepare e execute com runner confiável; não implementar shell genérico.
+- tools/a7_execution_environment/supervisor.py: runner Docker opt-in,
+  A7_EXECUTION_ATTEMPT_V1 / A7_EXECUTION_SUPERVISOR_V1, política externa
+  ao plano, intenção e recibo persistidos. Requer homologação Docker real;
+  integrar lock e reconciliação antes de automatizar retries.
 - solaris/src/core/task-runner.js: despacho unitário do Solaris.
 - tools/visitor_forge_2d/src/visitor_forge_2d/inference/dataset_operator.py:
   autoria, execução e journals visuais.
