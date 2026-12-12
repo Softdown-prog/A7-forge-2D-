@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1090 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1105 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1445,3 +1445,23 @@ Mapa físico de 1090 arquivos versionados, um link por caminho, incluindo este �
 
 - [README.md](../tools/visitor_forge_2d/worker_requests/README.md)
 - [trash_bin_green_swing_v1.json](../tools/visitor_forge_2d/worker_requests/trash_bin_green_swing_v1.json)
+
+## tools/a7_execution_environment
+
+- [Dockerfile](../tools/a7_execution_environment/Dockerfile)
+- [HANDOFF.md](../tools/a7_execution_environment/HANDOFF.md)
+- [PROVENANCE.json](../tools/a7_execution_environment/PROVENANCE.json)
+- [README.md](../tools/a7_execution_environment/README.md)
+- [dev-toolbox/python-requirements.in](../tools/a7_execution_environment/dev-toolbox/python-requirements.in)
+- [dev-toolbox/smoke.sh](../tools/a7_execution_environment/dev-toolbox/smoke.sh)
+- [solaris/package.json](../tools/a7_execution_environment/solaris/package.json)
+- [solaris/src/core/task-runner.js](../tools/a7_execution_environment/solaris/src/core/task-runner.js)
+- [solaris/src/utils/errors.js](../tools/a7_execution_environment/solaris/src/utils/errors.js)
+- [solaris/src/utils/logger.js](../tools/a7_execution_environment/solaris/src/utils/logger.js)
+- [solaris/test/task-runner.test.js](../tools/a7_execution_environment/solaris/test/task-runner.test.js)
+
+- [probe.py](../tools/a7_execution_environment/probe.py)
+- [test_probe.py](../tools/a7_execution_environment/test_probe.py)
+
+- [workspace.py](../tools/a7_execution_environment/workspace.py)
+- [test_workspace.py](../tools/a7_execution_environment/test_workspace.py)
