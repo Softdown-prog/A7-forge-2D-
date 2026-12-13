@@ -55,9 +55,11 @@ com regras restritas de Python e TypeScript e abstenção. O ciclo 2.5 vincula b
 reais ao snapshot auditado sob lease e permite preparar um artefato
 privado de arquivo candidato com grant separado. Nem o contexto nem
 a proposta são autorizações. O ciclo 2.6 materializa a árvore candidata com autorização própria,
-manifesto de delta exato e recibo privado. Próximo: avaliação pareada
-com os mesmos critérios, imagem e política, incluindo regressões,
-sem confundir verificadores de sintaxe com testes comportamentais. Comparar com futuras propostas aprendidas.
+manifesto de delta exato e recibo privado. O ciclo 2.7 acrescenta comparação de recibos auditados de duas tarefas
+com critérios, imagem e política equivalentes, explicitando cobertura
+parcial e regressões. Próximo: homologar integração, ampliar cobertura
+com verificações independentes e testes comportamentais autorizados;
+persistir experiências pareadas revisáveis, sem promoção automática. Comparar com futuras propostas aprendidas.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após

@@ -191,6 +191,26 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(snapshot.snapshot(tree), tree_result["candidate_snapshot_sha256"])
         self.assertEqual((tree / "main.py").read_bytes(), changed)
         self.assertEqual(tree_result["changed_paths"], ["main.py"])
+        from tools.a7_operator_engine import repair_evaluation
+        candidate_plan = dict(self.plan, task_id="candidate",
+                              snapshot_sha256=tree_result["candidate_snapshot_sha256"])
+        candidate_grant = approve(candidate_plan)
+        engine.admit(self.root, canonical(candidate_plan), tree, candidate_grant)
+        with patch.object(supervisor, "capture", DockerFixture(self.root)):
+            candidate_status = engine.run(self.root, candidate_grant)
+        self.assertEqual(candidate_status["state"], "completed")
+        candidate_row = journal.page(self.root, "candidate", "runs")[-1]
+        pair_args = (*args, candidate_grant, candidate_row["seq"],
+                     candidate_row["receipt_sha256"], tree_result["receipt"]["sha256"])
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            comparison = repair_evaluation.compare_tasks(*pair_args)
+        self.assertEqual(comparison["status"], "improved_partial_coverage")
+        self.assertTrue(comparison["target_check_resolved"])
+        self.assertFalse(comparison["full_pair_coverage"])
+        self.assertFalse(comparison["correction_verified"])
+        self.assertEqual(journal.status(self.root, "candidate"), candidate_status)
+        with self.assertRaises(ValueError):
+            repair_evaluation.compare_tasks(*pair_args[:-1], "0" * 64)
         self.assertEqual(snapshot.snapshot(self.task / "work"), self.plan["snapshot_sha256"])
         self.assertEqual(journal.status(self.root, "pilot"), before)
 

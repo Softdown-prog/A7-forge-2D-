@@ -6,7 +6,7 @@ import sqlite3
 
 from ..a7_execution_environment import attempts
 from ..a7_execution_environment.workspace import MAX_CONTROL, canonical, digest
-from . import diagnostic_query, engine, journal, protocol, repair_tree, repair_workspace, snapshot
+from . import diagnostic_query, engine, journal, protocol, repair_evaluation, repair_tree, repair_workspace, snapshot
 
 
 def read(path):
@@ -20,7 +20,7 @@ def main():
     actions.add_parser("validate").add_argument("plan", type=Path)
     actions.add_parser("snapshot").add_argument("source", type=Path)
     actions.add_parser("capabilities").add_argument("--probe", type=Path)
-    for key in ("diagnostic", "repair-preview", "repair-stage", "repair-tree"):
+    for key in ("diagnostic", "repair-preview", "repair-stage", "repair-tree", "repair-compare"):
         sub = actions.add_parser(key)
         sub.add_argument("root", type=Path)
         sub.add_argument("--grant", type=Path, required=True)
@@ -30,6 +30,11 @@ def main():
             sub.add_argument("--repair-grant", type=Path, required=True)
         if key == "repair-tree":
             sub.add_argument("--tree-grant", type=Path, required=True)
+        if key == "repair-compare":
+            sub.add_argument("--candidate-grant", type=Path, required=True)
+            sub.add_argument("--candidate-run", type=int, required=True)
+            sub.add_argument("--candidate-receipt-sha256", required=True)
+            sub.add_argument("--tree-receipt-sha256", required=True)
     for key in ("admit", "run", "status", "cancel", "events", "runs", "steps", "reviews"):
         sub = actions.add_parser(key)
         sub.add_argument("root", type=Path)
@@ -69,6 +74,11 @@ def main():
                 result = repair_workspace.stage(*args, protocol.decode(read(a.repair_grant)))
             else:
                 result = repair_tree.materialize(*args, protocol.decode(read(a.tree_grant)))
+        elif a.action == "repair-compare":
+            result = repair_evaluation.compare_tasks(
+                a.root, protocol.decode(read(a.grant)), a.run, a.receipt_sha256,
+                protocol.decode(read(a.candidate_grant)), a.candidate_run,
+                a.candidate_receipt_sha256, a.tree_receipt_sha256)
         elif a.action in ("status", "cancel"):
             result = getattr(journal, a.action)(a.root, a.task_id)
         else:

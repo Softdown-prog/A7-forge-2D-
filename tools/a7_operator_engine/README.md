@@ -389,3 +389,54 @@ Teste de interrupção usa falha injetada, não queda de energia.
 Os blobs de repair_tree, testes e snapshot foram conferidos contra
 os arquivos locais. Regressão integrada do motor/CLI ampliada, ainda
 não executada. Sem Docker, CI remoto, treino, deploy ou mudança da VPS.
+
+## Avaliação pareada inicial (ciclo 2.7)
+
+[comparison.py](comparison.py) classifica resultados finais de
+verificações já auditadas, sem despachar ferramentas. A camada
+[repair_evaluation.py](repair_evaluation.py) conecta duas tarefas
+admitidas independentemente pelo administrador. O candidato deve
+ter um task_id novo e o snapshot da árvore reparada; todos os outros
+campos do plano são idênticos, inclusive critérios, dependências,
+permissões, política e orçamento. A imagem também deve ser idêntica.
+
+O administrador admite e executa a tarefa candidata pelo motor
+existente, fornecendo grant próprio. Nenhum grant é gerado pelo
+avaliador. Depois, consulta:
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-compare "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA" \
+  --candidate-grant "$CANDIDATE_GRANT" --candidate-run "$CANDIDATE_RUN" \
+  --candidate-receipt-sha256 "$CANDIDATE_RECEIPT_SHA" \
+  --tree-receipt-sha256 "$TREE_RECEIPT_SHA"
+~~~
+
+Exige os dois grants, auditoria sob leases não bloqueantes, tarefas
+encerradas, recibos fixados, proposta recalculada, recibo da árvore
+candidata e manifesto com delta exato. Confere a árvore original e
+a cópia efetivamente admitida. Não modifica diários, não executa
+compiladores e não publica resultados. O relatório é retornado
+como JSON A7_OPERATOR_REPAIR_COMPARISON_V1, com hashes de critérios,
+planos, snapshots, proposta, recibos e imagem.
+
+Classificações: improved_checks (todos os pares medidos e candidato
+aprovado), improved_partial_coverage (candidato aprovado mas
+baseline incompleta), regression (check antes aceito agora falha),
+candidate_failed (falha persistente ou nova não pareada) e inconclusive
+(timeout, OOM, falta de observação ou alvo não resolvido sem falha
+conclusiva). Usa a última tentativa auditada de cada etapa.
+O motor para na primeira falha: etapas posteriores do original
+podem não ter observação. Não contar essas etapas como regressão
+descartada. Os flags correction_verified, project_tests_verified,
+sandbox_verified, training_approved e publication_authorized
+permanecem false; os checks existentes não são testes comportamentais.
+A comparação não é aprovação de patch, prova causal ou memória de treino.
+
+Validação local 2.7: 7/7 testes unitários da classificação pura
+passaram, sem skips, com blobs conferidos. A camada administrativa,
+CLI e cenário integrado foram implementados mas ainda não executados
+nesta revisão; checkout direto continua bloqueado por DNS.
+O cenário integrado estende a fixture real de compiladores com
+transporte Docker simulado. Sem Docker real, CI remoto, treinamento
+ou alteração de infraestrutura.
