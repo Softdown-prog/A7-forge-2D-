@@ -87,6 +87,7 @@ class AttemptTests(unittest.TestCase):
                   "exec(\"with lease(ws):\\n print('ready',flush=True)\\n time.sleep(60)\")")
         with subprocess.Popen([sys.executable, "-B", "-c", script, str(self.ws.root),
                                self.ws.identity["plan_sha256"]],
+                              cwd=Path(__file__).resolve().parent,
                               stdout=subprocess.PIPE, text=True) as proc:
             try:
                 self.assertTrue(select.select([proc.stdout], [], [], 5)[0])

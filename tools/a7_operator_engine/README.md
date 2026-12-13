@@ -616,3 +616,22 @@ OOM indicado pela fixture e estado OOM ausente/inválido. Não houve
 OOM real, Docker real ou execução integrada do operador completo.
 O gate anterior continua obrigatório; PR em rascunho, sem benchmark
 ou campanha iniciada.
+
+### Revalidação integrada de 13/12/2026
+
+Base 8611c869e3f2a1b8d84ae3057a1a83919064269b, com as duas correções de
+fixture deste commit. Os comandos acima passaram em Linux com Python 3.12.14,
+Node 24.22.3, tsc 5.8.3, Git 2.56.1 e g++ 14.2. O subprocesso do teste de
+lease agora importa do seu diretório. Após uma divergência intermitente de
+snapshot, desativamos manutenção assíncrona apenas no Git da fixture.
+Resultados locais de 57/57 (8,812 s), 82/82 (14,121 s) e 3/3 (0,155 s).
+
+Em separado, Docker rootless 29.9.2 com cliente local /usr/local/bin/docker
+selecionado no processo de ensaio, imagem descartável local de Python 3.13,
+Node 24 e tsc 5.8.3, ID sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b.
+Plano reduzido da fixture com Python seguido de TS. Pausa após uma chamada,
+retomada até completed com dois recibos. Entradas inválidas retornaram
+decision_required com SyntaxError e TS2322. Auditoria clear nos três casos,
+remoção confirmada e nenhum contêiner A7 restante. Uma sondagem separada
+mostrou UID 1000 e apenas loopback. A imagem oficial, OOM real, todos os
+cgroups e a VPS permanecem fora desta comprovação.

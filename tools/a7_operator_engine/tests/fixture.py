@@ -26,7 +26,7 @@ def prepare(source, invalid=False):
 
     def git(*args):
         return subprocess.check_output(
-            ["git", *args], cwd=source,
+            ["git", "-c", "maintenance.auto=false", "-c", "gc.auto=0", *args], cwd=source,
             env={"PATH": os.environ["PATH"], "HOME": str(source), "GIT_CONFIG_NOSYSTEM": "1",
                  "GIT_AUTHOR_DATE": "2020-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2020-01-01T00:00:00Z"})
 
