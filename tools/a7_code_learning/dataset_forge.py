@@ -1,6 +1,5 @@
 """Procedural Python/TS corpus pilot. Only original synthetic programs."""
 import argparse
-from dataclasses import dataclass
 import hashlib
 import json
 import os
@@ -10,24 +9,17 @@ from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
 from . import corpus
 from .languages import PROFILES
+from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 
 SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-@dataclass(frozen=True)
-class Program:
-    language: str
-    split: str
-    family: str
-    index: int
-    clean: str
-    syntax: str
-    logic: str
-    test: str
+PROFILES_FORGE = ("pilot", "expanded")
 
 
-def programs(variants):
+def programs(variants, profile="pilot"):
+    require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
     for lang in ("python", "typescript"):
         for split, family in FAMILIES:
@@ -60,6 +52,9 @@ def programs(variants):
                     test = "\n".join(f"if ({name}({x}) !== {expected(x)}) throw Error('oracle');" for x in values)
                 yield Program(lang, split, f"{lang}-{family}", i, clean, syntax, logic, test)
 
+    if profile == "expanded":
+        yield from additional_programs(variants)
+
 
 def _check(validator, program, source, *, behavior, passed):
     path = "sample." + PROFILES[program.language][0]
@@ -69,14 +64,14 @@ def _check(validator, program, source, *, behavior, passed):
     return report
 
 
-def records(validator, variants, revision, approval):
+def records(validator, variants, revision, approval, *, profile="pilot"):
     """Yield reviewed examples only after observed independent check outcomes."""
     fields(approval, ("reviewer", "license", "license_evidence"))
     identifier(approval["reviewer"])
     require(all(isinstance(approval[k], str) and approval[k].strip()
                 for k in ("license", "license_evidence")), "license review required")
     review = dict(reviewer=approval["reviewer"], approved=True)
-    for program in programs(variants):
+    for program in programs(variants, profile):
         ext, tool, *_ = PROFILES[program.language]
         path = "sample." + ext
         clean = [_check(validator, program, program.clean, behavior=False, passed=True),
@@ -107,9 +102,11 @@ def records(validator, variants, revision, approval):
             yield row, evidence
 
 
-def export(directory, validator, variants, revision, approval):
+def export(directory, validator, variants, revision, approval, *, profile="pilot"):
     """A new private batch; only a final manifest marks completion. Never train here."""
     from .campaign import save
+    positive(variants)
+    require(profile in PROFILES_FORGE, "unknown forge profile")
     directory = Path(directory)
     directory.mkdir(mode=0o700)
     db = corpus.Corpus("")
@@ -117,7 +114,7 @@ def export(directory, validator, variants, revision, approval):
     hashes = [hashlib.sha256(), hashlib.sha256()]
     try:
         with (directory/"samples.jsonl").open("xb") as samples, (directory/"evidence.jsonl").open("xb") as evidence:
-            for row, proof in records(validator, variants, revision, approval):
+            for row, proof in records(validator, variants, revision, approval, profile=profile):
                 db.ingest([row], licenses)
                 for stream, sha, doc in zip((samples, evidence), hashes, (row, proof)):
                     raw = canonical(doc)
@@ -129,7 +126,10 @@ def export(directory, validator, variants, revision, approval):
         manifest = dict(schema=SCHEMA, revision=revision, variants=variants, splits=db.manifest(),
                         samples_sha256=hashes[0].hexdigest(), evidence_sha256=hashes[1].hexdigest(),
                         licenses=licenses, training_started=False, promoted=False)
-        require(sum(x["count"] for x in manifest["splits"].values()) == variants*18, "incomplete batch")
+        if profile == "expanded":
+            manifest["profile"] = profile
+        expected = variants * 2 * 3 * (len(FAMILIES) + (len(EXTRA_FAMILIES) if profile == "expanded" else 0))
+        require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
         pin = save(directory/"manifest.json", manifest)
         return dict(manifest=manifest, sha256=pin)
     finally:
@@ -142,6 +142,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory", type=Path)
     p.add_argument("--variants", type=int, required=True)
+    p.add_argument("--profile", choices=PROFILES_FORGE, default="pilot")
     p.add_argument("--revision", required=True)
     p.add_argument("--approval", type=Path, required=True)
     p.add_argument("--image", required=True)
@@ -156,7 +157,7 @@ def main():
     policy.validate()
     validator = Validator(policy, frozenset(l+"."+k for l in ("python", "typescript") for k in ("compile", "behavior")), a.docker)
     print(json.dumps(export(a.directory, validator, a.variants, a.revision,
-                            corpus.decode(a.approval.read_bytes())), allow_nan=False))
+                            corpus.decode(a.approval.read_bytes()), profile=a.profile), allow_nan=False))
 
 
 if __name__ == "__main__":

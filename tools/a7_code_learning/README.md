@@ -253,3 +253,43 @@ imagem oficial. CPU física sem AVX/AVX2, execução Docker do produtor,
 suíte integral e treinamento de corpus aprovado continuam pendentes.
 Nenhuma alteração da VPS, imagem oficial, modelos visuais, CI ou
 pesos de produção. Nenhum dataset gerado foi publicado.
+
+### Perfil expandido — famílias estruturais
+
+O perfil original permanece padrão (`--profile pilot`), com os mesmos
+IDs, programas, partições e formato do manifesto. Use `--profile expanded`
+no comando de produção anterior para incluir
+[dataset_families.py](dataset_families.py). O perfil ampliado inclui as
+famílias originais e seis famílias novas por linguagem:
+
+| Partição | Famílias |
+| --- | --- |
+| train | affine, accumulator (classe e estado), composition (composição de funções) |
+| validation | floor, filter_count (coleções), mapping (dicionário/Record) |
+| test | triangle, recursion (fatorial escalado), linear_search (busca e sentinela) |
+
+São nove estruturas por linguagem, 18 grupos linguagem/família,
+54 registros por variante (27 Python, 27 TypeScript, 18 em cada
+partição). Cada instância mantém os três casos clean, syntax e logic.
+Os resultados esperados derivam de especificações independentes,
+com entradas vazias, fronteiras, negativos ou chaves ausentes conforme
+a família. As mutações lógicas novas exigem substituição inequívoca.
+O manifesto expandido contém o campo profile; o perfil pilot preserva
+o manifesto anterior. A ampliação é opt-in para não modificar a
+identidade e a quantidade esperada de campanhas existentes.
+
+Validação independente em Linux x86_64 no harness parcial recuperado
+da revisão anterior (Corpus e validador de contrato de amostras reais,
+auxiliares workspace/protocol e campaign.save reproduzidos):
+6/6 testes em 85,031 s (2 novos e 4 regressões), usando Python, tsc
+e Node reais para templates sintéticos confiáveis. O lote expandido
+de 54 registros e o original de 18 registros passaram na exportação
+com hashes, grupos, resultados observados e manifesto conferidos.
+Uma checagem estrutural exploratória com 108 registros e recibos
+simulados passou pelo Corpus; ela não é prova de validação dos
+compiladores para duas variantes. Não publicar lotes de teste como
+corpus aprovado. As verificações locais não comprovam Docker real,
+compatibilidade física da VPS, segurança contra código adversarial
+ou generalização do modelo. Ainda faltam famílias adicionais,
+projetos multifarquivo, retomada de produção, importadores e
+homologação integrada. Sem alteração de modelos, pesos, VPS ou CI.
