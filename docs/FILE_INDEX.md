@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1165 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1168 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1523,6 +1523,7 @@ Mapa físico de 1165 arquivos versionados, um link por caminho, incluindo este �
 - [a7_code_learning/campaign.py](../tools/a7_code_learning/campaign.py)
 - [a7_code_learning/compiler_gate.py](../tools/a7_code_learning/compiler_gate.py)
 - [a7_code_learning/corpus.py](../tools/a7_code_learning/corpus.py)
+- [a7_code_learning/dataset_forge.py](../tools/a7_code_learning/dataset_forge.py)
 - [a7_code_learning/evidence/benchmark.json](../tools/a7_code_learning/evidence/benchmark.json)
 - [a7_code_learning/evidence/compiler-gate.json](../tools/a7_code_learning/evidence/compiler-gate.json)
 - [a7_code_learning/evidence/pilots.json](../tools/a7_code_learning/evidence/pilots.json)
@@ -1532,6 +1533,8 @@ Mapa físico de 1165 arquivos versionados, um link por caminho, incluindo este �
 - [a7_code_learning/pilot.py](../tools/a7_code_learning/pilot.py)
 - [a7_code_learning/structure.cjs](../tools/a7_code_learning/structure.cjs)
 - [a7_code_learning/tests/test_candidates.py](../tools/a7_code_learning/tests/test_candidates.py)
+- [a7_code_learning/tests/test_cpu_backend.py](../tools/a7_code_learning/tests/test_cpu_backend.py)
+- [a7_code_learning/tests/test_dataset_forge.py](../tools/a7_code_learning/tests/test_dataset_forge.py)
 - [a7_code_learning/tests/test_experience.py](../tools/a7_code_learning/tests/test_experience.py)
 - [a7_code_learning/tests/test_learning.py](../tools/a7_code_learning/tests/test_learning.py)
 - [a7_code_learning/validation.py](../tools/a7_code_learning/validation.py)

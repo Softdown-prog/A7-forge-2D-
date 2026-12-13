@@ -160,3 +160,96 @@ incompatíveis, literais em conflito com anotações e imports fora da lista
 informada. Resolução dinâmica, herança e sombreamento exigem validação.
 
 [Resultados reproduzíveis](RESULTS.md) incluem limitações e casos negativos.
+
+## Code Dataset Forge — primeiro produtor procedural (13/12/2026)
+
+Por decisão do proprietário, o produtor fica neste repositório e domínio,
+sem alterar o Dataset Forge visual. [dataset_forge.py](dataset_forge.py)
+gera programas sintéticos originais em Python e TypeScript, com três
+famílias estruturais por linguagem: função afim (train), condição de piso
+(validation) e soma por laço (test). Cada instância produz código correto,
+erro de sintaxe e erro lógico, com alvo de reparo separado da entrada.
+O oráculo deriva da fórmula matemática da família, não do candidato.
+A ferramenta exige aprovação administrativa de licença e privacidade
+do lote, usa Validator já existente e rejeita verificações inconclusivas,
+diagnósticos de sintaxe inesperados ou resultados funcionais incompatíveis.
+Não consome código externo. Não atribui uma licença automaticamente.
+
+Crie um JSON privado de aprovação com exatamente reviewer (identificador
+administrativo), license (SPDX revisado) e license_evidence (referência
+real da autorização). Só fornecer após revisão explícita dos exemplos
+sintéticos e de sua licença. O administrador seleciona uma imagem
+imutável confiável contendo Python/Node/TS e os orçamentos do laboratório.
+Exemplo de comando (valores de recursos são apenas para o piloto):
+
+~~~sh
+python3 -B -m tools.a7_code_learning.dataset_forge "$NEW_BATCH" \
+  --variants 1 --revision "$(git rev-parse HEAD)" \
+  --approval "$APPROVAL_JSON" --image "$IMAGE_ID" --docker "$DOCKER_CLIENT" \
+  --memory-mib 768 --cpus 1 --pids 64 --tmpfs-mib 32 --timeout 60
+~~~
+
+Cada variante produz 18 registros no total, 9 por linguagem, com
+6 em cada partição. Exporta samples.jsonl no contrato A7_CODE_SAMPLE_V1,
+evidence.jsonl com oráculos e recibos, e manifest.json (envelope canônico
+de campaign.save) somente após conclusão, com hashes, contagens e
+licenças. O Corpus real valida cada linha e rejeita vazamentos entre
+partições conforme sua heurística existente. A ingestão usa SQLite
+temporário; não carrega o lote inteiro em RAM. A entrada não contém
+oráculos ou patches de referência. Não consumir diretório sem manifesto
+completo; guardar seu hash em armazenamento confiável, verificar hashes
+dos dois JSONL e usar somente samples.jsonl na interface train, com as
+licenças revisadas. Nunca entregar evidence.jsonl ao modelo. Não iniciar
+treinamento nem promover pesos no produtor.
+
+A versão inicial é um piloto, não um corpus diversificado. As variantes
+mudam parâmetros, não famílias. Há apenas três formas por linguagem,
+uma por partição (não 80/10/10). As famílias têm IDs estáveis, e variantes
+não podem cruzar partições. Não aumentar quantidade para simular
+generalização. Ainda faltam famílias independentes, mais diagnósticos,
+deduplicação semântica, geração de projetos, importação externa,
+retomada de produção e expansão às outras dez linguagens. Uma execução
+interrompida deve ser considerada incompleta; não reabrir nem sobrescrever
+o diretório de saída. O laboratório Docker mantém as limitações de
+reconciliação e segurança descritas acima.
+
+### Teste de CPU e primeira evidência
+
+Teste independente: Linux x86_64, Python 3.13.5, NumPy 2.3.5,
+OpenBLAS 0.3.30, Node 22.16.0 e TypeScript 5.8.3. Clone direto bloqueado
+por DNS; network.py, languages.py, structure.cjs e corpus.py recuperados
+com hashes Git idênticos aos da main 079fc63. Auxiliares canônicos de
+workspace/protocol e campaign.save reproduzidos no harness parcial.
+
+- 4/4 testes de produção (22,202 s). Um lote de 18 registros aprovado
+  pelo Corpus real, usando compiladores Python/TS e Node reais no
+  host exclusivamente para templates sintéticos confiáveis. Adaptador
+  de teste local não é evidência de isolamento ou recibo Docker.
+- 1/1 teste do backend neural real em CPU (1,077 s de teste; processo
+  1,90 s, RSS máximo 98.572 KiB). 20 passos no fluxo contínuo e
+  10 passos equivalentes após restauração de estado, pesos alterados
+  e estado final idêntico; inferência em Python e TS. Não mede
+  qualidade da predição ou retomada por arquivo de campanha.
+- Mesmo teste com NPY_DISABLE_CPU_FEATURES configurado para AVX/F16C/
+  FMA3/AVX2/AVX512 e OPENBLAS_CORETYPE=NEHALEM, uma thread BLAS:
+  1/1 aprovado (0,803 s; processo 1,45 s, RSS 98.832 KiB).
+  np.show_runtime confirmou SSE até SSE4.2 na lista encontrada,
+  AVX/AVX2/AVX512 ausentes dessa lista e OpenBLAS Nehalem.
+
+Para repetir com NODE_PATH apontando ao diretório TypeScript confiável:
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B -m unittest -v tools.a7_code_learning.tests.test_cpu_backend
+NPY_DISABLE_CPU_FEATURES=AVX,F16C,FMA3,AVX2,AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL \
+OPENBLAS_CORETYPE=NEHALEM OPENBLAS_NUM_THREADS=1 \
+python3 -B -m unittest -v tools.a7_code_learning.tests.test_cpu_backend
+python3 -B -m unittest -v tools.a7_code_learning.tests.test_dataset_forge
+~~~
+
+A segunda execução é uma restrição de despacho de bibliotecas, não
+emulação integral de hardware sem AVX. Não confirma instruções de todos
+os binários, instalação do NumPy/Node na VPS ou compatibilidade da
+imagem oficial. CPU física sem AVX/AVX2, execução Docker do produtor,
+suíte integral e treinamento de corpus aprovado continuam pendentes.
+Nenhuma alteração da VPS, imagem oficial, modelos visuais, CI ou
+pesos de produção. Nenhum dataset gerado foi publicado.
