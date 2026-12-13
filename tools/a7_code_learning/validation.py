@@ -1,0 +1,117 @@
+"""Opt-in, single-use Docker checks on private copies. No project shell or writable bind."""
+from dataclasses import dataclass
+import os
+from pathlib import Path
+import re
+import tempfile
+import time
+import uuid
+
+from ..a7_execution_environment import adapters, supervisor
+from ..a7_execution_environment.workspace import canonical, digest, require
+from .languages import PROFILES, diagnostic
+
+# Dedicated tool images must be reviewed independently. No automatic grants.
+COMMANDS = {
+    "c": ("/usr/bin/gcc", "-std=c17", "-fsyntax-only"),
+    "rust": ("/usr/bin/rustc", "--crate-type=lib", "--emit=metadata", "-o", "/tmp/item.rmeta"),
+    "go": ("/usr/local/go/bin/go", "tool", "compile", "-o", "/tmp/item.o"),
+    "java": ("/usr/bin/javac", "-proc:none", "-d", "/tmp"),
+    "csharp": ("/usr/bin/mcs", "-target:library", "-out:/tmp/item.dll"),
+    "php": ("/usr/bin/php", "-n", "-l"),
+    "ruby": ("/usr/bin/ruby", "--disable-gems", "-c"),
+    "sql": ("/usr/local/bin/python3", "-I", "-B", "-c",
+            "import sqlite3,sys,pathlib; sqlite3.connect(':memory:').execute('EXPLAIN '+pathlib.Path(sys.argv[1]).read_text())"),
+}
+TS_RUN = """const ts=require('/usr/local/typescript/lib/typescript.js');
+const text=require('fs').readFileSync(process.argv[1],'utf8');
+const js=ts.transpileModule(text,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+new Function(js)();"""
+
+
+def command(language, files, behavior=False, project=False):
+    ext, tool, *_ = PROFILES[language]
+    require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
+            for x in p.split("/")) for p in files), "invalid compiler input")
+    if behavior:
+        require(language in ("python", "typescript") and len(files) == 1, "unsupported behavior")
+        return (["/usr/local/bin/python3", "-I", "-B", "./"+files[0]] if language == "python"
+                else ["/usr/local/bin/node", "-e", TS_RUN, "./"+files[0]])
+    if project:
+        require(language == "typescript", "unsupported config")
+        return ["/usr/local/bin/tsc", "--project", "./tsconfig.json", "--noEmit", "--pretty", "false"]
+    if tool in adapters.SPECS:
+        return adapters.prepare(dict(schema=adapters.SCHEMA, operation=tool,
+                                     parameters={"files":files}))["argv"]
+    require(len(files) == 1, "single source required")
+    return [*COMMANDS[language], "./"+files[0]]
+
+
+@dataclass(frozen=True)
+class Validator:
+    """Construct in trusted code only. Never deserialize authority from a sample."""
+    policy: supervisor.Policy
+    allowed: frozenset
+    docker: str = supervisor.DOCKER
+
+    def check(self, language, sources, *, test=None, tsconfig=None):
+        self.policy.validate()
+        capability = language + (".behavior" if test is not None else
+                                 ".project" if tsconfig is not None else ".compile")
+        require(capability in self.allowed, "check not granted")
+        require(test is None or tsconfig is None, "ambiguous check")
+        data = dict(sources)
+        argv = command(language, list(data), test is not None, tsconfig is not None)
+        if tsconfig is not None:
+            # Admin chooses a strict, closed project config, never plugins or extends.
+            require(tsconfig in ("ES2020", "ES2022"), "unsupported TS project")
+            data["tsconfig.json"] = canonical(dict(files=list(data), compilerOptions=dict(
+                strict=True, noEmit=True, types=[], target=tsconfig, module="ESNext"))).decode()
+        if test is not None:
+            data[next(iter(data))] += "\n" + test
+        name = "a7-eval-" + uuid.uuid4().hex
+        with tempfile.TemporaryDirectory(prefix="a7-eval-") as folder:
+            work = Path(folder) / "work"
+            work.mkdir(mode=0o700)
+            for path, text in data.items():
+                dest = work/path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(text, encoding="utf8")
+            cmd = {"argv":argv, "env":{"PATH":adapters.PATH, "HOME":"/tmp", "LANG":"C.UTF-8"}}
+            args = supervisor.create_args(cmd, self.policy, work, name, os.geteuid(), os.getegid())
+            env = {"PATH":"/usr/bin:/bin", "LANG":"C", "HOME":folder}
+            def docker(tail, timeout=30):
+                return supervisor.capture([self.docker, "--config", folder, "--host",
+                                           supervisor.HOST, *tail], env, timeout)
+            image = docker(["image","inspect","--format","{{json .Config.Volumes}}",self.policy.image_id])
+            require(image["code"] == 0 and image["stdout"].strip() in (b"null", b"{}"), "unsafe image")
+            start = time.monotonic()
+            created = docker(args)
+            cid = created["stdout"].strip().decode("ascii")
+            if created["code"] != 0 or not re.fullmatch("[a-f0-9]{64}", cid):
+                raise supervisor.Blocked("reconcile " + name)
+            try:
+                observed = docker(["start","--attach",cid], self.policy.timeout_seconds)
+                reason = observed["reason"]
+                status = None
+                if reason == "completed":
+                    state = docker(["inspect","--format","{{json .State}}",cid])
+                    import json
+                    details = json.loads(state["stdout"])
+                    require(state["code"] == 0 and details["Status"] == "exited"
+                            and details["Running"] is False and not details["Error"]
+                            and type(details["ExitCode"]) is int and details["ExitCode"] == observed["code"]
+                            and type(details["OOMKilled"]) is bool, "invalid container exit")
+                    if details["OOMKilled"]:
+                        reason = "oom"
+                    else:
+                        status = observed["code"] == 0
+            finally:
+                removed = docker(["rm","--force",cid])
+                if removed["code"] != 0 or removed["stdout"].strip() != cid.encode():
+                    raise supervisor.Blocked("reconcile " + cid)
+            streams = observed["stdout"] + observed["stderr"]
+            return dict(capability=capability, passed=status, reason=reason, exit_code=observed["code"],
+                        input_sha256=digest(canonical(data)), output_sha256=digest(streams),
+                        diagnostic=diagnostic(language, streams.decode(errors="replace")) if status is False else None,
+                        image=self.policy.image_id, seconds=time.monotonic()-start, removed=True)

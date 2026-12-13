@@ -66,3 +66,44 @@ hardware compatível. GPU e CPU sem AVX não foram validadas. A leitura é
 incremental por registro, com embaralhamento local de quatro lotes. Vocabulário,
 parâmetros e cada exemplo devem caber em memória. O custo do JSON cresce com
 o modelo. Métricas de processo não incluem filhos e não medem uso de GPU.
+
+## Avaliação isolada
+
+O administrador seleciona explicitamente o cliente Docker local, ID imutável
+de imagem sem volumes, política de recursos e conjunto de capacidades em
+validation.Validator. Cada permissão tem forma linguagem.compile,
+linguagem.project ou linguagem.behavior. O domínio project permite apenas TS
+com alvo ES2020 ou ES2022, arquivos explícitos, strict e noEmit. Outros
+tsconfig, instalação e resolução de pacotes externos não são admitidos.
+As ferramentas extras exigem imagens que contenham os binários indicados
+em validation.py. O registro nunca concede execução. Somente o supervisor
+do operador mantém um histórico durável. O validador de laboratório é
+síncrono, com uma cópia privada descartável somente leitura por verificação.
+Após queda abrupta inspecione contêineres a7-eval antes de repetir.
+
+O benchmark A7_OPERATOR_BENCHMARK_V1 exige Python 3 em /usr/local/bin/python3,
+Node e tsc em /usr/local/bin e typescript.js em /usr/local/typescript/lib.
+Use somente com as fontes sintéticas fixas. Os testes são anexados às funções
+da fixture dentro do sandbox. Não são um oráculo seguro contra código
+adversarial capaz de encerrar o próprio processo.
+
+```sh
+python3 -B -m tools.a7_code_learning.benchmark "$RUN" --image "$IMAGE_ID" --docker "$DOCKER_CLIENT" --revision "$(git rev-parse HEAD)"
+```
+
+Seis exemplos de treino, dois de validação e seis retidos. A regra lê o
+diagnóstico do compilador e o resultado comportamental. A recuperação compara
+multiconjuntos de tokens de experiências sintéticas rotuladas de treino.
+O modelo usa fonte e linguagem. O acesso desigual a observações faz desta
+uma comparação dos fluxos de trabalho. Nenhuma conclusão causal sobre a
+arquitetura. Todos os braços usam o mesmo gerador de hipóteses determinístico
+e as mesmas verificações independentes por conteúdo, com cache por caso.
+O tempo de decisão exclui os testes. A RAM e CPU relatadas são do processo
+Python coordenador. needs_review conta falhas sem solução única.
+
+[alternatives.py](../a7_operator_engine/alternatives.py) trabalha em memória.
+O chamador fornece arquivos editáveis, localização e nomes candidatos
+confiáveis. Substituições léxicas podem atingir comentários e homônimos.
+Revisar sempre. Nada é escrito ou autorizado automaticamente. Não resolve
+dependências ausentes por instalação. A avaliação de comportamento cobre
+uma unidade Python ou TypeScript por chamada.
