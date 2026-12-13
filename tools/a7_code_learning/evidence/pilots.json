@@ -1,0 +1,443 @@
+{
+  "revision": "8a2ca075e75d98e31952f067244028c442c7e5e7",
+  "results": [
+    {
+      "task": "classification",
+      "languages": [
+        "python"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0021801500000000473,
+        "peak_rss_kib": 26352,
+        "seconds": 0.0021807850000641338
+      },
+      "weights_sha256": "c4acaad6f69bdf15d3b59bedd103d8996498c459b33d201288e3762d5a5bb065",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 1,
+        "abstained": 0,
+        "groups": {
+          "python/synthetic": {
+            "total": 2,
+            "correct": 2,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "typescript"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0030432890000000046,
+        "peak_rss_kib": 27092,
+        "seconds": 0.00304335999999239
+      },
+      "weights_sha256": "70dc448ba3ac5a2228809cf957ee8df460782f3b3c52fe76d539c19be0164b05",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "typescript/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "javascript"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.001974185000000017,
+        "peak_rss_kib": 27092,
+        "seconds": 0.001979643000026954
+      },
+      "weights_sha256": "1031ff8504d6b94c95b14fe56f70266c16a677e0d6834832f2bcfd4d22ea813a",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "javascript/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "c"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0030679060000000646,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0030677769999556403
+      },
+      "weights_sha256": "a6eef58fe152832203333863a5cb30095d59a4a11e635851351bff1b28810057",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "c/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "cpp"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.003031272000000085,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0030420020000292425
+      },
+      "weights_sha256": "e00d5407340b6d024dc2885d3fda31f6b32f4752ec94d24ee3889bffdd411339",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "cpp/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "rust"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0019708310000000617,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0019709050000074058
+      },
+      "weights_sha256": "cf52eaec3ce4df0f6aa713c43afa94d5c86a06d6010c74f33ee9ec98b20ca1e7",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "rust/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "go"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.002372885999999963,
+        "peak_rss_kib": 27220,
+        "seconds": 0.00472734599998148
+      },
+      "weights_sha256": "670f60b1de7a7c9e77775fac2c63a387dc24e56254e6ba05a43605675c1cea07",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "go/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "java"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0019612760000000673,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0019611600000644103
+      },
+      "weights_sha256": "22f218a6d048dc15366525740bccce9291304184d8dfd87ae6621d35d6aa76e6",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "java/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "csharp"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0019364290000000173,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0019373149999637462
+      },
+      "weights_sha256": "c62f89eb12f5ebbd0ae1691974e29cbcda3111bbab8d2b2231afaeb8c72e55ba",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "csharp/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "sql"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.001975528000000004,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0019760019999921496
+      },
+      "weights_sha256": "e3ac98c73613753481c77682b18334328077d7f0ca20f7939d512111774e6558",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "sql/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "php"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0018931150000001118,
+        "peak_rss_kib": 27220,
+        "seconds": 0.001893667999979698
+      },
+      "weights_sha256": "59345a0c6340cfda0f04ff20571a9e89ea6c6782fe63be2c750cdccd4256b9f2",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "php/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "classification",
+      "languages": [
+        "ruby"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.0019189940000001737,
+        "peak_rss_kib": 27220,
+        "seconds": 0.0019192269999166456
+      },
+      "weights_sha256": "a5d96161ab090d95b469f61de132ede680092bbe2488bbc4b0e721c81cb9cada",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "ruby/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "tool",
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.002448538999999972,
+        "peak_rss_kib": 27348,
+        "seconds": 0.0024492669999744976
+      },
+      "weights_sha256": "dccf9b5b5f3a4a77695bb6468b8316900abca0082c133a6ab7aafa3684c24c0b",
+      "test": {
+        "split": "test",
+        "n": 4,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "python/synthetic": {
+            "total": 2,
+            "correct": 2,
+            "abstained": 0
+          },
+          "typescript/synthetic": {
+            "total": 2,
+            "correct": 0,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "diagnosis",
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "steps": 2,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.003836114999999918,
+        "peak_rss_kib": 27348,
+        "seconds": 0.0038603469999998197
+      },
+      "weights_sha256": "aeefacf6cbfa3c06f2a04b8f97c55032f6a2cbc5e57a4d619dfdd8db66c74f31",
+      "test": {
+        "split": "test",
+        "n": 4,
+        "accuracy": 0.5,
+        "abstained": 0,
+        "groups": {
+          "python/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          },
+          "typescript/synthetic": {
+            "total": 2,
+            "correct": 1,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "patch",
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "steps": 20,
+      "resume_equal": true,
+      "weights_changed": true,
+      "resources": {
+        "cpu_seconds": 0.00873206999999998,
+        "peak_rss_kib": 27596,
+        "seconds": 0.008731098999987807
+      },
+      "weights_sha256": "887a85fed4ca9a238e98b0e24c4b9ec5259fa23bd6b6cd6d4987977d4a421c84",
+      "test": {
+        "split": "test",
+        "n": 2,
+        "accuracy": 0,
+        "abstained": 2,
+        "groups": {
+          "python/synthetic": {
+            "total": 1,
+            "correct": 0,
+            "abstained": 1
+          },
+          "typescript/synthetic": {
+            "total": 1,
+            "correct": 0,
+            "abstained": 1
+          }
+        }
+      }
+    }
+  ]
+}

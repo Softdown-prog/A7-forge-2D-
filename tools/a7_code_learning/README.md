@@ -147,3 +147,16 @@ efa6361c66ece25de3ba71eca8c576dfdb0b6630. O repositório indica
 Arquivos de teste não equivalem automaticamente a amostras licenciadas
 para uma campanha. O suposto conjunto de 40 mil exemplos continua
 sem identificação confirmada. Nenhuma fonte desse projeto foi ingerida.
+
+## Consulta do operador
+
+advice.suggest exige digest fornecido por autoridade externa e devolve
+A7_OPERATOR_ADVICE_V1. Sugestões de ferramenta precisam coincidir com a
+linguagem e com a lista autorizada. Chaves de revisão e ferramentas de
+execução ficam fora da inferência. O motor continua exigindo o próprio grant.
+advice.python_findings usa AST, tabela de símbolos e compile sem executar
+código. Indica possíveis nomes globais desconhecidos, chamadas diretas
+incompatíveis, literais em conflito com anotações e imports fora da lista
+informada. Resolução dinâmica, herança e sombreamento exigem validação.
+
+[Resultados reproduzíveis](RESULTS.md) incluem limitações e casos negativos.

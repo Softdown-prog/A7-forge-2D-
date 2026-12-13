@@ -71,6 +71,11 @@ def validate(row, licenses):
                 and a["text"] and not SECRET.search(a["text"])
                 and a["sha256"] == digest(a["text"].encode()), "invalid artifact")
     require(row["artifacts"][row["inputs"][0]]["path"] == row["path"], "wrong entry")
+    input_hashes = {row["artifacts"][i]["sha256"] for i in row["inputs"]}
+    for task in ("code", "patch"):
+        if task in row["targets"]:
+            require(row["artifacts"][row["targets"][task]]["sha256"] not in input_hashes,
+                    "generation answer copied to input")
     return row
 
 

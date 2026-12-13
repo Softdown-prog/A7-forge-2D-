@@ -1,0 +1,1290 @@
+{
+  "payload": {
+    "driver_cpu_seconds": 0.628704154,
+    "driver_peak_kib": 27008,
+    "evidence": {
+      "00ac12b137358cac3b593edd12201b2b188c956a306a0c0f75539cdeb5eb8d24": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "b3f9599be78b0c39504e0baf50b99c790d8f5b249be5dbec2912ca94ed8bb10c",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6769548529999838
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "2d941d7e3d402c17387e632cbef12865162125492e7bc3582f5d22d494bf1949",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7901290329999711
+        }
+      },
+      "023a10068a3f256ac2a54261a8155a0279a900f77b18550cc50ad3b69dfd9832": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "86d6ade36a11512b6fe1d443fbed6be6d78674581b7c2376fb8ecba7bbaaa72e",
+          "output_sha256": "9cedd654ad28713c18e37bc8c858a5323a59ebf52208218d58fd8b607f583794",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7676704680000057
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "d6f007b5863712829d885871e987f860b099148ae756c0ab8cb061e62d11a67e",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.5879487400000016
+        }
+      },
+      "04f889c3f920706c08b28b4a5c4c9939cfdcd68f8e037b71fc554cddb45acbf0": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "79e3b1141cb1525af33091b71ac88d9c3e7c8d9dbeeef07abb32022a38fcbf8e",
+          "output_sha256": "cbd1da2d9b447f01bc95f7c5fc463db9aeab78760b7ed6b75db4e2219cbd111f",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6550915320000286
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "104fd1e157ab9b1d28d08a03d71089491ad70ee2779dff2628dd9c8ba475bb91",
+          "output_sha256": "af7043985dca85727d527b25aca2200ea3704fd168a874eb42a6fc6c5f2c5d2a",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6968122649999486
+        }
+      },
+      "1fb36f48f9011eaff917be6458692688906ce465ebf833602e2b36c3f1b24ef7": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "cef14704c70f6dd52d1e7234ed1e4e8fb5f534144d91c7fe1afccd4c92971fbc",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7314331180000408
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "695f889527978f7edeb4ae7e3976f22b5d8a8f5200e47ff9c716d5fc409cd85f",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7151970989999654
+        }
+      },
+      "3085ef06596de5cd656112bd444736307fb139ea63f55453ea1e51597201213b": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "e331c206629f4f064b0fc68b76a500d571b49d0813a4a91a9b97ac941e87d1f2",
+          "output_sha256": "35e664f85fe4f083482da6806205daa596f27ada089954f9bdc70f6818ef8062",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6700001760000305
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "c2f397d3e97b20c7d0f3ce2ee8ac86942320a04981cd4b3be1899b753efae7c5",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.690368368999998
+        }
+      },
+      "3ce398703daddc79608ebe1270f866d3fe05192a6fa22ec36a0cd36166abbb31": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "fa93242283d0fc36b469a1fc7e6bbed37139b8f9b10c7befc1c177952c1111d6",
+          "output_sha256": "9cedd654ad28713c18e37bc8c858a5323a59ebf52208218d58fd8b607f583794",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7691985090000344
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "bbd0a2e90deebdaa25e5d810e797ddebf07babaeb1542f62b726c135730aa21b",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.5349192570000696
+        }
+      },
+      "3d7a9e3d3e0c8c0f18ba6056303c07d9a11e3b3883ad7288f1083ca14ede241d": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "f15b40365ac81c52a9bd7f55149e0fb04b36b3d9f9a4a628fcb7f2c2d30e68d9",
+          "output_sha256": "9cedd654ad28713c18e37bc8c858a5323a59ebf52208218d58fd8b607f583794",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.8386552330000541
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "db4bd3e6bdd4e398646c6167275700188b4395f4f84d19697bb59f1166b433b1",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.6760049770000478
+        }
+      },
+      "44e095f5d571d2a9bc5c8e983fb76357962a8feb03182085faa04e666bb54c93": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "8ea7dfcdddb0f1e9dbaade18716a2b4f6d49a88118504e33487edb8b1ef0928e",
+          "output_sha256": "1c21cc92c50e01a38c5329266a2e96c141c65534a3fbfb97c5b5689d7e897ae6",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.8416622140000527
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": "TS2322",
+          "exit_code": 2,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "ef72683c480b9983ac9d7941dc72376dd515ed19cd91b26b50becd61d42993aa",
+          "output_sha256": "2e890fd992e01508659e2e2f7107f8c65309329bff7944e8ac3868948e8013ba",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.8720171200000095
+        }
+      },
+      "48e5da72dbc9515e94ee38c282978dc8d2fa6c7d79e70fc3ca646dd083f20558": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "757319ee07522b0b2e2edc4c393fe41fe614b5d7cd44cc05a2503d3d0d7117cc",
+          "output_sha256": "cbd1da2d9b447f01bc95f7c5fc463db9aeab78760b7ed6b75db4e2219cbd111f",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6755002859999877
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "7ff4d1c126419cb650239f2d821da498ac420f8dc8bc842ac419357e3e271ffa",
+          "output_sha256": "af7043985dca85727d527b25aca2200ea3704fd168a874eb42a6fc6c5f2c5d2a",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6785825010000508
+        }
+      },
+      "604964a66d6926b4a8e95a41e671f6fbdf09606ed31244113f578189e470961f": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "1ed9c0ff8f207a14c14a0b7a0f3bfbba315869d2d455b37b62dbec67624a312d",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.9566569989999607
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "43ac51e337ed7da496028205e027e59ca60a9e743a3d8278af20570807800a7e",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.4870629700000109
+        }
+      },
+      "6a884488db79c4fcc6af7d6e9fd9b30e3b2f96a5bbef11dbf8250cea5c208ee7": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "d03d5ec47ed06dcadb49a8f327fdbfed5fd9cc332d6b1b8754f0f1fb241f6b65",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.9233915019999586
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.7573946380000507
+        }
+      },
+      "819f36431d013e8748cc1fbf5539ac5212bb59cbbda29a0cb8bf9a59b1595bb1": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "a16f33abc962cb5ce9f2b46287805c7ebd0b18efa2da0b44e1800b48337d9d1c",
+          "output_sha256": "35e664f85fe4f083482da6806205daa596f27ada089954f9bdc70f6818ef8062",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6657003289999466
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "f4033eca494b0354adda99ae54537ec1a803c2352802663008771624f6dfc3fb",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.691898589999937
+        }
+      },
+      "b315a187991871337e7c60f801957926c6b342725789f1e68c4e9c31dcae43d3": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "9c69fd45ef8fcdaa6cda454caa02d1e3b1f7fae0316d49fe4b4f7f983b7e7ca4",
+          "output_sha256": "cbd1da2d9b447f01bc95f7c5fc463db9aeab78760b7ed6b75db4e2219cbd111f",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6968854739999415
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "7938f17669b0c0fac7e6e5b65b69c310afe537b9888d60cac226e14b7d1eb60f",
+          "output_sha256": "af7043985dca85727d527b25aca2200ea3704fd168a874eb42a6fc6c5f2c5d2a",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7359862499999963
+        }
+      },
+      "c6d9c8c92331aeb0e7063e8f37e0dfcaec136584b96b4651b6308941f3e7b14d": {
+        "behavior": {
+          "capability": "typescript.behavior",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "4205f22ee951d9e18be5063772a5e809be84cceff1503b9e7b64ea4061918a10",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.805663801000037
+        },
+        "compile": {
+          "capability": "typescript.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.6751391230000081
+        }
+      },
+      "c7eb5e533fa3585026a6ca5a9a9396baf986d5294fa9a45ac72cdb741d8d2732": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "23e8456df44127fecd2a353a9016900602dc05769a711b10cb97dbb6ad8a58cd",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7551498139999921
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "15d903b8235445585cb4f63aad51c1b2d3dc805bb9c3527c759eaee97e3c2647",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.6961230190000833
+        }
+      },
+      "db0bf62ab1f719d645f24e8873c849fe58c70bea07e0e0d966baae0c8823ee72": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": null,
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "eb5a2690c75c622f003f8a95eb681ad28bf9bcf1a3bb803706e7532355c40a5f",
+          "output_sha256": "35e664f85fe4f083482da6806205daa596f27ada089954f9bdc70f6818ef8062",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7000053020000223
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": null,
+          "exit_code": 0,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "7550d53bb4dc4ed0161993584ed6592621c335ebdc7d577157808cc0a2d45959",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.7175933230000737
+        }
+      },
+      "ff496bf61b004790b6d4f72186d411397b423267a53752477fb6f2a7fb5c4276": {
+        "behavior": {
+          "capability": "python.behavior",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "fb210f4b0f873bab0f660672b855a0ac8ef355475ba1a5e1834b4e9e393e990d",
+          "output_sha256": "cbd1da2d9b447f01bc95f7c5fc463db9aeab78760b7ed6b75db4e2219cbd111f",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 0.8915603210000427
+        },
+        "compile": {
+          "capability": "python.compile",
+          "diagnostic": "SyntaxError",
+          "exit_code": 1,
+          "image": "sha256:585ea60765db5e763ce24d809419e2afbfeb324a56a01a1cb450c543f1c7dd8b",
+          "input_sha256": "aa322b2800cc1ebdb3e3acb2862433abb16ad6fae19b8b4fb8b3586f4cdd6320",
+          "output_sha256": "af7043985dca85727d527b25aca2200ea3704fd168a874eb42a6fc6c5f2c5d2a",
+          "passed": false,
+          "reason": "completed",
+          "removed": true,
+          "seconds": 1.6564317309999979
+        }
+      }
+    },
+    "fixtures_sha256": "53bd4a2440954d396dcf8b5ca387e05130214a8212166d36bfedf72c2a710858",
+    "human_interventions": 0,
+    "manifest": {
+      "test": {
+        "count": 6,
+        "sha256": "08cc9f6ac0ebfe13d160f0888a45fcbc660d57c698762b231501674604d28cca"
+      },
+      "train": {
+        "count": 6,
+        "sha256": "d80dd7c0151de7b2c87aa70f260d106f8e27623438439c23e4cf564a315b43b6"
+      },
+      "validation": {
+        "count": 2,
+        "sha256": "293e6559257ac9960ff07681f8efa8f7ba7216470fdf35d7f46892cd83d368bc"
+      }
+    },
+    "revision": "8a2ca075e75d98e31952f067244028c442c7e5e7",
+    "rows": [
+      {
+        "abstained": false,
+        "arm": "rules",
+        "case": 0,
+        "category": "syntax",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": false
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": true,
+              "method": "colon",
+              "regressions": [],
+              "sha256": "695f889527978f7edeb4ae7e3976f22b5d8a8f5200e47ff9c716d5fc409cd85f"
+            }
+          ],
+          "decision_required": false,
+          "selected": "695f889527978f7edeb4ae7e3976f22b5d8a8f5200e47ff9c716d5fc409cd85f",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00011491300006127858,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "syntax",
+        "language": "python",
+        "needs_review": false,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "retrieval",
+        "case": 0,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": false
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": false
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "104fd1e157ab9b1d28d08a03d71089491ad70ee2779dff2628dd9c8ba475bb91"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": false
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "7938f17669b0c0fac7e6e5b65b69c310afe537b9888d60cac226e14b7d1eb60f"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": false
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "7ff4d1c126419cb650239f2d821da498ac420f8dc8bc842ac419357e3e271ffa"
+            }
+          ],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00034475000006750633,
+        "detected": true,
+        "diagnosis_correct": false,
+        "expected": "syntax",
+        "language": "python",
+        "needs_review": true,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "model",
+        "case": 0,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": false
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": false
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "104fd1e157ab9b1d28d08a03d71089491ad70ee2779dff2628dd9c8ba475bb91"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": false
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "7938f17669b0c0fac7e6e5b65b69c310afe537b9888d60cac226e14b7d1eb60f"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": false
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "7ff4d1c126419cb650239f2d821da498ac420f8dc8bc842ac419357e3e271ffa"
+            }
+          ],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.0009078519999548007,
+        "detected": true,
+        "diagnosis_correct": false,
+        "expected": "syntax",
+        "language": "python",
+        "needs_review": true,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "rules",
+        "case": 1,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": true
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "7550d53bb4dc4ed0161993584ed6592621c335ebdc7d577157808cc0a2d45959"
+            },
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": true,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "15d903b8235445585cb4f63aad51c1b2d3dc805bb9c3527c759eaee97e3c2647"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "c2f397d3e97b20c7d0f3ce2ee8ac86942320a04981cd4b3be1899b753efae7c5"
+            }
+          ],
+          "decision_required": false,
+          "selected": "15d903b8235445585cb4f63aad51c1b2d3dc805bb9c3527c759eaee97e3c2647",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00005745699991166475,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "logic",
+        "language": "python",
+        "needs_review": false,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "retrieval",
+        "case": 1,
+        "category": "syntax",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00015111800007616694,
+        "detected": true,
+        "diagnosis_correct": false,
+        "expected": "logic",
+        "language": "python",
+        "needs_review": true,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "model",
+        "case": 1,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": true
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "7550d53bb4dc4ed0161993584ed6592621c335ebdc7d577157808cc0a2d45959"
+            },
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": true,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "15d903b8235445585cb4f63aad51c1b2d3dc805bb9c3527c759eaee97e3c2647"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.py"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "c2f397d3e97b20c7d0f3ce2ee8ac86942320a04981cd4b3be1899b753efae7c5"
+            }
+          ],
+          "decision_required": false,
+          "selected": "15d903b8235445585cb4f63aad51c1b2d3dc805bb9c3527c759eaee97e3c2647",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.000852817000009054,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "logic",
+        "language": "python",
+        "needs_review": false,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "rules",
+        "case": 2,
+        "category": "clean",
+        "comparison": {
+          "before": {
+            "behavior": true,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.000007550999953309656,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "clean",
+        "language": "python",
+        "needs_review": false,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "retrieval",
+        "case": 2,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": true,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00013250900008188182,
+        "detected": false,
+        "diagnosis_correct": false,
+        "expected": "clean",
+        "language": "python",
+        "needs_review": false,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "model",
+        "case": 2,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": true,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.0008379869999544098,
+        "detected": false,
+        "diagnosis_correct": false,
+        "expected": "clean",
+        "language": "python",
+        "needs_review": false,
+        "tool": "python.syntax",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "rules",
+        "case": 3,
+        "category": "type",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": false
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": true,
+              "method": "numeric",
+              "regressions": [],
+              "sha256": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819"
+            }
+          ],
+          "decision_required": false,
+          "selected": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00017050700000709185,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "type",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "retrieval",
+        "case": 3,
+        "category": "type",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": false
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": true,
+              "method": "numeric",
+              "regressions": [],
+              "sha256": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819"
+            }
+          ],
+          "decision_required": false,
+          "selected": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00016125399997690693,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "type",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "model",
+        "case": 3,
+        "category": "type",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": false
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": true,
+              "method": "numeric",
+              "regressions": [],
+              "sha256": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819"
+            }
+          ],
+          "decision_required": false,
+          "selected": "dfc22dd1471fd1d08c293d488d95982ab0a319fd63ba98a8e97affe054c98819",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.19132514099999298,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "type",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "rules",
+        "case": 4,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": true
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "d6f007b5863712829d885871e987f860b099148ae756c0ab8cb061e62d11a67e"
+            },
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": true,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "db4bd3e6bdd4e398646c6167275700188b4395f4f84d19697bb59f1166b433b1"
+            }
+          ],
+          "decision_required": false,
+          "selected": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.000050737000037770486,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "logic",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "retrieval",
+        "case": 4,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": true
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "d6f007b5863712829d885871e987f860b099148ae756c0ab8cb061e62d11a67e"
+            },
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": true,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "db4bd3e6bdd4e398646c6167275700188b4395f4f84d19697bb59f1166b433b1"
+            }
+          ],
+          "decision_required": false,
+          "selected": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00019959999997354316,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "logic",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": false,
+        "arm": "model",
+        "case": 4,
+        "category": "logic",
+        "comparison": {
+          "before": {
+            "behavior": false,
+            "compile": true
+          },
+          "candidates": [
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "d6f007b5863712829d885871e987f860b099148ae756c0ab8cb061e62d11a67e"
+            },
+            {
+              "after": {
+                "behavior": true,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": true,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62"
+            },
+            {
+              "after": {
+                "behavior": false,
+                "compile": true
+              },
+              "changed": [
+                "sample.ts"
+              ],
+              "eligible": false,
+              "method": "operator",
+              "regressions": [],
+              "sha256": "db4bd3e6bdd4e398646c6167275700188b4395f4f84d19697bb59f1166b433b1"
+            }
+          ],
+          "decision_required": false,
+          "selected": "b7acecfc0f2d56586308d0e9c96f710bfafe3ecdc4806ab287b59fe7347e1c62",
+          "write_authorized": false
+        },
+        "decision_seconds": 0.20977797499995177,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "logic",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "rules",
+        "case": 5,
+        "category": "clean",
+        "comparison": {
+          "before": {
+            "behavior": true,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.0000067099999796482734,
+        "detected": true,
+        "diagnosis_correct": true,
+        "expected": "clean",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "retrieval",
+        "case": 5,
+        "category": "type",
+        "comparison": {
+          "before": {
+            "behavior": true,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.00012848299991219392,
+        "detected": false,
+        "diagnosis_correct": false,
+        "expected": "clean",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      },
+      {
+        "abstained": true,
+        "arm": "model",
+        "case": 5,
+        "category": null,
+        "comparison": {
+          "before": {
+            "behavior": true,
+            "compile": true
+          },
+          "candidates": [],
+          "decision_required": true,
+          "selected": null,
+          "write_authorized": false
+        },
+        "decision_seconds": 0.20250250800006597,
+        "detected": true,
+        "diagnosis_correct": false,
+        "expected": "clean",
+        "language": "typescript",
+        "needs_review": false,
+        "tool": "typescript.check",
+        "tool_correct": true
+      }
+    ],
+    "schema": "A7_OPERATOR_BENCHMARK_V1",
+    "scores": {
+      "model": {
+        "abstained": 2,
+        "behavioral": 3,
+        "compiled": 7,
+        "decision_seconds": 0.606204279999929,
+        "detected": 5,
+        "diagnosis_correct": 3,
+        "faults": 4,
+        "n": 6,
+        "needs_review": 1,
+        "proposed": 10,
+        "regressions": 0,
+        "repaired": 3,
+        "tool_correct": 6,
+        "valid_abstentions": 2
+      },
+      "retrieval": {
+        "abstained": 3,
+        "behavioral": 2,
+        "compiled": 4,
+        "decision_seconds": 0.001117714000088199,
+        "detected": 4,
+        "diagnosis_correct": 2,
+        "faults": 4,
+        "n": 6,
+        "needs_review": 2,
+        "proposed": 7,
+        "regressions": 0,
+        "repaired": 2,
+        "tool_correct": 6,
+        "valid_abstentions": 2
+      },
+      "rules": {
+        "abstained": 2,
+        "behavioral": 4,
+        "compiled": 8,
+        "decision_seconds": 0.0004078749999507636,
+        "detected": 6,
+        "diagnosis_correct": 6,
+        "faults": 4,
+        "n": 6,
+        "needs_review": 0,
+        "proposed": 8,
+        "regressions": 0,
+        "repaired": 4,
+        "tool_correct": 6,
+        "valid_abstentions": 2
+      }
+    },
+    "seconds": 35.39294358799998
+  },
+  "sha256": "3c604e70cecc1bc8549d9524fcf31dd6f1acc57cbd6f84bc12d6fdb0c82d7548"
+}

@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.a7_code_learning import campaign, corpus, languages, pilot
+from tools.a7_code_learning import advice, campaign, corpus, languages, pilot
 
 
 class Learning(unittest.TestCase):
@@ -43,6 +43,9 @@ class Learning(unittest.TestCase):
             self.assertFalse(list(self.db.rows("train")))
 
     def test_no_target_in_features(self):
+        leaked = pilot.sample("python", "leak", "train", "pass", {"code":"pass"})
+        with self.assertRaises(ValueError):
+            corpus.validate(leaked, pilot.LICENSES)
         row = next(pilot.fixtures(["python"]))
         features, label = next(campaign.examples(row, self.c))
         row["artifacts"]["classification"]["text"] = "unknown"
@@ -67,3 +70,31 @@ class Learning(unittest.TestCase):
         self.assertTrue({"scope:AsyncFunctionDef", "indent:4", "name:Load"} <= py)
         self.assertIn("ast:InterfaceDeclaration", ts)
         self.assertIn("ast:TypeParameter", ts)
+
+    def test_python_scope_and_calls(self):
+        code = "import missing\ndef f(x:int):\n    return x+unknown\nf('a')\nf(1,2)"
+        self.assertEqual({a["code"] for a in advice.python_findings(code, set())},
+                         {"undeclared_module","possible_unknown_global","possible_arity_mismatch",
+                          "possible_literal_type_mismatch"})
+        self.assertEqual(advice.python_findings("def g(x):\n    return x"), [])
+        self.assertEqual(advice.python_findings("def g():\npass")[0]["code"], "IndentationError")
+
+    def test_predicting_a_tool_never_grants_it(self):
+        self.db.ingest(pilot.fixtures(["python","typescript"]),pilot.LICENSES)
+        c = dict(self.c,task="tool",languages=["python","typescript"])
+        path, sha = campaign.train(self.db,self.root,c,1)
+        result = advice.suggest(path,sha,"python",[("a.py","pass")])
+        self.assertTrue(result["decision_required"])
+        self.assertFalse(result["execution_authorized"])
+
+    def test_code_generation_free_decode(self):
+        for split, prompt, solution in zip(corpus.SPLITS,
+                ["# add two integers", "# emit", "# build a pair of unrelated symbols"],
+                ["a+b","print(1)","(a,b)"]):
+            self.db.ingest([pilot.sample("python",split,split,prompt,{"code":solution})],
+                           pilot.LICENSES)
+        c = dict(self.c, task="code", threshold=0, max_tokens=10)
+        path, sha = campaign.train(self.db,self.root,c,3)
+        model = campaign.restore(path,sha)
+        self.assertEqual(set(model.labels),{"a","+","b","<end>"})
+        self.assertEqual(campaign.evaluate(model,self.db,"test")["n"],1)

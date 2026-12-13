@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1160 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1165 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1516,24 +1516,26 @@ Mapa físico de 1160 arquivos versionados, um link por caminho, incluindo este �
 ## tools/a7_code_learning
 
 - [a7_code_learning/README.md](../tools/a7_code_learning/README.md)
+- [a7_code_learning/RESULTS.md](../tools/a7_code_learning/RESULTS.md)
 - [a7_code_learning/__main__.py](../tools/a7_code_learning/__main__.py)
+- [a7_code_learning/advice.py](../tools/a7_code_learning/advice.py)
+- [a7_code_learning/benchmark.py](../tools/a7_code_learning/benchmark.py)
 - [a7_code_learning/campaign.py](../tools/a7_code_learning/campaign.py)
+- [a7_code_learning/compiler_gate.py](../tools/a7_code_learning/compiler_gate.py)
 - [a7_code_learning/corpus.py](../tools/a7_code_learning/corpus.py)
+- [a7_code_learning/evidence/benchmark.json](../tools/a7_code_learning/evidence/benchmark.json)
+- [a7_code_learning/evidence/compiler-gate.json](../tools/a7_code_learning/evidence/compiler-gate.json)
+- [a7_code_learning/evidence/pilots.json](../tools/a7_code_learning/evidence/pilots.json)
+- [a7_code_learning/experience.py](../tools/a7_code_learning/experience.py)
 - [a7_code_learning/languages.py](../tools/a7_code_learning/languages.py)
 - [a7_code_learning/network.py](../tools/a7_code_learning/network.py)
 - [a7_code_learning/pilot.py](../tools/a7_code_learning/pilot.py)
 - [a7_code_learning/structure.cjs](../tools/a7_code_learning/structure.cjs)
-- [a7_code_learning/tests/test_learning.py](../tools/a7_code_learning/tests/test_learning.py)
-
-## Operador e aprendizado · complementos
-
-- [a7_code_learning/benchmark.py](../tools/a7_code_learning/benchmark.py)
 - [a7_code_learning/tests/test_candidates.py](../tools/a7_code_learning/tests/test_candidates.py)
-- [a7_code_learning/validation.py](../tools/a7_code_learning/validation.py)
-- [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)
-
-## Operador e aprendizado · complementos
-
-- [a7_code_learning/compiler_gate.py](../tools/a7_code_learning/compiler_gate.py)
-- [a7_code_learning/experience.py](../tools/a7_code_learning/experience.py)
 - [a7_code_learning/tests/test_experience.py](../tools/a7_code_learning/tests/test_experience.py)
+- [a7_code_learning/tests/test_learning.py](../tools/a7_code_learning/tests/test_learning.py)
+- [a7_code_learning/validation.py](../tools/a7_code_learning/validation.py)
+
+## tools/a7_operator_engine · análise de alternativas
+
+- [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)
