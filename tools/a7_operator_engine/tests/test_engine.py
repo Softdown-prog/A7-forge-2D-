@@ -222,6 +222,16 @@ class OperatorTests(unittest.TestCase):
                                 decision="reviewed_for_analysis")
             reviewed = repair_memory.review(*pair_args, experience_sha, review_grant)
             self.assertFalse(reviewed["review"]["training_approved"])
+            from tools.a7_operator_engine import repair_recall
+            query = dict(tool="python.syntax", diagnostic_code="SyntaxError",
+                         rule="python.simple_def_missing_colon.v1", limit=10)
+            source = dict(zip(repair_recall.SOURCE_FIELDS, (*pair_args[1:], experience_sha)))
+            recalled = repair_recall.recall(self.root, query, [source, source])
+            self.assertEqual(recalled["matched_count"], 1)
+            self.assertEqual(recalled["matches"][0]["outcome"], "improved_partial_coverage")
+            self.assertFalse(recalled["matches"][0]["reuse_authorized"])
+            repair_memory.review(*pair_args, experience_sha, dict(review_grant, decision="rejected"))
+            self.assertEqual(repair_recall.recall(self.root, query, [source])["excluded"]["rejected"], 1)
         self.assertEqual(journal.status(self.root, "candidate"), candidate_status)
         with self.assertRaises(ValueError):
             repair_evaluation.compare_tasks(*pair_args[:-1], "0" * 64)

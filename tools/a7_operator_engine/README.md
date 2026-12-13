@@ -482,3 +482,56 @@ novos arquivos conferidos. A refatoração da fronteira de comparação,
 CLI e regressão integrada foram adicionadas, mas ainda não executadas
 nesta revisão. Checkout direto falha por DNS. Nenhum Docker real,
 CI remoto, treino, deploy ou alteração da VPS.
+
+## Recuperação de experiências de reparo (ciclo 2.9)
+
+[repair_recall.py](repair_recall.py) disponibiliza a baseline de
+recuperação A7_OPERATOR_REPAIR_RECALL_V1, somente leitura. A consulta
+exige exatamente tool, diagnostic_code, rule (opcional via null) e
+limit (1–500 resultados). Compatibilidade exata de ferramenta e código
+diagnóstico; coincidência de regra prioriza a ordem. Não é similaridade
+semântica, embedding ou estimativa de confiança.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-recall "$ROOT" \
+  --query "$QUERY_JSON" --sources "$PRIVATE_SOURCES_JSON"
+~~~
+
+O arquivo sources é uma lista explícita, fornecida pela administração
+confiável, de objetos com grant, run, receipt_sha256, candidate_grant,
+candidate_run, candidate_receipt_sha256, tree_receipt_sha256 e
+experience_sha256. Os dois grants são os mesmos das tarefas auditadas,
+não criados por recall. Proteger esse arquivo de controle; não o
+enviar ao modelo ou a serviços externos. A consulta não percorre
+automaticamente todas as tarefas. Cada par é reavaliado sob ambos os
+leases, e a experiência arquivada deve coincidir integralmente com o
+resultado recalculado. Nenhum código-fonte ou mensagem bruta é retornado.
+A deduplicação é exata por tarefa e hash de experiência.
+
+Todas as declarações de revisão presentes no outputs da tarefa são
+verificadas por nome, conteúdo canônico, hash, identidade e campos.
+Como o contrato 2.8 não define ordem temporal, aplica-se a política
+conservadora: qualquer rejected veta a recuperação; qualquer quarantined
+ou ausência de revisão também veta. Somente reviewed_for_analysis sem
+veto é recuperável. Falha de integridade ou publicação pendente bloqueia
+a consulta, não é ignorada. Resultados negativos revisados continuam
+visíveis como observações, nunca como instruções de reparo. Não há
+autorização de aplicação, treinamento ou publicação.
+
+Limites: pressupõe administração e armazenamento confiáveis; não
+detecta a remoção deliberada de uma declaração por escritor com o
+mesmo UID, nem autentica assinaturas de revisores. Não há índice
+persistente global nem resolução cronológica de revisões conflitantes.
+Resultados são observações no momento de cada auditoria; não são
+snapshot transacional conjunto de todas as tarefas. Revalidar antes
+de qualquer uso futuro. O teto de 500 limita apenas resultados de
+consulta, não fontes autorizadas, corpus ou treinamento. O custo
+cresce com as fontes e varreduras; o benchmark deverá medir isso.
+
+Validação local 2.9: 15/15 testes, sem skips, em 0,155 s (9 novos e
+6 regressões de memória), Linux não-root. Workspace, armazenamento,
+repair_memory e fixtures anteriores conferidos por blob; fronteira
+pareada simulada e auxiliares fields/identifier/decode reproduzidos
+no harness. Os dois novos blobs correspondem aos testados.
+CLI e regressão integrada adicionadas, ainda não executadas. Sem
+homologação Docker real, treino, CI remoto ou alteração da VPS.

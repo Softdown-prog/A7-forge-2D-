@@ -6,7 +6,7 @@ import sqlite3
 
 from ..a7_execution_environment import attempts
 from ..a7_execution_environment.workspace import MAX_CONTROL, canonical, digest
-from . import diagnostic_query, engine, journal, protocol, repair_evaluation, repair_memory, repair_tree, repair_workspace, snapshot
+from . import diagnostic_query, engine, journal, protocol, repair_evaluation, repair_memory, repair_recall, repair_tree, repair_workspace, snapshot
 
 
 def read(path):
@@ -20,6 +20,10 @@ def main():
     actions.add_parser("validate").add_argument("plan", type=Path)
     actions.add_parser("snapshot").add_argument("source", type=Path)
     actions.add_parser("capabilities").add_argument("--probe", type=Path)
+    recall = actions.add_parser("repair-recall")
+    recall.add_argument("root", type=Path)
+    recall.add_argument("--query", type=Path, required=True)
+    recall.add_argument("--sources", type=Path, required=True)
     for key in ("diagnostic", "repair-preview", "repair-stage", "repair-tree", "repair-compare",
                 "repair-archive", "repair-review"):
         sub = actions.add_parser(key)
@@ -90,6 +94,9 @@ def main():
             else:
                 result = repair_memory.review(*pair, a.experience_sha256,
                                               protocol.decode(read(a.memory_grant)))
+        elif a.action == "repair-recall":
+            result = repair_recall.recall(a.root, protocol.decode(read(a.query)),
+                                         protocol.decode(read(a.sources)))
         elif a.action in ("status", "cancel"):
             result = getattr(journal, a.action)(a.root, a.task_id)
         else:

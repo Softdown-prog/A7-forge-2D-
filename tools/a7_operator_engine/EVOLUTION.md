@@ -59,10 +59,13 @@ manifesto de delta exato e recibo privado. O ciclo 2.7 acrescenta comparação d
 com critérios, imagem e política equivalentes, explicitando cobertura
 parcial e regressões. O ciclo 2.8 arquiva experiências pareadas por
 conteúdo exato e declarações independentes de revisão em quarentena,
-sem aprovação de treino. Próximo: homologar integração, criar índice
-privado de recuperação e benchmark de inteligência, ampliar cobertura
+sem aprovação de treino. O ciclo 2.9 recupera experiências de pares
+explicitamente autorizados por ferramenta/código de diagnóstico, com
+prioridade de regra, reauditoria e veto conservador de revisão.
+Próximo: homologar integração, medir a baseline de recuperação em
+benchmark independente e avaliar índice persistente se necessário; ampliar cobertura
 com verificações independentes e testes comportamentais autorizados.
-Antes da exportação, definir estado vigente de revisão, licença,
+Antes da exportação, definir revisão autenticada e revogável, licença,
 privacidade e divisão por família de projeto. Comparar com futuras
 propostas aprendidas, sem promoção automática.
 Para escrita futura, separar a identidade de publicação do processo de
