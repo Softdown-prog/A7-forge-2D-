@@ -54,8 +54,9 @@ def response(stdout=b"", code=0, reason="completed", stderr=b""):
 class DockerFixture:
     """Simulated Docker CLI lifecycle with real, fixed local check commands."""
 
-    def __init__(self, root, fault=None):
-        self.work = root / "pilot" / "work"
+    def __init__(self, root, fault=None, *, task_id="pilot"):
+        self.task_id = task_id
+        self.work = root / task_id / "work"
         self.fault = fault
         self.calls = []
 
@@ -64,9 +65,18 @@ class DockerFixture:
         if action == "image":
             return response(b"null")
         if action == "create":
+            # Check the supervisor actually requested this fixture's task and mount.
+            # Never silently run a candidate check against the original fixture.
+            i = argv.index("--entrypoint")
+            options = argv[6:i]
+            labels = [options[j + 1] for j, v in enumerate(options) if v == "--label"]
+            mounts = [options[j + 1] for j, v in enumerate(options) if v == "--mount"]
+            expected = f"type=bind,src={self.work},dst=/work,readonly,bind-recursive=disabled"
+            task_labels = [v for v in labels if v.startswith("com.softdown.a7.task=")]
+            if mounts != [expected] or task_labels != ["com.softdown.a7.task=" + self.task_id]:
+                raise AssertionError("fixture task or mount mismatch")
             if self.fault == "creation":
                 os._exit(71)
-            i = argv.index("--entrypoint")
             self.binary = Path(argv[i + 1]).name
             self.args = argv[i + 3:]
             return response(CID)
@@ -92,7 +102,7 @@ class DockerFixture:
 
 
 def worker(root, grant, limit=None, fault=None):
-    with patch.object(supervisor, "capture", DockerFixture(root, fault)):
+    with patch.object(supervisor, "capture", DockerFixture(root, fault, task_id=grant["task_id"])):
         if fault == "pinned":
             with patch.object(engine, "_finish", side_effect=lambda *_: os._exit(72)):
                 engine.run(root, grant)

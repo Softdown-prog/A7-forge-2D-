@@ -196,8 +196,11 @@ class OperatorTests(unittest.TestCase):
                               snapshot_sha256=tree_result["candidate_snapshot_sha256"])
         candidate_grant = approve(candidate_plan)
         engine.admit(self.root, canonical(candidate_plan), tree, candidate_grant)
-        with patch.object(supervisor, "capture", DockerFixture(self.root)):
+        candidate_transport = DockerFixture(self.root, task_id=candidate_plan["task_id"])
+        with patch.object(supervisor, "capture", candidate_transport):
             candidate_status = engine.run(self.root, candidate_grant)
+        self.assertEqual(candidate_transport.work, self.root / "candidate/work")
+        self.assertEqual(candidate_transport.calls, ["git", "python3", "node", "tsc", "g++"])
         self.assertEqual(candidate_status["state"], "completed")
         candidate_row = journal.page(self.root, "candidate", "runs")[-1]
         pair_args = (*args, candidate_grant, candidate_row["seq"],

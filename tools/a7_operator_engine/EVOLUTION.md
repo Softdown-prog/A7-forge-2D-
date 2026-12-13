@@ -62,8 +62,11 @@ conteúdo exato e declarações independentes de revisão em quarentena,
 sem aprovação de treino. O ciclo 2.9 recupera experiências de pares
 explicitamente autorizados por ferramenta/código de diagnóstico, com
 prioridade de regra, reauditoria e veto conservador de revisão.
-Próximo: homologar integração, medir a baseline de recuperação em
-benchmark independente e avaliar índice persistente se necessário; ampliar cobertura
+O ciclo 2.10 corrige a identidade de workspace do transporte de teste,
+com regressões locais, e registra o gate de aceite no README. Ainda
+não há homologação integrada completa. Próximo: executar esse gate,
+medir a baseline de recuperação em benchmark independente e avaliar
+índice persistente se necessário; ampliar cobertura
 com verificações independentes e testes comportamentais autorizados.
 Antes da exportação, definir revisão autenticada e revogável, licença,
 privacidade e divisão por família de projeto. Comparar com futuras

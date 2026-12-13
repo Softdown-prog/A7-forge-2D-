@@ -535,3 +535,62 @@ pareada simulada e auxiliares fields/identifier/decode reproduzidos
 no harness. Os dois novos blobs correspondem aos testados.
 CLI e regressão integrada adicionadas, ainda não executadas. Sem
 homologação Docker real, treino, CI remoto ou alteração da VPS.
+
+## Consolidação do ciclo 2 (2.10)
+
+Revisão da base 3bebf8efbef3c38be43523f7d868bbfaa42da41e:
+foi identificado um defeito no transporte de teste DockerFixture.
+O diretório era fixado em pilot/work, inclusive quando o motor
+criava um contêiner da tarefa candidate. A comparação integrada
+podia assim executar o compilador sobre a entrada original.
+O defeito foi reproduzido localmente: fixture antiga devolveu
+exit=1 em pilot/work para pedido de candidate; a fixture corrigida
+devolveu exit=0 em candidate/work, com compilador Python real.
+Não era uma falha demonstrada do supervisor de produção.
+
+A fixture agora recebe task_id explícito, exige correspondência
+exata da montagem e do label de tarefa antes do despacho, e o
+worker propaga task_id do grant de teste. A regressão completa
+test_repair_candidate_private_artifact passa o identificador do
+candidato e confere o diretório e os cinco executáveis chamados.
+Dois novos testes em test_fixture_binding.py cobrem a distinção
+entre fontes e rejeição de montagem/label incorretos.
+
+### Evidência local e pendências
+
+Em Linux não-root, Python 3.13.5: 17/17 testes aprovados em 2,153 s
+(2 novos da fixture e 15 regressões de memória/recall), sem skips.
+A fixture antiga reconstruída corresponde ao blob remoto
+92ceb33aaf4d1ddd86c4b7f450accd84dd44aa44; os novos blobs de fixture
+e testes conferidos por hash. Os testes de fixture usam subprocessos
+locais reais sobre fontes sintéticas constantes; imports não usados
+de supervisor/engine/snapshot foram simulados para o harness parcial.
+Memória/recall usam Workspace real, fronteira pareada simulada e
+auxiliares fields/identifier/decode reproduzidos. Não houve execução
+integrada do motor, testes completos de CI ou contêiner Docker real.
+
+Checkout direto ainda indisponível: git ls-remote falha por DNS.
+Não contabilizar a regressão integrada como aprovada. Não declarar
+o ciclo homologado nem remover o estado draft do PR por este resultado.
+
+### Gate de aceite antes do benchmark
+
+No checkout confiável e completo da revisão do PR, em Linux não-root,
+com Python, Git, Node, tsc e g++ disponíveis, executar da raiz:
+
+~~~sh
+python3 -B -m unittest discover -s tools/a7_execution_environment -p 'test_*.py' -v
+python3 -B -m unittest discover -s tools/a7_operator_engine/tests -p 'test_*.py' -v
+(cd tools/a7_execution_environment/solaris && node --test)
+~~~
+
+Registrar SHA exato, versões, comandos, contagem de testes, skips,
+falhas e tempos. Em particular, conferir o cenário integrado
+test_repair_candidate_private_artifact do diagnóstico à recuperação
+e seu veto de revisão. O transporte da fixture continua simulado:
+executar em ambiente descartável autorizado uma homologação Docker
+real separada, verificando a imagem, mounts, identidade, recibos,
+limpeza e recursos. Não utilizar código de projetos na fixture local.
+Não alterar VPS, CI remoto, critérios de aceite ou pesos para
+contornar bloqueios. Resolver falhas e repetir os testes pertinentes
+antes de avançar para o benchmark e treinadores #225–#227.
