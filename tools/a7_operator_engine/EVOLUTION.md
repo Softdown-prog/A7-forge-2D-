@@ -1,5 +1,9 @@
 # Próximas fronteiras do operador
 
+Atualização de 13/12/2026. O [núcleo de aprendizado](../a7_code_learning/README.md)
+implementa os contratos abaixo e pilotos locais. O backlog histórico registra
+o escopo original. Consulte as issues para os critérios ainda em validação.
+
 Especificações propostas. O primeiro ciclo não implementa estes importadores,
 treinadores, adaptadores de escrita ou serviços.
 

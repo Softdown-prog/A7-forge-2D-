@@ -19,6 +19,7 @@ Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/do
 | Rig e animação | [motion_rig](../tools/visitor_forge_2d/src/visitor_forge_2d/motion_rig/README.md) | [IK](../tools/visitor_forge_2d/docs/A7_VOLUME_IK.md), [Animação](../tools/visitor_forge_2d/docs/A7_VOLUME_ANIMATION.md) |
 | Projetos e entrega | [project_tools](../tools/visitor_forge_2d/src/visitor_forge_2d/project_tools/README.md) | [Projetos](../tools/visitor_forge_2d/projects/README.md), [entrega](../tools/visitor_forge_2d/docs/A7_ASSET_DELIVERY.md) |
 | Lotes e catálogos | [worker_tools](../tools/visitor_forge_2d/src/visitor_forge_2d/worker_tools/README.md) | [Workers](A7_WORKERS.md), [lote heterogêneo](A7_HETEROGENEOUS_BATCH.md) |
+| Treino de programação | [A7 Code Learning](../tools/a7_code_learning/README.md) | [Corpus](../tools/a7_code_learning/corpus.py) |
 | Planos e checkpoints do operador | [a7_operator_engine](../tools/a7_operator_engine/README.md) | [Piloto de cinco etapas](../tools/a7_operator_engine/tests/pilot.json) |
 | Ambiente de execução do operador (opt-in) | [a7_execution_environment](../tools/a7_execution_environment/README.md) | [Handoff](../tools/a7_execution_environment/HANDOFF.md) |
 | Áudio | [a7_audio_lab](../tools/a7_audio_lab/README.md) | README da ferramenta |
