@@ -440,3 +440,45 @@ nesta revisão; checkout direto continua bloqueado por DNS.
 O cenário integrado estende a fixture real de compiladores com
 transporte Docker simulado. Sem Docker real, CI remoto, treinamento
 ou alteração de infraestrutura.
+
+## Memória de reparos (ciclo 2.8)
+
+[repair_memory.py](repair_memory.py) arquiva experiências pareadas
+A7_OPERATOR_REPAIR_EXPERIENCE_V1. Recalcula a comparação sob os
+dois leases mantidos pela fronteira privada de repair_evaluation.
+Não recebe um relatório arbitrário como prova. Conserva a classificação
+(inclusive falhas, regressões, inconclusivos e cobertura parcial),
+hashes de evidência, critérios, snapshots, revisão, ferramenta, regra,
+código diagnóstico e hashes dos arquivos antes/depois. Não grava
+código-fonte, mensagens brutas ou credenciais no novo registro.
+
+Exige autorização administrativa separada A7_OPERATOR_REPAIR_MEMORY_GRANT_V1:
+para archive, exatamente schema, action="archive", task_id original e
+comparison_sha256 (SHA-256 do JSON canônico do relatório de comparação).
+Usar os mesmos argumentos pareados de repair-compare, substituindo o
+subcomando por repair-archive e acrescentando --memory-grant "$MEMORY_GRANT".
+O relatório é recalculado; diferenças bloqueiam. A experiência fica
+em outputs/repair-experience-<sha>.json, inicialmente em quarentena.
+
+Para repair-review, acrescentar --experience-sha256 "$EXPERIENCE_SHA"
+aos argumentos pareados e usar grant com exatamente schema,
+action="review", task_id, experience_sha256, reviewer e decision.
+Decisões permitidas: reviewed_for_analysis, rejected, quarantined.
+Exige experiência existente, íntegra e novamente corroborada. Cada
+declaração de revisão é publicada em outputs/repair-review-<sha>.json,
+sem sobrescrever a experiência. Identidades iguais são idempotentes;
+registros adulterados não são substituídos. Revisões diferentes
+coexistem: não representam estado vigente, ordem temporal, autenticação
+do revisor ou aprovação de corpus. A administração confiável fornece
+a identidade e o grant fora do plano; não há assinatura criptográfica.
+A deduplicação é por conteúdo exato dentro da tarefa original, não
+deduplicação semântica/global. Não há indexador, recall de reparos,
+exportação de dataset ou aprovação automática de treinamento.
+
+Validação local 2.8: 6/6 testes novos, sem skips, em 0,064 s, Linux
+não-root. Workspace real conferido por blob; auditoria pareada simulada
+e auxiliares de validação copiados para harness local. Blobs dos dois
+novos arquivos conferidos. A refatoração da fronteira de comparação,
+CLI e regressão integrada foram adicionadas, mas ainda não executadas
+nesta revisão. Checkout direto falha por DNS. Nenhum Docker real,
+CI remoto, treino, deploy ou alteração da VPS.

@@ -57,9 +57,14 @@ privado de arquivo candidato com grant separado. Nem o contexto nem
 a proposta são autorizações. O ciclo 2.6 materializa a árvore candidata com autorização própria,
 manifesto de delta exato e recibo privado. O ciclo 2.7 acrescenta comparação de recibos auditados de duas tarefas
 com critérios, imagem e política equivalentes, explicitando cobertura
-parcial e regressões. Próximo: homologar integração, ampliar cobertura
-com verificações independentes e testes comportamentais autorizados;
-persistir experiências pareadas revisáveis, sem promoção automática. Comparar com futuras propostas aprendidas.
+parcial e regressões. O ciclo 2.8 arquiva experiências pareadas por
+conteúdo exato e declarações independentes de revisão em quarentena,
+sem aprovação de treino. Próximo: homologar integração, criar índice
+privado de recuperação e benchmark de inteligência, ampliar cobertura
+com verificações independentes e testes comportamentais autorizados.
+Antes da exportação, definir estado vigente de revisão, licença,
+privacidade e divisão por família de projeto. Comparar com futuras
+propostas aprendidas, sem promoção automática.
 Para escrita futura, separar a identidade de publicação do processo de
 análise. O adaptador autorizado precisa de chave idempotente, alvo, revisão
 base, hash da mudança, recibo verificável e consulta do efeito remoto após

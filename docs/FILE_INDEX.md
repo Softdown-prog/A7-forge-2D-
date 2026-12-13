@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1138 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1140 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1495,6 +1495,7 @@ Mapa físico de 1138 arquivos versionados, um link por caminho, incluindo este �
 - [proposals.py](../tools/a7_operator_engine/proposals.py)
 - [protocol.py](../tools/a7_operator_engine/protocol.py)
 - [repair_evaluation.py](../tools/a7_operator_engine/repair_evaluation.py)
+- [repair_memory.py](../tools/a7_operator_engine/repair_memory.py)
 - [repair_tree.py](../tools/a7_operator_engine/repair_tree.py)
 - [repair_workspace.py](../tools/a7_operator_engine/repair_workspace.py)
 - [snapshot.py](../tools/a7_operator_engine/snapshot.py)
@@ -1504,5 +1505,6 @@ Mapa físico de 1138 arquivos versionados, um link por caminho, incluindo este �
 - [tests/test_diagnostic_query.py](../tools/a7_operator_engine/tests/test_diagnostic_query.py)
 - [tests/test_engine.py](../tools/a7_operator_engine/tests/test_engine.py)
 - [tests/test_proposals.py](../tools/a7_operator_engine/tests/test_proposals.py)
+- [tests/test_repair_memory.py](../tools/a7_operator_engine/tests/test_repair_memory.py)
 - [tests/test_repair_tree.py](../tools/a7_operator_engine/tests/test_repair_tree.py)
 - [tests/test_repair_workspace.py](../tools/a7_operator_engine/tests/test_repair_workspace.py)

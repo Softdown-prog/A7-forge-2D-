@@ -208,6 +208,20 @@ class OperatorTests(unittest.TestCase):
         self.assertTrue(comparison["target_check_resolved"])
         self.assertFalse(comparison["full_pair_coverage"])
         self.assertFalse(comparison["correction_verified"])
+        from tools.a7_operator_engine import repair_memory
+        from tools.a7_execution_environment.workspace import digest
+        memory_grant = dict(schema=repair_memory.GRANT, action="archive", task_id="pilot",
+                            comparison_sha256=digest(canonical(comparison)))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            archived = repair_memory.archive(*pair_args, memory_grant)
+            self.assertEqual(archived, repair_memory.archive(*pair_args, memory_grant))
+            experience_sha = archived["artifact"]["sha256"]
+            self.assertEqual(archived["experience"]["initial_review"], "quarantined")
+            review_grant = dict(schema=repair_memory.GRANT, action="review", task_id="pilot",
+                                experience_sha256=experience_sha, reviewer="admin",
+                                decision="reviewed_for_analysis")
+            reviewed = repair_memory.review(*pair_args, experience_sha, review_grant)
+            self.assertFalse(reviewed["review"]["training_approved"])
         self.assertEqual(journal.status(self.root, "candidate"), candidate_status)
         with self.assertRaises(ValueError):
             repair_evaluation.compare_tasks(*pair_args[:-1], "0" * 64)
