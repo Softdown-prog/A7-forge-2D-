@@ -107,3 +107,43 @@ confiáveis. Substituições léxicas podem atingir comentários e homônimos.
 Revisar sempre. Nada é escrito ou autorizado automaticamente. Não resolve
 dependências ausentes por instalação. A avaliação de comportamento cobre
 uma unidade Python ou TypeScript por chamada.
+
+O comando compiler_gate verifica as seis variantes de cada linguagem
+escolhida em Docker. Cada caso deve coincidir com o rótulo sintético. Sempre
+confira também os positivos e a disponibilidade das ferramentas antes de
+interpretar um código de saída diferente de zero.
+
+```sh
+python3 -B -m tools.a7_code_learning.compiler_gate --docker "$DOCKER_CLIENT" --image "$IMAGE_ID" python typescript
+```
+
+## Memória e autoridade
+
+experience.Index recebe um banco SQLite privado e confiável do administrador.
+record reabre os pares autorizados de repair_recall e exige análise aprovada
+sem veto. Não salva grants ou textos. search recebe mapa explícito de hashes
+para fontes e chaves externas de revisores. Revalida os pares e filtra por
+linguagem, código, regra e estrutura. Deduplica por semelhança sem apagar
+históricos e mantém resultados negativos separados.
+
+sign cria uma declaração HMAC-SHA256 numerada por experiência com chave
+individual de pelo menos 32 bytes, guardada fora do banco e do modelo.
+review aceita a próxima versão autenticada. analysis libera consulta.
+export exige também o hash do registro integral, origem auditada e política
+de licença e privacidade do corpus. Só improved_checks permite um alvo
+patch. A classificação de resultados negativos é permitida separadamente.
+revoked, quarantine ou remoção da chave bloqueiam usos novos. Não há
+remoção retroativa de amostras ou pesos. Descarte ou revise manifestos
+anteriores quando revogar. O administrador deve proteger o banco de
+restauração indevida de versões antigas. Ver tests/test_experience.py.
+
+## Origem TypeScript investigada
+
+Uma [árvore de testes](https://github.com/microsoft/TypeScript/tree/v5.8.3/tests/cases)
+na revisão 68cead182cc24afdc3f1ce7c8ff5853aba14b65a tem 19.358 arquivos,
+18.649 com sufixo .ts, conforme metadados recursivos completos da árvore
+efa6361c66ece25de3ba71eca8c576dfdb0b6630. O repositório indica
+[Apache-2.0](https://github.com/microsoft/TypeScript/blob/v5.8.3/LICENSE.txt).
+Arquivos de teste não equivalem automaticamente a amostras licenciadas
+para uma campanha. O suposto conjunto de 40 mil exemplos continua
+sem identificação confirmada. Nenhuma fonte desse projeto foi ingerida.

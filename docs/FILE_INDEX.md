@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1157 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1160 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1531,3 +1531,9 @@ Mapa físico de 1157 arquivos versionados, um link por caminho, incluindo este �
 - [a7_code_learning/tests/test_candidates.py](../tools/a7_code_learning/tests/test_candidates.py)
 - [a7_code_learning/validation.py](../tools/a7_code_learning/validation.py)
 - [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)
+
+## Operador e aprendizado · complementos
+
+- [a7_code_learning/compiler_gate.py](../tools/a7_code_learning/compiler_gate.py)
+- [a7_code_learning/experience.py](../tools/a7_code_learning/experience.py)
+- [a7_code_learning/tests/test_experience.py](../tools/a7_code_learning/tests/test_experience.py)
