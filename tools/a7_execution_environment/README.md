@@ -115,3 +115,16 @@ evitar criar uma segunda orquestração concorrente.
 
 Estado: portabilidade de código-fonte, sem instalação, CI, treino ou
 homologação. Nenhuma execução autônoma em produção habilitada.
+
+## Diagnóstico estruturado (ciclo 2.1)
+
+[diagnostics.py](diagnostics.py) extrai metadados privados e limitados de
+falhas Python/TypeScript; supervisor.py anexa ao recibo após confirmar
+estado de saída, sem alterar a política de execução. Não retém stdout/stderr
+brutos nem declara causa raiz. Ver [contrato no motor](../a7_operator_engine/README.md#diagnóstico-estruturado--ciclo-21).
+
+Teste local: python3 -B -m unittest -v test_diagnostics (9 casos aprovados
+na revisão 2.2, sem skips, Python 3.13.5 e tsc 5.8.3). Corrigida associação
+indevida de localização Python fora de escopo; cobertura real de indentação
+e múltiplos erros TS. Regressões integradas ainda pendentes nesta revisão;
+Docker não executado.

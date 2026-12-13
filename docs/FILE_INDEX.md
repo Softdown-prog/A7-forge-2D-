@@ -1,6 +1,6 @@
 # Inventário de arquivos do Asset Forge
 
-Mapa físico de 1125 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
+Mapa físico de 1143 arquivos versionados, um link por caminho, incluindo este índice e o relatório de consolidação. Gerado na fase 08 a partir da árvore Git auditada e dos arquivos desta alteração. Para escolher ferramenta ou assunto, use [INDEX.md](INDEX.md) e [mapa por responsabilidade](domains/README.md); para evidência da auditoria, [FINAL_REVIEW.md](domains/FINAL_REVIEW.md). Atualizar ao adicionar, mover ou remover arquivos. Dados de execução não entram aqui.
 
 ## Raiz
 
@@ -1478,17 +1478,36 @@ Mapa físico de 1125 arquivos versionados, um link por caminho, incluindo este �
 - [REVIEW.md](../tools/a7_execution_environment/REVIEW.md)
 - [test_integration.py](../tools/a7_execution_environment/test_integration.py)
 
+- [diagnostics.py](../tools/a7_execution_environment/diagnostics.py)
+- [test_diagnostics.py](../tools/a7_execution_environment/test_diagnostics.py)
+
 ## tools/a7_operator_engine
 
 - [EVOLUTION.md](../tools/a7_operator_engine/EVOLUTION.md)
 - [README.md](../tools/a7_operator_engine/README.md)
 - [__main__.py](../tools/a7_operator_engine/__main__.py)
+- [comparison.py](../tools/a7_operator_engine/comparison.py)
+- [diagnostic_query.py](../tools/a7_operator_engine/diagnostic_query.py)
 - [engine.py](../tools/a7_operator_engine/engine.py)
 - [evidence.py](../tools/a7_operator_engine/evidence.py)
 - [journal.py](../tools/a7_operator_engine/journal.py)
 - [memory.py](../tools/a7_operator_engine/memory.py)
+- [proposals.py](../tools/a7_operator_engine/proposals.py)
 - [protocol.py](../tools/a7_operator_engine/protocol.py)
+- [repair_evaluation.py](../tools/a7_operator_engine/repair_evaluation.py)
+- [repair_memory.py](../tools/a7_operator_engine/repair_memory.py)
+- [repair_recall.py](../tools/a7_operator_engine/repair_recall.py)
+- [repair_tree.py](../tools/a7_operator_engine/repair_tree.py)
+- [repair_workspace.py](../tools/a7_operator_engine/repair_workspace.py)
 - [snapshot.py](../tools/a7_operator_engine/snapshot.py)
 - [tests/fixture.py](../tools/a7_operator_engine/tests/fixture.py)
 - [tests/pilot.json](../tools/a7_operator_engine/tests/pilot.json)
+- [tests/test_comparison.py](../tools/a7_operator_engine/tests/test_comparison.py)
+- [tests/test_diagnostic_query.py](../tools/a7_operator_engine/tests/test_diagnostic_query.py)
 - [tests/test_engine.py](../tools/a7_operator_engine/tests/test_engine.py)
+- [tests/test_fixture_binding.py](../tools/a7_operator_engine/tests/test_fixture_binding.py)
+- [tests/test_proposals.py](../tools/a7_operator_engine/tests/test_proposals.py)
+- [tests/test_repair_memory.py](../tools/a7_operator_engine/tests/test_repair_memory.py)
+- [tests/test_repair_recall.py](../tools/a7_operator_engine/tests/test_repair_recall.py)
+- [tests/test_repair_tree.py](../tools/a7_operator_engine/tests/test_repair_tree.py)
+- [tests/test_repair_workspace.py](../tools/a7_operator_engine/tests/test_repair_workspace.py)

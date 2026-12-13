@@ -139,8 +139,8 @@ Somente timeout com remoção confirmada admite outra tentativa dentro do
 orçamento. O segundo timeout idêntico encerra por falta de progresso.
 Divergência Git, OOM e captura excedida pedem decisão. Erros das verificações
 seguem on_failure, com failed ou decision_required. A classificação indica
-qual verificador falhou. Sem diagnóstico estruturado ela não atribui causa
-específica a tipos, dependências ou regressões. Uma mudança de critérios,
+qual verificador falhou. A observação opcional de diagnóstico abaixo não
+altera essa classificação nem determina a causa raiz. Uma mudança de critérios,
 fontes ou imagem requer nova admissão autorizada com outra identidade.
 
 ## Observação e memória
@@ -162,6 +162,435 @@ apenas casos aprovados das tarefas indicadas e deduplica pela impressão de
 entradas, revisão, ferramenta, política e saídas. É uma consulta por igualdade
 para revisão humana. Não altera o agendamento ou aprova corpus.
 
-Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros. Não há
+
+### Diagnóstico estruturado — ciclo 2.1
+
+O supervisor acrescenta A7_EXECUTION_DIAGNOSTICS_V1 em
+`supervisor.diagnostics` do recibo privado quando python.syntax ou
+typescript.check termina com código diferente de zero, sem OOM.
+[diagnostics.py](../a7_execution_environment/diagnostics.py) extrai
+metadados dos streams já capturados, sem guardar mensagens, trechos
+de código ou caminhos não pedidos. Campos: código, categoria, caminho
+relativo aprovado (ou null para erro global TS), linha, coluna (null
+em Python) e stream. Deduplica observações TS e limita a 128 itens.
+Desconhecidos ficam unrecognized ou unclassified; complete é sempre
+false, pois não há garantia de cobertura integral ou de causa raiz.
+Não diagnostica timeout, OOM ou interrupção de captura como erro de código.
+
+[evidence.py](evidence.py) valida os campos contra a requisição congelada
+e incorpora os metadados ao fingerprint da experiência quando presentes.
+O SHA do recibo inclui o diagnóstico. Recibos anteriores sem esse campo
+mantêm o fingerprint original. Não há reparse independente dos streams
+descartados: é observação do supervisor, não prova de causa raiz.
+O estado da etapa e os critérios de aprovação permanecem iguais.
+
+Para leitura administrativa, consulte o run no diário e use o token e
+receipt_sha256 fixado para Workspace.read("evidence",
+"a7-check-<token>.result.json", receipt_sha256). Somente após autorizar
+e auditar a tarefa; o status público não inclui esses detalhes. O
+metadado não autoriza patch, execução adicional ou exportação de corpus.
+Um futuro adaptador de correção deverá validar o snapshot e comparar
+resultados antes/depois.
+
+Validação desta entrega: seis testes do parser executados localmente
+com Python 3.13.5 e TypeScript 5.8.3 (fixtures reais, sem skips);
+blobs conferidos por hash. Foram adicionadas regressões no motor
+(uma asserção em caso existente e um caso novo TS), ainda não executadas
+nesta revisão: checkout Git direto bloqueado por DNS. Sem homologação
+Docker, CI remoto, treinamento ou alteração da VPS.
+
+Revisão 2.2: o parser Python não reaproveita uma localização anterior
+quando a última localização do traceback está fora dos arquivos pedidos.
+Nove testes do parser passaram localmente (seis anteriores + três novos,
+4,821 s, nenhum skip): indentação real, rejeição de localização externa
+e erros TS2307/TS2322/TS2304 em uma mesma fixture. Blobs conferidos.
+O contrato V1 e a taxonomia permanecem iguais; recibos antigos não são
+reescritos. Integração de engine e Docker real ainda não reexecutadas,
+pois o checkout direto permanece bloqueado por DNS e Docker indisponível.
+
+### Consulta administrativa de diagnóstico (2.3)
+
+`diagnostic_query.get(root, grant, run, expected_receipt)` e a CLI
+abaixo retornam A7_OPERATOR_DIAGNOSTIC_CONTEXT_V1, somente para a
+administração confiável. Exigem grant externo, identidade da admissão,
+lease, SQLite em leitura, tarefa encerrada (completed, failed ou
+decision_required), nenhuma tentativa aberta, SHA do recibo fixado,
+snapshot íntegro e auditoria de todos os recibos. Não despacham
+ferramentas nem alteram estado. Tarefas canceladas, ativas ou em
+reconciliação são recusadas conservadoramente.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine diagnostic "$ROOT" --grant "$GRANT" \
+  --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA"
+~~~
+
+O contexto contém revisão, hash do plano/snapshot/recibo/experiência,
+tool, step, classificação, diagnóstico limitado e estado de revisão.
+Estados: observed, unrecognized, not_recorded (falha elegível sem
+metadados em recibo antigo), not_applicable (demais resultados).
+Não inclui streams brutos ou conteúdo de código, não declara causa
+raiz e não autoriza patch ou treino. A consulta é local, não endpoint
+público. Não fornece autorização de leitura remota nem substitui
+revisão de privacidade para datasets.
+
+Validação 2.3: nove testes do parser reexecutados e aprovados
+(10,558 s); seis testes unitários do fluxo de consulta passaram
+(0,035 s) em harness local com dependências de integridade simuladas,
+pois checkout direto falha por DNS. Os dois novos blobs foram
+conferidos contra os arquivos locais. Acrescentadas duas regressões
+integradas no motor (CLI, estado inalterado, snapshot e recibo
+adulterado); ainda não executadas. Não contabilizar esses testes
+pendentes como aprovação de integração. Sem Docker real ou CI remoto.
+
+Consulte [EVOLUTION.md](EVOLUTION.md) para os contratos futuros e backlog
+dos treinadores Python/TypeScript (#225, #226, #227). Não há
 treinamento, correção de código, integração remota ou homologação de produção
 nesta entrega.
+
+## Propostas determinísticas de reparo (ciclo 2.4)
+
+[proposals.py](proposals.py) oferece uma baseline pura e sem I/O:
+propose(context, source_bytes), contrato A7_OPERATOR_REPAIR_PROPOSAL_V1.
+A entrada é o contexto administrativo de diagnóstico e os bytes do
+arquivo correspondente, fornecidos pelo chamador confiável. A função
+não lê arquivos, não lança processos, não executa código e não escreve.
+
+Duas regras iniciais, intencionalmente restritas:
+- Python: cabeçalho de função def simples sem dois-pontos, com corpo
+  indentado e tokens de uma única instrução lógica.
+- TypeScript: declaração const numérica de uma única linha/arquivo,
+  sem sinal de atribuição e com TS1005 na posição correspondente.
+
+A saída é proposta ou abstenção explícita. O candidato contém regra,
+caminho, código de diagnóstico, SHA-256 antes/depois e inserções com
+offsets em bytes UTF-8 (intervalo semiaberto). Nenhuma edição é
+aplicada; não há mudança de tipo, suposição de intenção semântica,
+remoção de testes ou relaxamento de critérios. Diagnóstico múltiplo,
+truncado, não registrado, formato não suportado ou regra desconhecida
+levam à abstenção. O orçamento de 256 KiB é exclusivo desta baseline
+de análise de um arquivo, não teto de projeto, treino ou execução.
+
+Os hashes de contexto são carregados da observação, não verificados
+por esta função pura. A vinculação dos bytes ao snapshot aprovado,
+sob lease, permanece uma etapa de integração obrigatória. Os flags
+snapshot_verified, correction_verified, patch_authorized e
+training_approved ficam false. Não consumir uma proposta como grant,
+patch aprovado, experiência aceita ou prova de aprendizado.
+
+Validação: 7 testes locais aprovados, nenhum skip, em 2,098 s.
+Fixtures de Python e TypeScript foram rejeitadas antes e aceitas
+depois da inserção, com compiladores locais reais. O teste de TS usa
+arquivo temporário; não é o futuro aplicador de patches. Testes
+também exercitam UTF-8/CRLF, contexto ambíguo, abstenção e escopo.
+Os dois blobs foram conferidos contra os arquivos testados.
+Checkout direto permanece bloqueado por DNS; integração do motor
+e Docker real ainda não reexecutados. Nenhum treino ou CI remoto.
+
+## Vinculação e preparação privada de candidatos (ciclo 2.5)
+
+[repair_workspace.py](repair_workspace.py) reutiliza a auditoria de
+diagnóstico sob o mesmo lease e transação SQLite somente leitura.
+A consulta existente continua compatível. preview(root, grant, run,
+expected_receipt) seleciona o arquivo indicado pelo diagnóstico,
+lê por descritores sem seguir symlinks, valida o snapshot novamente
+e retorna a proposta determinística com snapshot_verified=true e
+SHA-256 de seu JSON canônico. O limite de leitura é o orçamento da
+regra (256 KiB + 1 byte), não o tamanho máximo de projetos.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-preview "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA"
+~~~
+
+Para preparar uma cópia do arquivo, o administrador confiável deve
+fornecer autorização separada (A7_OPERATOR_REPAIR_GRANT_V1), com
+exatamente schema, task_id, plan_sha256, snapshot_sha256,
+receipt_sha256 e proposal_sha256 vinculados ao resultado da revisão.
+O plano e a proposta não são fontes de autoridade.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-stage "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA" \
+  --repair-grant "$REPAIR_GRANT"
+~~~
+
+stage recalcula a proposta a partir da fonte auditada, compara a
+autorização, os hashes e os offsets, e publica somente os bytes do
+arquivo candidato em outputs/repair-<proposal_sha256>.source, com
+Workspace.publish (privado, sem sobrescrita). Retorna
+A7_OPERATOR_REPAIR_STAGED_V1 com referência e hash do artefato.
+Repetição idêntica observa o mesmo arquivo; artefato adulterado ou
+fonte divergente bloqueia. Não escreve em work/, não lança processos,
+não muda o diário, não publica Git e não aprova treinamento.
+
+O artefato é uma cópia de um arquivo, não uma árvore de projeto
+materializada ou sandbox. A futura avaliação deve construir uma
+árvore separada, confirmar que apenas a edição autorizada mudou,
+repetir os mesmos critérios e vincular evidências antes/depois.
+O supervisor e o UID de administração continuam confiáveis, o
+snapshot deve permanecer quiescente; hashes e lease não protegem
+contra escritor malicioso com o mesmo UID.
+
+Validação local: 7/7 testes novos, sem skips (0,143 s), usando
+Workspace, snapshot e proposals reais conferidos por blob. A
+fronteira de auditoria administrativa foi simulada; o teste de
+cópia utiliza compile Python real, sem executar o programa.
+Os dois novos blobs correspondem aos testados. Acrescentada
+regressão integrada no motor/CLI, ainda não executada nesta
+revisão. Checkout direto indisponível por DNS; sem Docker real,
+CI remoto, promoção, treinamento ou alteração de infraestrutura.
+
+## Materialização da árvore candidata (ciclo 2.6)
+
+[repair_tree.py](repair_tree.py) materializa uma cópia do snapshot
+admitido em outputs/repair-<proposal_sha256>.tree, sem executar código.
+Exige autorização distinta A7_OPERATOR_REPAIR_TREE_GRANT_V1: os
+mesmos campos do grant de estágio, schema próprio e artifact_sha256
+correspondente ao arquivo candidato já publicado. A autoridade é
+externa e administrativa; nenhum plano gera ou concede o grant.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-tree "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA" \
+  --tree-grant "$TREE_GRANT"
+~~~
+
+Reutiliza auditoria, lease, snapshot, proposta e artefato. A função
+snapshot.manifest expõe o mapa que já fundamentava o hash canônico
+do snapshot (caminhos de arquivos e seus SHA-256, diretórios null);
+snapshot.snapshot mantém o mesmo contrato de hash. A cópia inclui
+arquivos binários e diretórios vazios; não segue symlinks, não aceita
+hardlinks nem preserva metadados de execução/permissões, como já
+ocorria na admissão. Não é checkout Git completo nem sandbox.
+
+O mapa esperado é o original com exatamente um hash substituído.
+Antes de publicar A7_OPERATOR_REPAIR_TREE_V1, compara a árvore
+candidata inteira e confirma o original intacto. A identidade inclui
+hashes do snapshot original/candidato, proposta, recibo anterior
+e artefato, além da lista de caminhos modificados. Recibo canônico
+publicado sem sobrescrita em outputs/repair-<sha>.tree.json.
+Repetição somente aceita árvore íntegra e recibo correspondente;
+não completa ou remove uma árvore parcial após falha. A intervenção
+de reconciliação continua administrativa. A avaliação futura deverá
+montar apenas a árvore autorizada, não outputs/ ou a raiz da tarefa.
+
+Cópia integral consome espaço de disco e faz varreduras completas.
+Pressupõe snapshot privado e quiescente, filesystem Linux e UID
+administrativo confiável. Não preserva metadados não representados
+no manifesto, não garante isolamento de código e não declara
+correção, teste de projeto, publicação ou treino aprovados.
+A equivalência de critérios e os resultados antes/depois são
+a próxima etapa, com autorização e evidência próprias.
+
+Validação local 2.6: 7/7 novos testes e 7/7 regressões de stage
+(14/14, 0,162 s, Linux não-root, nenhum skip). Filesystem, workspace,
+snapshot e proposta reais; auditoria administrativa simulada.
+Teste de interrupção usa falha injetada, não queda de energia.
+Os blobs de repair_tree, testes e snapshot foram conferidos contra
+os arquivos locais. Regressão integrada do motor/CLI ampliada, ainda
+não executada. Sem Docker, CI remoto, treino, deploy ou mudança da VPS.
+
+## Avaliação pareada inicial (ciclo 2.7)
+
+[comparison.py](comparison.py) classifica resultados finais de
+verificações já auditadas, sem despachar ferramentas. A camada
+[repair_evaluation.py](repair_evaluation.py) conecta duas tarefas
+admitidas independentemente pelo administrador. O candidato deve
+ter um task_id novo e o snapshot da árvore reparada; todos os outros
+campos do plano são idênticos, inclusive critérios, dependências,
+permissões, política e orçamento. A imagem também deve ser idêntica.
+
+O administrador admite e executa a tarefa candidata pelo motor
+existente, fornecendo grant próprio. Nenhum grant é gerado pelo
+avaliador. Depois, consulta:
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-compare "$ROOT" \
+  --grant "$GRANT" --run "$RUN_SEQ" --receipt-sha256 "$RECEIPT_SHA" \
+  --candidate-grant "$CANDIDATE_GRANT" --candidate-run "$CANDIDATE_RUN" \
+  --candidate-receipt-sha256 "$CANDIDATE_RECEIPT_SHA" \
+  --tree-receipt-sha256 "$TREE_RECEIPT_SHA"
+~~~
+
+Exige os dois grants, auditoria sob leases não bloqueantes, tarefas
+encerradas, recibos fixados, proposta recalculada, recibo da árvore
+candidata e manifesto com delta exato. Confere a árvore original e
+a cópia efetivamente admitida. Não modifica diários, não executa
+compiladores e não publica resultados. O relatório é retornado
+como JSON A7_OPERATOR_REPAIR_COMPARISON_V1, com hashes de critérios,
+planos, snapshots, proposta, recibos e imagem.
+
+Classificações: improved_checks (todos os pares medidos e candidato
+aprovado), improved_partial_coverage (candidato aprovado mas
+baseline incompleta), regression (check antes aceito agora falha),
+candidate_failed (falha persistente ou nova não pareada) e inconclusive
+(timeout, OOM, falta de observação ou alvo não resolvido sem falha
+conclusiva). Usa a última tentativa auditada de cada etapa.
+O motor para na primeira falha: etapas posteriores do original
+podem não ter observação. Não contar essas etapas como regressão
+descartada. Os flags correction_verified, project_tests_verified,
+sandbox_verified, training_approved e publication_authorized
+permanecem false; os checks existentes não são testes comportamentais.
+A comparação não é aprovação de patch, prova causal ou memória de treino.
+
+Validação local 2.7: 7/7 testes unitários da classificação pura
+passaram, sem skips, com blobs conferidos. A camada administrativa,
+CLI e cenário integrado foram implementados mas ainda não executados
+nesta revisão; checkout direto continua bloqueado por DNS.
+O cenário integrado estende a fixture real de compiladores com
+transporte Docker simulado. Sem Docker real, CI remoto, treinamento
+ou alteração de infraestrutura.
+
+## Memória de reparos (ciclo 2.8)
+
+[repair_memory.py](repair_memory.py) arquiva experiências pareadas
+A7_OPERATOR_REPAIR_EXPERIENCE_V1. Recalcula a comparação sob os
+dois leases mantidos pela fronteira privada de repair_evaluation.
+Não recebe um relatório arbitrário como prova. Conserva a classificação
+(inclusive falhas, regressões, inconclusivos e cobertura parcial),
+hashes de evidência, critérios, snapshots, revisão, ferramenta, regra,
+código diagnóstico e hashes dos arquivos antes/depois. Não grava
+código-fonte, mensagens brutas ou credenciais no novo registro.
+
+Exige autorização administrativa separada A7_OPERATOR_REPAIR_MEMORY_GRANT_V1:
+para archive, exatamente schema, action="archive", task_id original e
+comparison_sha256 (SHA-256 do JSON canônico do relatório de comparação).
+Usar os mesmos argumentos pareados de repair-compare, substituindo o
+subcomando por repair-archive e acrescentando --memory-grant "$MEMORY_GRANT".
+O relatório é recalculado; diferenças bloqueiam. A experiência fica
+em outputs/repair-experience-<sha>.json, inicialmente em quarentena.
+
+Para repair-review, acrescentar --experience-sha256 "$EXPERIENCE_SHA"
+aos argumentos pareados e usar grant com exatamente schema,
+action="review", task_id, experience_sha256, reviewer e decision.
+Decisões permitidas: reviewed_for_analysis, rejected, quarantined.
+Exige experiência existente, íntegra e novamente corroborada. Cada
+declaração de revisão é publicada em outputs/repair-review-<sha>.json,
+sem sobrescrever a experiência. Identidades iguais são idempotentes;
+registros adulterados não são substituídos. Revisões diferentes
+coexistem: não representam estado vigente, ordem temporal, autenticação
+do revisor ou aprovação de corpus. A administração confiável fornece
+a identidade e o grant fora do plano; não há assinatura criptográfica.
+A deduplicação é por conteúdo exato dentro da tarefa original, não
+deduplicação semântica/global. Não há indexador, recall de reparos,
+exportação de dataset ou aprovação automática de treinamento.
+
+Validação local 2.8: 6/6 testes novos, sem skips, em 0,064 s, Linux
+não-root. Workspace real conferido por blob; auditoria pareada simulada
+e auxiliares de validação copiados para harness local. Blobs dos dois
+novos arquivos conferidos. A refatoração da fronteira de comparação,
+CLI e regressão integrada foram adicionadas, mas ainda não executadas
+nesta revisão. Checkout direto falha por DNS. Nenhum Docker real,
+CI remoto, treino, deploy ou alteração da VPS.
+
+## Recuperação de experiências de reparo (ciclo 2.9)
+
+[repair_recall.py](repair_recall.py) disponibiliza a baseline de
+recuperação A7_OPERATOR_REPAIR_RECALL_V1, somente leitura. A consulta
+exige exatamente tool, diagnostic_code, rule (opcional via null) e
+limit (1–500 resultados). Compatibilidade exata de ferramenta e código
+diagnóstico; coincidência de regra prioriza a ordem. Não é similaridade
+semântica, embedding ou estimativa de confiança.
+
+~~~sh
+python3 -B -m tools.a7_operator_engine repair-recall "$ROOT" \
+  --query "$QUERY_JSON" --sources "$PRIVATE_SOURCES_JSON"
+~~~
+
+O arquivo sources é uma lista explícita, fornecida pela administração
+confiável, de objetos com grant, run, receipt_sha256, candidate_grant,
+candidate_run, candidate_receipt_sha256, tree_receipt_sha256 e
+experience_sha256. Os dois grants são os mesmos das tarefas auditadas,
+não criados por recall. Proteger esse arquivo de controle; não o
+enviar ao modelo ou a serviços externos. A consulta não percorre
+automaticamente todas as tarefas. Cada par é reavaliado sob ambos os
+leases, e a experiência arquivada deve coincidir integralmente com o
+resultado recalculado. Nenhum código-fonte ou mensagem bruta é retornado.
+A deduplicação é exata por tarefa e hash de experiência.
+
+Todas as declarações de revisão presentes no outputs da tarefa são
+verificadas por nome, conteúdo canônico, hash, identidade e campos.
+Como o contrato 2.8 não define ordem temporal, aplica-se a política
+conservadora: qualquer rejected veta a recuperação; qualquer quarantined
+ou ausência de revisão também veta. Somente reviewed_for_analysis sem
+veto é recuperável. Falha de integridade ou publicação pendente bloqueia
+a consulta, não é ignorada. Resultados negativos revisados continuam
+visíveis como observações, nunca como instruções de reparo. Não há
+autorização de aplicação, treinamento ou publicação.
+
+Limites: pressupõe administração e armazenamento confiáveis; não
+detecta a remoção deliberada de uma declaração por escritor com o
+mesmo UID, nem autentica assinaturas de revisores. Não há índice
+persistente global nem resolução cronológica de revisões conflitantes.
+Resultados são observações no momento de cada auditoria; não são
+snapshot transacional conjunto de todas as tarefas. Revalidar antes
+de qualquer uso futuro. O teto de 500 limita apenas resultados de
+consulta, não fontes autorizadas, corpus ou treinamento. O custo
+cresce com as fontes e varreduras; o benchmark deverá medir isso.
+
+Validação local 2.9: 15/15 testes, sem skips, em 0,155 s (9 novos e
+6 regressões de memória), Linux não-root. Workspace, armazenamento,
+repair_memory e fixtures anteriores conferidos por blob; fronteira
+pareada simulada e auxiliares fields/identifier/decode reproduzidos
+no harness. Os dois novos blobs correspondem aos testados.
+CLI e regressão integrada adicionadas, ainda não executadas. Sem
+homologação Docker real, treino, CI remoto ou alteração da VPS.
+
+## Consolidação do ciclo 2 (2.10)
+
+Revisão da base 3bebf8efbef3c38be43523f7d868bbfaa42da41e:
+foi identificado um defeito no transporte de teste DockerFixture.
+O diretório era fixado em pilot/work, inclusive quando o motor
+criava um contêiner da tarefa candidate. A comparação integrada
+podia assim executar o compilador sobre a entrada original.
+O defeito foi reproduzido localmente: fixture antiga devolveu
+exit=1 em pilot/work para pedido de candidate; a fixture corrigida
+devolveu exit=0 em candidate/work, com compilador Python real.
+Não era uma falha demonstrada do supervisor de produção.
+
+A fixture agora recebe task_id explícito, exige correspondência
+exata da montagem e do label de tarefa antes do despacho, e o
+worker propaga task_id do grant de teste. A regressão completa
+test_repair_candidate_private_artifact passa o identificador do
+candidato e confere o diretório e os cinco executáveis chamados.
+Dois novos testes em test_fixture_binding.py cobrem a distinção
+entre fontes e rejeição de montagem/label incorretos.
+
+### Evidência local e pendências
+
+Em Linux não-root, Python 3.13.5: 17/17 testes aprovados em 2,153 s
+(2 novos da fixture e 15 regressões de memória/recall), sem skips.
+A fixture antiga reconstruída corresponde ao blob remoto
+92ceb33aaf4d1ddd86c4b7f450accd84dd44aa44; os novos blobs de fixture
+e testes conferidos por hash. Os testes de fixture usam subprocessos
+locais reais sobre fontes sintéticas constantes; imports não usados
+de supervisor/engine/snapshot foram simulados para o harness parcial.
+Memória/recall usam Workspace real, fronteira pareada simulada e
+auxiliares fields/identifier/decode reproduzidos. Não houve execução
+integrada do motor, testes completos de CI ou contêiner Docker real.
+
+Checkout direto ainda indisponível: git ls-remote falha por DNS.
+Não contabilizar a regressão integrada como aprovada. Não declarar
+o ciclo homologado nem remover o estado draft do PR por este resultado.
+
+### Gate de aceite antes do benchmark
+
+No checkout confiável e completo da revisão do PR, em Linux não-root,
+com Python, Git, Node, tsc e g++ disponíveis, executar da raiz:
+
+~~~sh
+python3 -B -m unittest discover -s tools/a7_execution_environment -p 'test_*.py' -v
+python3 -B -m unittest discover -s tools/a7_operator_engine/tests -p 'test_*.py' -v
+(cd tools/a7_execution_environment/solaris && node --test)
+~~~
+
+Registrar SHA exato, versões, comandos, contagem de testes, skips,
+falhas e tempos. Em particular, conferir o cenário integrado
+test_repair_candidate_private_artifact do diagnóstico à recuperação
+e seu veto de revisão. O transporte da fixture continua simulado:
+executar em ambiente descartável autorizado uma homologação Docker
+real separada, verificando a imagem, mounts, identidade, recibos,
+limpeza e recursos. Não utilizar código de projetos na fixture local.
+Não alterar VPS, CI remoto, critérios de aceite ou pesos para
+contornar bloqueios. Resolver falhas e repetir os testes pertinentes
+antes de avançar para o benchmark e treinadores #225–#227.

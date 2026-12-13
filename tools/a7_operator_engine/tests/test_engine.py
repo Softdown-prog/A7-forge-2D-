@@ -77,8 +77,169 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual((data["state"], data["reason"]), ("decision_required", "syntax_failed"))
         self.assertEqual(data["completed"], 1)
         self.assertEqual(data["steps"]["pending"], 3)
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        ws = engine._open(self.root, self.grant)
+        raw = ws.read("evidence", "a7-check-" + row["token"] + ".result.json", row["receipt_sha256"])
+        diag = json.loads(raw)["supervisor"]["diagnostics"]
+        self.assertEqual(diag["schema"], "A7_EXECUTION_DIAGNOSTICS_V1")
+        self.assertEqual(diag["items"], [{"code": "SyntaxError", "category": "syntax",
+                                        "path": "main.py", "line": 1, "column": None,
+                                        "stream": "stderr"}])
+        self.assertFalse(diag["complete"])
         self.assertEqual(self.execute(), data)
         self.assertFalse(self.transport.calls)
+
+    def test_typescript_diagnostic_receipt(self):
+        # The administrator separately approves the modified snapshot.
+        (self.source / "main.ts").write_text("const n: number = 'bad';\n")
+        self.plan["snapshot_sha256"] = snapshot.snapshot(self.source)
+        self.admit()
+        data = self.execute()
+        self.assertEqual((data["state"], data["reason"]), ("decision_required", "type_check_failed"))
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        ws = engine._open(self.root, self.grant)
+        raw = ws.read("evidence", "a7-check-" + row["token"] + ".result.json", row["receipt_sha256"])
+        diag = json.loads(raw)["supervisor"]["diagnostics"]
+        self.assertEqual(diag["items"][0]["code"], "TS2322")
+        self.assertEqual(diag["items"][0]["path"], "main.ts")
+        self.assertEqual(self.execute(), data)
+        self.assertFalse(self.transport.calls)
+
+    def test_invalid_python_diagnostic_lookup(self):
+        from tools.a7_operator_engine import diagnostic_query
+        self.admit()
+        self.execute()
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        before = journal.status(self.root, "pilot")
+        grant_file = self.root.parent / "grant"
+        grant_file.write_bytes(canonical(self.grant))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            result = diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
+        output = subprocess.check_output([*self.cli, "diagnostic", self.root, "--grant", grant_file,
+                                          "--run", str(row["seq"]), "--receipt-sha256", row["receipt_sha256"]])
+        self.assertEqual(json.loads(output), result)
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(result["diagnostics"]["items"][0]["code"], "SyntaxError")
+        self.assertFalse(result["patch_authorized"])
+        self.assertEqual(journal.status(self.root, "pilot"), before)
+        with self.assertRaises(ValueError):
+            diagnostic_query.get(self.root, self.grant, row["seq"], "0" * 64)
+        (self.task / "work/main.py").write_text("pass\n")
+        with self.assertRaises(ValueError):
+            diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
+
+    def test_invalid_python_diagnostic_tampered_receipt(self):
+        from tools.a7_operator_engine import diagnostic_query
+        self.admit()
+        self.execute()
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        receipt = self.task / "evidence" / ("a7-check-" + row["token"] + ".result.json")
+        doc = json.loads(receipt.read_bytes())
+        doc["supervisor"]["diagnostics"]["items"][0]["line"] = 9
+        receipt.write_bytes(canonical(doc))
+        with self.assertRaises(ValueError):
+            diagnostic_query.get(self.root, self.grant, row["seq"], row["receipt_sha256"])
+
+    def test_repair_candidate_private_artifact(self):
+        from tools.a7_operator_engine import repair_workspace
+        original = b"def f()\n    return 1\n"
+        (self.source / "main.py").write_bytes(original)
+        self.plan["snapshot_sha256"] = snapshot.snapshot(self.source)
+        self.admit()
+        self.assertEqual(self.execute()["state"], "decision_required")
+        row = journal.page(self.root, "pilot", "runs")[-1]
+        args = self.root, self.grant, row["seq"], row["receipt_sha256"]
+        before = journal.status(self.root, "pilot")
+        grant_file = self.root.parent / "grant"
+        grant_file.write_bytes(canonical(self.grant))
+        cli_args = [self.root, "--grant", grant_file, "--run", str(row["seq"]),
+                    "--receipt-sha256", row["receipt_sha256"]]
+        preview = repair_workspace.preview(*args)
+        self.assertEqual(json.loads(subprocess.check_output(
+            [*self.cli, "repair-preview", *cli_args])), preview)
+        self.assertEqual(preview["proposal"]["status"], "proposed")
+        self.assertTrue(preview["proposal"]["snapshot_verified"])
+        with self.assertRaises(ValueError):
+            repair_workspace.stage(*args, {})
+        grant = dict(schema=repair_workspace.GRANT, task_id=self.grant["task_id"],
+                     plan_sha256=self.grant["plan_sha256"],
+                     snapshot_sha256=self.plan["snapshot_sha256"],
+                     receipt_sha256=row["receipt_sha256"],
+                     proposal_sha256=preview["proposal_sha256"])
+        repair_grant = self.root.parent / "repair-grant"
+        repair_grant.write_bytes(canonical(grant))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            result = repair_workspace.stage(*args, grant)
+        self.assertEqual(json.loads(subprocess.check_output(
+            [*self.cli, "repair-stage", *cli_args, "--repair-grant", repair_grant])), result)
+        artifact = result["artifact"]
+        ws = engine._open(self.root, self.grant)
+        changed = ws.read("outputs", artifact["name"], artifact["sha256"])
+        self.assertEqual(changed, b"def f():\n    return 1\n")
+        compile(changed, "main.py", "exec")
+        self.assertEqual((self.task / "work/main.py").read_bytes(), original)
+        self.assertEqual(snapshot.snapshot(self.task / "work"), self.plan["snapshot_sha256"])
+        from tools.a7_operator_engine import repair_tree
+        tree_grant = dict(grant, schema=repair_tree.GRANT, artifact_sha256=artifact["sha256"])
+        tree_file = self.root.parent / "tree-grant"
+        tree_file.write_bytes(canonical(tree_grant))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            tree_result = repair_tree.materialize(*args, tree_grant)
+        self.assertEqual(json.loads(subprocess.check_output(
+            [*self.cli, "repair-tree", *cli_args, "--tree-grant", tree_file])), tree_result)
+        tree = self.task / "outputs" / tree_result["tree"]["name"]
+        self.assertEqual(snapshot.snapshot(tree), tree_result["candidate_snapshot_sha256"])
+        self.assertEqual((tree / "main.py").read_bytes(), changed)
+        self.assertEqual(tree_result["changed_paths"], ["main.py"])
+        from tools.a7_operator_engine import repair_evaluation
+        candidate_plan = dict(self.plan, task_id="candidate",
+                              snapshot_sha256=tree_result["candidate_snapshot_sha256"])
+        candidate_grant = approve(candidate_plan)
+        engine.admit(self.root, canonical(candidate_plan), tree, candidate_grant)
+        candidate_transport = DockerFixture(self.root, task_id=candidate_plan["task_id"])
+        with patch.object(supervisor, "capture", candidate_transport):
+            candidate_status = engine.run(self.root, candidate_grant)
+        self.assertEqual(candidate_transport.work, self.root / "candidate/work")
+        self.assertEqual(candidate_transport.calls, ["git", "python3", "node", "tsc", "g++"])
+        self.assertEqual(candidate_status["state"], "completed")
+        candidate_row = journal.page(self.root, "candidate", "runs")[-1]
+        pair_args = (*args, candidate_grant, candidate_row["seq"],
+                     candidate_row["receipt_sha256"], tree_result["receipt"]["sha256"])
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            comparison = repair_evaluation.compare_tasks(*pair_args)
+        self.assertEqual(comparison["status"], "improved_partial_coverage")
+        self.assertTrue(comparison["target_check_resolved"])
+        self.assertFalse(comparison["full_pair_coverage"])
+        self.assertFalse(comparison["correction_verified"])
+        from tools.a7_operator_engine import repair_memory
+        from tools.a7_execution_environment.workspace import digest
+        memory_grant = dict(schema=repair_memory.GRANT, action="archive", task_id="pilot",
+                            comparison_sha256=digest(canonical(comparison)))
+        with patch.object(supervisor, "capture", side_effect=AssertionError("no dispatch")):
+            archived = repair_memory.archive(*pair_args, memory_grant)
+            self.assertEqual(archived, repair_memory.archive(*pair_args, memory_grant))
+            experience_sha = archived["artifact"]["sha256"]
+            self.assertEqual(archived["experience"]["initial_review"], "quarantined")
+            review_grant = dict(schema=repair_memory.GRANT, action="review", task_id="pilot",
+                                experience_sha256=experience_sha, reviewer="admin",
+                                decision="reviewed_for_analysis")
+            reviewed = repair_memory.review(*pair_args, experience_sha, review_grant)
+            self.assertFalse(reviewed["review"]["training_approved"])
+            from tools.a7_operator_engine import repair_recall
+            query = dict(tool="python.syntax", diagnostic_code="SyntaxError",
+                         rule="python.simple_def_missing_colon.v1", limit=10)
+            source = dict(zip(repair_recall.SOURCE_FIELDS, (*pair_args[1:], experience_sha)))
+            recalled = repair_recall.recall(self.root, query, [source, source])
+            self.assertEqual(recalled["matched_count"], 1)
+            self.assertEqual(recalled["matches"][0]["outcome"], "improved_partial_coverage")
+            self.assertFalse(recalled["matches"][0]["reuse_authorized"])
+            repair_memory.review(*pair_args, experience_sha, dict(review_grant, decision="rejected"))
+            self.assertEqual(repair_recall.recall(self.root, query, [source])["excluded"]["rejected"], 1)
+        self.assertEqual(journal.status(self.root, "candidate"), candidate_status)
+        with self.assertRaises(ValueError):
+            repair_evaluation.compare_tasks(*pair_args[:-1], "0" * 64)
+        self.assertEqual(snapshot.snapshot(self.task / "work"), self.plan["snapshot_sha256"])
+        self.assertEqual(journal.status(self.root, "pilot"), before)
 
     def test_invalid_python_fail_policy(self):
         self.plan["execution"]["on_failure"] = "failed"
