@@ -594,3 +594,25 @@ limpeza e recursos. Não utilizar código de projetos na fixture local.
 Não alterar VPS, CI remoto, critérios de aceite ou pesos para
 contornar bloqueios. Resolver falhas e repetir os testes pertinentes
 antes de avançar para o benchmark e treinadores #225–#227.
+
+### Revisão de evidência 2.11
+
+A integração do nível supervisor foi executada localmente, recuperando
+os cinco módulos exatos (adapters, attempts, diagnostics, supervisor,
+workspace) da revisão a8ef0be7466d0d4854b3a4549b7071577abbf172 por
+conteúdo e conferência SHA Git. Não houve checkout completo: DNS
+do git ls-remote segue indisponível. Foi reproduzida uma falha do
+supervisor: OOMKilled ausente ou não booleano era convertido em
+false, permitindo um recibo sem evidência válida de memória.
+A inspeção agora exige o campo booleano explícito.
+
+Seis regressões novas em
+[teste de recibos](../a7_execution_environment/test_diagnostic_receipts.py)
+foram executadas em Linux não-root, Python 3.13.5 e tsc 5.8.3:
+4/6 antes, 6/6 depois (7,068 s, sem skips). Compiladores reais,
+persistência e auditoria reais; somente transporte Docker simulado.
+Os casos incluem sintaxe Python, TS2322, sucesso sem diagnóstico,
+OOM indicado pela fixture e estado OOM ausente/inválido. Não houve
+OOM real, Docker real ou execução integrada do operador completo.
+O gate anterior continua obrigatório; PR em rascunho, sem benchmark
+ou campanha iniciada.

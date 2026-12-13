@@ -128,3 +128,23 @@ na revisão 2.2, sem skips, Python 3.13.5 e tsc 5.8.3). Corrigida associação
 indevida de localização Python fora de escopo; cobertura real de indentação
 e múltiplos erros TS. Regressões integradas ainda pendentes nesta revisão;
 Docker não executado.
+
+## Validação integrada dos recibos de diagnóstico (2.11)
+
+O supervisor exige OOMKilled booleano na inspeção de estado de uma
+execução terminada. Campo ausente ou de tipo incorreto não constitui
+evidência de ausência de OOM: bloqueia o recibo, preserva a intenção,
+tenta a limpeza no finally e exige reconciliação. OOM confirmado
+não é interpretado como erro de programação. Não altera recursos,
+política de retry ou critérios de aceitação.
+
+Teste: python3 -B -m unittest -v test_diagnostic_receipts
+a partir de tools/a7_execution_environment. Exige Python e tsc.
+A suíte usa compiladores reais em fontes sintéticas, com transporte
+Docker simulado. Valida adaptadores, diagnóstico, supervisor, recibos,
+workspace e auditoria de tentativas reais. Não comprova sandbox nem
+OOM real. Antes da correção: 4 aprovados e 2 falhas reproduzidas
+(OOMKilled ausente ou string); após: 6/6 aprovados, 7,068 s, sem
+skips, Python 3.13.5, tsc 5.8.3, Linux não-root. Os cinco módulos
+da revisão anterior foram recuperados e conferidos por hash Git;
+os blobs modificados/novos também conferidos contra os testados.

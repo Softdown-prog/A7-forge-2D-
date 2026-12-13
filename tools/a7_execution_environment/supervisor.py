@@ -206,12 +206,13 @@ def _run_locked(request, workspace, policy, name):
                     data = json.loads(state["stdout"])
                     valid = (data["Status"] == "exited" and data["Running"] is False
                              and type(data["ExitCode"]) is int and not data["Error"]
+                             and type(data["OOMKilled"]) is bool
                              and data["ExitCode"] == observed["code"])
                 except (ValueError, KeyError, TypeError):
                     valid = False
                 if not valid:
                     raise Blocked("exit state mismatch; reconcile " + cid)
-                detail["oom_killed"] = data.get("OOMKilled") is True
+                detail["oom_killed"] = data["OOMKilled"]
                 if (observed["code"] != 0 and not detail["oom_killed"]
                         and request["operation"] in diagnostics.TOOLS):
                     detail["diagnostics"] = diagnostics.extract(
