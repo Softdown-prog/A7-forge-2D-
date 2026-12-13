@@ -94,3 +94,7 @@ arquitetura neural antes de medir baselines. Primeiro concluir o ciclo 2
 aprovar corpus e executar pilotos curtos em CPU. Não misturar pesos,
 datasets ou checkpoints do operador com os modelos visuais. Nenhum
 download massivo, campanha ou promoção automática autorizado nesta revisão.
+
+Revisão 2.11: seis regressões do supervisor e recibos de diagnóstico
+passaram com módulos reais e transporte Docker simulado; inspeção
+OOMKilled agora exige booleano explícito. Gate integral ainda pendente.
