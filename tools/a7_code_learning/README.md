@@ -439,3 +439,80 @@ não executado em checkout integral. DNS do clone segue bloqueado.
 Não é homologação Docker, VPS, segurança adversarial ou inteligência
 neural. Não foram iniciados treinamentos, alterados pesos ou
 publicados datasets aprovados.
+
+### File Localizer — primeiro treinador neural de localização de reparos
+
+[file_localizer.py](file_localizer.py) é um experimento separado dos
+treinadores de geração. Consome um lote chains completo com manifesto
+cujo hash foi aprovado independentemente pelo administrador. Reingere
+o Corpus em SQLite temporário e confere hashes dos dois JSONL, partições,
+revisão, evidências por amostra, substituições anteriores/posteriores,
+falhas das duas correções parciais e correspondência do projeto reparado
+com o original correto. O pin verifica integridade, não autentica
+por si só a origem nem reexecuta os testes do lote. Só usar lotes
+revisados e produzidos por validadores confiáveis.
+
+As evidências servem exclusivamente para extrair rótulos clean/repair
+por arquivo, nunca como features. Cada arquivo recebe 128 features
+hash da própria fonte e 128 features do contexto restante. A arquitetura
+é o Network existente com 256 entradas, 24 unidades Tanh e duas saídas
+Softmax; SGD com momento, NumPy CPU. Não há feature explícita de
+posição ou nome de arquivo (a extensão e os tokens estruturais do
+código são utilizados). Não há análise de dependências resolvidas
+pelo compilador nem geração de patch. O inferidor consultivo retorna
+scores por arquivo, se abstém quando a confiança é insuficiente e
+não autoriza execução/publicação. Scores não foram calibrados.
+
+Treinamento sequencial em minibatches de oito exemplos por arquivo,
+checkpoint imutável por época (schema A7_FILE_LOCALIZER_V1) com
+pesos, otimizador, histórico e hashes de lote/configuração. Retomada
+exige pin independente do checkpoint e configuração/lote idênticos.
+Sem shuffle ou estado aleatório durante otimização; inicialização
+por seed. Teste reservado não participa da otimização ou seleção.
+A avaliação registra acerto exato do conjunto de arquivos por projeto,
+acertos por arquivo, abstenções, verdadeiros/falsos positivos e falsos
+negativos, comparando com duas regras simples: nenhum arquivo precisa
+de reparo e todos os módulos não-entry precisam de reparo.
+
+Comandos administrativos para lote privado validado:
+
+~~~sh
+python3 -B -m tools.a7_code_learning.file_localizer train "$BATCH" "$BATCH_PIN" "$CHECKPOINT_DIR" --epochs 4
+python3 -B -m tools.a7_code_learning.file_localizer evaluate "$BATCH" "$BATCH_PIN" "$CHECKPOINT" "$CHECKPOINT_PIN"
+~~~
+
+Para retomar use train com --resume "$CHECKPOINT" --resume-pin
+"$CHECKPOINT_PIN" e a quantidade adicional de épocas. API restore
+e suggest disponível para consulta de uma lista explícita de arquivos
+em memória. Nenhuma integração automática ao Operator ou promoção
+de pesos. Não reutilizar a interface genérica campaign.predict para
+este modelo.
+
+**Evidência experimental negativa (13/12/2026):** suíte local 3/3
+em 44,038 s, Linux não-root, Python 3.13.5, NumPy 2.3.5, Node
+22.16.0 e TypeScript 5.8.3, BLAS uma thread. Regerados seis projetos
+com 36 verificações reais no adaptador de teste local. Lote de 12
+registros sintéticos, quatro projetos/12 arquivos por partição.
+Treinamento contínuo de quatro épocas (8 passos), e execução
+separada 2+2 épocas com pesos, otimizador e histórico idênticos.
+Pesos mudaram nos dois trechos. No conjunto de teste: 2/4 acertos
+exatos de projeto, 8/12 arquivos corretos, zero abstenções,
+zero verdadeiros positivos, zero falsos positivos, quatro falsos
+negativos. Ambas as regras simples obtiveram 2/4 acertos exatos.
+O modelo classificou todos os arquivos como clean; não aprendeu
+a identificar defeitos inéditos. A acurácia de 66,7% por arquivo
+é a da classe majoritária, não evidência de capacidade de reparo.
+Não ajustar hiperparâmetros em função desse teste reservado.
+A próxima ampliação precisa de famílias independentes, mutações
+em posições diversas, projetos parcialmente defeituosos e análise
+de relações/diagnósticos. Também falta o treinador de substituições
+coordenadas.
+
+Clone direto indisponível por DNS; harness parcial usou os blobs
+reais de network.py, structure.cjs, corpus.py, languages.py,
+dataset_chains.py, dataset_projects.py, project_checks.py e
+test_dataset_projects.py, conferidos por Git SHA. Helpers de
+workspace/protocol reproduzidos, save/load do campaign reproduzidos
+com o mesmo código. Novos arquivos correspondem aos blobs testados.
+Não é execução da suíte completa, imagem Docker oficial ou hardware
+da VPS. Não foi publicada campanha, corpus ou peso aprovado.
