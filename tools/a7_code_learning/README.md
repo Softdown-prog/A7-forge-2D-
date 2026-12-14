@@ -293,3 +293,47 @@ compatibilidade física da VPS, segurança contra código adversarial
 ou generalização do modelo. Ainda faltam famílias adicionais,
 projetos multifarquivo, retomada de produção, importadores e
 homologação integrada. Sem alteração de modelos, pesos, VPS ou CI.
+
+### Perfil advanced — herança, tipos e fluxo assíncrono
+
+O perfil opt-in `--profile advanced` acrescenta seis novas estruturas
+por linguagem, preservando integralmente a ordem, os IDs, os exemplos
+e a distribuição dos perfis pilot e expanded:
+
+| Partição | Famílias novas |
+| --- | --- |
+| train | inheritance, generic_box |
+| validation | exception_fallback, record_shape |
+| test | async_pipeline, type_narrowing |
+
+As famílias em [dataset_advanced.py](dataset_advanced.py) exercitam
+herança com sobrescrita e super, generics, exceções e fallback,
+TypedDict/interface, async/await e estreitamento de tipos.
+Python usa typing da biblioteca padrão; não é uma validação estática
+dos tipos Python. TypeScript continua validado em modo strict.
+Os oráculos incluem valores negativos, zero, divisão por zero,
+registros, strings e operações assíncronas; não são inputs do modelo.
+Cada família gera clean, syntax e logic. O perfil advanced prevê
+90 registros por variante (45 Python, 45 TypeScript; 30 por partição).
+Cada linguagem tem 15 famílias, ainda todas de arquivo único.
+Nenhuma alteração do contrato A7_CODE_SAMPLE_V1, dos treinadores,
+dos pesos ou das permissões. Não confundir 90 registros previstos
+com 90 registros homologados.
+
+Validação local independente em Linux x86_64, Python 3.13.5,
+Node 22.16.0 e TypeScript 5.8.3: dois testes novos aprovados em
+48,295 s, 60 verificações reais sobre as 12 instâncias novas
+(36 registros potenciais), usando apenas templates sintéticos
+originais. A bateria conferiu compilação e comportamento dos
+originais, diagnóstico de sintaxe esperado, compilação dos
+mutantes lógicos e falha de seus testes comportamentais.
+O teste estrutural conferiu determinismo e separação por família
+em três variantes. Os dois novos blobs conferem com os arquivos
+locais testados. Clone direto bloqueado por DNS; o harness local
+reproduziu a dataclass Program e o adaptador LocalFixture
+(com SHA-256 equivalente), sem execução do Corpus ou do exportador.
+O teste de integração de perfil/Corpus foi adicionado à suíte
+com verificações simuladas, mas não executado neste ambiente.
+Não há lote avançado aprovado para treinamento nem homologação
+Docker/VPS. Reexecutar a integração e as regressões dos perfis
+anteriores em checkout completo antes de produzir em escala.

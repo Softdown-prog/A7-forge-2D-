@@ -50,3 +50,40 @@ class ExpandedFamiliesTests(unittest.TestCase):
                                  {"clean": [True, True], "syntax": [False], "logic": [True, False]}[row["category"]])
             self.assertEqual(manifest["samples_sha256"], digest((out/"samples.jsonl").read_bytes()))
             self.assertEqual(manifest["evidence_sha256"], digest((out/"evidence.jsonl").read_bytes()))
+
+    def test_advanced_profile_keeps_previous_families_and_exports(self):
+        old = list(forge.programs(1, "expanded"))
+        programs = list(forge.programs(1, "advanced"))
+        self.assertEqual(programs[:len(old)], old)
+        self.assertEqual(len(programs), 30)
+        self.assertEqual(len({p.family for p in programs}), 30)
+
+        # Structural export regression only: known fixture outcomes simulated here.
+        # Real compiler checks for the new families live in test_advanced_families.
+        expected = {}
+        for p in programs:
+            for src, test, ok, diagnostic in (
+                (p.clean, None, True, None), (p.clean, p.test, True, None),
+                (p.syntax, None, False, "SyntaxError" if p.language == "python" else "TS1005"),
+                (p.logic, None, True, None), (p.logic, p.test, False, None),
+            ):
+                key = (p.language, src, test)
+                report = dict(passed=ok, reason="completed", removed=True,
+                              diagnostic=diagnostic, image="structural-fixture-only")
+                if key in expected:
+                    self.assertEqual(expected[key], report)
+                expected[key] = report
+
+        class StructuralFixture:
+            def check(self, language, sources, *, test=None):
+                return expected[language, next(iter(sources.values())), test]
+
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)/"batch"
+            report = forge.export(out, StructuralFixture(), 1, REV, APPROVAL, profile="advanced")
+            self.assertEqual(report["manifest"]["profile"], "advanced")
+            self.assertEqual([report["manifest"]["splits"][s]["count"] for s in corpus.SPLITS], [30,30,30])
+            rows = [corpus.decode(line) for line in (out/"samples.jsonl").read_bytes().splitlines()]
+            self.assertEqual(len(rows), 90)
+            self.assertEqual(len({r["project_family"] for r in rows}), 30)
+            self.assertEqual(Counter(r["category"] for r in rows), dict(clean=30, syntax=30, logic=30))

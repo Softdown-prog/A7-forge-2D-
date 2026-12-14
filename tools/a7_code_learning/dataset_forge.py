@@ -10,12 +10,13 @@ from ..a7_operator_engine.protocol import fields, identifier, positive
 from . import corpus
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
+from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
 
 SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-PROFILES_FORGE = ("pilot", "expanded")
+PROFILES_FORGE = ("pilot", "expanded", "advanced")
 
 
 def programs(variants, profile="pilot"):
@@ -52,8 +53,10 @@ def programs(variants, profile="pilot"):
                     test = "\n".join(f"if ({name}({x}) !== {expected(x)}) throw Error('oracle');" for x in values)
                 yield Program(lang, split, f"{lang}-{family}", i, clean, syntax, logic, test)
 
-    if profile == "expanded":
+    if profile in ("expanded", "advanced"):
         yield from additional_programs(variants)
+    if profile == "advanced":
+        yield from advanced_programs(variants)
 
 
 def _check(validator, program, source, *, behavior, passed):
@@ -126,9 +129,14 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
         manifest = dict(schema=SCHEMA, revision=revision, variants=variants, splits=db.manifest(),
                         samples_sha256=hashes[0].hexdigest(), evidence_sha256=hashes[1].hexdigest(),
                         licenses=licenses, training_started=False, promoted=False)
-        if profile == "expanded":
+        if profile != "pilot":
             manifest["profile"] = profile
-        expected = variants * 2 * 3 * (len(FAMILIES) + (len(EXTRA_FAMILIES) if profile == "expanded" else 0))
+        families = len(FAMILIES)
+        if profile in ("expanded", "advanced"):
+            families += len(EXTRA_FAMILIES)
+        if profile == "advanced":
+            families += len(ADVANCED_FAMILIES)
+        expected = variants * 2 * 3 * families
         require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
         pin = save(directory/"manifest.json", manifest)
         return dict(manifest=manifest, sha256=pin)
