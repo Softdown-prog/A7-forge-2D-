@@ -337,3 +337,60 @@ com verificações simuladas, mas não executado neste ambiente.
 Não há lote avançado aprovado para treinamento nem homologação
 Docker/VPS. Reexecutar a integração e as regressões dos perfis
 anteriores em checkout completo antes de produzir em escala.
+
+### Perfil projects — primeiro produtor multifarquivo
+
+`--profile projects --allow-project-behavior` seleciona um lote
+independente de projetos Python/TypeScript com dois arquivos:
+um ponto de entrada e um módulo local. Os perfis de arquivo único
+continuam inalterados. O lote projects tem três famílias por linguagem
+(invoice/train, eligibility/validation, series/test), seis instâncias
+de projeto e 18 registros por variante. Categorias: clean, import,
+logic. A mutação de import altera o ponto de entrada; a lógica altera
+o módulo dependente. A avaliação executa o programa completo com
+oráculos independentes. A compilação Python não resolve imports:
+o erro ImportError é exigido na execução. Em TypeScript o diagnóstico
+TS2305 é exigido na compilação. O alvo patch é a substituição de
+um único arquivo com seu caminho no artefato de destino; os dois
+arquivos são entradas. Os treinadores existentes agregam features
+de múltiplos arquivos e geram texto, mas não aprendem ainda a localizar
+o arquivo de reparo nem a produzir um patch estruturado multifarquivo.
+O rótulo tool identifica a primeira ferramenta de compilação, não
+o plano completo de verificação.
+
+O validador recebe uma capacidade nova e separada
+`python.project_behavior` / `typescript.project_behavior`.
+A antiga autorização behavior não habilita imports de projetos.
+O comando de projeto exige arquivos planos de extensão correta,
+entrada explícita em primeiro lugar e nomes distintos. Python usa
+runpy em modo isolado com diretório do projeto inserido no caminho
+de módulos; TypeScript compila em modo strict/CommonJS para tmpfs
+privado e carrega o JS do ponto de entrada. Não instala dependências,
+não usa shell, não aceita tsconfig do projeto ou plugins. A execução
+continua no laboratório Docker já existente (montagem somente leitura,
+sem rede, limites selecionados pelo administrador). O teste é anexado
+ao ponto de entrada, portanto não é um oráculo resistente a código
+adversarial. Usar exclusivamente templates originais sintéticos
+confiáveis neste piloto. Não ampliar a autorização para código externo.
+
+Use o comando de produção anterior com `--profile projects
+--allow-project-behavior` e uma aprovação administrativa válida.
+O lote é independente: antes de combinar com qualquer outro perfil,
+reingerir a união em Corpus e revisar famílias relacionadas, hashes
+e similaridade. Não misturar automaticamente as partições. O produtor
+continua sem retomada de lote interrompido.
+
+Validação local independente: 3/3 testes em 45,005 s, Linux não-root,
+Python 3.13.5, Node 22.16.0, tsc 5.8.3. Foram 33 verificações reais
+(18 compilações e 15 comportamentais) para seis projetos/18 registros.
+O Corpus original da main foi recuperado com blob SHA
+78d9a4e8111750186a7ebc447970679c51fa0b8e; o módulo languages recebeu
+somente a extensão do diagnóstico ImportError e seu hash foi
+conferido. Auxiliares workspace/protocol reproduzidos em harness
+parcial. Os três novos blobs correspondem aos testados. O transporte
+local usa compiladores reais e adapta caminhos da instalação TS e
+diretório de emissão para temporário; não comprova Docker real.
+Testes adicionais de integração da autorização e exportação foram
+escritos, mas ainda não executados. Clone direto bloqueado por DNS.
+Não foi publicado dataset aprovado nem iniciado treinamento; VPS,
+pesos, CI e modelos visuais permanecem intocados.

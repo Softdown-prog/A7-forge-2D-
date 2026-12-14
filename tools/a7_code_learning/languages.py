@@ -10,7 +10,7 @@ import tokenize
 
 # Extension, proposed tool, language constructs, diagnostic signatures.
 PROFILES = {
-    "python": ("py", "python.syntax", "def class try except async await yield import lambda", r"SyntaxError|IndentationError|NameError|TypeError|ModuleNotFoundError"),
+    "python": ("py", "python.syntax", "def class try except async await yield import lambda", r"SyntaxError|IndentationError|NameError|TypeError|ModuleNotFoundError|ImportError"),
     "typescript": ("ts", "typescript.check", "interface type class extends implements keyof infer as export import async await", r"TS\d{4,5}"),
     "javascript": ("js", "javascript.syntax", "function const let var async await export require class", r"SyntaxError|ReferenceError|TypeError"),
     "c": ("c", "c.syntax", "struct typedef union enum sizeof include void", r"error:|warning:"),

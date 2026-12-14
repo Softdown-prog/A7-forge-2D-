@@ -10,6 +10,7 @@ import uuid
 from ..a7_execution_environment import adapters, supervisor
 from ..a7_execution_environment.workspace import canonical, digest, require
 from .languages import PROFILES, diagnostic
+from .project_checks import project_command
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
@@ -54,14 +55,18 @@ class Validator:
     allowed: frozenset
     docker: str = supervisor.DOCKER
 
-    def check(self, language, sources, *, test=None, tsconfig=None):
+    def check(self, language, sources, *, test=None, tsconfig=None, project_entry=None):
         self.policy.validate()
-        capability = language + (".behavior" if test is not None else
+        require(project_entry is None or (test is not None and tsconfig is None),
+                "project entry requires a behavior test")
+        capability = language + (".project_behavior" if project_entry is not None else
+                                 ".behavior" if test is not None else
                                  ".project" if tsconfig is not None else ".compile")
         require(capability in self.allowed, "check not granted")
         require(test is None or tsconfig is None, "ambiguous check")
         data = dict(sources)
-        argv = command(language, list(data), test is not None, tsconfig is not None)
+        argv = (project_command(language, list(data), project_entry) if project_entry is not None
+                else command(language, list(data), test is not None, tsconfig is not None))
         if tsconfig is not None:
             # Admin chooses a strict, closed project config, never plugins or extends.
             require(tsconfig in ("ES2020", "ES2022"), "unsupported TS project")
