@@ -394,3 +394,48 @@ Testes adicionais de integração da autorização e exportação foram
 escritos, mas ainda não executados. Clone direto bloqueado por DNS.
 Não foi publicado dataset aprovado nem iniciado treinamento; VPS,
 pesos, CI e modelos visuais permanecem intocados.
+
+### Perfil chains — dependências encadeadas e reparos de dois arquivos
+
+O novo perfil opt-in `--profile chains --allow-project-behavior`
+seleciona projetos independentes de três módulos. O ponto de entrada
+chama o intermediário, que importa o módulo final. O catálogo inicial
+em [dataset_chains.py](dataset_chains.py) contém três famílias por
+linguagem (charge/train, selection/validation, display/test). Cada
+instância gera dois registros, clean e multi_logic, com 3 arquivos
+de entrada. São 12 registros por variante (6 Python, 6 TS, quatro
+por partição). Não alterar as partições ou misturar automaticamente
+com outros perfis. Reingerir a união no Corpus antes de aprovar
+um lote combinado.
+
+Cada projeto tem dois defeitos lógicos introduzidos em arquivos
+diferentes. São exigidas seis verificações: compilação e comportamento
+do original, compilação e falha comportamental do mutante duplo,
+e duas falhas comportamentais após reparar isoladamente cada arquivo.
+Isso comprova que as duas substituições de referência são necessárias
+dentro desse conjunto de testes, não que sejam as únicas soluções.
+O relatório guarda hashes dos estados e um conjunto de duas
+substituições A7_CODE_FORGE_MULTI_REPAIR_V1 em evidence.jsonl
+(caminhos, hash anterior, texto e hash posterior). O conjunto não
+autoriza aplicação em disco, nem representa um modelo treinado.
+O oráculo e as respostas nunca são entradas do treinador. As linhas
+A7_CODE_SAMPLE_V1 exportam somente alvos classification, diagnosis e
+tool, pois o gerador neural atual não tem contrato de localização e
+reparo multifarquivo; não codificar o bundle como um patch de arquivo
+único. A capacidade de aprender essas substituições permanece pendente.
+Preservada a autorização explícita project_behavior, sem novos
+comandos de execução ou dependências externas.
+
+Validação independente em Linux local não-root: 2/2 testes aprovados
+em 42,455 s. Seis projetos, 36 verificações reais (12 compilações,
+24 verificações comportamentais), 12/12 registros aceitos pelo
+Corpus; os 12 estados parcialmente corrigidos falharam como previsto.
+O harness reaproveitou corpus.py, dataset_projects.py, project_checks.py,
+languages.py e test_dataset_projects.py com hashes idênticos aos
+da main 125d69a; auxiliares workspace/protocol reproduzidos.
+Os dois novos blobs do produtor e testes conferem com os testados.
+Teste estrutural adicional de roteamento/exportação escrito, ainda
+não executado em checkout integral. DNS do clone segue bloqueado.
+Não é homologação Docker, VPS, segurança adversarial ou inteligência
+neural. Não foram iniciados treinamentos, alterados pesos ou
+publicados datasets aprovados.

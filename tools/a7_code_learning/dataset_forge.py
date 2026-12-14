@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
-from . import corpus, dataset_projects
+from . import corpus, dataset_projects, dataset_chains
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -16,7 +16,7 @@ SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects")
+PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains")
 
 
 def programs(variants, profile="pilot"):
@@ -24,6 +24,9 @@ def programs(variants, profile="pilot"):
     positive(variants)
     if profile == "projects":
         yield from dataset_projects.projects(variants)
+        return
+    if profile == "chains":
+        yield from dataset_chains.chains(variants)
         return
     for lang in ("python", "typescript"):
         for split, family in FAMILIES:
@@ -78,6 +81,9 @@ def records(validator, variants, revision, approval, *, profile="pilot"):
                 for k in ("license", "license_evidence")), "license review required")
     if profile == "projects":
         yield from dataset_projects.records(validator, variants, revision, approval)
+        return
+    if profile == "chains":
+        yield from dataset_chains.records(validator, variants, revision, approval)
         return
     review = dict(reviewer=approval["reviewer"], approved=True)
     for program in programs(variants, profile):
@@ -145,6 +151,8 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
         if profile == "projects":
             families = len(dataset_projects.FAMILIES)
         expected = variants * 2 * 3 * families
+        if profile == "chains":
+            expected = variants * 2 * 2 * len(dataset_chains.FAMILIES)
         require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
         pin = save(directory/"manifest.json", manifest)
         return dict(manifest=manifest, sha256=pin)
@@ -173,9 +181,10 @@ def main():
     a = p.parse_args()
     policy = Policy(a.image, a.memory_mib, a.cpus, a.pids, a.timeout, a.tmpfs_mib)
     policy.validate()
-    if (a.profile == "projects") != a.allow_project_behavior:
-        p.error("--profile projects requires --allow-project-behavior; other profiles do not use it")
-    capabilities = ("compile", "project_behavior") if a.profile == "projects" else ("compile", "behavior")
+    multi = a.profile in ("projects", "chains")
+    if multi != a.allow_project_behavior:
+        p.error("profiles projects and chains require --allow-project-behavior; other profiles do not use it")
+    capabilities = ("compile", "project_behavior") if multi else ("compile", "behavior")
     validator = Validator(policy, frozenset(l+"."+k for l in ("python", "typescript") for k in capabilities), a.docker)
     print(json.dumps(export(a.directory, validator, a.variants, a.revision,
                             corpus.decode(a.approval.read_bytes()), profile=a.profile), allow_nan=False))
