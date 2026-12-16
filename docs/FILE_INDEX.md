@@ -1498,6 +1498,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [npc_context.py](../tools/a7_operator_engine/npc_context.py)
 - [npc_dataset.py](../tools/a7_operator_engine/npc_dataset.py)
 - [npc_intents.py](../tools/a7_operator_engine/npc_intents.py)
+- [fault_lab.py](../tools/a7_operator_engine/fault_lab.py)
 - [npc_lab.py](../tools/a7_operator_engine/npc_lab.py)
 - [npc_learning.py](../tools/a7_operator_engine/npc_learning.py)
 - [npc_operator.py](../tools/a7_operator_engine/npc_operator.py)
@@ -1511,6 +1512,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [repair_tree.py](../tools/a7_operator_engine/repair_tree.py)
 - [repair_workspace.py](../tools/a7_operator_engine/repair_workspace.py)
 - [snapshot.py](../tools/a7_operator_engine/snapshot.py)
+- [supervised_patch.py](../tools/a7_operator_engine/supervised_patch.py)
 - [tests/fixture.py](../tools/a7_operator_engine/tests/fixture.py)
 - [tests/pilot.json](../tools/a7_operator_engine/tests/pilot.json)
 - [tests/test_comparison.py](../tools/a7_operator_engine/tests/test_comparison.py)
@@ -1520,6 +1522,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [tests/test_npc_bridge.py](../tools/a7_operator_engine/tests/test_npc_bridge.py)
 - [tests/test_npc_context.py](../tools/a7_operator_engine/tests/test_npc_context.py)
 - [tests/test_npc_dataset.py](../tools/a7_operator_engine/tests/test_npc_dataset.py)
+- [tests/test_fault_lab.py](../tools/a7_operator_engine/tests/test_fault_lab.py)
 - [tests/test_npc_lab.py](../tools/a7_operator_engine/tests/test_npc_lab.py)
 - [tests/test_npc_learning.py](../tools/a7_operator_engine/tests/test_npc_learning.py)
 - [tests/test_npc_operator.py](../tools/a7_operator_engine/tests/test_npc_operator.py)
@@ -1529,6 +1532,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [tests/test_repair_recall.py](../tools/a7_operator_engine/tests/test_repair_recall.py)
 - [tests/test_repair_tree.py](../tools/a7_operator_engine/tests/test_repair_tree.py)
 - [tests/test_repair_workspace.py](../tools/a7_operator_engine/tests/test_repair_workspace.py)
+- [tests/test_supervised_patch.py](../tools/a7_operator_engine/tests/test_supervised_patch.py)
 
 ## tools/a7_code_learning
 

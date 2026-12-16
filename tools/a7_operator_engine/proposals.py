@@ -84,8 +84,12 @@ def _typescript(text, item):
     # strings, surrounding control flow or an inferred semantic conversion.
     if item["code"] != "TS1005" or item["line"] != 1:
         return None
+    return numeric_const_edit(text, item["column"])
+
+
+def numeric_const_edit(text, column):
     match = TS_DECL.fullmatch(text)
-    if not match or item["column"] != match.start("literal") + 1:
+    if not match or column != match.start("literal") + 1:
         return None
     return "typescript.simple_numeric_const_missing_equals.v1", match.start("literal"), "= "
 

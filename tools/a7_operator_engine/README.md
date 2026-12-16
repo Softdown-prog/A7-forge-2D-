@@ -997,3 +997,90 @@ sessão varia, portanto hashes de recibos e do lote podem mudar entre coletas.
   Este lote serve para regressão. Não medir generalização por divisão
   aleatória das linhas. Agrupar por assinatura de entrada e reservar novas
   famílias de falha. Nenhum peso foi alterado.
+### Décimo ciclo · laboratório de falhas e correções verificadas
+
+Executar da raiz do Forge com Python 3.11+, NumPy, Pillow, GCC, G++ e
+Node 24. Os experimentos usam fontes fixas dentro de pastas temporárias
+privadas. Não use checkouts externos não confiáveis. O módulo verifica os
+hashes da receita, da prancha e do validador do CH. Os diretórios temporários
+não oferecem isolamento de máquina virtual.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B -m tools.a7_operator_engine.fault_lab ../Ch_blender ../ch-output/results/aela.npc-v2.001 ./lote-002 --limit 10
+python -B -m tools.a7_operator_engine.fault_lab ../Ch_blender ../ch-output/results/aela.npc-v2.001 ./lote-002
+```
+
+A pasta do lote deve ser privada. progress.sqlite guarda cada caso completo
+em uma transação. Para retomar, use o mesmo comando sem limite, com a mesma
+versão do módulo e entradas. A retomada verifica os hashes dos registros.
+Se houver interrupção dentro de um caso ele pode ser refeito. A pasta deve
+ser nova quando o ambiente ou os compiladores mudarem. Não há despacho
+para a VPS ou alterações nos arquivos de origem.
+
+- 16 erros de sintaxe e 16 dependências ausentes em Python, TypeScript, C e C++.
+  Node usa stripTypeScriptTypes e SourceTextModule para sintaxe e o carregador
+  de módulos para dependências locais. Não há verificação estática de tipos.
+  GCC e G++ usam apenas análise sintática. Não há linkedição.
+- Quatro erros de contrato e qualidade da receita, quatro de câmera, pivô ou
+  geometria da ficha, verificados pelo runtime_contract.py do CH Blender.
+- Quatro congelamentos simulados da caminhada, um por vista. A entrada é a
+  sequência de hashes dos seis quadros reais de cada direção. O detector
+  exige quatro poses distintas. Não mede fluidez nem executa Blender.
+
+Cada caso exige controle limpo, dois erros idênticos e nova execução limpa
+após restaurar o arquivo original. A correção é aplicada pelo laboratório.
+O JSONL separa observação, classe de falha, intervenção e hashes de evidência.
+A rede usa só a linguagem e os termos do diagnóstico para sugerir a categoria
+de correção. Não cria patches nem aplica sugestões. Em 22 candidatos ao
+treino há 21 vetores únicos. Entre os outros 22, cinco vetores repetidos
+foram excluídos. A ordem dos casos e a versão do compilador afetam os termos.
+Não interpretar o resultado como generalização para projetos reais.
+
+No piloto local, Python 3.12.16, Node 24.24.0 e GCC/G++ 14.2.0, um SIGKILL
+após dez commits preservou os dez hashes na retomada. Houve 34 novas
+execuções. As sementes 17, 31 e 53 acertaram 16 de 17 vetores reservados.
+O caso de amostragem insuficiente foi classificado como geometria.
+O pacote de resultados inclui manifest.json, episodes.jsonl e evaluation.json.
+O banco temporário de retomada não faz parte do pacote.
+
+### Correções supervisionadas em projetos locais de confiança
+
+Piloto Linux independente dos grants administrativos do executor. A proposta
+é determinística. Cobre dois-pontos em def simples Python, igual ausente em
+const numérica isolada TypeScript e ponto e vírgula em um único return simples
+C/C++. A regra nativa pode identificar uma continuação de expressão em várias
+linhas. Examine o diff e teste o comportamento antes de aceitar o resultado.
+
+Use somente código, ferramentas e comandos locais de confiança. As cópias
+temporárias separam arquivos, mas o processo tem as permissões do usuário,
+inclusive acesso à rede e a caminhos absolutos. Não exponha como API, não
+aceite comandos de modelos ou repositórios desconhecidos. O hash de aprovação
+confirma a revisão do conteúdo, não autentica um administrador. Dependências
+externas e executáveis encontrados via PATH não são fixados pelo hash.
+
+Exemplo com um projeto pequeno contendo value.py e um teste local test_value.py.
+O primeiro comando apenas mostra plano, comandos, hashes e diff. No segundo,
+substitua HASH pelo campo approval revisado. Use uma pasta nova fora do projeto.
+
+```sh
+checks='[["python3","-B","-m","unittest","test_value"]]'
+python3 -B -m tools.a7_operator_engine.supervised_patch ./projeto value.py "$checks"
+python3 -B -m tools.a7_operator_engine.supervised_patch ./projeto value.py "$checks" \
+  --approve HASH --output ./revisao-001
+```
+
+Cada verificação começa numa cópia nova. A primeira é sintática e obrigatória.
+Python usa compile, TypeScript usa Node 24 sem checagem estática de tipos e
+C/C++ usam gcc/g++ em modo sintático. Forneça de 1 a 16 testes independentes
+que retornem zero apenas em sucesso. Não encadeie comandos que dependam de
+artefatos gravados por testes anteriores. Cada comando tem limite de 20 s.
+
+O projeto aceita até 2000 arquivos regulares e 8 MiB, sem links. Ignora
+.git, __pycache__, .pytest_cache, .venv e node_modules. O checkout original
+permanece intacto. Se nenhum erro for reproduzido o ensaio é abortado.
+Uma regressão, falha remanescente ou tempo excedido na candidata descarta
+a alteração e conserva o snapshot anterior. receipt.json registra os códigos
+de saída, hashes dos primeiros 64 KiB de logs e índices das regressões
+(a sintaxe é o índice zero). Só há candidate/ se todas as verificações
+passarem. O piloto não faz commit, merge, deploy ou promoção automática.
