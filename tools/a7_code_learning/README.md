@@ -1054,3 +1054,67 @@ serialização JSON consomem memória adicional. Não há limite de RSS ou
 retenção automática de arquivos. A fase seguinte integrará o Dataset Forge.
 
 Teste focado com `python -m unittest tools.a7_code_learning.tests.test_tensor_training`.
+
+### Motor CPU — fase 5, integração com Dataset Forge
+
+O módulo `forge_training` consome lotes completos A7_CODE_FORGE_BATCH_V1
+com manifesto fixado pelo digest emitido pelo Dataset Forge. Confere
+hashes dos dois JSONL, vínculo de evidência, revisão, licença, revisão de
+privacidade, aprovação e manifesto por split. Um índice SQLite privado
+reaplica a política do Corpus no conjunto de lotes. A evidência é vinculada
+ao recibo publicado, sem reexecutar o compilador. Use somente pins de
+manifestos aprovados por fontes confiáveis.
+
+Por padrão exige presença das 20 linguagens em train, validation e test.
+Use `--languages` para um piloto explícito de subconjunto. Python e
+TypeScript podem vir do perfil pilot, expanded ou advanced; as outras
+18 linguagens possuem perfis próprios. Evite lotes sobrepostos. Se houver
+semelhança entre partições de lotes diferentes, a carga falha. Em caso de
+conflito revisado, `--exclude-family FAMILIA` permite excluir uma família
+inteira da seleção de treino e avaliação, mantendo o lote de origem e
+verificando seus hashes e manifesto completos. Exige-se que a família
+exista e que a cobertura restante seja suficiente. A exclusão fica
+registrada por nome e contagem no checkpoint. Exemplo observado nas
+fixtures: java-lookup e c-mapping conflitam entre test e validation.
+Revisar antes de aplicar exclusões a lotes reais.
+
+Tarefas implementadas: classification (válido/inválido), diagnosis e
+tool. Cada uma tem vocabulário de rótulos derivado exclusivamente de
+train; validation e test são independentes e não participam da
+otimização. O modo lexical-hash-v1 usa as features de origem do
+extrator existente sem AST/subprocessos. Nenhum código de amostra,
+alvo de reparo ou teste de evidência é executado. A rede Dense/Tanh
+classifica os vetores. Geração de código/patch, tokenização sequencial
+e Transformer serão etapas posteriores.
+
+Exemplo de chamada explícita para dois lotes aprovados (piloto):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.forge_training \
+  --batch "$PILOT_DIR" "$PILOT_PIN" \
+  --batch "$LUA_DIR" "$LUA_PIN" \
+  --languages python typescript lua --task classification \
+  --output "$NEW_RUN" --max-array-mib 128 \
+  --steps 100 --checkpoint-every 20 --batch-size 16
+```
+
+Repita --batch para os demais manifestos aprovados. A saída padrão
+contém cobertura, perda e avaliação de validação por linguagem.
+Use --evaluate-test somente para avaliação final deliberada. Cada
+checkpoint inclui os pins dos lotes, hashes do corpus selecionado,
+exclusões, tarefa, vocabulário e versão de features. A retomada usa
+--resume PATH PIN e exige o mesmo corpus, hiperparâmetros, arquitetura
+e ambiente NumPy, com diretório novo para saída. Guarde os recibos
+escritos em stderr de modo durável.
+
+O limite de arrays inclui a cópia de staging, a cópia do carregador,
+permutação e um lote. SQLite, conversões temporárias, modelo,
+serialização e grafo têm custo adicional. A checagem global de
+similaridade pode ser demorada em lotes grandes; não existe neste
+módulo fila persistente nem supervisão de processos. A integração
+é opt-in, sem disparo automático de treinamento ou mudanças no
+treinador legado. Testes com os geradores das 20 linguagens usam
+recibos simulados exclusivamente como fixtures; não homologam os
+compiladores, o corpus real ou a VPS.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_forge_training`.

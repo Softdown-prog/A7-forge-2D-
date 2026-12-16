@@ -69,7 +69,7 @@ def _typescript(text):
     return json.loads(result.stdout)
 
 
-def features(lang, sources):
+def features(lang, sources, *, structural=True):
     ext, _, keywords, _ = PROFILES[lang]
     yield "lang:" + lang
     for path, text in sources:
@@ -80,9 +80,9 @@ def features(lang, sources):
         for word in LEX.findall(text):
             if word.lower() in keywords.split():
                 yield ext + ":" + word.lower()
-        if lang == "python":
+        if structural and lang == "python":
             yield from _python(text)
-        elif lang == "typescript":
+        elif structural and lang == "typescript":
             yield from _typescript(text)
 
 

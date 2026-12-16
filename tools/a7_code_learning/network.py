@@ -8,8 +8,8 @@ from .languages import features
 EOS = "<end>"
 
 
-def vector(lang, sources, width, prefix=None):
-    counts = Counter(features(lang, sources))
+def vector(lang, sources, width, prefix=None, *, structural=True):
+    counts = Counter(features(lang, sources, structural=structural))
     if prefix is not None:
         for length in range(1, 6):
             counts[f"suffix{length}:{prefix[-length:]}"] += 4

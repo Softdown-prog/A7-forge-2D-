@@ -1632,3 +1632,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_tensor_optimizers.py` — atualizações independentes, clipping, falhas e retomada.
 - `tools/a7_code_learning/tensor_training.py` — lotes determinísticos e checkpoint conjunto do motor NumPy.
 - `tools/a7_code_learning/tests/test_tensor_training.py` — interrupção, retomada exata, limites e integridade.
+- `tools/a7_code_learning/forge_training.py` — ingestão de lotes Forge fixados, classificação/diagnóstico/ferramenta e checkpoints.
+- `tools/a7_code_learning/tests/test_forge_training.py` — 20 linguagens, integridade, seleção, CLI e retomada.
