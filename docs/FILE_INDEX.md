@@ -1604,3 +1604,6 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_dataset_cpp.py` — regressão com G++ e GCC.
 - `tools/a7_code_learning/tests/test_dataset_c.py` — regressão GCC real, separação dos splits, hashes e exportação.
 - `.github/workflows/a7-c-dataset-smoke.yml` — teste GCC em GitHub Actions sem VPS ou treinamento.
+
+- `tools/a7_code_learning/dataset_shell.py` — perfis geradores de Bash e PowerShell.
+- `tools/a7_code_learning/tests/test_dataset_shell.py` — regressão de sintaxe, comportamento e exportação.

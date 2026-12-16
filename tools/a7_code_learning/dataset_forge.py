@@ -8,7 +8,7 @@ from pathlib import Path
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
 from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c, dataset_cpp
-from . import dataset_multilang, dataset_extra, dataset_pascal
+from . import dataset_multilang, dataset_extra, dataset_pascal, dataset_shell
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -17,11 +17,11 @@ SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-SINGLE = {"pascal": dataset_pascal, "javascript": dataset_javascript, "c": dataset_c, "cpp": dataset_cpp,
+SINGLE = {**dict.fromkeys(dataset_shell.TEMPLATES, dataset_shell), "pascal": dataset_pascal, "javascript": dataset_javascript, "c": dataset_c, "cpp": dataset_cpp,
           **dict.fromkeys(dataset_extra.TEMPLATES, dataset_extra),
           **dict.fromkeys(dataset_multilang.TEMPLATES, dataset_multilang)}
 PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", *SINGLE)
-SYNTAX = {"pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
+SYNTAX = {"bash": "syntax error", "powershell": "A7ParserError:", "pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
           "python": "SyntaxError", "javascript": "SyntaxError", "typescript": "TS1005",
           "rust": "error", "go": "syntax error", "java": "error:", "c": "error:", "cpp": "error:"}
 
@@ -29,7 +29,7 @@ SYNTAX = {"pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse err
 def programs(variants, profile="pilot"):
     require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
-    if SINGLE.get(profile) in (dataset_multilang, dataset_extra):
+    if SINGLE.get(profile) in (dataset_multilang, dataset_extra, dataset_shell):
         yield from SINGLE[profile].programs(variants, profile)
         return
     if profile in SINGLE:
@@ -83,7 +83,7 @@ def _check(validator, program, source, *, behavior, passed):
     report = validator.check(program.language, {path: source}, test=program.test if behavior else None)
     require(report["passed"] is passed and report["reason"] == "completed"
             and report["removed"] is True, "inconclusive or unexpected verification")
-    if program.language in ("cpp", "pascal", *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES) and behavior and not passed:
+    if program.language in ("cpp", "pascal", *dataset_shell.TEMPLATES, *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES) and behavior and not passed:
         require(report.get("exit_code") == 42, f"expected {program.language} oracle failure")
     return report
 

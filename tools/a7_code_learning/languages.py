@@ -21,6 +21,8 @@ PROFILES = {
     "csharp": ("cs", "csharp.compile", "namespace using class interface async await public", r"CS\d+"),
     "sql": ("sql", "sql.explain", "select from where create join group having insert update", r"syntax error|no such (?:column|table)"),
     "php": ("php", "php.lint", "function namespace use public echo foreach require", r"Parse error|Fatal error"),
+    "bash": ("sh", "bash.syntax", "function local for while case in do done if then fi esac return", r"syntax error"),
+    "powershell": ("ps1", "powershell.syntax", "function param foreach switch if else return int array", r"A7ParserError:"),
     "pascal": ("pas", "pascal.compile", "program unit interface implementation function procedure begin end var const type record class constructor destructor inherited try finally case of array", r"Fatal: Syntax error"),
     "ruby": ("rb", "ruby.syntax", "def module class end rescue unless yield do", r"syntax error|NameError|ArgumentError"),
 }

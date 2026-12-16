@@ -677,3 +677,12 @@ diretivas específicas do Inno Setup. A homologação futura deverá usar o
 compilador oficial do Inno Setup e um ambiente Windows descartável,
 sem executar instaladores no host compartilhado da VPS. Nenhum
 instalador ou treinamento é iniciado por este gerador.
+
+
+## Bash e PowerShell — geradores de automação
+
+Os perfis `--profile bash` e `--profile powershell` são separados dos 13 perfis anteriores. Cada um inclui seis famílias: escala e soma (treino), limiar e contagem (validação), consulta e diferença (teste). Cada variante gera 18 registros: fonte correta, erro sintático e erro lógico. Com 560 variantes, cada perfil prevê 10.080 registros, mas apenas seis famílias estruturais. Os oráculos não entram nas entradas do modelo.
+
+O Bash utiliza `bash --noprofile --norc -n` para validação de sintaxe. O PowerShell utiliza `pwsh` e a API `System.Management.Automation.Language.Parser.ParseFile` para análise sem execução; a prova de comportamento usa `pwsh -NoProfile -File`. Em produção, o Validator continua impondo imagem Docker aprovada por digest, sem rede, com limites de recursos, tempo e capacidades explícitas `bash.compile`, `bash.behavior`, `powershell.compile` e `powershell.behavior`. Executar somente templates sintéticos revisados, nunca scripts arbitrários de terceiros. Erro lógico precisa retornar 42; falhas de compilação, infraestrutura ou timeout não são consideradas prova comportamental.
+
+Testes locais: `python -m unittest -v tools.a7_code_learning.tests.test_dataset_shell`. Se `pwsh` não estiver disponível, os testes reais de PowerShell são omitidos: isso **não** constitui homologação. Ainda faltam testes Docker na VPS, ampliação semântica e aprovação de lotes de produção. Lua, HTML, CSS, Swift e Assembly exigem perfis e validadores próprios. Este commit não inicia treinamento nem o desenvolvimento do motor Transformer.

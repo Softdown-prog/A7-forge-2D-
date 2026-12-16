@@ -15,6 +15,7 @@ from .project_checks import project_command
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
+    "bash": ("/bin/bash", "--noprofile", "--norc", "-n"),
     "pascal": ("/usr/bin/fpc", "-FE/tmp", "-FU/tmp", "-o/tmp/a7_pascal"),
     "c": ("/usr/bin/gcc", "-std=c17", "-fsyntax-only"),
     "rust": ("/usr/bin/rustc", "--crate-type=lib", "--emit=metadata", "-o", "/tmp/item.rmeta"),
@@ -63,6 +64,12 @@ def command(language, files, behavior=False, project=False):
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
     if behavior:
+        if language == "bash":
+            require(len(files) == 1, "single Bash source required")
+            return ["/bin/bash", "--noprofile", "--norc", "./"+files[0]]
+        if language == "powershell":
+            require(len(files) == 1, "single PowerShell source required")
+            return ["/usr/bin/pwsh", "-NoLogo", "-NoProfile", "-NonInteractive", "-File", "./"+files[0]]
         if language == "sql":
             require(len(files) == 1, "single SQL source required")
             return ["/usr/local/bin/python3", "-I", "-B", "-c", SQL_CHECK, "./"+files[0]]
@@ -86,6 +93,14 @@ def command(language, files, behavior=False, project=False):
     if project:
         require(language == "typescript", "unsupported config")
         return ["/usr/local/bin/tsc", "--project", "./tsconfig.json", "--noEmit", "--pretty", "false"]
+    if language == "powershell":
+        require(len(files) == 1, "single PowerShell source required")
+        # ParseFile diagnoses syntax without executing the supplied source.
+        source = "./"+files[0]
+        script = ("$t=$null; $e=$null; "
+                  "[System.Management.Automation.Language.Parser]::ParseFile('"+source+"',[ref]$t,[ref]$e) | Out-Null; "
+                  "if ($e.Count -gt 0) { [Console]::Error.WriteLine('A7ParserError: ' + $e[0].Message); exit 1 }; exit 0")
+        return ["/usr/bin/pwsh", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script]
     if tool in adapters.SPECS:
         return adapters.prepare(dict(schema=adapters.SCHEMA, operation=tool,
                                      parameters={"files":files}))["argv"]
