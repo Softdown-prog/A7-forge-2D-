@@ -851,3 +851,16 @@ Os testes reais de Swift ou Assembly sem o toolchain/arquitetura
 correspondente são omitidos, não aprovados. A validação Docker e a
 geração integral dos lotes são etapas separadas. Este desenvolvimento
 não inicia treinamento, CI ou implantação na VPS.
+
+### Motor CPU experimental
+
+`cpu_engine.CpuEngine` usa NumPy e a rede existente para executar um número
+explícito de minibatches, com validação das entradas e relatório de perdas.
+É opt-in: o treinador e o lote já em execução não mudam. A paridade inicial
+compara perdas, pesos e estado do otimizador em um exemplo local fixo. Esse
+teste não mede vantagem de qualidade nem homologa outra máquina.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest \
+  tools.a7_code_learning.tests.test_cpu_engine
+```
