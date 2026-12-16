@@ -1651,3 +1651,6 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_curriculum_advanced.py` — oráculos independentes, convenções de coordenadas, perfis e janelas supervisionadas.
 - `tools/a7_code_learning/curriculum_math_applied.py` — 32 habilidades de probabilidade, estatística, cálculo, física, geometria computacional e animação.
 - `tools/a7_code_learning/tests/test_curriculum_applied.py` — oráculos independentes, fronteiras geométricas, Bézier, perfis e máscaras de resposta.
+- `tools/a7_code_learning/curriculum_computing.py` — exercícios offline verificáveis de sistemas, Git, Docker, IPv4, SQLite e algoritmos.
+- `tools/a7_code_learning/curriculum_computing_knowledge.py` — lições originais e diálogos curados de informática operacional.
+- `tools/a7_code_learning/tests/test_curriculum_computing.py` — oráculos independentes, Git/SQLite isolados, perfis, revisão e máscaras de resposta.

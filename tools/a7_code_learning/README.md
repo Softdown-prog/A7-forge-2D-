@@ -1569,3 +1569,89 @@ axiais, interseção geral de segmentos, Bézier com controles livres
 e parâmetros de extremidade. O runner de instruction tuning, revisão
 humana, avaliação semântica e homologação VPS continuam pendentes.
 Nenhum treinamento ou renderização é acionado pelo gerador.
+
+### Fase 10D — fundamentos de informática e ferramentas operacionais
+
+O perfil `computing` acrescenta oito matérias, com 24 habilidades
+paramétricas de cálculo/estado e 41 lições estáticas originais, além
+de quatro diálogos de dois turnos. As lições de GitHub CLI e operação
+de sistemas são curadas: não inflamos a quantidade trocando apenas
+nomes de repositórios ou contêineres.
+
+- Linux: caminhos de diretórios (sem links simbólicos), contagem de
+  novas linhas, permissões, espaço em disco e consulta de processos.
+- Windows: caminhos do CMD moderno, unidades de armazenamento,
+  tasklist, ipconfig, PowerShell e cuidados com sistemas antigos.
+- Git: histórico ahead/behind, árvore de trabalho versus índice,
+  fetch, diff, remotos e resolução responsável de conflitos.
+- GitHub: gh pr view/checks, gh issue list, gh run list e gh api GET
+  com acesso autorizado; distinguir leitura de alterações.
+- Docker: portas host/contêiner, MiB/bytes, inspeção de estado/logs,
+  imagens/volumes e revisão de recursos antes de uma remoção.
+- Redes: endereço de rede/broadcast, máscara, associação e intervalo
+  de hosts IPv4 (/24 a /28 em endereços privados), DNS, TCP/UDP,
+  HTTPS, loopback e diagnóstico não invasivo.
+- Bancos de dados: cinco exercícios SQLite de resultado de consulta
+  e rollback, chaves, índices, parâmetros, transações PostgreSQL e
+  distinção entre Redis e bancos relacionais.
+- Algoritmos: busca binária, ordenação estável, FIFO/LIFO, BFS,
+  contagem de iterações, complexidade e casos de borda.
+
+As variantes são estados hipotéticos, não comandos executados por
+um agente. Os testes usam operações matemáticas e algoritmos
+independentes, SQLite exclusivamente em memória e, se disponível,
+Git em repositório temporário sem remotos, hooks ou credenciais.
+Nenhum comando do material é executado automaticamente. A
+compatibilidade exata do CMD/PowerShell por versão, Docker,
+GitHub CLI/API e infraestrutura real ainda precisa de homologação
+separada. A parte Windows histórica continua introdutória no
+perfil basic; não se recomenda utilizar sistemas sem suporte
+em rede pública. Não ensinar a remover indiscriminadamente
+containers, volumes, arquivos ou reescrever histórico.
+
+Perfil `complete`: agrega o perfil full anterior e computing, com
+24 matérias únicas (Windows, Git e GitHub já existiam) e 106
+habilidades parametrizadas no total, além de 74 registros curados
+(29 anteriores e 45 novos). Todos os geradores/manifestos antigos
+permanecem idênticos; os novos têm identificadores próprios e
+usam o gate de revisão humana, SHA-256, deduplicação de prompts,
+splits por família e janelas de resposta supervisionada existentes.
+Com N=333, computing contém 10.005 registros (8.021/992/992) e
+complete contém 44.064 (35.342/4.361/4.361). Capacidade configurável
+máxima de complete: 132.574 registros (N=1000), não um corpus
+de produção homologado. O perfil computing possui só sete
+registros GitHub curados; assim como outros assuntos conceituais,
+requer expansão genuína e balanceamento antes de fine-tuning.
+Não agregue perfis sobrepostos sem uma política de deduplicação.
+
+Prévia sem aprovação ou treinamento:
+
+```sh
+python -m tools.a7_code_learning.curriculum --profile computing \
+  --output "$NEW_CURRICULUM" --variants 333 --license CC0-1.0 \
+  --reviewer curriculum-preview
+```
+
+Referências oficiais para revisão das lições (redação original):
+- Git: https://git-scm.com/docs/git-status e https://git-scm.com/docs/git-fetch/
+- GitHub CLI: https://cli.github.com/manual/gh_pr e https://cli.github.com/manual/gh_api
+- GitHub Actions: https://cli.github.com/manual/gh_run_list
+- Docker: https://docs.docker.com/engine/network/port-publishing,
+  https://docs.docker.com/engine/containers/resource_constraints,
+  https://docs.docker.com/reference/cli/docker/container/ls/ e
+  https://docs.docker.com/reference/cli/docker/container/logs/
+- Coreutils: https://www.gnu.org/software/coreutils/manual/
+- Windows: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist e
+  https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+- PowerShell: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem
+- SQLite: https://sqlite.org/lang_aggfunc.html
+- PostgreSQL: https://www.postgresql.org/docs/current/tutorial.html
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_computing`.
+O currículo ainda não treina automaticamente nem executa ferramentas.
+Próximo passo: runner de instruction tuning por respostas, com
+lotes aprovados, seleção equilibrada de matérias, retomada por
+checkpoint e avaliação independente. Expandir posteriormente
+hardware, administração Windows por versão, Linux, GitHub CLI/API,
+Docker Compose, SQL avançado e protocolos com revisão e validação
+específicas.

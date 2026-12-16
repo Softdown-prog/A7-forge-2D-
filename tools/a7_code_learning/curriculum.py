@@ -12,6 +12,8 @@ from . import campaign, corpus
 from .curriculum_knowledge import LESSONS, DIALOGUES
 from .curriculum_math_advanced import SKILLS as ADVANCED_MATH, advanced_turn
 from .curriculum_math_applied import SKILLS as APPLIED_MATH, applied_turn
+from .curriculum_computing import SKILLS as COMPUTING, SUBJECTS as COMPUTING_SUBJECTS, computing_turn
+from .curriculum_computing_knowledge import LESSONS as COMPUTING_LESSONS, DIALOGUES as COMPUTING_DIALOGUES
 
 SCHEMA = "A7_PT_CURRICULUM_SAMPLE_V1"
 MANIFEST = "A7_PT_CURRICULUM_BATCH_V1"
@@ -22,19 +24,25 @@ ADVANCED_GENERATOR = "a7-pt-curriculum-advanced-v1"
 COMBINED_GENERATOR = "a7-pt-curriculum-combined-v1"
 APPLIED_GENERATOR = "a7-pt-curriculum-applied-v1"
 FULL_GENERATOR = "a7-pt-curriculum-full-v1"
+COMPUTING_GENERATOR = "a7-pt-curriculum-computing-v1"
+COMPLETE_GENERATOR = "a7-pt-curriculum-complete-v1"
 PROFILES = {"basic":GENERATOR,"advanced":ADVANCED_GENERATOR,"combined":COMBINED_GENERATOR,
-            "applied":APPLIED_GENERATOR,"full":FULL_GENERATOR}
+            "applied":APPLIED_GENERATOR,"full":FULL_GENERATOR,
+            "computing":COMPUTING_GENERATOR,"complete":COMPLETE_GENERATOR}
 ORIGINS = {GENERATOR:"a7://curriculum/original-synthetic-v1",
            ADVANCED_GENERATOR:"a7://curriculum/advanced-math-v1",
-           APPLIED_GENERATOR:"a7://curriculum/applied-stem-v1"}
+           APPLIED_GENERATOR:"a7://curriculum/applied-stem-v1",
+           COMPUTING_GENERATOR:"a7://curriculum/computing-v1"}
 ADVANCED_SUBJECTS = ("algebra","funcoes","matrizes","vetores","coordenadas")
 APPLIED_SUBJECTS = ("probabilidade","estatistica","calculo","fisica","geometria-computacional","animacao")
 
 
 def profile_subjects(profile):
     require(isinstance(profile,str) and profile in PROFILES,"unknown curriculum profile")
+    full=SUBJECTS+ADVANCED_SUBJECTS+APPLIED_SUBJECTS
     return {"basic":SUBJECTS,"advanced":ADVANCED_SUBJECTS,"combined":SUBJECTS+ADVANCED_SUBJECTS,
-            "applied":APPLIED_SUBJECTS,"full":SUBJECTS+ADVANCED_SUBJECTS+APPLIED_SUBJECTS}[profile]
+            "applied":APPLIED_SUBJECTS,"full":full,"computing":COMPUTING_SUBJECTS,
+            "complete":tuple(dict.fromkeys(full+COMPUTING_SUBJECTS))}[profile]
 # Skills -> subject. Each has three split-specific template/numeric families.
 MATH = {
     "sum":"matematica", "product":"matematica",
@@ -127,7 +135,8 @@ def _approval(value):
 def _math_lesson(skill,split,i,*,generator=GENERATOR):
     offset=corpus.SPLITS.index(split)*MAX_VARIANTS
     require(type(i) is int and offset<i<=offset+MAX_VARIANTS,"variant outside split")
-    q,a={GENERATOR:math_turn,ADVANCED_GENERATOR:advanced_turn,APPLIED_GENERATOR:applied_turn}[generator](skill,i)
+    q,a={GENERATOR:math_turn,ADVANCED_GENERATOR:advanced_turn,APPLIED_GENERATOR:applied_turn,
+         COMPUTING_GENERATOR:computing_turn}[generator](skill,i)
     prefix={"train":"","validation":"Exercício de revisão: ","test":"Resolva e confira: "}[split]
     return prefix+q,a
 
@@ -147,16 +156,22 @@ def records(variants,approval,*,profile="basic"):
     require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
     profile_subjects(profile)
     approval=_approval(approval)
-    if profile in ("basic","combined","full"):
+    if profile in ("basic","combined","full","complete"):
         yield from _skill_records(variants,approval,MATH)
         for family,split,subject,q,a in LESSONS:
             yield _record(family,subject,split,1,[(q,a)],approval)
         for family,split,subject,turns in DIALOGUES:
             yield _record(family,subject,split,1,turns,approval)
-    if profile in ("advanced","combined","full"):
+    if profile in ("advanced","combined","full","complete"):
         yield from _skill_records(variants,approval,ADVANCED_MATH,generator=ADVANCED_GENERATOR)
-    if profile in ("applied","full"):
+    if profile in ("applied","full","complete"):
         yield from _skill_records(variants,approval,APPLIED_MATH,generator=APPLIED_GENERATOR)
+    if profile in ("computing","complete"):
+        yield from _skill_records(variants,approval,COMPUTING,generator=COMPUTING_GENERATOR)
+        for family,split,subject,q,a in COMPUTING_LESSONS:
+            yield _record(family,subject,split,1,[(q,a)],approval,generator=COMPUTING_GENERATOR)
+        for family,split,subject,turns in COMPUTING_DIALOGUES:
+            yield _record(family,subject,split,1,turns,approval,generator=COMPUTING_GENERATOR)
 
 
 def validate(row):
@@ -168,7 +183,8 @@ def validate(row):
     approval=_approval(dict(license=row.get("license"),**review))
     generator=row.get("generator")
     require(generator in ORIGINS,"unknown sample generator")
-    skills={GENERATOR:MATH,ADVANCED_GENERATOR:ADVANCED_MATH,APPLIED_GENERATOR:APPLIED_MATH}[generator]
+    skills={GENERATOR:MATH,ADVANCED_GENERATOR:ADVANCED_MATH,APPLIED_GENERATOR:APPLIED_MATH,
+            COMPUTING_GENERATOR:COMPUTING}[generator]
     math_families={skill+"-"+split:(skill,subject,split)
                    for skill,subject in skills.items() for split in corpus.SPLITS}
     if family in math_families:
@@ -176,12 +192,13 @@ def validate(row):
         expected=_record(family,subject,split,i,[_math_lesson(skill,split,i,generator=generator)],
                          approval,generator=generator)
     else:
-        require(generator==GENERATOR,"unknown mathematical family")
-        options=[(s,t,[(q,a)]) for f,s,t,q,a in LESSONS if f==family]
-        options += [(s,t,turns) for f,s,t,turns in DIALOGUES if f==family]
+        require(generator in (GENERATOR,COMPUTING_GENERATOR),"unknown mathematical family")
+        lessons,dialogues=(LESSONS,DIALOGUES) if generator==GENERATOR else (COMPUTING_LESSONS,COMPUTING_DIALOGUES)
+        options=[(s,t,[(q,a)]) for f,s,t,q,a in lessons if f==family]
+        options += [(s,t,turns) for f,s,t,turns in dialogues if f==family]
         require(len(options)==1 and type(i) is int and i==1,"unknown lesson")
         split,subject,turns=options[0]
-        expected=_record(family,subject,split,1,turns,approval)
+        expected=_record(family,subject,split,1,turns,approval,generator=generator)
     require(canonical(row)==canonical(expected),"curriculum template or answer mismatch")
     require(not corpus.SECRET.search(canonical(row).decode()),"possible credential")
     return row
