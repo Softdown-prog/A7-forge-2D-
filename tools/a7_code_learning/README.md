@@ -1512,3 +1512,60 @@ gerais de ordem maior, transformações afins arbitrárias, derivadas,
 probabilidade e estatística ainda não estão incluídas.
 
 Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_advanced`.
+
+### Fase 10C — STEM aplicado, física, curvas e animação procedural
+
+O perfil `applied` acrescenta 32 habilidades paramétricas, divididas
+em seis novas matérias:
+
+- Probabilidade (5): evento simples, complemento, independência,
+  retirada sem reposição e probabilidade condicional.
+- Estatística (5): média, mediana, moda, variância populacional e
+  média ponderada.
+- Cálculo (6): limites contínuo/removível, derivadas de potência,
+  produto e cadeia, e integral definida de função afim.
+- Física (6): movimento uniforme, posição/velocidade com aceleração
+  constante, aceleração média, força resultante e energia cinética.
+- Geometria computacional (5): orientação 2D cartesiana, interseção
+  AABB, inclusão em retângulo, área por fórmula do cadarço e
+  interseção de segmentos horizontais/verticais. Os exemplos usam
+  intervalos fechados: tocar a borda conta como interseção.
+- Animação (5): interpolação linear de posições, Bézier quadrática
+  e cúbica, smoothstep e algoritmo de De Casteljau.
+
+O gerador usa inteiros e Fraction. Os testes independentes usam
+combinações, statistics, polinômios NumPy, cinemática por velocidade
+média, matrizes/determinantes e De Casteljau para conferir a avaliação
+das curvas. As unidades de física e as convenções de eixos são
+explícitas. Trata-se de exercícios didáticos; não implementa um
+motor de física, colisões gerais, integrador numérico ou renderização.
+
+O perfil `full` reúne os 19 assuntos, preservando a identidade e
+ordem dos registros antigos dos perfis basic, advanced e combined.
+Aplicado tem identificador de generator/origem próprio; full tem
+gerador de manifesto próprio. A validação reconstrói cada registro
+e exige pin e aprovação humana como antes. Os registros são
+compatíveis com as janelas supervisionadas da fase 10A.
+Com N=250, applied contém 9.984 exemplos (8.000 train, 992 validation,
+992 test), enquanto full contém 25.613 (20.515/2.549/2.549).
+No teto N=1.000, full comporta 102.529 registros, incluindo 29
+lições/diálogos estáticos. A quantidade de variações algorítmicas
+não equivale à diversidade de problemas independentes; é preciso
+equilibrar as matérias e expandir conteúdo não matemático.
+Não combine lotes sobrepostos de perfis sem deduplicação.
+
+Prévia sem aprovação ou treino:
+
+```sh
+python -m tools.a7_code_learning.curriculum --profile applied \
+  --output "$NEW_CURRICULUM" --variants 250 --license CC0-1.0 \
+  --reviewer curriculum-preview
+```
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_applied`.
+Ainda faltam, entre outras habilidades: distribuições estatísticas
+mais amplas, integrais gerais, física com vetores e colisões não
+axiais, interseção geral de segmentos, Bézier com controles livres
+e parâmetros de extremidade. O runner de instruction tuning, revisão
+humana, avaliação semântica e homologação VPS continuam pendentes.
+Nenhum treinamento ou renderização é acionado pelo gerador.

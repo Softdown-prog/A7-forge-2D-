@@ -11,6 +11,7 @@ from ..a7_execution_environment.workspace import canonical, digest, require
 from . import campaign, corpus
 from .curriculum_knowledge import LESSONS, DIALOGUES
 from .curriculum_math_advanced import SKILLS as ADVANCED_MATH, advanced_turn
+from .curriculum_math_applied import SKILLS as APPLIED_MATH, applied_turn
 
 SCHEMA = "A7_PT_CURRICULUM_SAMPLE_V1"
 MANIFEST = "A7_PT_CURRICULUM_BATCH_V1"
@@ -19,13 +20,21 @@ SUBJECTS = ("portugues","matematica","geometria","trigonometria","git","github",
 MAX_VARIANTS = 1000
 ADVANCED_GENERATOR = "a7-pt-curriculum-advanced-v1"
 COMBINED_GENERATOR = "a7-pt-curriculum-combined-v1"
-PROFILES = {"basic":GENERATOR,"advanced":ADVANCED_GENERATOR,"combined":COMBINED_GENERATOR}
+APPLIED_GENERATOR = "a7-pt-curriculum-applied-v1"
+FULL_GENERATOR = "a7-pt-curriculum-full-v1"
+PROFILES = {"basic":GENERATOR,"advanced":ADVANCED_GENERATOR,"combined":COMBINED_GENERATOR,
+            "applied":APPLIED_GENERATOR,"full":FULL_GENERATOR}
+ORIGINS = {GENERATOR:"a7://curriculum/original-synthetic-v1",
+           ADVANCED_GENERATOR:"a7://curriculum/advanced-math-v1",
+           APPLIED_GENERATOR:"a7://curriculum/applied-stem-v1"}
 ADVANCED_SUBJECTS = ("algebra","funcoes","matrizes","vetores","coordenadas")
+APPLIED_SUBJECTS = ("probabilidade","estatistica","calculo","fisica","geometria-computacional","animacao")
 
 
 def profile_subjects(profile):
     require(isinstance(profile,str) and profile in PROFILES,"unknown curriculum profile")
-    return SUBJECTS if profile=="basic" else ADVANCED_SUBJECTS if profile=="advanced" else SUBJECTS+ADVANCED_SUBJECTS
+    return {"basic":SUBJECTS,"advanced":ADVANCED_SUBJECTS,"combined":SUBJECTS+ADVANCED_SUBJECTS,
+            "applied":APPLIED_SUBJECTS,"full":SUBJECTS+ADVANCED_SUBJECTS+APPLIED_SUBJECTS}[profile]
 # Skills -> subject. Each has three split-specific template/numeric families.
 MATH = {
     "sum":"matematica", "product":"matematica",
@@ -99,8 +108,7 @@ def _messages(turns):
 def _record(family,subject,split,index,turns,approval,*,generator=GENERATOR):
     row=dict(schema=SCHEMA,generator=generator,language="pt-BR",family=family,
              subject=subject,split=split,variant=index,id=f"{family}-{index:04d}",
-             messages=_messages(turns),origin=("a7://curriculum/original-synthetic-v1" if generator==GENERATOR
-                 else "a7://curriculum/advanced-math-v1"),
+             messages=_messages(turns),origin=ORIGINS[generator],
              license=approval["license"],review=dict(reviewer=approval["reviewer"],
                   approved=approval["approved"],privacy_approved=approval["privacy_approved"]))
     return dict(row,sha256=digest(canonical(row)))
@@ -116,23 +124,22 @@ def _approval(value):
     return value
 
 
-def _math_lesson(skill,split,i,*,advanced=False):
+def _math_lesson(skill,split,i,*,generator=GENERATOR):
     offset=corpus.SPLITS.index(split)*MAX_VARIANTS
     require(type(i) is int and offset<i<=offset+MAX_VARIANTS,"variant outside split")
-    q,a=advanced_turn(skill,i) if advanced else math_turn(skill,i)
+    q,a={GENERATOR:math_turn,ADVANCED_GENERATOR:advanced_turn,APPLIED_GENERATOR:applied_turn}[generator](skill,i)
     prefix={"train":"","validation":"Exercício de revisão: ","test":"Resolva e confira: "}[split]
     return prefix+q,a
 
 
-def _skill_records(variants,approval,skills,*,advanced=False):
-    generator=ADVANCED_GENERATOR if advanced else GENERATOR
+def _skill_records(variants,approval,skills,*,generator=GENERATOR):
     for skill,subject in skills.items():
         for split,offset,count in (("train",0,variants),
                                    ("validation",MAX_VARIANTS,max(1,variants//8)),
                                    ("test",2*MAX_VARIANTS,max(1,variants//8))):
             for i in range(offset+1,offset+count+1):
                 yield _record(skill+"-"+split,subject,split,i,
-                              [_math_lesson(skill,split,i,advanced=advanced)],approval,
+                              [_math_lesson(skill,split,i,generator=generator)],approval,
                               generator=generator)
 
 
@@ -140,14 +147,16 @@ def records(variants,approval,*,profile="basic"):
     require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
     profile_subjects(profile)
     approval=_approval(approval)
-    if profile in ("basic","combined"):
+    if profile in ("basic","combined","full"):
         yield from _skill_records(variants,approval,MATH)
         for family,split,subject,q,a in LESSONS:
             yield _record(family,subject,split,1,[(q,a)],approval)
         for family,split,subject,turns in DIALOGUES:
             yield _record(family,subject,split,1,turns,approval)
-    if profile in ("advanced","combined"):
-        yield from _skill_records(variants,approval,ADVANCED_MATH,advanced=True)
+    if profile in ("advanced","combined","full"):
+        yield from _skill_records(variants,approval,ADVANCED_MATH,generator=ADVANCED_GENERATOR)
+    if profile in ("applied","full"):
+        yield from _skill_records(variants,approval,APPLIED_MATH,generator=APPLIED_GENERATOR)
 
 
 def validate(row):
@@ -158,17 +167,16 @@ def validate(row):
     require(isinstance(review,dict) and set(review)=={"reviewer","approved","privacy_approved"},"invalid review")
     approval=_approval(dict(license=row.get("license"),**review))
     generator=row.get("generator")
-    require(generator in (GENERATOR,ADVANCED_GENERATOR),"unknown sample generator")
-    advanced=generator==ADVANCED_GENERATOR
-    skills=ADVANCED_MATH if advanced else MATH
+    require(generator in ORIGINS,"unknown sample generator")
+    skills={GENERATOR:MATH,ADVANCED_GENERATOR:ADVANCED_MATH,APPLIED_GENERATOR:APPLIED_MATH}[generator]
     math_families={skill+"-"+split:(skill,subject,split)
                    for skill,subject in skills.items() for split in corpus.SPLITS}
     if family in math_families:
         skill,subject,split=math_families[family]
-        expected=_record(family,subject,split,i,[_math_lesson(skill,split,i,advanced=advanced)],
+        expected=_record(family,subject,split,i,[_math_lesson(skill,split,i,generator=generator)],
                          approval,generator=generator)
     else:
-        require(not advanced,"unknown advanced family")
+        require(generator==GENERATOR,"unknown mathematical family")
         options=[(s,t,[(q,a)]) for f,s,t,q,a in LESSONS if f==family]
         options += [(s,t,turns) for f,s,t,turns in DIALOGUES if f==family]
         require(len(options)==1 and type(i) is int and i==1,"unknown lesson")

@@ -1649,3 +1649,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_curriculum.py` — capacidade, oráculos, cobertura, integridade, revisão e máscara de respostas.
 - `tools/a7_code_learning/curriculum_math_advanced.py` — 32 habilidades exatas de álgebra, funções, matrizes, vetores e coordenadas 2D.
 - `tools/a7_code_learning/tests/test_curriculum_advanced.py` — oráculos independentes, convenções de coordenadas, perfis e janelas supervisionadas.
+- `tools/a7_code_learning/curriculum_math_applied.py` — 32 habilidades de probabilidade, estatística, cálculo, física, geometria computacional e animação.
+- `tools/a7_code_learning/tests/test_curriculum_applied.py` — oráculos independentes, fronteiras geométricas, Bézier, perfis e máscaras de resposta.
