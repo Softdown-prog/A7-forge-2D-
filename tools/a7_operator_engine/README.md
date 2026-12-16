@@ -635,3 +635,189 @@ decision_required com SyntaxError e TS2322. Auditoria clear nos três casos,
 remoção confirmada e nenhum contêiner A7 restante. Uma sondagem separada
 mostrou UID 1000 e apenas loopback. A imagem oficial, OOM real, todos os
 cgroups e a VPS permanecem fora desta comprovação.
+
+## Operador de NPCs do CH Blender em CPU
+
+Piloto local independente do executor de planos. Requer NumPy e, para
+revisar PNG, Pillow. Execute da raiz do Forge com um checkout local
+confiável e estável do Ch_blender. Nenhum comando faz despacho ou escrita
+no checkout do CH. O identificador vem separado da frase.
+
+```sh
+export A7_CH_ROOT=../Ch_blender
+python -m tools.a7_operator_engine.npc_operator benchmark
+python -m tools.a7_operator_engine.npc_operator plan "$A7_CH_ROOT" aela "ver ficha"
+python -m tools.a7_operator_engine.npc_operator plan "$A7_CH_ROOT" aela "preparar pedido"
+python -m unittest tools.a7_operator_engine.tests.test_npc_operator
+```
+
+A rede Network de a7_code_learning usa CPU, 72 frases autorais em português
+e treino em memória. A representação distingue a primeira palavra de conteúdo
+e ignora artigos e expressões de cortesia. A regra exige correspondência
+da frase inteira. O operador só propõe a ação quando ambos concordam.
+O campo reason registra agreement, disagreement, unsupported_or_unclear ou
+too_long (acima de 256 caracteres). O operador não avalia pixels com a rede.
+O resultado não concede permissão de execução.
+
+### Avaliação de intenções em CPU
+
+```sh
+python -m tools.a7_operator_engine.npc_operator challenge
+python -m tools.a7_operator_engine.npc_operator probe
+```
+
+O comando benchmark preserva as 12 frases anteriores. O conjunto challenge
+foi usado durante o desenvolvimento e virou teste de regressão. O probe
+foi escrito após os ajustes e inclui sinônimos fora da gramática. Todos
+os exemplos são sintéticos, com sobreposição de vocabulário e de estruturas.
+Amostras pequenas do mesmo autor não estimam desempenho em produção.
+
+| Conjunto | Consenso anterior bb8b6fc | Regra atual | Rede atual | Consenso atual |
+|---|---:|---:|---:|---:|
+| benchmark | 12/12 | 12/12 | 11/12 | 12/12 |
+| challenge | 18/48 | 48/48 | 30/48 | 48/48 |
+| probe | 12/24 | 18/24 | 13/24 | 18/24 |
+
+Em challenge as seis ações indevidas anteriores caíram para zero no
+consenso. Em probe, das 12 frases válidas, seis foram atendidas e seis
+recusadas (missed). As outras 12 pediam abstenção e foram recusadas.
+A rede isolada piorou no probe de 19/24 para 13/24, com ações indevidas
+(wrongAction) de quatro para nove. O consenso não superou as regras.
+Manter o modelo experimental, sem promoção. Para nova avaliação, reservar
+famílias inéditas e medir pedidos legítimos atendidos separadamente das
+recusas corretas. Não ajustar parâmetros para maximizar o probe.
+
+O manifesto npc_pins.json registra SHA-256 dos 66 arquivos produzidos por
+tools/terrania/npc_handoffs.py do CH com os 33 moradores. Conferir com
+o modo check desse gerador antes de revisar qualquer mudança de catálogo.
+Somente os dois arquivos do NPC selecionado são lidos. A proposta inclui
+a receita 3D já existente e o pedido canônico V2 para revisão. O jobId
+é histórico e pode já existir. Não reenviar automaticamente. Não há
+autoria 2D, conversão de imagens ou criação de personagens inéditos.
+
+### Conferir uma saída existente
+
+Exemplo com results/aela.npc-v2.001 do branch terrania-bake-output do CH.
+Use o hash de report.json previamente conferido por canal confiável.
+Não derive a âncora do diretório que estiver validando.
+
+```sh
+python -m tools.a7_operator_engine.npc_operator review \
+  ../ch-output/results/aela.npc-v2.001 aela \
+  3d86b0f06139306f8f5137abc798e517fc140e2e43cd0910cf6330ecfd2c9d80
+```
+
+O comando confere relatório, evidências de geometria e auditoria visual,
+tamanho, formato e integridade do PNG. O exemplo preserva SUBTLE_WINDUP
+na vista west. Não vincula a saída a um novo job nem substitui o preflight,
+a validação de movimento ou a aprovação artística do CH.
+
+Próximas etapas em ordem de dependência
+
+1. Coletar intenções autorizadas separadas por família, comparar erros
+   e abstenções com regras em frases inéditas antes de trocar o roteador.
+2. Integrar um adaptador de execução com autorização externa, ID único,
+   diretório de saída isolado, retomada e recibo vinculado à receita,
+   ao kit e ao resultado. Manter o protocolo de leitura atual intacto.
+3. Medir CPU, memória e duração na VPS em piloto autorizado. Separar
+   aprovação humana, exportação e eventual publicação.
+
+### Terceiro ciclo de aprendizado em CPU
+
+Execute da raiz com `python -m tools.a7_operator_engine.npc_operator compare`.
+O comando treina as duas versões em memória com sementes 17, 31 e 53.
+O modo plan mantém a versão de 72 exemplos. A candidata tem 108 exemplos
+com pares de pedidos válidos e incompatíveis, negações e qualificadores.
+Além das palavras, recebe atributos manuais de verbo, objeto, contagem,
+negação, termos desconhecidos e símbolos. O teste compara o conjunto
+dessas mudanças. Não isola a contribuição de cada alteração.
+
+| Rede isolada | Anterior (17/31/53) | Candidata (17/31/53) |
+|---|---|---|
+| Original, 12 | 11/11/11 | 12/12/11 |
+| Desenvolvimento, 48 | 30/31/31 | 46/46/46 |
+| Sondagem anterior, 24 | 13/14/15 | 18/18/18 |
+| Transferência, 24 | 17/15/16 | 20/20/20 |
+
+As 24 frases de transferência foram separadas antes do treino. Não há
+duplicatas textuais normalizadas entre treino e avaliação, mas duas delas
+produzem vetores já vistos em cada versão. O relatório expõe seenVectors
+e neuralErrors. As sementes variam a inicialização, mantendo as mesmas frases.
+
+Em transferência a rede anterior sugeriu 7, 9 e 8 ações erradas. A candidata
+recusou os 12 casos fora de escopo e atendeu 8 dos 12 válidos. As regras
+também acertaram 20. Na semente 53 o consenso candidato perdeu um acerto
+no conjunto original. Sem promoção. Para a próxima rodada, separar famílias
+por representação e testar expressões informais inéditas com revisão externa.
+
+### Quarto ciclo · contexto e sequência de propostas
+
+```sh
+python -m tools.a7_operator_engine.npc_context evaluate
+python -m tools.a7_operator_engine.npc_context sequence ../Ch_blender \
+  "ver ficha da Aela e depois preparar pedido para ela" \
+  "faz o mesmo para Mira"
+```
+
+Cada argumento é um turno na mesma solicitação. A sequência acima propõe
+inspeção da Aela, preparação para Aela e preparação para Mira. O campo
+dependsOn preserva a ordem. Pode-se definir o NPC inicial com --asset.
+Use os IDs do catálogo. O vínculo de pronomes é determinístico e aponta
+somente para o último NPC explícito. Cada invocação começa sem histórico.
+
+A rede auxiliar em CPU recebe as palavras do pedido de repetição e a última
+ação aceita. O classificador de intenções original continua tratando pedidos
+explícitos. Para repetir, a expressão inteira precisa seguir a gramática
+e a previsão precisa coincidir com a ação anterior. Sem contexto, com
+ambiguidade ou com job duplicado, nenhuma etapa é devolvida. Até oito
+turnos e oito etapas, 256 caracteres por turno. Falhas de integridade
+interrompem a proposta. O contrato A7_NPC_SEQUENCE_V1 é consultivo.
+Não concede autorização, não alimenta o executor de DAG, não roda Blender,
+não cria jobs externos e não persiste sessões.
+
+O treino usa 42 pares sintéticos (14 expressões por três contextos).
+A avaliação muda a ação anterior para cada uma de oito expressões novas.
+Das 24 combinações, três coincidem com vetores de treino. Com as sementes
+17, 31 e 53 houve 23, 24 e 23 acertos. Ao mascarar a ação anterior na
+mesma rede houve 16 em cada rodada. Nos dois erros a rede quis repetir
+a inspeção diante de “não faz igual”. A gramática bloqueia essa frase.
+O controle mascarado testa a influência do contexto. Uma regra de cópia
+com gramática também resolve esses exemplos. Não há evidência de vantagem
+sobre regras ou de compreensão geral. Manter experimental.
+
+### Quinto ciclo · sessão local supervisionada
+
+Use um SQLite novo por sessão em diretório privado fora dos repositórios.
+O processo deve ser o único usuário de confiança com acesso a esse diretório.
+A sessão armazena o caminho absoluto do checkout, propostas, receitas,
+hashes e falhas em texto claro. Cada revisão guarda uma cópia completa.
+Destina-se a pilotos curtos. O token identifica a revisão exibida e evita
+avanços concorrentes ou repetidos. Não autentica pessoas nem protege contra
+edição do banco. Nunca ofereça esta CLI diretamente como API pública.
+
+```sh
+python -m tools.a7_operator_engine.npc_session ~/a7.db start ../Ch_blender \
+  "ver ficha da Aela e depois preparar pedido" "repita para Mira"
+python -m tools.a7_operator_engine.npc_session ~/a7.db status
+# Após revisar pending[0], substitua TOKEN pelo token da revisão atual.
+python -m tools.a7_operator_engine.npc_session ~/a7.db step TOKEN
+python -m tools.a7_operator_engine.npc_session ~/a7.db history
+```
+
+Cada step verifica os arquivos de um NPC e grava o recibo local em done.
+Para prepare o recibo contém o pedido candidato. O processo não executa
+Python do checkout, Blender, Docker, workflows ou publicação. O protocolo
+de autorização do executor de código continua separado e intacto.
+O SQLite serializa avanços com BEGIN IMMEDIATE. Uma interrupção antes
+do commit pode repetir a leitura, sem efeito remoto. Após commit consulte
+status para continuar com a próxima etapa. A CLI não executa em segundo plano.
+
+Em blocked, preserve history e investigue o erro. Após restaurar os arquivos
+confiáveis, use `replan TOKEN`. O replanejamento determinístico insere uma
+inspeção antes da primeira nova tentativa de preparo. Não corrige arquivos,
+não ignora divergências e exige nova revisão por etapa. Uma inspeção que
+falhou retorna à espera da revisão. Para substituir toda a fila pendente ou
+continuar após complete use `replan TOKEN "repita para Mira"`. O contexto vem
+da última ação concluída, inclusive inspeções, e não de propostas pendentes.
+Não repete jobs já preparados na sessão. O comando status permite revisar
+o novo plano antes de avançar. Falhas na interpretação preservam a fila.
