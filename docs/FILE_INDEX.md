@@ -1607,3 +1607,6 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 - `tools/a7_code_learning/dataset_shell.py` — perfis geradores de Bash e PowerShell.
 - `tools/a7_code_learning/tests/test_dataset_shell.py` — regressão de sintaxe, comportamento e exportação.
+
+- `tools/a7_code_learning/dataset_lua.py` — gerador Lua 5.4 com closures, tabelas, strings, metatables, laços e oráculos.
+- `tools/a7_code_learning/tests/test_dataset_lua.py` — capacidade, isolamento, diagnóstico, comportamento e exportação do perfil Lua.

@@ -686,3 +686,45 @@ Os perfis `--profile bash` e `--profile powershell` são separados dos 13 perfis
 O Bash utiliza `bash --noprofile --norc -n` para validação de sintaxe. O PowerShell utiliza `pwsh` e a API `System.Management.Automation.Language.Parser.ParseFile` para análise sem execução; a prova de comportamento usa `pwsh -NoProfile -File`. Em produção, o Validator continua impondo imagem Docker aprovada por digest, sem rede, com limites de recursos, tempo e capacidades explícitas `bash.compile`, `bash.behavior`, `powershell.compile` e `powershell.behavior`. Executar somente templates sintéticos revisados, nunca scripts arbitrários de terceiros. Erro lógico precisa retornar 42; falhas de compilação, infraestrutura ou timeout não são consideradas prova comportamental.
 
 Testes locais: `python -m unittest -v tools.a7_code_learning.tests.test_dataset_shell`. Se `pwsh` não estiver disponível, os testes reais de PowerShell são omitidos: isso **não** constitui homologação. Ainda faltam testes Docker na VPS, ampliação semântica e aprovação de lotes de produção. Lua, HTML, CSS, Swift e Assembly exigem perfis e validadores próprios. Este commit não inicia treinamento nem o desenvolvimento do motor Transformer.
+
+
+## Lua 5.4 — scripts e extensão de jogos
+
+Perfil `--profile lua`, independente dos 15 anteriores. Usa sintaxe Lua 5.4,
+sem dependências externas, com seis famílias originais e separadas por
+estrutura:
+
+| Split | Famílias |
+|---|---|
+| train | closure com variável capturada; sequência com ipairs |
+| validation | substring (índices de bytes ASCII); consulta de tabela com fallback |
+| test | metatable com __index; laço numérico |
+
+Cada variante produz seis programas, cada um com fonte correta, mutação
+sintática e mutação lógica: 560 variantes planejam **10.080 registros**,
+3.360 por split. São variações parametrizadas de seis famílias, não
+10 mil algoritmos distintos. O limite do gerador é de 100.000 variantes.
+
+O Validator requer uma imagem aprovada por digest contendo
+`/usr/bin/luac5.4` e `/usr/bin/lua5.4`. A etapa sintática usa
+`luac5.4 -p` (sem executar), a comportamental usa `lua5.4 -E`
+(ignora configuração de ambiente Lua). O oráculo é construído separadamente,
+exercita valores de fronteira e exige saída 42 para uma divergência
+lógica; erro de execução comum, timeout, falha de infraestrutura ou
+diagnóstico inesperado não aprovam uma mutação. Continuam vigentes
+o isolamento Docker, limites de recursos e capacidades explícitas
+`lua.compile` e `lua.behavior`.
+
+Para criar um lote privado, use o comando Dataset Forge descrito nesta
+documentação, com `--profile lua --variants 560`, imagem Lua 5.4 aprovada,
+revisão fixa e arquivo de aprovação. Os oráculos e recibos ficam em
+`evidence.jsonl`, não na entrada do modelo. A publicação do manifesto
+depende das verificações e da deduplicação existentes.
+
+Teste local: `python -m unittest -v tools.a7_code_learning.tests.test_dataset_lua`.
+Os testes que usam as ferramentas reais requerem Lua 5.4 e luac 5.4;
+skip não conta como validação. A homologação da imagem Docker e a geração
+integral dos 10.080 registros permanecem etapas separadas. LuaJIT, Luau
+e APIs específicas de motores de jogos não são cobertos por esse perfil.
+HTML, CSS, Swift e Assembly serão perfis próprios. Não há início de
+treinamento nem alterações de CI.

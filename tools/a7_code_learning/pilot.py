@@ -24,6 +24,8 @@ SOURCES = {
                "public enum State { On, Off }"),
     "sql": ("SELECT 1+2;", "CREATE TABLE test(id INTEGER);", "SELECT lower('ABC') AS value;"),
     "php": ("<?php function f($n){return $n+1;}", "<?php class Foo {}", "<?php echo 25;"),
+    "lua": ("local function f(n) return n+1 end", "local values = {red = 7, blue = 9}",
+            "for i = 1, 4 do print(i) end"),
     "bash": ("task() { echo 7; }", "task() { local x=$1; echo \"$x\"; }", "task() { if true; then echo 1; fi; }"),
     "powershell": ("function Task { return 7 }", "function Task { param([int]$x) return $x }",
                    "function Task { if ($true) { return 1 } }"),

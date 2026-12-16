@@ -15,6 +15,7 @@ from .project_checks import project_command
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
+    "lua": ("/usr/bin/luac5.4", "-p"),
     "bash": ("/bin/bash", "--noprofile", "--norc", "-n"),
     "pascal": ("/usr/bin/fpc", "-FE/tmp", "-FU/tmp", "-o/tmp/a7_pascal"),
     "c": ("/usr/bin/gcc", "-std=c17", "-fsyntax-only"),
@@ -64,6 +65,9 @@ def command(language, files, behavior=False, project=False):
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
     if behavior:
+        if language == "lua":
+            require(len(files) == 1, "single Lua source required")
+            return ["/usr/bin/lua5.4", "-E", "./"+files[0]]
         if language == "bash":
             require(len(files) == 1, "single Bash source required")
             return ["/bin/bash", "--noprofile", "--norc", "./"+files[0]]
