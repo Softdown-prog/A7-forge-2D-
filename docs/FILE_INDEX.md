@@ -1657,3 +1657,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 - `tools/a7_code_learning/instruction_training.py` — instruction tuning pt-BR opt-in, índice de currículos aprovados, balanceamento por matéria, transferência de pesos Forge, retomada e avaliação reservada.
 - `tools/a7_code_learning/tests/test_instruction_training.py` — 24 matérias, revisão, máscara, permutação, retomada, transferência e CLI em fixtures sintéticas.
+
+- `tools/a7_code_learning/benchmark_questions.py` — 68 canários públicos originais, 24 matérias e 20 linguagens, separados do currículo.
+- `tools/a7_code_learning/multidisciplinary_eval.py` — diagnóstico comparativo de checkpoints pinados, respostas exatas, perda de código reservado, alertas e relatório imutável.
+- `tools/a7_code_learning/tests/test_multidisciplinary_eval.py` — cobertura, pontuação, retenção, identidade do índice, comparação e CLI com fixtures.

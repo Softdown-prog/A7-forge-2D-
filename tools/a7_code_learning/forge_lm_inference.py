@@ -46,6 +46,8 @@ class LoadedModel:
     sha256: str
     architecture: dict
     schema: str = CHECKPOINT_SCHEMA
+    initialization: dict | None = None
+    dataset: dict | None = None
 
 
 def read_checkpoint(path, pin, *, max_mib=128):
@@ -108,7 +110,7 @@ def load_model(path, pin, *, limits=InferenceLimits()):
     runtime.check_batch(1,1)
     model = CausalLanguageModel(runtime,seed=doc["model_seed"])
     model.load_state_dict(doc["model"])
-    return LoadedModel(model,doc["step"],pin,arch,schema)
+    return LoadedModel(model,doc["step"],pin,arch,schema,doc.get("initialization"),dataset)
 
 
 @dataclass(frozen=True)

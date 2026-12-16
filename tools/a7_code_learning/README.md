@@ -1738,3 +1738,71 @@ de treino real, loss baixa não garante proficiência em português,
 correção matemática ou retenção de código; medir isso com questões
 independentes, oráculos e regressão das 20 linguagens antes de
 promover qualquer checkpoint.
+
+### Fase 12 — avaliação multidisciplinar comparativa (sem treinamento)
+
+`multidisciplinary_eval` compara dois checkpoints pinados de mesma
+arquitetura, sem criar Adam, alterar pesos, executar respostas ou promover
+modelos. Mantém apenas um modelo em memória por vez. Há duas avaliações
+complementares:
+
+- **68 perguntas originais e públicas**, congeladas em
+  `benchmark_questions.py`: 48 (duas por cada uma das 24 matérias pt-BR)
+  e 20 (uma de raciocínio por linguagem ou tecnologia de programação).
+  Não consome as perguntas de treino do currículo nem as exporta para
+  treinamento. A inferência gulosa recebe só a pergunta, exige resposta
+  curta finalizada por EOS e compara texto exato (NFC e espaços externos,
+  sem ignorar maiúsculas); relata acertos, respostas, truncamento de
+  contexto, respostas não finalizadas e perguntas ganhas/perdidas entre
+  os dois checkpoints. Um resultado numericamente equivalente em outro
+  formato pode ser marcado incorreto. Não é prova de fluência, produção
+  de código executável ou generalização a toda uma matéria.
+- **Retenção preditiva de código**: perda next-token (nats por token de
+  byte/EOS) e perplexidade em janelas de arquivos clean de validação
+  ou teste de lotes Forge verificados pelo gate existente. Os mesmos
+  ordinais, contexto e cobertura são reutilizados para os dois modelos.
+  Aumento de perda por linguagem acima da tolerância explícita vira
+  alerta de regressão. Relata perda macro por linguagem e ponderada
+  por tokens, cobertura e identidade do índice. Perda pode aumentar
+  mesmo com melhoria de respostas conversacionais; não equivale a
+  taxa de compilação, execução, qualidade ou causalidade do esquecimento.
+
+Exemplo de comparação após treinamento autorizado e homologação dos
+lotes (repetir --batch para o conjunto de linguagens desejado):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.multidisciplinary_eval \
+  --baseline "$FORGE_CHECKPOINT" "$FORGE_PIN" \
+  --candidate "$INSTRUCTION_CHECKPOINT" "$INSTRUCTION_PIN" \
+  --batch "$LUA_DIR" "$LUA_PIN" --languages lua \
+  --split validation --max-batches-per-language 8 --max-new-tokens 24 \
+  --max-loss-increase 0.1 --output "$NEW_REPORT"
+```
+
+Por padrão, a avaliação de código exige as 20 linguagens; a seleção
+`--languages` restringe somente essa avaliação e não as 68 perguntas.
+A tolerância 0.1 é somente exemplo, não limiar de homologação.
+`--full-code` percorre o split inteiro; sem ela, avalia até oito
+minibatches por linguagem, prefixo determinístico que não é amostra
+aleatória. O split test exige seleção explícita. Reporta se a origem
+de pretraining registrada no checkpoint candidato corresponde ao
+baseline e se os pins dos lotes de código coincidem; isso não garante
+que todas as famílias, seleção ou exclusões sejam idênticas. Sem
+origem correspondente, é apenas uma comparação pareada.
+
+O resultado imutável `A7_MULTIDISCIPLINARY_EVAL_V1` é gravado com
+SHA-256 externo, arquitetura, pins, hash da suíte, resultados por
+questão/linguagem, cobertura, parâmetros e alertas. Não inclui pesos.
+Os limites de checkpoint, índice, janela, parâmetros e elementos de
+trabalho são configuráveis; não são tetos de RAM total. O índice
+reutiliza verificação e indexação dos splits da fase 8; o treino não
+é chamado. A suíte pública deve permanecer fora dos futuros lotes de
+treinamento; não é um conjunto secreto e ausência de contaminação
+não pode ser garantida contra corpora externos. A geração de respostas
+longas ou código com execução segura, oráculos adicionais, perguntas
+retidas revisadas e avaliação na VPS continuam etapas futuras.
+
+Teste local: `python -m unittest tools.a7_code_learning.tests.test_multidisciplinary_eval`.
+Usa fixtures sintéticas, oráculos simples, logits controlados para
+contrato de pontuação e checkpoints pequenos; não mede desempenho
+do modelo de produção, não instala compiladores e não inicia CI.
