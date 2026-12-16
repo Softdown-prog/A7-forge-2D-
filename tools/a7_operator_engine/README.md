@@ -898,3 +898,60 @@ checkout local confiável do CH. Sem ela os testes de catálogo são pulados.
 Com ela o piloto prepara um pedido de Aela em SQLite temporário sem
 despachar render. Não instala dependências, não usa o token do painel,
 não envia arquivos e não registra modelos. Conferir skips no log.
+
+### Oitavo ciclo · corpus operacional sintético V1
+
+Na raiz do Forge, escolha uma pasta de saída nova fora do checkout.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+dir=$(mktemp -d)
+python -B -m tools.a7_operator_engine.npc_dataset generate "$dir/corpus"
+for seed in 17 31 53; do
+  python -B -m tools.a7_operator_engine.npc_dataset benchmark "$dir/corpus" --seed "$seed"
+done
+```
+
+O gerador cria quatro JSONL e manifest.json com SHA-256 e distribuições.
+O leitor confere os bytes contra o gerador e rejeita alterações mesmo com
+checksum recalculado. Não sobrescreve diretórios. O piloto manual da VPS
+usa área temporária e uma semente. Nenhum modelo é publicado.
+
+Cada linha A7_NPC_OPERATIONS_V1 separa observação e alvos de diagnóstico,
+ferramenta e recuperação. São 72 mensagens em oito famílias, 17 pares
+família/ação e 32 combinações de sinais de histórico e consenso por par
+e formulação. Os sinais simulam a existência de um sucesso anterior, a
+comparação de hashes, NPC e falha com uma tentativa registrada, e o acordo
+dos classificadores. São hipóteses controladas, inclusive casos sem acordo.
+A mensagem de cada formulação só aparece em uma partição. Famílias e termos
+são compartilhados. Não há 4.896 incidentes reais ou independentes.
+
+| Partição | Linhas | Mensagens |
+|---|---:|---:|
+| Treino | 3264 | 48 |
+| Validação | 544 | 8 |
+| Teste inicial | 544 | 8 |
+| Transferência adicional | 544 | 8 |
+
+A representação antiga distingue 98 vetores no corpus. A experimental
+distingue 4896 com palavras, fase, ação e sinais contextuais. A verificação
+interrompe a geração em colisões. A rede usa somente observações. O treino
+inclui três tarefas e uma segunda versão da recuperação com amostragem por
+classe, mantendo o número de atualizações. A saída inclui matrizes de confusão
+(linhas reais, colunas previstas) e referência da classe majoritária.
+
+Após observar falhas em casos raros no teste inicial, foi separado um lote
+adicional antes da comparação balanceada. Resultados locais nesse lote com
+sementes 17, 31 e 53, em 544 linhas cada, com mensagens repetidas por contexto.
+
+| Tarefa | 17 | 31 | 53 |
+|---|---:|---:|---:|
+| Diagnóstico | 333 | 347 | 335 |
+| Ferramenta | 320 | 320 | 320 |
+| Recuperação comum | 541 | 542 | 542 |
+| Recuperação balanceada | 536 | 538 | 537 |
+
+A rede comum perdeu os dois pedidos de reinspeção em todas as rodadas.
+A balanceada encontrou ambos, com 2, 1 e 2 falsos positivos. Uma previsão
+não concede autorização. Não substituir o controle de recuperação da sessão.
+Avaliar em incidentes independentes revisados antes de promover pesos.
