@@ -1372,3 +1372,82 @@ da fase 8 e compara logits antes/depois de carregar o checkpoint.
 A geração de português nos testes usa logits controlados, não prova
 que pesos treinados aprenderam português. Nenhum treinamento de
 produção nem execução de código gerado é disparado.
+
+### Fase 10A — currículo didático pt-BR e preparação do instruction tuning
+
+`curriculum` gera A7_PT_CURRICULUM_SAMPLE_V1, separado do corpus de código.
+O conteúdo original sintético inclui oito matérias: português, matemática,
+geometria, trigonometria, Git, GitHub, Windows e ferramentas. A prioridade
+inicial é matemática: 18 habilidades parametrizadas (6 de aritmética e
+frações/porcentagem, 6 geométricas, 6 trigonométricas/Pitágoras).
+São acompanhadas por 26 lições curtas e 3 diálogos de dois turnos,
+incluindo acentuação, concordância, interpretação, Git, GitHub,
+Windows 98, Me, 2000, XP, Vista, 7, 8, 8.1, 10 e 11, e ferramentas.
+As lições de Windows são introdutórias, não manuais completos ou
+orientação para instalar sistemas antigos. Não se recomenda expor
+sistemas sem suporte à internet; a homologação por versão/VM é futura.
+
+Cada habilidade matemática possui famílias de treino, validação e teste com
+faixas numéricas disjuntas e enunciados diferenciados, para que o treino
+apresente todos os tipos de cálculo. Cada família fica em um único split; todas as oito matérias aparecem
+em train/validation/test. O verificador rejeita duplicação exata de
+perguntas e reconstitui o conteúdo/resultado a partir do catálogo
+versionado. Frações e razões trigonométricas usam Fraction, e
+triângulos retângulos têm catetos/hipotenusa inteiros. Os testes
+conferem independentemente as fórmulas em várias variantes.
+Isso não constitui avaliação semântica independente: muitas variantes
+compartilham o mesmo raciocínio; o corpus não mede raciocínio geral.
+
+Capacidade: 18 × (N + 2 × max(1, piso(N/8))) + 29 registros, N entre 1 e 1.000.
+Com N=445 são 10.019 registros (9.990 matemáticos e 29 curados).
+O balanceamento entre disciplinas ainda precisa ser planejado.
+O corpus de conhecimentos não matemáticos é uma base pequena, não
+milhares de exemplos artificialmente repetidos.
+
+Exemplo para prévia local, **sem aprovação ou treino**:
+
+```sh
+python -m tools.a7_code_learning.curriculum --output "$NEW_CURRICULUM" \
+  --variants 445 --license CC0-1.0 --reviewer curriculum-preview
+```
+
+O operador deve confirmar o direito de licenciar em CC0 e revisar
+conteúdo/privacidade antes de emitir um novo lote com --approved
+e --privacy-approved. As flags são atestações humanas, não revisão
+automática nem validação de fontes externas. O manifesto pinado vincula
+os hashes e a cobertura, sem disparar treinamento. `verified_rows`
+exige aprovação por padrão e verifica o fluxo inteiro antes de entregar
+um snapshot SQLite privado de leitura progressiva. O modo de prévia
+pode desativar a exigência apenas para inspeção. O pin precisa ser
+guardado por uma fonte confiável. Não misture versões de catálogo
+ou combine os splits sem uma nova política de validação.
+
+`instruction_data` produz janelas causais por resposta com stride de
+meio contexto, preservando o máximo possível de prefixo. Cada byte
+da resposta (incluindo espaço inicial e EOS) é alvo exatamente uma
+vez por turno. Rótulos do usuário, cabeçalhos, contexto anterior e
+PAD são mascarados na cross-entropy; o contexto ainda condiciona
+a rede e pode receber gradientes indiretos. O formato Usuário/A7
+combina com o wrapper da fase 9. O contexto de modelos pequenos
+continua limitando a parte visível das instruções. A rotina
+`response_loss` é compatível com o modelo e Adam existentes, mas
+ainda falta um runner end-to-end que consuma exclusivamente
+manifestos aprovados, faça checkpoints de fine-tuning e avalie
+aprendizado independente por matéria. Não há treino automático.
+
+Referências para revisão humana (lições escritas originalmente,
+sem copiar documentação):
+- Git: https://git-scm.com/docs/git e https://git-scm.com/docs/git-diff.html
+- GitHub Issues: https://docs.github.com/en/issues/tracking-your-work-with-issues
+- Comandos atuais do Windows: https://learn.microsoft.com/windows-server/administration/windows-commands/dir e https://learn.microsoft.com/windows-server/administration/windows-commands/cd
+- Para versões legadas, validar cada procedimento em documentação
+  histórica e ambiente isolado antes de incluir tutoriais detalhados.
+
+Próximas expansões: álgebra, funções, vetores, matrizes, coordenadas,
+radianos, identidades trigonométricas, probabilidade, estatística,
+ortografia/gramática/compreensão, terminal Linux, PowerShell,
+GitHub CLI/API, Docker, redes, bancos de dados, Canvas 2D e
+administração Windows por versão. Acrescentar famílias e revisar
+balanceamento e possíveis vazamentos semânticos antes de treinamento.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum`.
