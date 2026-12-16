@@ -1641,3 +1641,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_transformer.py` — validação numérica, causalidade, padding, limites, estado e smoke de otimização sintética.
 - `tools/a7_code_learning/forge_lm_training.py` — treino next-token opt-in em lotes Forge aprovados, índice SQLite, métricas e checkpoints retomáveis.
 - `tools/a7_code_learning/tests/test_forge_lm_training.py` — fixtures das 20 linguagens, seleção clean, permutação, retomada, limites e CLI.
+- `tools/a7_code_learning/forge_lm_inference.py` — carregamento de checkpoints com pin, amostragem causal, máscara UTF-8, CLI de continuação e diálogo experimental.
+- `tools/a7_code_learning/tests/test_forge_lm_inference.py` — distribuição, UTF-8, orçamento, histórico e carregamento de checkpoint sintético.

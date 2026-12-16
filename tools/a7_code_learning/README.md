@@ -1297,3 +1297,78 @@ atualização sintética, avaliação, cobertura, limites e retomada exata.
 Não homologam compiladores, corpus de produção, qualidade generativa
 ou hardware da VPS. A fase 9 poderá usar os checkpoints para geração
 textual, respeitando o contrato de arquitetura e tokenizer.
+
+### Motor CPU — fase 9, inferência generativa e diálogo experimental
+
+`forge_lm_inference` carrega um checkpoint treinado
+A7_FORGE_LM_TRAINING_V1 mediante o pin SHA-256 externo emitido na fase 8.
+Valida envelope, schema, arquitetura, tokenizer, passo positivo e
+consistência básica de metadados, nomes/formatos/valores dos pesos.
+Não importa o corpus nem restaura Adam. Não é uma nova homologação do
+dataset nem uma assinatura digital: o pin precisa ter origem confiável.
+A CLI nunca aceita pickle nem executa texto gerado.
+
+Os limites locais de arquivo JSON, parâmetros, scores e trabalho
+restringem a configuração fornecida pelo checkpoint. O JSON inteiro
+é analisado (incluindo slots do otimizador, mas sem instanciar Adam);
+o limite de arquivo não é um limite de RSS. Use checkpoints pequenos
+na VPS e meça memória/latência. Não há KV cache: cada token reexecuta
+a atenção sobre o contexto ativo. Até 4.096 novos tokens por chamada,
+com prompt de até 1 MiB UTF-8; contextos menores são os realmente
+vistos pelo modelo.
+
+Exemplo de continuação de código com um checkpoint aprovado:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.forge_lm_inference \
+  --checkpoint "$CHECKPOINT" --pin "$CHECKPOINT_PIN" \
+  --prompt 'def soma(a, b):' --temperature 0 --max-new-tokens 32
+```
+
+Temperature zero faz argmax determinístico; valores positivos aplicam
+softmax estável, top-k (0 desabilita) e depois top-p (1 desabilita),
+com seed explícita. PAD/BOS são proibidos na saída; EOS encerra
+somente quando não há bytes UTF-8 pendentes. A máscara valida
+continuações, overlong, surrogates e faixa Unicode e evita iniciar
+um caractere que não caiba no orçamento restante. Isso garante
+UTF-8 válido, não correção gramatical, segurança ou semântica do texto.
+A resposta JSON inclui somente a continuação, IDs dos bytes,
+contagem de tokens amostrados (inclui EOS, se amostrado), tamanho da
+entrada (inclui BOS), descarte de contexto e motivo de término.
+`sliding` (padrão) conserva apenas os últimos tokens na atenção, com
+posições reiniciadas a cada janela; `stop` rejeita prompt maior que
+o contexto e termina quando excederia o contexto. O último token pode
+ser previsto a partir de uma janela já cheia. Não há truncamento
+silencioso de caracteres na saída.
+
+Modo de conversa experimental:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.forge_lm_inference \
+  --checkpoint "$CHECKPOINT" --pin "$CHECKPOINT_PIN" --chat --max-new-tokens 64
+```
+
+Recebe uma linha por turno e emite JSON por resposta, sem imprimir
+sequências de controle diretamente no terminal. /reset limpa o
+histórico em RAM; /exit encerra. O histórico retém turnos inteiros
+recentes sob limites de bytes e turnos; a máscara de contexto ainda
+pode descartar partes da conversa, conforme o relatório. O seed é
+reaplicado por chamada. O wrapper usa os rótulos em português
+Usuário/A7; não cria conhecimento conversacional nem executa ferramentas.
+
+**Preparação para instruction tuning**: reservar um corpus distinto de
+diálogos e instruções em português, com proveniência/licença, revisão
+de privacidade e splits por família/conversa antes do flattening.
+Separar mensagens por papel, mascarar loss dos prompts do usuário
+e treinar apenas os tokens de resposta; relatar avaliação independente
+de português, aderência às instruções e correção de código. O esquema
+e a máscara de loss por papel ainda precisam ser implementados e
+homologados; não promover um modelo treinado apenas em código como
+assistente. Nenhum dado externo foi incorporado nesta fase.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_forge_lm_inference`.
+O teste de integração usa um único update sintético do treinador
+da fase 8 e compara logits antes/depois de carregar o checkpoint.
+A geração de português nos testes usa logits controlados, não prova
+que pesos treinados aprenderam português. Nenhum treinamento de
+produção nem execução de código gerado é disparado.
