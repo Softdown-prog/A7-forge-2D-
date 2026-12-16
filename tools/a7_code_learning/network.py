@@ -52,10 +52,15 @@ class Network:
             data["velocity"] = [v.tolist() for v in self.velocity]
         return data
 
+    @staticmethod
+    def _hidden_scores(x, weights, tanh):
+        # Shared architecture; only the gradient calculation differs.
+        w, b, out, bias = weights
+        h = tanh(x @ w + b)
+        return h, h @ out + bias
+
     def forward(self, x):
-        w, b, out, bias = self.weights
-        h = self.xp.tanh(x @ w + b)
-        scores = h @ out + bias
+        h, scores = self._hidden_scores(x, self.weights, self.xp.tanh)
         p = self.xp.exp(scores - scores.max(axis=1, keepdims=True))
         return h, p / p.sum(axis=1, keepdims=True)
 
@@ -69,12 +74,46 @@ class Network:
         p /= len(batch)
         hidden = (p @ self.weights[2].T) * (1 - h*h)
         gradients = [x.T @ hidden, hidden.sum(0), h.T @ p, p.sum(0)]
-        for a, v, g in zip(self.weights, self.velocity, gradients):
+        self._momentum_step(gradients)
+        return loss
+
+    def _momentum_step(self, gradients, *, checked=False):
+        # The legacy update remains in-place and numerically unchanged.
+        # Opt-in autodiff computes on copies and commits only finite state.
+        weights = [a.copy() for a in self.weights] if checked else self.weights
+        velocity = [v.copy() for v in self.velocity] if checked else self.velocity
+        if checked and (len(gradients) != len(weights) or len(velocity) != len(weights)):
+            raise ValueError("invalid optimizer state")
+        for a, v, g in zip(weights, velocity, gradients):
+            if checked and (a.shape != v.shape or a.shape != g.shape
+                            or not self.xp.isfinite(g).all()):
+                raise ValueError("invalid gradient or optimizer shape")
             v *= self.config["momentum"]
             v += g
             a -= self.config["lr"] * v
+            if checked and (not self.xp.isfinite(a).all() or not self.xp.isfinite(v).all()):
+                raise FloatingPointError("non-finite optimizer state")
+        if checked:
+            self.weights, self.velocity = weights, velocity
         self.steps += 1
-        return loss
+
+    def update_autodiff(self, batch):
+        """Experimental NumPy CPU gradients with the existing model/optimizer."""
+        if self.config["device"] != "cpu":
+            raise ValueError("autodiff requires CPU")
+        from .tensor import Tensor
+        from .tensor_losses import cross_entropy
+        x = Tensor([v for v, _ in batch])
+        if len(x.shape) != 2 or x.shape[1] != self.config["width"]:
+            raise ValueError("invalid minibatch")
+        y = [self.ids[t] for _, t in batch]
+        weights = [Tensor(a, requires_grad=True) for a in self.weights]
+        _, scores = self._hidden_scores(x, weights, Tensor.tanh)
+        loss = cross_entropy(scores, y)
+        loss.backward()
+        with self.xp.errstate(over="raise", invalid="raise", divide="raise"):
+            self._momentum_step([a.grad for a in weights], checked=True)
+        return float(loss.data)
 
     def predict(self, lang, sources, threshold=0., max_tokens=None):
         generation = self.config["task"] in ("code", "patch")

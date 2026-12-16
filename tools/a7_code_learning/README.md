@@ -864,3 +864,76 @@ teste não mede vantagem de qualidade nem homologa outra máquina.
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest \
   tools.a7_code_learning.tests.test_cpu_engine
 ```
+
+
+### Motor CPU — fase 2: tensores e diferenciação automática
+
+Continuação do PR #238, sem nome comercial definitivo. O núcleo
+`tensor.Tensor` é original e usa NumPy somente para operações numéricas.
+A diferenciação reversa percorre um grafo de operações em ordem topológica,
+acumula contribuições de nós compartilhados e valida os gradientes antes
+de publicá-los. Cada backward substitui os gradientes dos nós alcançados
+(os gradientes de grafos não alcançados permanecem intactos). Os valores
+e gradientes expostos são cópias, evitando alteração acidental do grafo.
+
+Escopo inicial (CPU, float64, valores reais e não vazios):
+
+- adição, subtração, multiplicação, divisão e broadcasting;
+- multiplicação matricial de rank 2, transpose de rank 2, reshape;
+- tanh, ReLU (derivada zero no ponto zero), sum/mean com eixos;
+- entropia cruzada multiclasses estável calculada sobre logits e MSE;
+- retropropagação com seed explícita para saídas não escalares,
+  sem tape global, com rejeição de NaN/Inf e formatos incompatíveis.
+
+Exemplo mínimo, sem campanha nem arquivo de pesos:
+
+```python
+from tools.a7_code_learning.tensor import Tensor
+from tools.a7_code_learning.tensor_losses import mean_squared_error
+
+x = Tensor([[1.0, 2.0]])
+w = Tensor([[0.2], [0.3]], requires_grad=True)
+loss = mean_squared_error(x @ w, [[1.0]])
+loss.backward()
+print(loss.data, w.grad)
+```
+
+O `CpuEngine(config, labels, gradient_backend="autodiff")` permite
+usar o novo motor de gradientes na rede hashed_tanh_v1 já existente.
+A arquitetura e o SGD com momentum permanecem compartilhados com
+`Network`; a opção padrão `"analytic"` preserva o caminho anterior.
+O backend experimental prepara uma atualização em cópias e só confirma
+pesos, velocidade e passo se todos forem finitos. O estado existente
+é reutilizável; ao retomar o CpuEngine, o chamador deve selecionar o
+mesmo backend explicitamente. A configuração de campanhas/CLI, os
+treinadores e artefatos existentes continuam inalterados. A entropia
+cruzada estável não limita a perda em probabilidades muito pequenas,
+ao contrário da perda histórica que usa clipping; a paridade numérica
+é esperada para entradas ordinárias, não identidade de perda em saturação.
+
+Testes focados (fixtures pequenas; não avaliam acurácia de produção):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v \
+  tools.a7_code_learning.tests.test_tensor \
+  tools.a7_code_learning.tests.test_cpu_engine
+```
+
+Os testes incluem diferenças finitas independentes, comparação
+numérica dos gradientes em exemplos, compartilhamento de grafo,
+broadcasting, perdas com logits extremos, comparação com SGD analítico,
+retomada e rejeição de atualizações não finitas. Nesta fase não há
+compilador de grafo, GPU, autograd de ordem superior, convoluções,
+Transformer, treinamento distribuído, precisão mista ou garantia de
+limite de memória para grafos arbitrários. O NumPy instalado precisa
+ser compatível com a máquina. O teste com dispatch AVX/AVX2/FMA3
+desabilitado em máquina de teste não homologa o Xeon real nem o BLAS
+instalado na VPS.
+
+Próximas fases: parâmetros/camadas reutilizáveis e inicializadores;
+otimizadores com estado e clipping; dataloader com orçamento explícito
+de CPU/RAM e checkpoints versionados; integração opt-in com campanhas e
+comparação controlada sobre splits retidos; posteriormente embeddings,
+tokenização e atenção. Acurácia e capacidade de conversar em português
+dependem também da arquitetura, dados, objetivos e avaliação — autograd
+por si só não aumenta a acurácia do modelo atual.

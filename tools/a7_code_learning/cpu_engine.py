@@ -19,9 +19,12 @@ class TrainingResult:
 class CpuEngine:
     """Train from pre-vectorized, explicitly labeled batches, not raw projects."""
 
-    def __init__(self, config, labels, *, state=None):
+    def __init__(self, config, labels, *, state=None, gradient_backend="analytic"):
         if config.get("device") != "cpu":
             raise ValueError("CpuEngine requires device=cpu")
+        if gradient_backend not in ("analytic", "autodiff"):
+            raise ValueError("unknown gradient backend")
+        self.gradient_backend = gradient_backend
         labels = list(labels)
         if len(labels) < 2 or len(set(labels)) != len(labels):
             raise ValueError("at least two distinct labels are required")
@@ -48,7 +51,10 @@ class CpuEngine:
                 raise ValueError("minibatch contains invalid features")
             if any(label not in self.model.ids for _, label in batch):
                 raise ValueError("minibatch contains an unknown label")
-            loss = self.model.update([(row, label) for row, (_, label) in zip(x, batch)])
+            normalized = [(row, label) for row, (_, label) in zip(x, batch)]
+            update = (self.model.update_autodiff if self.gradient_backend == "autodiff"
+                      else self.model.update)
+            loss = update(normalized)
             if not isfinite(loss):
                 raise FloatingPointError("non-finite training loss")
             losses.append(loss)

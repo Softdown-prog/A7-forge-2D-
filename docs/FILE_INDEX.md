@@ -1619,3 +1619,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 - `tools/a7_code_learning/dataset_native.py` — perfis Swift e Assembly GNU x86-64, famílias, mutações e oráculos.
 - `tools/a7_code_learning/tests/test_dataset_native.py` — capacidade, compilação/montagem, comportamento e exportação.
+
+
+- `tools/a7_code_learning/tensor.py` — tensores NumPy CPU e diferenciação automática reversa.
+- `tools/a7_code_learning/tensor_losses.py` — perdas diferenciáveis Cross-Entropy e MSE.
+- `tools/a7_code_learning/tests/test_tensor.py` — diferenças finitas, estabilidade, contratos e autograd.
