@@ -22,6 +22,9 @@ mkdir -p "$D"
 exec 9>"$D/.lock"
 flock -n 9 || { echo 'Validação em andamento'; exit 1; }
 if [[ -f "$D/READY.json" ]]; then echo 'Lote já finalizado. Confira READY.json na VPS.'; exit 1; fi
+# A new log is initialized only after obtaining the shared lock.
+printf 'starting\n' >"$D/progress.log"
+trap 'rc=$?; if ((rc != 0)); then echo failed >>"$D/progress.log"; fi' EXIT
 work=$(mktemp -d "$D/attempt.XXXXXXXX")
 mkdir "$work/source"
 git archive "$REV" tools/a7_code_learning tools/a7_operator_engine tools/a7_execution_environment | tar -x -C "$work/source"
@@ -29,7 +32,7 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 unset PYTHONPATH PYTHONHOME
 export REV IMAGE_ID APPROVAL_JSON D
 cd "$work/source"
-if ! "${A7_OPERATOR_PYTHON:-python3}" -B "$repo/tools/a7_advanced_112/validate.py" 2>"$work/error.log"; then
+if ! "${A7_OPERATOR_PYTHON:-python3}" -B "$repo/tools/a7_advanced_112/validate.py" 2>"$work/error.log" | tee -a "$D/progress.log"; then
   echo 'Validação interrompida. Consulte o error.log privado da tentativa mais recente.'
   exit 1
 fi

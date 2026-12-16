@@ -1584,5 +1584,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 - [README.md](../tools/a7_advanced_112/README.md)
 - [preparar.sh](../tools/a7_advanced_112/preparar.sh)
+- [panel.py](../tools/a7_advanced_112/panel.py)
+- [preflight.py](../tools/a7_advanced_112/preflight.py)
+- [test_panel.py](../tools/a7_advanced_112/test_panel.py)
 - [validate.py](../tools/a7_advanced_112/validate.py)
 - [test_validate.py](../tools/a7_advanced_112/test_validate.py)
