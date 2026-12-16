@@ -1,4 +1,4 @@
-"""Procedural Python/TS corpus pilot. Only original synthetic programs."""
+"""Synthetic Python, TypeScript and opt-in JavaScript corpus forge; no training."""
 import argparse
 import hashlib
 import json
