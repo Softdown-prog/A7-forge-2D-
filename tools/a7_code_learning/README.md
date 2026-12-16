@@ -729,6 +729,129 @@ e APIs específicas de motores de jogos não são cobertos por esse perfil.
 HTML, CSS, Swift e Assembly serão perfis próprios. Não há início de
 treinamento nem alterações de CI.
 
+## HTML e CSS — documentos, semântica e layout
+
+Os perfis independentes `--profile html` e `--profile css` ampliam os
+16 perfis anteriores. Com 560 variantes, cada um planeja 10.080 registros
+(3.360 em cada split), incluindo fontes corretas, erros de estrutura
+e erros semânticos/comportamentais. São seis famílias por perfil, não
+10 mil algoritmos diferentes. Limite: 10.000 variantes por perfil.
+
+| Split | HTML | CSS |
+|---|---|---|
+| train | associação label/input; navegação por âncoras | box model; flexbox e gap |
+| validation | estrutura de tabela; ordem de lista | grid; cascata e especificidade |
+| test | figura e texto alternativo; landmark e título acessível | tipografia; posicionamento absoluto |
+
+### Validação e escopo
+
+- HTML: fragmentos originais de uma raiz, com tags balanceadas e
+  atributos explícitos, dentro de um subconjunto XML-compatível
+  deliberadamente restrito. O parser XML rejeita estrutura malformada;
+  lxml.html constrói uma árvore HTML independente (sem rede) para
+  verificar as relações e o conteúdo por oráculos XPath. Não é um
+  validador completo HTML5, navegador, leitor de tela ou auditor de WCAG.
+- CSS: gramática fechada de regras não aninhadas e declarações de
+  propriedades/valores explícitos. Erros de sintaxe e construções fora
+  do subconjunto são rejeitados; não confundir isso com validação
+  completa da especificação CSS. At-rules, media queries, animações,
+  custom properties e outras construções ficam para famílias futuras.
+  O teste comportamental usa Chromium real, via Playwright, com DOM
+  sintético independente, viewport 1024x900, CSSOM, CSS.supports,
+  estilos computados e medidas geométricas. Não substitui comparação
+  visual por imagem ou testes em múltiplos navegadores.
+- Os testes são JSON separado da entrada do modelo; não há execução
+  de código arbitrário do oráculo. Falha comportamental só é aceita
+  com código 42 de uma comparação concluída. Falhas de infraestrutura,
+  timeout ou diagnósticos inesperados continuam bloqueando o lote.
+
+### Imagem e execução
+
+Utilize imagem Docker aprovada por digest com `/usr/local/bin/python3`,
+`lxml` (HTML), `playwright` Python e Chromium em `/usr/bin/chromium`
+(CSS). Fixe e homologue as versões na imagem de validação antes de
+gerar lotes de produção. O Validator mantém capacidades explícitas
+`html.compile`, `html.behavior`, `css.compile`, `css.behavior`,
+contenção de CPU, memória, tempo e PIDs, sistema de arquivos somente
+leitura e rede desativada. A fase de estrutura não requer Chromium; a
+fase de comportamento CSS requer um navegador funcional. O navegador
+também bloqueia requisições de rede no contexto de teste. Execute apenas
+fixtures sintéticas revisadas.
+
+Use o comando Dataset Forge documentado anteriormente com
+`--profile html --variants 560` ou `--profile css --variants 560`, uma
+diretoria nova, revisão fixa e arquivo de aprovação. O manifesto somente
+é publicado após observação e ingestão de todos os exemplos.
+
+Teste local:
+`python -m unittest -v tools.a7_code_learning.tests.test_dataset_web`.
+Sem lxml ou Chromium funcional, os testes comportamentais correspondentes
+são omitidos e **não** constituem homologação. A implementação não inicia
+treinamento, CI, instalação de dependências na VPS ou promoção de datasets.
+
+
+## Swift e Assembly — código nativo
+
+Os perfis `--profile swift` e `--profile assembly` completam as vinte
+linguagens/formatos previstos nesta fase. Cada perfil tem seis famílias
+separadas por estrutura, e 560 variantes planejam 10.080 registros
+(3.360 por split), com fontes corretas, erros sintáticos e erros lógicos.
+São variantes parametrizadas, não 10 mil algoritmos independentes.
+O limite é 100.000 variantes por perfil.
+
+| Split | Swift | Assembly |
+|---|---|---|
+| train | closure com captura; Optional e fallback | multiplicação/afim; máscara de bits |
+| validation | filtro de arrays; enum/switch | comparação assinada; acumulador com laço |
+| test | struct mutável; dicionário | seleção por desvios; diferença de inteiros |
+
+### Escopo e validação
+
+- Swift: código em modo de linguagem Swift 5, em Linux, sem UIKit, SwiftUI
+  ou dependências de terceiros. A checagem usa `/usr/bin/swiftc
+  -swift-version 5 -module-cache-path /tmp/a7_swift_cache -typecheck`.
+  O verificador comportamental compila o trecho com o oráculo independente,
+  que importa Glibc para sinalizar divergência com saída 42.
+  A compatibilidade do toolchain com a CPU real da VPS deve ser homologada.
+- Assembly: GNU as (AT&T), **Linux x86-64/ELF, ABI System V AMD64**,
+  argumentos inteiros em RDI/RSI e retorno em RAX. Os programas sintéticos
+  trabalham somente com registradores caller-saved, operações inteiras
+  e desvios locais; não incluem chamadas externas, acesso arbitrário à
+  memória nem syscalls na entrada do modelo. O harness independente
+  usa uma entrada _start, chama task, compara os resultados e encerra
+  com código 0 ou 42. A checagem sintática executa
+  `/usr/bin/as --64 --fatal-warnings`; comportamento monta, linka com
+  `/usr/bin/ld -m elf_x86_64 -z noexecstack` e executa somente no
+  ambiente isolado. NASM/Intel, ARM, Windows ABI, AVX e SIMD não fazem
+  parte deste perfil.
+- Oráculos calculados separadamente em Python, incluindo limites,
+  casos vazios e valores negativos quando aplicáveis. Não são entradas
+  de treinamento. Erros de ferramentas, crashes, timeouts ou compilação
+  malsucedida não são evidência de erro lógico: exige-se código 42.
+
+### Imagem e execução
+
+Imagem Docker revisada e fixada por digest, com os binários acima
+disponíveis nos caminhos indicados. Swift requer toolchain e runtime
+Linux compatíveis; Assembly requer GNU binutils e execução nativa
+x86-64. A imagem não é instalada automaticamente. Continuam vigentes
+as capacidades explícitas `swift.compile`, `swift.behavior`,
+`assembly.compile`, `assembly.behavior`, o sistema de arquivos somente
+leitura, rede desativada, limites de CPU/memória/PIDs/tempo e a remoção
+obrigatória do container. Os testes locais executam somente as fixtures
+originais, nunca fontes externas.
+
+Use o comando Dataset Forge documentado anteriormente com
+`--profile swift --variants 560` ou `--profile assembly --variants 560`,
+revisão fixa, pasta nova, aprovação e imagem apropriada. O manifesto
+somente é publicado após verificações e ingestão bem-sucedidas.
+
+Teste: `python -m unittest -v tools.a7_code_learning.tests.test_dataset_native`.
+Os testes reais de Swift ou Assembly sem o toolchain/arquitetura
+correspondente são omitidos, não aprovados. A validação Docker e a
+geração integral dos lotes são etapas separadas. Este desenvolvimento
+não inicia treinamento, CI ou implantação na VPS.
+
 ### Motor CPU experimental
 
 `cpu_engine.CpuEngine` usa NumPy e a rede existente para executar um número
