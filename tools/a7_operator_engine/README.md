@@ -997,3 +997,49 @@ sessão varia, portanto hashes de recibos e do lote podem mudar entre coletas.
   Este lote serve para regressão. Não medir generalização por divisão
   aleatória das linhas. Agrupar por assinatura de entrada e reservar novas
   famílias de falha. Nenhum peso foi alterado.
+### Décimo ciclo · laboratório de falhas e correções verificadas
+
+Executar da raiz do Forge com Python 3.11+, NumPy, Pillow, GCC, G++ e
+Node 24. Os experimentos usam fontes fixas dentro de pastas temporárias
+privadas. Não use checkouts externos não confiáveis. O módulo verifica os
+hashes da receita, da prancha e do validador do CH. Os diretórios temporários
+não oferecem isolamento de máquina virtual.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B -m tools.a7_operator_engine.fault_lab ../Ch_blender ../ch-output/results/aela.npc-v2.001 ./lote-002 --limit 10
+python -B -m tools.a7_operator_engine.fault_lab ../Ch_blender ../ch-output/results/aela.npc-v2.001 ./lote-002
+```
+
+A pasta do lote deve ser privada. progress.sqlite guarda cada caso completo
+em uma transação. Para retomar, use o mesmo comando sem limite, com a mesma
+versão do módulo e entradas. A retomada verifica os hashes dos registros.
+Se houver interrupção dentro de um caso ele pode ser refeito. A pasta deve
+ser nova quando o ambiente ou os compiladores mudarem. Não há despacho
+para a VPS ou alterações nos arquivos de origem.
+
+- 16 erros de sintaxe e 16 dependências ausentes em Python, TypeScript, C e C++.
+  Node usa stripTypeScriptTypes e SourceTextModule para sintaxe e o carregador
+  de módulos para dependências locais. Não há verificação estática de tipos.
+  GCC e G++ usam apenas análise sintática. Não há linkedição.
+- Quatro erros de contrato e qualidade da receita, quatro de câmera, pivô ou
+  geometria da ficha, verificados pelo runtime_contract.py do CH Blender.
+- Quatro congelamentos simulados da caminhada, um por vista. A entrada é a
+  sequência de hashes dos seis quadros reais de cada direção. O detector
+  exige quatro poses distintas. Não mede fluidez nem executa Blender.
+
+Cada caso exige controle limpo, dois erros idênticos e nova execução limpa
+após restaurar o arquivo original. A correção é aplicada pelo laboratório.
+O JSONL separa observação, classe de falha, intervenção e hashes de evidência.
+A rede usa só a linguagem e os termos do diagnóstico para sugerir a categoria
+de correção. Não cria patches nem aplica sugestões. Em 22 candidatos ao
+treino há 21 vetores únicos. Entre os outros 22, cinco vetores repetidos
+foram excluídos. A ordem dos casos e a versão do compilador afetam os termos.
+Não interpretar o resultado como generalização para projetos reais.
+
+No piloto local, Python 3.12.16, Node 24.24.0 e GCC/G++ 14.2.0, um SIGKILL
+após dez commits preservou os dez hashes na retomada. Houve 34 novas
+execuções. As sementes 17, 31 e 53 acertaram 16 de 17 vetores reservados.
+O caso de amostragem insuficiente foi classificado como geometria.
+O pacote de resultados inclui manifest.json, episodes.jsonl e evaluation.json.
+O banco temporário de retomada não faz parte do pacote.
