@@ -1654,3 +1654,6 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/curriculum_computing.py` — exercícios offline verificáveis de sistemas, Git, Docker, IPv4, SQLite e algoritmos.
 - `tools/a7_code_learning/curriculum_computing_knowledge.py` — lições originais e diálogos curados de informática operacional.
 - `tools/a7_code_learning/tests/test_curriculum_computing.py` — oráculos independentes, Git/SQLite isolados, perfis, revisão e máscaras de resposta.
+
+- `tools/a7_code_learning/instruction_training.py` — instruction tuning pt-BR opt-in, índice de currículos aprovados, balanceamento por matéria, transferência de pesos Forge, retomada e avaliação reservada.
+- `tools/a7_code_learning/tests/test_instruction_training.py` — 24 matérias, revisão, máscara, permutação, retomada, transferência e CLI em fixtures sintéticas.

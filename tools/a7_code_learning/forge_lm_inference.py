@@ -14,6 +14,7 @@ import numpy as np
 from ..a7_execution_environment.workspace import canonical, digest
 from . import corpus, tokenizer
 from .forge_lm_training import SCHEMA as CHECKPOINT_SCHEMA, POLICY
+from . import instruction_data
 from .transformer import CausalLanguageModel, TransformerConfig, SCHEMA as ARCH_SCHEMA
 
 MAX_NEW_TOKENS = 4096
@@ -44,15 +45,14 @@ class LoadedModel:
     step: int
     sha256: str
     architecture: dict
+    schema: str = CHECKPOINT_SCHEMA
 
 
-def load_model(path, pin, *, limits=InferenceLimits()):
-    """Verify external pin before building the model; never recreate Adam or the corpus."""
-    if not isinstance(limits,InferenceLimits):
-        raise ValueError("InferenceLimits required")
+def read_checkpoint(path, pin, *, max_mib=128):
+    _positive(max_mib,"checkpoint MiB")
     if not isinstance(pin,str) or not re.fullmatch("[0-9a-f]{64}",pin):
         raise ValueError("trusted checkpoint pin required")
-    limit = limits.max_checkpoint_mib*2**20
+    limit = max_mib*2**20
     with Path(path).open("rb") as stream:
         raw = stream.read(limit+1)
     if len(raw) > limit:
@@ -63,15 +63,28 @@ def load_model(path, pin, *, limits=InferenceLimits()):
     doc = envelope["payload"]
     if envelope["sha256"] != pin or digest(canonical(doc)) != pin:
         raise ValueError("corrupt checkpoint or wrong pin")
-    if (not isinstance(doc,dict) or set(doc) != {"schema","architecture","dataset","model_seed",
-                                               "step","cursor","model","optimizer"}
-            or doc["schema"] != CHECKPOINT_SCHEMA
+    return doc
+
+
+def load_model(path, pin, *, limits=InferenceLimits()):
+    """Verify external pin before building the model; never recreate Adam or the corpus."""
+    if not isinstance(limits,InferenceLimits):
+        raise ValueError("InferenceLimits required")
+    doc = read_checkpoint(path,pin,max_mib=limits.max_checkpoint_mib)
+    schema = doc.get("schema") if isinstance(doc,dict) else None
+    fields = {"schema","architecture","dataset","model_seed","step","cursor","model","optimizer"}
+    if schema == instruction_data.SCHEMA:
+        fields.add("initialization")
+    if (not isinstance(doc,dict) or set(doc) != fields
+            or schema not in (CHECKPOINT_SCHEMA,instruction_data.SCHEMA)
             or type(doc["step"]) is not int or doc["step"] < 1
             or type(doc["model_seed"]) is not int or doc["model_seed"] < 0
             or not isinstance(doc["optimizer"],dict)
             or type(doc["optimizer"].get("step")) is not int
             or doc["optimizer"]["step"] != doc["step"]):
         raise ValueError("incompatible trained checkpoint")
+    if schema == instruction_data.SCHEMA:
+        instruction_data.validate_initialization(doc["initialization"])
     arch = doc["architecture"]
     if (not isinstance(arch,dict) or set(arch) != {"schema","tokenizer","vocab_size","config"}
             or arch["schema"] != ARCH_SCHEMA or arch["tokenizer"] != tokenizer.SCHEMA
@@ -84,7 +97,7 @@ def load_model(path, pin, *, limits=InferenceLimits()):
     if canonical(asdict(config)) != canonical(arch["config"]):
         raise ValueError("incomplete checkpoint configuration")
     dataset = doc["dataset"]
-    if (not isinstance(dataset,dict) or dataset.get("policy") != POLICY
+    if (not isinstance(dataset,dict) or dataset.get("policy") != (POLICY if schema == CHECKPOINT_SCHEMA else instruction_data.POLICY)
             or dataset.get("tokenizer") != tokenizer.SCHEMA
             or dataset.get("context") != config.context):
         raise ValueError("incompatible checkpoint dataset")
@@ -95,7 +108,7 @@ def load_model(path, pin, *, limits=InferenceLimits()):
     runtime.check_batch(1,1)
     model = CausalLanguageModel(runtime,seed=doc["model_seed"])
     model.load_state_dict(doc["model"])
-    return LoadedModel(model,doc["step"],pin,arch)
+    return LoadedModel(model,doc["step"],pin,arch,schema)
 
 
 @dataclass(frozen=True)
@@ -246,7 +259,7 @@ def complete(model, prompt, *, sampling=Sampling(), max_new_tokens=128,
 
 
 class Conversation:
-    """Bounded plain-text dialogue wrapper, NOT instruction tuning or an agent."""
+    """Bounded plain-text dialogue wrapper; does not train or execute actions."""
     def __init__(self, model, *, max_history_bytes=4096, max_turns=8):
         self.model = model
         self.max_history_bytes = _positive(max_history_bytes,"history bytes",upper=MAX_PROMPT_BYTES)
@@ -305,13 +318,13 @@ def main():
         a.max_checkpoint_mib,a.max_parameters,a.max_score_elements,a.max_work_elements))
     def emit(result):
         print(json.dumps(dict(**result.report(),checkpoint=loaded.sha256,step=loaded.step,
-                              promoted=False),allow_nan=False),flush=True)
+                              checkpoint_schema=loaded.schema,promoted=False),allow_nan=False),flush=True)
     if not a.chat:
         emit(complete(loaded.model,a.prompt,sampling=sampling,max_new_tokens=a.max_new_tokens,
                       context_policy=a.context_policy))
         return
     chat=Conversation(loaded.model,max_history_bytes=a.max_history_bytes,max_turns=a.max_turns)
-    print("A7: modo experimental, sem instruction tuning. /reset ou /exit.",file=sys.stderr)
+    print("A7: modo experimental (" + loaded.schema + "). /reset ou /exit.",file=sys.stderr)
     for line in sys.stdin:
         message=line.rstrip("\r\n")
         if message=="/exit":

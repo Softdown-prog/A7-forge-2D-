@@ -1566,8 +1566,8 @@ Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_applied`
 Ainda faltam, entre outras habilidades: distribuições estatísticas
 mais amplas, integrais gerais, física com vetores e colisões não
 axiais, interseção geral de segmentos, Bézier com controles livres
-e parâmetros de extremidade. O runner de instruction tuning, revisão
-humana, avaliação semântica e homologação VPS continuam pendentes.
+e parâmetros de extremidade. O runner de instruction tuning está na
+fase 11; revisão humana, avaliação semântica e homologação VPS continuam pendentes.
 Nenhum treinamento ou renderização é acionado pelo gerador.
 
 ### Fase 10D — fundamentos de informática e ferramentas operacionais
@@ -1648,10 +1648,93 @@ Referências oficiais para revisão das lições (redação original):
 - PostgreSQL: https://www.postgresql.org/docs/current/tutorial.html
 
 Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_computing`.
-O currículo ainda não treina automaticamente nem executa ferramentas.
-Próximo passo: runner de instruction tuning por respostas, com
-lotes aprovados, seleção equilibrada de matérias, retomada por
-checkpoint e avaliação independente. Expandir posteriormente
+O currículo não treina automaticamente nem executa ferramentas.
+O runner explícito de instruction tuning está na fase 11, abaixo.
+Expandir posteriormente
 hardware, administração Windows por versão, Linux, GitHub CLI/API,
 Docker Compose, SQL avançado e protocolos com revisão e validação
 específicas.
+
+
+### Fase 11 — treinador conversacional supervisionado (NumPy CPU)
+
+`instruction_training` liga o currículo pt-BR ao Transformer próprio.
+Não instala TensorFlow, PyTorch ou Transformers, não usa GPU e não
+aciona treinamento, CI ou homologação automaticamente. A cadeia é
+separada do pretraining dos exemplos das 20 linguagens:
+
+1. Gerar o currículo (por exemplo, perfil complete com 24 matérias).
+2. Revisar conteúdo, licença e privacidade; fixar independentemente o
+   SHA-256 do manifesto aprovado. O runner recusa prévias não aprovadas.
+3. Indexar documentos e janelas em SQLite temporário; verificar todas
+   as amostras, inclusive as não selecionadas, antes de qualquer update.
+   Não combinar perfis sobrepostos: IDs ou prompts normalizados
+   repetidos entre lotes e famílias que cruzam splits são recusados.
+4. Escolher explicitamente pesos iniciais: `--initialize-from PATH PIN`
+   copia apenas os pesos do checkpoint de pretraining Forge (fase 8)
+   com arquitetura idêntica, cria Adam novo; `--from-scratch` é para
+   experimentos sem conhecimento anterior; `--resume PATH PIN`
+   retoma pesos, Adam, passo e cursor do próprio instruction tuning.
+5. Otimizar somente as respostas do A7 (bytes UTF-8 e EOS), mantendo
+   o texto anterior como contexto causal. Prompts não são alvos da
+   loss. Janelas truncadas podem perder parte da pergunta longa.
+
+Cada update pega um minibatch da próxima matéria em ordem circular
+determinística, com permutação afim dos seus ordinais por época e
+sem matriz global de tokens. Equilibra número de updates, não número
+de exemplos distintos ou tokens. Matérias pequenas repetem mais;
+a exposição por matéria (updates, janelas, tokens) é registrada.
+Não confundir balanceamento com diversidade; novos diálogos reais
+ou originais revisados ainda são necessários.
+
+Exemplo **opt-in**, depois de homologar pesos e dados (a arquitetura
+deve ser exatamente a do checkpoint de origem; ajustar flags):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.instruction_training \
+  --batch "$APPROVED_CURRICULUM" "$CURRICULUM_PIN" \
+  --initialize-from "$FORGE_CHECKPOINT" "$FORGE_PIN" \
+  --context 32 --width 16 --heads 2 --hidden 32 --layers 2 --batch-size 2 \
+  --steps 100 --checkpoint-every 10 --eval-batches-per-subject 8 \
+  --output "$NEW_RUN"
+```
+
+Sem `--subjects`, usa todas as matérias presentes nos lotes fornecidos
+e exige cobertura em train/validation/test. Para um piloto menor:
+`--subjects portugues matematica`. É possível combinar perfis
+disjuntos com várias flags `--batch DIR PIN`. O checkpoint imutável
+`A7_INSTRUCTION_TRAINING_V1` inclui origem, arquitetura, tokenizer,
+versão NumPy, seeds, hashes dos lotes/janelas, cobertura, configuração,
+cursor, pesos e Adam. Para retomada, manter as mesmas flags de dados,
+arquitetura, seed e LR, trocar a inicialização por `--resume PATH PIN`
+e utilizar outro diretório de saída. Os passos da CLI são adicionais.
+O pin é emitido a cada salvamento; guardá-lo fora do artefato.
+
+A avaliação usa validation por padrão, e test só mediante
+`--evaluate-test`. Relata perda/perplexidade por token de resposta,
+perda média por matéria, cobertura e se cada split foi inteiramente
+percorrido. `--eval-batches-per-subject` limita a avaliação a um
+prefixo determinístico de cada matéria (não é estimativa aleatória
+nem aprovação de qualidade). A inferência da fase 9 agora entende
+ambos os schemas, com `--checkpoint PATH --pin PIN --chat`; não
+reconstrói Adam nem executa os comandos aprendidos.
+
+Limites para CPU/VPS: `--max-doc-bytes`, `--max-index-mib`,
+`--max-windows`, `--max-checkpoint-mib` (leitura de checkpoint),
+tetos de parâmetros e de elementos de trabalho/atenção. O gate de
+currículo mantém seu próprio snapshot SQLite em disco; o orçamento
+do índice do treinador não cobre esse snapshot, journals, serialização
+JSON ou RAM total. `--seconds` restringe updates entre passos, não
+ingestão, gravação de checkpoint, avaliação ou tempo total.
+A arquitetura e os limites precisam de aferição na máquina real,
+especialmente em VPS de 4 GiB sem AVX.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_instruction_training`.
+As fixtures cobrem as 24 matérias, integridade, separação, máscara,
+balanceamento, retomada exata no mesmo ambiente NumPy, transferência
+de pesos e leitura pela CLI de inferência. São atualizações pequenas
+sintéticas, não um modelo conversacional homologado. Mesmo depois
+de treino real, loss baixa não garante proficiência em português,
+correção matemática ou retenção de código; medir isso com questões
+independentes, oráculos e regressão das 20 linguagens antes de
+promover qualquer checkpoint.
