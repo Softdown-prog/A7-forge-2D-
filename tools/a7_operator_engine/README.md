@@ -749,3 +749,38 @@ recusou os 12 casos fora de escopo e atendeu 8 dos 12 válidos. As regras
 também acertaram 20. Na semente 53 o consenso candidato perdeu um acerto
 no conjunto original. Sem promoção. Para a próxima rodada, separar famílias
 por representação e testar expressões informais inéditas com revisão externa.
+
+### Quarto ciclo · contexto e sequência de propostas
+
+```sh
+python -m tools.a7_operator_engine.npc_context evaluate
+python -m tools.a7_operator_engine.npc_context sequence ../Ch_blender \
+  "ver ficha da Aela e depois preparar pedido para ela" \
+  "faz o mesmo para Mira"
+```
+
+Cada argumento é um turno na mesma solicitação. A sequência acima propõe
+inspeção da Aela, preparação para Aela e preparação para Mira. O campo
+dependsOn preserva a ordem. Pode-se definir o NPC inicial com --asset.
+Use os IDs do catálogo. O vínculo de pronomes é determinístico e aponta
+somente para o último NPC explícito. Cada invocação começa sem histórico.
+
+A rede auxiliar em CPU recebe as palavras do pedido de repetição e a última
+ação aceita. O classificador de intenções original continua tratando pedidos
+explícitos. Para repetir, a expressão inteira precisa seguir a gramática
+e a previsão precisa coincidir com a ação anterior. Sem contexto, com
+ambiguidade ou com job duplicado, nenhuma etapa é devolvida. Até oito
+turnos e oito etapas, 256 caracteres por turno. Falhas de integridade
+interrompem a proposta. O contrato A7_NPC_SEQUENCE_V1 é consultivo.
+Não concede autorização, não alimenta o executor de DAG, não roda Blender,
+não cria jobs externos e não persiste sessões.
+
+O treino usa 42 pares sintéticos (14 expressões por três contextos).
+A avaliação muda a ação anterior para cada uma de oito expressões novas.
+Das 24 combinações, três coincidem com vetores de treino. Com as sementes
+17, 31 e 53 houve 23, 24 e 23 acertos. Ao mascarar a ação anterior na
+mesma rede houve 16 em cada rodada. Nos dois erros a rede quis repetir
+a inspeção diante de “não faz igual”. A gramática bloqueia essa frase.
+O controle mascarado testa a influência do contexto. Uma regra de cópia
+com gramática também resolve esses exemplos. Não há evidência de vantagem
+sobre regras ou de compreensão geral. Manter experimental.
