@@ -1619,3 +1619,23 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 - `tools/a7_code_learning/dataset_native.py` — perfis Swift e Assembly GNU x86-64, famílias, mutações e oráculos.
 - `tools/a7_code_learning/tests/test_dataset_native.py` — capacidade, compilação/montagem, comportamento e exportação.
+
+
+- `tools/a7_code_learning/tensor.py` — tensores NumPy CPU e diferenciação automática reversa.
+- `tools/a7_code_learning/tensor_losses.py` — perdas diferenciáveis Cross-Entropy e MSE.
+- `tools/a7_code_learning/tests/test_tensor.py` — diferenças finitas, estabilidade, contratos e autograd.
+
+
+- `tools/a7_code_learning/tensor_layers.py` — parâmetros, inicialização, Dense, ativações e Sequential.
+- `tools/a7_code_learning/tensor_optimizers.py` — SGD, Adam, clipping global e estado serializável.
+- `tools/a7_code_learning/tests/test_tensor_layers.py` — gradientes de camadas, snapshots e inferência.
+- `tools/a7_code_learning/tests/test_tensor_optimizers.py` — atualizações independentes, clipping, falhas e retomada.
+- `tools/a7_code_learning/tensor_training.py` — lotes determinísticos e checkpoint conjunto do motor NumPy.
+- `tools/a7_code_learning/tests/test_tensor_training.py` — interrupção, retomada exata, limites e integridade.
+- `tools/a7_code_learning/forge_training.py` — ingestão de lotes Forge fixados, classificação/diagnóstico/ferramenta e checkpoints.
+- `tools/a7_code_learning/tests/test_forge_training.py` — 20 linguagens, integridade, seleção, CLI e retomada.
+- `tools/a7_code_learning/tokenizer.py` — tokenizador UTF-8 reversível, janelas next-token e padding.
+- `tools/a7_code_learning/tensor_sequence.py` — operações sequenciais diferenciáveis, embeddings e atenção causal multi-head.
+- `tools/a7_code_learning/tests/test_tensor_sequence.py` — round-trip em 20 linguagens, gradientes, causalidade, padding, limites e atualização sintética.
+- `tools/a7_code_learning/transformer.py` — Transformer decoder-only CPU, LayerNorm, MLP, blocos residuais, logits next-token e orçamento configurável.
+- `tools/a7_code_learning/tests/test_transformer.py` — validação numérica, causalidade, padding, limites, estado e smoke de otimização sintética.

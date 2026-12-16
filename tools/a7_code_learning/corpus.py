@@ -125,7 +125,8 @@ class Corpus:
                         WHERE g.split<>? GROUP BY g.file
                         HAVING count(*)*1.0 / (max(g.size)+?-count(*)) >= 0.8 LIMIT 1""",
                                             (split, len(tokens))).fetchone()
-                    require(not clash, "near duplicate across splits")
+                    require(not clash, "near duplicate across splits: " + row["sample_id"]
+                            + " / family " + row["project_family"])
                     self.db.executemany("INSERT OR IGNORE INTO grams VALUES(?,?,?,?)",
                                         ((t, key, split, len(tokens)) for t in tokens))
                 self.db.execute("INSERT INTO samples VALUES(?,?,?)",

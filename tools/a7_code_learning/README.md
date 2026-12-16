@@ -864,3 +864,370 @@ teste não mede vantagem de qualidade nem homologa outra máquina.
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest \
   tools.a7_code_learning.tests.test_cpu_engine
 ```
+
+
+### Motor CPU — fase 2: tensores e diferenciação automática
+
+Continuação do PR #238, sem nome comercial definitivo. O núcleo
+`tensor.Tensor` é original e usa NumPy somente para operações numéricas.
+A diferenciação reversa percorre um grafo de operações em ordem topológica,
+acumula contribuições de nós compartilhados e valida os gradientes antes
+de publicá-los. Cada backward substitui os gradientes dos nós alcançados
+(os gradientes de grafos não alcançados permanecem intactos). Os valores
+e gradientes expostos são cópias, evitando alteração acidental do grafo.
+
+Escopo inicial (CPU, float64, valores reais e não vazios):
+
+- adição, subtração, multiplicação, divisão e broadcasting;
+- multiplicação matricial de rank 2, transpose de rank 2, reshape;
+- tanh, ReLU (derivada zero no ponto zero), sum/mean com eixos;
+- entropia cruzada multiclasses estável calculada sobre logits e MSE;
+- retropropagação com seed explícita para saídas não escalares,
+  sem tape global, com rejeição de NaN/Inf e formatos incompatíveis.
+
+Exemplo mínimo, sem campanha nem arquivo de pesos:
+
+```python
+from tools.a7_code_learning.tensor import Tensor
+from tools.a7_code_learning.tensor_losses import mean_squared_error
+
+x = Tensor([[1.0, 2.0]])
+w = Tensor([[0.2], [0.3]], requires_grad=True)
+loss = mean_squared_error(x @ w, [[1.0]])
+loss.backward()
+print(loss.data, w.grad)
+```
+
+O `CpuEngine(config, labels, gradient_backend="autodiff")` permite
+usar o novo motor de gradientes na rede hashed_tanh_v1 já existente.
+A arquitetura e o SGD com momentum permanecem compartilhados com
+`Network`; a opção padrão `"analytic"` preserva o caminho anterior.
+O backend experimental prepara uma atualização em cópias e só confirma
+pesos, velocidade e passo se todos forem finitos. O estado existente
+é reutilizável; ao retomar o CpuEngine, o chamador deve selecionar o
+mesmo backend explicitamente. A configuração de campanhas/CLI, os
+treinadores e artefatos existentes continuam inalterados. A entropia
+cruzada estável não limita a perda em probabilidades muito pequenas,
+ao contrário da perda histórica que usa clipping; a paridade numérica
+é esperada para entradas ordinárias, não identidade de perda em saturação.
+
+Testes focados (fixtures pequenas; não avaliam acurácia de produção):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v \
+  tools.a7_code_learning.tests.test_tensor \
+  tools.a7_code_learning.tests.test_cpu_engine
+```
+
+Os testes incluem diferenças finitas independentes, comparação
+numérica dos gradientes em exemplos, compartilhamento de grafo,
+broadcasting, perdas com logits extremos, comparação com SGD analítico,
+retomada e rejeição de atualizações não finitas. Nesta fase não há
+compilador de grafo, GPU, autograd de ordem superior, convoluções,
+Transformer, treinamento distribuído, precisão mista ou garantia de
+limite de memória para grafos arbitrários. O NumPy instalado precisa
+ser compatível com a máquina. O teste com dispatch AVX/AVX2/FMA3
+desabilitado em máquina de teste não homologa o Xeon real nem o BLAS
+instalado na VPS.
+
+Próximas fases: parâmetros/camadas reutilizáveis e inicializadores;
+otimizadores com estado e clipping; dataloader com orçamento explícito
+de CPU/RAM e checkpoints versionados; integração opt-in com campanhas e
+comparação controlada sobre splits retidos; posteriormente embeddings,
+tokenização e atenção. Acurácia e capacidade de conversar em português
+dependem também da arquitetura, dados, objetivos e avaliação — autograd
+por si só não aumenta a acurácia do modelo atual.
+
+
+### Motor CPU — fase 3: camadas, parâmetros e otimizadores
+
+Continuação do núcleo NumPy experimental do PR #239. Os módulos
+`tensor_layers` e `tensor_optimizers` são opt-in; não alteram a
+arquitetura, os checkpoints ou a campanha do treinador hashed_tanh_v1.
+
+- `Parameter`: identidade persistente, valor Tensor imutável por grafo;
+  cada atualização substitui a folha, de modo que grafos antigos não
+  atualizam os parâmetros atuais.
+- `Dense`, `ReLU`, `Tanh`, `Sequential`: composição de camadas de
+  rank 2, entrada (batch, features), parâmetros nomeados por posição.
+  Inicialização Glorot ou He uniforme com seed explícita por camada.
+  `training=False` retorna saída sem grafo de gradientes.
+- `SGD` com momentum e `Adam` com correção de bias dos dois momentos:
+  passos transacionais em CPU, validação de gradientes e estado,
+  clipping opcional pela norma L2 global, cálculo escalado para evitar
+  overflow na norma. `StepResult.gradient_norm` é None quando a norma
+  não cabe em float64; clip_factor é a razão representável.
+- Gradientes dos parâmetros precisam pertencer ao mesmo backward
+  concluído. Não há acumulação de gradiente entre passes ou parâmetros
+  compartilhados nesta fase. Cada step bem-sucedido invalida os
+  gradientes anteriores. `zero_grad()` troca as folhas; deve ser
+  invocado antes do forward, nunca entre forward e backward.
+
+Exemplo sintético, sem corpus de produção:
+
+```python
+from tools.a7_code_learning.tensor_layers import Dense, Sequential, Tanh
+from tools.a7_code_learning.tensor_optimizers import Adam
+from tools.a7_code_learning.tensor_losses import mean_squared_error
+
+model = Sequential(Dense(2, 8, seed=42), Tanh(), Dense(8, 1, seed=43))
+optimizer = Adam(model.named_parameters(), lr=0.01, max_grad_norm=1.0)
+loss = mean_squared_error(model([[1., 2.]]), [[0.5]])
+loss.backward()
+receipt = optimizer.step()
+print(receipt.step, loss.data)
+prediction = model([[1., 2.]], training=False)
+```
+
+A API `model.state_dict()` retorna pesos nomeados, e
+`optimizer.state_dict()` inclui o esquema A7_NUMPY_OPTIMIZER_V1,
+algoritmo, hiperparâmetros, passo e slots. Ambos têm valores serializáveis
+em JSON e validação de chaves, formatos e finitude ao restaurar. Para
+retomar, reconstrua a mesma arquitetura e otimizador, carregue o estado
+do modelo e depois o do otimizador a partir do mesmo instantâneo. Esta
+fase ainda não oferece checkpoint conjunto atômico em disco, vinculação
+criptográfica ao corpus/arquitetura, estado do dataloader ou coordenação
+concorrente; isso será tarefa própria. Não misture pesos e slots de
+passos diferentes. Não chame step após backward que falhou.
+
+Testes locais (incluem microfixture de regressão sintética independente,
+não evidência de acurácia de produção):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v \
+  tools.a7_code_learning.tests.test_tensor \
+  tools.a7_code_learning.tests.test_cpu_engine \
+  tools.a7_code_learning.tests.test_tensor_layers \
+  tools.a7_code_learning.tests.test_tensor_optimizers
+```
+
+A próxima etapa é um executor de treino genérico com orçamento de
+minibatches, dataloader determinístico, checkpoint conjunto versionado
+e retomada exata, antes de ligar esse caminho a campanhas de produção.
+A homologação física na VPS sem AVX, o consumo de memória e a comparação
+de qualidade com o modelo atual ainda estão pendentes.
+
+### Motor CPU — fase 4, execução e retomada por minibatch
+
+A API experimental de `tensor_training` recebe somente a partição de
+treino já vetorizada. Para classificação use índices inteiros de classe
+e saída de logits. Para regressão use uma matriz de alvos com o mesmo
+formato da saída. Cada época usa uma permutação PCG64 derivada da seed
+e do número da época. O último lote pode ser menor.
+
+```python
+from pathlib import Path
+from tools.a7_code_learning.tensor_layers import Dense, Sequential, Tanh
+from tools.a7_code_learning.tensor_optimizers import Adam
+from tools.a7_code_learning.tensor_training import ArrayLoader, Trainer
+
+def build():
+    data = ArrayLoader([[1., 0.], [0., 1.], [1., 1.]], [0, 1, 1],
+                       task="classification", batch_size=2, seed=12, max_bytes=4096)
+    model = Sequential(Dense(2, 4, seed=1), Tanh(), Dense(4, 2, seed=2))
+    opt = Adam(model.named_parameters(), lr=.01, max_grad_norm=1.)
+    return Trainer(model, opt, data)
+
+run = build().run(steps=5, directory=Path("run-private"), checkpoint_every=2)
+resumed = build().restore(run.checkpoint, run.sha256)
+resumed.run(steps=3)
+```
+
+Use diretório privado novo por execução e um único escritor. O executor
+salva um arquivo imutável por intervalo e no último passo, inclusive ao
+atingir o limite opcional de tempo. O relógio é verificado entre lotes,
+com pelo menos um passo. A perda média é ponderada por amostras na chamada.
+Para recuperação após queda, forneça `on_checkpoint(path, pin)` e registre
+cada recibo em armazenamento confiável separado. A função é chamada após
+a publicação atômica via campaign.save. Uma falha interrompe a execução.
+Retome do último recibo confirmado em outra pasta para evitar colisões.
+O executor não reinicia processos automaticamente.
+
+O contrato A7_NUMPY_TRAINING_V1 reúne pesos, estado do SGD/Adam, passo,
+cursor, arquitetura, versão do NumPy e hash SHA-256 dos arrays normalizados.
+restore exige o digest confiável e retorna outra instância. Recrie a mesma
+arquitetura, configuração, ordem, semântica de classes e ambiente numérico.
+A ordem das classes e a procedência do corpus ainda são responsabilidade
+do chamador. O limite max_bytes cobre arrays internos, índices e um lote.
+Conversões temporárias, arrays de origem, grafo, modelo, otimizador e
+serialização JSON consomem memória adicional. Não há limite de RSS ou
+retenção automática de arquivos. A fase seguinte integrará o Dataset Forge.
+
+Teste focado com `python -m unittest tools.a7_code_learning.tests.test_tensor_training`.
+
+### Motor CPU — fase 5, integração com Dataset Forge
+
+O módulo `forge_training` consome lotes completos A7_CODE_FORGE_BATCH_V1
+com manifesto fixado pelo digest emitido pelo Dataset Forge. Confere
+hashes dos dois JSONL, vínculo de evidência, revisão, licença, revisão de
+privacidade, aprovação e manifesto por split. Um índice SQLite privado
+reaplica a política do Corpus no conjunto de lotes. A evidência é vinculada
+ao recibo publicado, sem reexecutar o compilador. Use somente pins de
+manifestos aprovados por fontes confiáveis.
+
+Por padrão exige presença das 20 linguagens em train, validation e test.
+Use `--languages` para um piloto explícito de subconjunto. Python e
+TypeScript podem vir do perfil pilot, expanded ou advanced; as outras
+18 linguagens possuem perfis próprios. Evite lotes sobrepostos. Se houver
+semelhança entre partições de lotes diferentes, a carga falha. Em caso de
+conflito revisado, `--exclude-family FAMILIA` permite excluir uma família
+inteira da seleção de treino e avaliação, mantendo o lote de origem e
+verificando seus hashes e manifesto completos. Exige-se que a família
+exista e que a cobertura restante seja suficiente. A exclusão fica
+registrada por nome e contagem no checkpoint. Exemplo observado nas
+fixtures: java-lookup e c-mapping conflitam entre test e validation.
+Revisar antes de aplicar exclusões a lotes reais.
+
+Tarefas implementadas: classification (válido/inválido), diagnosis e
+tool. Cada uma tem vocabulário de rótulos derivado exclusivamente de
+train; validation e test são independentes e não participam da
+otimização. O modo lexical-hash-v1 usa as features de origem do
+extrator existente sem AST/subprocessos. Nenhum código de amostra,
+alvo de reparo ou teste de evidência é executado. A rede Dense/Tanh
+classifica os vetores. Geração de código/patch, tokenização sequencial
+e Transformer serão etapas posteriores.
+
+Exemplo de chamada explícita para dois lotes aprovados (piloto):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.forge_training \
+  --batch "$PILOT_DIR" "$PILOT_PIN" \
+  --batch "$LUA_DIR" "$LUA_PIN" \
+  --languages python typescript lua --task classification \
+  --output "$NEW_RUN" --max-array-mib 128 \
+  --steps 100 --checkpoint-every 20 --batch-size 16
+```
+
+Repita --batch para os demais manifestos aprovados. A saída padrão
+contém cobertura, perda e avaliação de validação por linguagem.
+Use --evaluate-test somente para avaliação final deliberada. Cada
+checkpoint inclui os pins dos lotes, hashes do corpus selecionado,
+exclusões, tarefa, vocabulário e versão de features. A retomada usa
+--resume PATH PIN e exige o mesmo corpus, hiperparâmetros, arquitetura
+e ambiente NumPy, com diretório novo para saída. Guarde os recibos
+escritos em stderr de modo durável.
+
+O limite de arrays inclui a cópia de staging, a cópia do carregador,
+permutação e um lote. SQLite, conversões temporárias, modelo,
+serialização e grafo têm custo adicional. A checagem global de
+similaridade pode ser demorada em lotes grandes; não existe neste
+módulo fila persistente nem supervisão de processos. A integração
+é opt-in, sem disparo automático de treinamento ou mudanças no
+treinador legado. Testes com os geradores das 20 linguagens usam
+recibos simulados exclusivamente como fixtures; não homologam os
+compiladores, o corpus real ou a VPS.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_forge_training`.
+
+### Motor CPU — fase 6, primitivas para sequências
+
+O módulo `tokenizer` implementa A7_UTF8_BYTES_V1: vocabulário fixo de
+259 IDs (PAD=0, BOS=1, EOS=2, bytes UTF-8 + 3). Preserva exatamente
+Unicode válido, acentos, indentação e quebras de linha, sem normalização
+ou dependência de tokenizadores externos. Ainda não é BPE; um caractere
+pode ocupar vários tokens. A decodificação é estrita e pode rejeitar UTF-8
+incompleto, inclusive uma janela isolada ou uma futura geração inválida.
+
+`windows` produz pares input/target deslocados em um token, por documento,
+sem cruzar arquivos, com contexto limitado. `padded_batch` valida IDs,
+comprimento, deslocamento e limite de exemplos; retorna IDs, alvos e
+comprimentos, com preenchimento PAD. A tokenização não executa amostras
+nem altera a política de seleção e validação da fase 5.
+
+`tensor_sequence` acrescenta gather diferenciável (inclusive índices
+repetidos), permutação, multiplicação matricial em lotes, softmax
+mascarado estável e cross-entropy por token com exclusão de PAD.
+TokenPositionEmbedding tem tabelas treináveis de tokens e posições.
+CausalAttention implementa projeções Q/K/V e saída, múltiplas cabeças,
+máscara causal e de chaves preenchidas; consultas preenchidas têm saída
+zero. Os parâmetros são compatíveis com o otimizador e state_dict
+existentes. A inferência com training=False não constrói grafo.
+
+Exemplo mínimo, sem treino:
+
+```python
+from tools.a7_code_learning import tokenizer as tok
+from tools.a7_code_learning.tensor_sequence import TokenPositionEmbedding, CausalAttention
+
+ids, targets, lengths = tok.padded_batch(
+    tok.windows("Olá", context=8), context=8, max_examples=1)
+embedding = TokenPositionEmbedding(tok.VOCAB_SIZE, 16, 8, seed=1)
+attention = CausalAttention(16, 2, 8, seed=2)
+hidden = attention(embedding(ids, training=False), lengths=lengths, training=False)
+```
+
+A atenção densa tem custo quadrático no contexto. max_score_elements
+(default 1.048.576) rejeita antecipadamente lotes com B*H*T*T acima
+do limite; este limite não representa a RAM total do processo, que
+também inclui gradientes, parâmetros e temporários. Começar com
+contexto e lote pequenos na VPS. O módulo usa somente NumPy; a
+compatibilidade física sem AVX ainda precisa ser homologada na VPS.
+
+Esta fase fornece componentes, não um Transformer completo ou um
+modelo conversacional. Blocos residuais, normalização, feed-forward,
+cabeça de linguagem, treinamento sequencial integrado ao Forge,
+checkpoints e geração permanecem para as próximas fases. O treinador
+lexical da fase 5 permanece intacto. Nenhuma tarefa é disparada
+automaticamente.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_tensor_sequence`.
+
+### Motor CPU — fase 7, Transformer causal decoder-only
+
+O módulo `transformer` combina o motor de autograd e as operações de
+sequência anteriores em um modelo de linguagem decoder-only
+A7_CAUSAL_TRANSFORMER_V1. Não depende de PyTorch, TensorFlow ou da
+biblioteca Transformers. Usa embeddings de bytes e posições aprendidas,
+blocos pre-LayerNorm com duas conexões residuais, atenção causal
+multi-head, MLP ReLU por posição, normalização final e projeção para os
+259 logits do vocabulário A7_UTF8_BYTES_V1. Gain/offset de LayerNorm
+são treináveis; a normalização é por token, sem estatísticas do lote.
+Não há dropout, compartilhamento de pesos, cache KV ou BPE nesta versão.
+
+```python
+from tools.a7_code_learning import tokenizer as tok
+from tools.a7_code_learning.transformer import CausalLanguageModel, TransformerConfig
+
+cfg = TransformerConfig(context=32, width=16, heads=2, hidden=32, layers=2)
+model = CausalLanguageModel(cfg, seed=42)
+x, y, lengths = tok.padded_batch(tok.windows("Olá, mundo!", context=32),
+                                  context=32, max_examples=1)
+loss = model.loss(x, y, lengths=lengths, training=False)
+scores = model.next_logits(x, lengths=lengths)  # (batch, 259), sem geração
+print(cfg.parameter_count, float(loss.data), scores.shape)
+```
+
+O construtor verifica orçamento de parâmetros antes da alocação. A
+execução valida contexto, orçamento B*H*T*T por camada e um proxy de
+elementos de trabalho que considera todas as camadas, vocabulário e MLP.
+São limites de forma/configuração, não limites exatos de RSS; autograd,
+Adam, buffers BLAS e serialização também utilizam RAM. A configuração
+padrão é pequena (contexto 64, largura 32, 4 cabeças, MLP 64, 2 blocos),
+e o NumPy continua usando float64. Na VPS sem AVX, comece com lotes
+pequenos e meça RAM e throughput antes de aumentar dimensões.
+
+IDs e alvos usam PAD exclusivamente depois dos comprimentos informados.
+Sem lengths, toda a sequência é válida e PAD é rejeitado; janelas
+parciais não precisam começar com BOS. A perda exige pares deslocados
+em um token e ignora PAD. Atenção e logits mascarados são zero nas
+posições de preenchimento, e posições futuras não alteram logits
+anteriores. A inferência não cria grafo diferenciável.
+`next_logits` retorna os scores na última posição válida, não texto.
+
+`named_parameters` é compatível com Adam/SGD; `state_dict` e
+`load_state_dict` incluem todos os parâmetros. `architecture()` registra
+o contrato de arquitetura, vocabulário e configuração para futuros
+checkpoints. O state_dict sozinho não é um checkpoint autenticado nem
+inclui estado do otimizador, posição no corpus ou proveniência.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_transformer`.
+Os testes incluem comparação independente de gradientes, isolamento
+causal, padding, orçamento, restauração e redução de perda em uma
+fixture minúscula sintética. Isso não mede qualidade conversacional.
+
+A fase 5 (classificação, diagnóstico e ferramenta em datasets Forge)
+permanece intacta. A fase 8 deve conectar o objetivo next-token aos
+lotes de produção aprovados, privilegiar registros/splits verificados,
+streaming, checkpoints conjuntos e métricas; a fase 9 implementará
+decodificação e conversação. Nenhum treinamento de produção ou
+execução na VPS é disparado por este módulo.

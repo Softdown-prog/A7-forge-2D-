@@ -1,6 +1,8 @@
 """Parity on a fixed local fixture, not a test of model accuracy."""
 import unittest
 
+import numpy as np
+
 from tools.a7_code_learning.cpu_engine import CpuEngine
 from tools.a7_code_learning.network import Network, vector
 
@@ -54,3 +56,36 @@ class CpuEngineTests(unittest.TestCase):
             CpuEngine(CONFIG, LABELS).run([], steps=1)
         with self.assertRaisesRegex(ValueError, "device=cpu"):
             CpuEngine(dict(CONFIG, device="cuda"), LABELS)
+
+
+    def test_autodiff_parity_and_resume(self):
+        reference=CpuEngine(CONFIG,LABELS)
+        autodiff=CpuEngine(CONFIG,LABELS,gradient_backend="autodiff")
+        batches=fixture()
+        expected=reference.run(batches,steps=4)
+        actual=autodiff.run(batches[:2],steps=2)
+        resumed=CpuEngine(CONFIG,LABELS,state=autodiff.model.state(),gradient_backend="autodiff")
+        continuation=resumed.run(batches[2:],steps=2)
+        np.testing.assert_allclose(actual.losses+continuation.losses,expected.losses,
+                                   rtol=1e-12,atol=1e-12)
+        self.assertEqual(resumed.model.steps,reference.model.steps)
+        for a,b in zip(resumed.model.weights+resumed.model.velocity,
+                       reference.model.weights+reference.model.velocity):
+            np.testing.assert_allclose(a,b,rtol=1e-12,atol=1e-12)
+        full=CpuEngine(CONFIG,LABELS,gradient_backend="autodiff")
+        full.run(batches,steps=4)
+        self.assertEqual(full.model.state(),resumed.model.state())
+
+    def test_autodiff_rejects_overflow_without_optimizer_update(self):
+        engine=CpuEngine(dict(CONFIG,lr=1e308),LABELS,gradient_backend="autodiff")
+        # Deliberately finite input weights/velocity, but the next momentum
+        # update would overflow. No weight, velocity or step may be committed.
+        engine.model.velocity[0].fill(1e308)
+        before=engine.model.state()
+        with self.assertRaises(FloatingPointError):
+            engine.run([fixture()[0]],steps=1)
+        self.assertEqual(engine.model.state(),before)
+
+    def test_unknown_backend(self):
+        with self.assertRaisesRegex(ValueError,"gradient backend"):
+            CpuEngine(CONFIG,LABELS,gradient_backend="unknown")
