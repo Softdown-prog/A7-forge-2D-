@@ -1639,3 +1639,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_tensor_sequence.py` — round-trip em 20 linguagens, gradientes, causalidade, padding, limites e atualização sintética.
 - `tools/a7_code_learning/transformer.py` — Transformer decoder-only CPU, LayerNorm, MLP, blocos residuais, logits next-token e orçamento configurável.
 - `tools/a7_code_learning/tests/test_transformer.py` — validação numérica, causalidade, padding, limites, estado e smoke de otimização sintética.
+- `tools/a7_code_learning/forge_lm_training.py` — treino next-token opt-in em lotes Forge aprovados, índice SQLite, métricas e checkpoints retomáveis.
+- `tools/a7_code_learning/tests/test_forge_lm_training.py` — fixtures das 20 linguagens, seleção clean, permutação, retomada, limites e CLI.
