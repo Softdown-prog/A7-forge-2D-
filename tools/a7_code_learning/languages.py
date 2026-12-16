@@ -21,6 +21,8 @@ PROFILES = {
     "csharp": ("cs", "csharp.compile", "namespace using class interface async await public", r"CS\d+"),
     "sql": ("sql", "sql.explain", "select from where create join group having insert update", r"syntax error|no such (?:column|table)"),
     "php": ("php", "php.lint", "function namespace use public echo foreach require", r"Parse error|Fatal error"),
+    "html": ("html", "html.structure", "form label input table caption thead tbody tr th td nav main article figure img figcaption ol li a div span id aria-labelledby href alt", r"A7HtmlSyntax:"),
+    "css": ("css", "css.structure", "display flex grid position width height color padding gap font-size line-height box-sizing text-align relative absolute", r"A7CssSyntax:"),
     "lua": ("lua", "lua.syntax", "local function end if then elseif else for while do repeat until return nil table pairs ipairs setmetatable __index", r"<name>|<eof>|unexpected symbol|unfinished string|expected"),
     "bash": ("sh", "bash.syntax", "function local for while case in do done if then fi esac return", r"syntax error"),
     "powershell": ("ps1", "powershell.syntax", "function param foreach switch if else return int array", r"A7ParserError:"),

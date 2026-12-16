@@ -12,6 +12,7 @@ from ..a7_execution_environment.workspace import canonical, digest, require
 from .languages import PROFILES, diagnostic
 from .dataset_pascal import with_oracle
 from .project_checks import project_command
+from .web_checks import WEB_CHECK
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
@@ -64,6 +65,10 @@ def command(language, files, behavior=False, project=False):
     ext, tool, *_ = PROFILES[language]
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
+    if language in ("html", "css"):
+        require(not project and len(files) == 1, "single web source required")
+        return ["/usr/local/bin/python3", "-I", "-B", "-c", WEB_CHECK, language,
+                "behavior" if behavior else "syntax", "./"+files[0]]
     if behavior:
         if language == "lua":
             require(len(files) == 1, "single Lua source required")
