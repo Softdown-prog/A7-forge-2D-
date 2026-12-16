@@ -1231,3 +1231,69 @@ lotes de produção aprovados, privilegiar registros/splits verificados,
 streaming, checkpoints conjuntos e métricas; a fase 9 implementará
 decodificação e conversação. Nenhum treinamento de produção ou
 execução na VPS é disparado por este módulo.
+
+### Motor CPU — fase 8, treino generativo com Dataset Forge
+
+`forge_lm_training` é uma CLI opt-in que reutiliza `forge_training.load_batches`:
+pins confiáveis dos manifestos, hashes dos JSONL, recibos/evidência,
+licença, aprovação, privacidade, isolamento por família e deduplicação
+entre splits. Não chama compiladores nem interpreta código. A política
+`clean-input-files-deduplicated-per-language-v1` seleciona exclusivamente
+arquivos de entrada de exemplos clean/classification=valid; descarta
+variantes sintáticas/lógicas e alvos de classificação, diagnóstico e
+reparo deste objetivo. Os treinadores supervisionados continuam
+disponíveis. Arquivos repetidos na mesma linguagem/split entram uma vez.
+Cada arquivo é uma sequência separada (BOS, bytes, EOS), sem misturar
+projetos ou concatenar arquivos. Não é ainda instruction tuning, nem
+treino de conversação em português.
+
+O índice SQLite temporário e privado armazena as janelas e seu ordinal.
+A ingestão limita tamanho por documento, total de janelas e páginas
+do índice sequencial; o corpus gate original ainda possui seu próprio
+índice e custos de disco/RAM não incluídos nesse orçamento. Só um
+documento e um minibatch são materializados de cada vez no índice;
+não há matriz global de tokens nem permutação global em RAM. É usada
+uma permutação afim determinística por época (visita todos os ordinais
+uma vez, não é um shuffle uniforme entre todas as permutações).
+A retomada reconstrói e verifica o índice a partir dos mesmos lotes.
+A ingestão e o gate de similaridade podem ser demorados; os limites
+de documentos/janelas não são limites RSS, nem garantia de capacidade
+para 100 mil registros reais na VPS.
+
+Exemplo de piloto explícito (repita --batch para cada lote confiável):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.forge_lm_training \
+  --batch "$LUA_DIR" "$LUA_PIN" --languages lua \
+  --context 32 --width 16 --heads 2 --hidden 32 --layers 2 --batch-size 2 \
+  --steps 100 --checkpoint-every 10 --max-index-mib 512 --output "$NEW_RUN"
+```
+
+Sem --languages é exigida cobertura clean das 20 linguagens em cada
+split. --exclude-family só deve ser usado após revisão de conflito,
+como na fase 5. O resultado informa cobertura em documentos únicos,
+janelas e tokens, perda média e perplexidade ponderadas por token
+(inclui EOS; exclui PAD); validação por linguagem e global. Teste é
+independente, opcional via --evaluate-test; não participa de gradientes.
+A perplexidade de bytes não é diretamente comparável à perplexidade
+de um tokenizador subword. Não mede correção de código gerado.
+--seconds limita apenas a fase de updates, verificado entre lotes;
+a ingestão, checkpoints e avaliação completa são etapas adicionais.
+
+O checkpoint A7_FORGE_LM_TRAINING_V1 contém arquitetura, modelo,
+Adam, passo, cursor, hashes de janelas/splits/corpus, pins, exclusões,
+seeds, NumPy e configuração de índice. Cada arquivo é imutável e
+publicado atomicamente; recibos de SHA-256 são emitidos em stderr.
+Preserve os pins confiáveis fora dos arquivos. Use --resume PATH PIN
+com parâmetros/lotes idênticos e diretório de saída novo. A retomada
+rejeita divergências e não altera o treinador original. A igualdade
+bit a bit é testada no mesmo ambiente, não prometida entre builds BLAS.
+Os checkpoints JSON podem ser maiores que os arrays; reserve disco
+e RAM para a serialização. Nenhum modelo é promovido automaticamente.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_forge_lm_training`.
+Os testes usam templates de 20 linguagens com recibos simulados, uma
+atualização sintética, avaliação, cobertura, limites e retomada exata.
+Não homologam compiladores, corpus de produção, qualidade generativa
+ou hardware da VPS. A fase 9 poderá usar os checkpoints para geração
+textual, respeitando o contrato de arquitetura e tokenizer.
