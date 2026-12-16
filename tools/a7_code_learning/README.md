@@ -572,3 +572,17 @@ em runner hospedado GitHub. Esta validação não substitui homologação
 Docker na VPS. Exportação exige aprovação, imagem por digest e
 diretório privado novo; erros inconclusivos impedem manifesto final.
 Não ativa treino, não promove pesos nem publica lotes de produção.
+
+## Gerador C++17
+
+Use `--profile cpp` com os mesmos parâmetros de isolamento e aprovação do
+perfil C e uma imagem com G++ e a biblioteca padrão C++17. Cada variante
+produz 18 registros. Templates e vetores ficam em treino, classes e filtros
+em validação, opcionais e pares em teste. As variantes alteram constantes
+dentro das seis famílias. Com 560 variantes são 10.080 registros.
+
+O perfil solicita `cpp.compile` e `cpp.behavior`. A versão correta precisa
+compilar e passar nos testes. A mutação sintática precisa gerar diagnóstico
+e a lógica deve compilar e retornar 42 no teste. A geração não inicia treino.
+Para testar localmente com os exemplos internos, execute
+`python -m unittest tools.a7_code_learning.tests.test_dataset_cpp`.

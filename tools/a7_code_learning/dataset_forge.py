@@ -1,4 +1,4 @@
-"""Synthetic Python/TypeScript/JavaScript/C corpus forge; no training."""
+"""Synthetic Python/TypeScript/JavaScript/C/C++ corpus forge; no training."""
 import argparse
 import hashlib
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
-from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c
+from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c, dataset_cpp
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -16,12 +16,15 @@ SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", "javascript", "c")
+PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", "javascript", "c", "cpp")
 
 
 def programs(variants, profile="pilot"):
     require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
+    if profile == "cpp":
+        yield from dataset_cpp.programs(variants)
+        return
     if profile == "c":
         yield from dataset_c.programs(variants)
         return
@@ -76,6 +79,8 @@ def _check(validator, program, source, *, behavior, passed):
     report = validator.check(program.language, {path: source}, test=program.test if behavior else None)
     require(report["passed"] is passed and report["reason"] == "completed"
             and report["removed"] is True, "inconclusive or unexpected verification")
+    if program.language == "cpp" and behavior and not passed:
+        require(report.get("exit_code") == 42, "expected C++ oracle failure")
     return report
 
 
@@ -160,7 +165,9 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
             families = len(dataset_javascript.FAMILIES)
         if profile == "c":
             families = len(dataset_c.FAMILIES)
-        expected = variants * (3 if profile in ("javascript", "c") else 6) * families
+        if profile == "cpp":
+            families = len(dataset_cpp.FAMILIES)
+        expected = variants * (3 if profile in ("javascript", "c", "cpp") else 6) * families
         if profile == "chains":
             expected = variants * 2 * 2 * len(dataset_chains.FAMILIES)
         require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
@@ -195,7 +202,7 @@ def main():
     if multi != a.allow_project_behavior:
         p.error("profiles projects and chains require --allow-project-behavior; other profiles do not use it")
     capabilities = ("compile", "project_behavior") if multi else ("compile", "behavior")
-    languages = (a.profile,) if a.profile in ("javascript", "c") else ("python", "typescript")
+    languages = (a.profile,) if a.profile in ("javascript", "c", "cpp") else ("python", "typescript")
     validator = Validator(policy, frozenset(l+"."+k for l in languages for k in capabilities), a.docker)
     print(json.dumps(export(a.directory, validator, a.variants, a.revision,
                             corpus.decode(a.approval.read_bytes()), profile=a.profile), allow_nan=False))
