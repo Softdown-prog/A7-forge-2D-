@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
-from . import corpus, dataset_projects, dataset_chains
+from . import corpus, dataset_projects, dataset_chains, dataset_javascript
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -16,12 +16,15 @@ SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains")
+PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", "javascript")
 
 
 def programs(variants, profile="pilot"):
     require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
+    if profile == "javascript":
+        yield from dataset_javascript.programs(variants)
+        return
     if profile == "projects":
         yield from dataset_projects.projects(variants)
         return
@@ -95,7 +98,7 @@ def records(validator, variants, revision, approval, *, profile="pilot"):
             reports = clean if category == "clean" else [_check(validator, program, text, behavior=False,
                                                                    passed=category == "logic")]
             if category == "syntax":
-                require(reports[0]["diagnostic"] in (("SyntaxError",) if program.language == "python" else ("TS1005",)),
+                require(reports[0]["diagnostic"] in (("TS1005",) if program.language == "typescript" else ("SyntaxError",)),
                         "unexpected syntax diagnostic")
             if category == "logic":
                 reports.append(_check(validator, program, text, behavior=True, passed=False))
@@ -150,7 +153,9 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
             families += len(ADVANCED_FAMILIES)
         if profile == "projects":
             families = len(dataset_projects.FAMILIES)
-        expected = variants * 2 * 3 * families
+        if profile == "javascript":
+            families = len(dataset_javascript.FAMILIES)
+        expected = variants * (3 if profile == "javascript" else 6) * families
         if profile == "chains":
             expected = variants * 2 * 2 * len(dataset_chains.FAMILIES)
         require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
@@ -185,7 +190,8 @@ def main():
     if multi != a.allow_project_behavior:
         p.error("profiles projects and chains require --allow-project-behavior; other profiles do not use it")
     capabilities = ("compile", "project_behavior") if multi else ("compile", "behavior")
-    validator = Validator(policy, frozenset(l+"."+k for l in ("python", "typescript") for k in capabilities), a.docker)
+    languages = ("javascript",) if a.profile == "javascript" else ("python", "typescript")
+    validator = Validator(policy, frozenset(l+"."+k for l in languages for k in capabilities), a.docker)
     print(json.dumps(export(a.directory, validator, a.variants, a.revision,
                             corpus.decode(a.approval.read_bytes()), profile=a.profile), allow_nan=False))
 
