@@ -1006,3 +1006,51 @@ minibatches, dataloader determinístico, checkpoint conjunto versionado
 e retomada exata, antes de ligar esse caminho a campanhas de produção.
 A homologação física na VPS sem AVX, o consumo de memória e a comparação
 de qualidade com o modelo atual ainda estão pendentes.
+
+### Motor CPU — fase 4, execução e retomada por minibatch
+
+A API experimental de `tensor_training` recebe somente a partição de
+treino já vetorizada. Para classificação use índices inteiros de classe
+e saída de logits. Para regressão use uma matriz de alvos com o mesmo
+formato da saída. Cada época usa uma permutação PCG64 derivada da seed
+e do número da época. O último lote pode ser menor.
+
+```python
+from pathlib import Path
+from tools.a7_code_learning.tensor_layers import Dense, Sequential, Tanh
+from tools.a7_code_learning.tensor_optimizers import Adam
+from tools.a7_code_learning.tensor_training import ArrayLoader, Trainer
+
+def build():
+    data = ArrayLoader([[1., 0.], [0., 1.], [1., 1.]], [0, 1, 1],
+                       task="classification", batch_size=2, seed=12, max_bytes=4096)
+    model = Sequential(Dense(2, 4, seed=1), Tanh(), Dense(4, 2, seed=2))
+    opt = Adam(model.named_parameters(), lr=.01, max_grad_norm=1.)
+    return Trainer(model, opt, data)
+
+run = build().run(steps=5, directory=Path("run-private"), checkpoint_every=2)
+resumed = build().restore(run.checkpoint, run.sha256)
+resumed.run(steps=3)
+```
+
+Use diretório privado novo por execução e um único escritor. O executor
+salva um arquivo imutável por intervalo e no último passo, inclusive ao
+atingir o limite opcional de tempo. O relógio é verificado entre lotes,
+com pelo menos um passo. A perda média é ponderada por amostras na chamada.
+Para recuperação após queda, forneça `on_checkpoint(path, pin)` e registre
+cada recibo em armazenamento confiável separado. A função é chamada após
+a publicação atômica via campaign.save. Uma falha interrompe a execução.
+Retome do último recibo confirmado em outra pasta para evitar colisões.
+O executor não reinicia processos automaticamente.
+
+O contrato A7_NUMPY_TRAINING_V1 reúne pesos, estado do SGD/Adam, passo,
+cursor, arquitetura, versão do NumPy e hash SHA-256 dos arrays normalizados.
+restore exige o digest confiável e retorna outra instância. Recrie a mesma
+arquitetura, configuração, ordem, semântica de classes e ambiente numérico.
+A ordem das classes e a procedência do corpus ainda são responsabilidade
+do chamador. O limite max_bytes cobre arrays internos, índices e um lote.
+Conversões temporárias, arrays de origem, grafo, modelo, otimizador e
+serialização JSON consomem memória adicional. Não há limite de RSS ou
+retenção automática de arquivos. A fase seguinte integrará o Dataset Forge.
+
+Teste focado com `python -m unittest tools.a7_code_learning.tests.test_tensor_training`.
