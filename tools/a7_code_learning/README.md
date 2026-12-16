@@ -586,3 +586,23 @@ compilar e passar nos testes. A mutação sintática precisa gerar diagnóstico
 e a lógica deve compilar e retornar 42 no teste. A geração não inicia treino.
 Para testar localmente com os exemplos internos, execute
 `python -m unittest tools.a7_code_learning.tests.test_dataset_cpp`.
+
+## Rust, Go e Java
+
+Use um perfil por lote com `--profile rust`, `--profile go` ou
+`--profile java`. Os parâmetros de aprovação, revisão e isolamento seguem
+o perfil C++. A imagem precisa de rustc e linker, Go com biblioteca padrão
+ou JDK com javac e java, respectivamente. O build Go usa cache temporário
+e não baixa módulos. Reserve tempo e tmpfs para recompilar com cache frio.
+
+As três linguagens compartilham os mesmos cálculos de referência em Python.
+Treino cobre escala e soma, validação cobre limiar e contagem, teste cobre
+consulta e diferença. Cada família gera código correto, erro sintático e
+erro lógico. O validador exige código de saída 42 para divergência lógica.
+Em Go o comando traduz a saída explícita do teste em código de saída.
+
+Cada variante rende 18 registros por linguagem. Com 560 variantes são
+10.080 registros por perfil, com variações numéricas em seis estruturas.
+Os testes locais usam apenas os exemplos internos e não homologam Docker.
+Execute `python -m unittest -v tools.a7_code_learning.tests.test_dataset_multilang`
+e confira se algum compilador foi omitido por indisponibilidade.

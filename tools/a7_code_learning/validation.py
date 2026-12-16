@@ -30,12 +30,26 @@ const js=ts.transpileModule(text,{compilerOptions:{target:ts.ScriptTarget.ES2022
 new Function(js)();"""
 
 
+# Only the generated Go main prints these markers. Preserve build and
+# runtime failures separately from an observed mismatch.
+BEHAVIOR = {
+    "rust": '/usr/bin/rustc --crate-name sample "$1" -o /tmp/a7_check && exec /tmp/a7_check',
+    "java": '/usr/bin/javac -proc:none -d /tmp "$1" && exec /usr/bin/java -cp /tmp Oracle',
+    "go": ('GOTOOLCHAIN=local GOPROXY=off CGO_ENABLED=0 /usr/local/go/bin/go build '
+           '-p 1 -o /tmp/a7_check "$1" || exit 1; '
+           'result=$(/tmp/a7_check 2>&1) || exit 1; '
+           'case "$result" in ok) exit 0;; mismatch) exit 42;; *) exit 1;; esac'),
+}
+
+
 def command(language, files, behavior=False, project=False):
     ext, tool, *_ = PROFILES[language]
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
     if behavior:
-        require(language in ("python", "typescript", "javascript", "c", "cpp") and len(files) == 1, "unsupported behavior")
+        require(language in ("python", "typescript", "javascript", "c", "cpp", *BEHAVIOR) and len(files) == 1, "unsupported behavior")
+        if language in BEHAVIOR:
+            return ["/bin/sh", "-c", BEHAVIOR[language], "a7-validate", "./"+files[0]]
         if language == "cpp":
             return ["/bin/sh", "-c",
                     '/usr/bin/g++ -std=c++17 -O0 -Wall -Wextra -Werror "$1" -o /tmp/a7_check '
