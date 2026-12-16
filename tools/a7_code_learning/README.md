@@ -606,3 +606,23 @@ Cada variante rende 18 registros por linguagem. Com 560 variantes são
 Os testes locais usam apenas os exemplos internos e não homologam Docker.
 Execute `python -m unittest -v tools.a7_code_learning.tests.test_dataset_multilang`
 e confira se algum compilador foi omitido por indisponibilidade.
+
+## C#, PHP, Ruby e SQL
+
+Use um perfil por diretório com os parâmetros de aprovação e isolamento
+do gerador multilíngue. As imagens precisam dos seguintes executáveis.
+
+- `--profile csharp` usa mcs e mono.
+- `--profile php` usa PHP CLI 8 com configuração desativada.
+- `--profile ruby` usa Ruby 3 sem gems.
+- `--profile sql` usa Python 3 com sqlite3, EXPLAIN e um banco em memória
+  em modo de consulta. A última linha do teste contém os resultados esperados
+  em JSON. O validador compara todas as linhas em ordem, inclusive em casos
+  com entrada vazia. O dialeto é SQLite.
+
+Os quatro perfis seguem as partições de Rust, Go e Java. Cada variante gera
+18 registros por linguagem, distribuídos entre seis famílias. As variantes
+mudam constantes e não representam novas estruturas independentes.
+Para executar os testes locais, use
+`python -m unittest -v tools.a7_code_learning.tests.test_dataset_multilang`.
+Verifique se houve testes omitidos por falta de ferramentas.

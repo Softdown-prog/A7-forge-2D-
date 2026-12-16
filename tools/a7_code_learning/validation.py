@@ -33,6 +33,9 @@ new Function(js)();"""
 # Only the generated Go main prints these markers. Preserve build and
 # runtime failures separately from an observed mismatch.
 BEHAVIOR = {
+    "csharp": '/usr/bin/mcs -out:/tmp/check.exe "$1" && exec /usr/bin/mono /tmp/check.exe',
+    "php": 'exec /usr/bin/php -n "$1"',
+    "ruby": 'exec /usr/bin/ruby --disable-gems "$1"',
     "rust": '/usr/bin/rustc --crate-name sample "$1" -o /tmp/a7_check && exec /tmp/a7_check',
     "java": '/usr/bin/javac -proc:none -d /tmp "$1" && exec /usr/bin/java -cp /tmp Oracle',
     "go": ('GOTOOLCHAIN=local GOPROXY=off CGO_ENABLED=0 /usr/local/go/bin/go build '
@@ -42,11 +45,24 @@ BEHAVIOR = {
 }
 
 
+# The final line is JSON supplied by the validator, never executable SQL.
+SQL_CHECK = """import json, pathlib, sqlite3, sys
+query, expected = pathlib.Path(sys.argv[1]).read_text().rsplit(chr(10), 1)
+db = sqlite3.connect(':memory:')
+db.execute('PRAGMA query_only=ON')
+rows = [list(row) for row in db.execute(query)]
+sys.exit(0 if rows == json.loads(expected) else 42)
+"""
+
+
 def command(language, files, behavior=False, project=False):
     ext, tool, *_ = PROFILES[language]
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
     if behavior:
+        if language == "sql":
+            require(len(files) == 1, "single SQL source required")
+            return ["/usr/local/bin/python3", "-I", "-B", "-c", SQL_CHECK, "./"+files[0]]
         require(language in ("python", "typescript", "javascript", "c", "cpp", *BEHAVIOR) and len(files) == 1, "unsupported behavior")
         if language in BEHAVIOR:
             return ["/bin/sh", "-c", BEHAVIOR[language], "a7-validate", "./"+files[0]]

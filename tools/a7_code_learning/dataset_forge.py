@@ -8,7 +8,7 @@ from pathlib import Path
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
 from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c, dataset_cpp
-from . import dataset_multilang
+from . import dataset_multilang, dataset_extra
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -18,17 +18,19 @@ FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
 SINGLE = {"javascript": dataset_javascript, "c": dataset_c, "cpp": dataset_cpp,
+          **dict.fromkeys(dataset_extra.TEMPLATES, dataset_extra),
           **dict.fromkeys(dataset_multilang.TEMPLATES, dataset_multilang)}
 PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", *SINGLE)
-SYNTAX = {"python": "SyntaxError", "javascript": "SyntaxError", "typescript": "TS1005",
+SYNTAX = {"csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
+          "python": "SyntaxError", "javascript": "SyntaxError", "typescript": "TS1005",
           "rust": "error", "go": "syntax error", "java": "error:", "c": "error:", "cpp": "error:"}
 
 
 def programs(variants, profile="pilot"):
     require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
-    if profile in dataset_multilang.TEMPLATES:
-        yield from dataset_multilang.programs(variants, profile)
+    if SINGLE.get(profile) in (dataset_multilang, dataset_extra):
+        yield from SINGLE[profile].programs(variants, profile)
         return
     if profile in SINGLE:
         yield from SINGLE[profile].programs(variants)
@@ -81,7 +83,7 @@ def _check(validator, program, source, *, behavior, passed):
     report = validator.check(program.language, {path: source}, test=program.test if behavior else None)
     require(report["passed"] is passed and report["reason"] == "completed"
             and report["removed"] is True, "inconclusive or unexpected verification")
-    if program.language in ("cpp", *dataset_multilang.TEMPLATES) and behavior and not passed:
+    if program.language in ("cpp", *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES) and behavior and not passed:
         require(report.get("exit_code") == 42, f"expected {program.language} oracle failure")
     return report
 

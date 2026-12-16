@@ -6,7 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.a7_code_learning import dataset_forge as forge, dataset_multilang as multi
+from tools.a7_code_learning import dataset_forge as forge, dataset_multilang as multi, dataset_extra
 from tools.a7_code_learning.languages import diagnostic
 from tools.a7_code_learning.validation import command
 from .test_dataset_forge import REV, APPROVAL
@@ -17,9 +17,9 @@ class LocalFixture:
         name, source = next(iter(sources.items()))
         argv = command(language, [name], behavior=test is not None)
         with TemporaryDirectory() as folder:
-            Path(folder, name).write_text(source + (test or ""))
+            Path(folder, name).write_text(source + ("\n" + test if test is not None else ""))
             # Resolve installed tools and keep all outputs in this temporary directory.
-            argv = [arg.replace("/usr/local/go/bin/", "").replace("/usr/bin/", "")
+            argv = [arg.replace("/usr/local/bin/python3", "python3").replace("/usr/local/go/bin/", "").replace("/usr/bin/", "")
                     .replace("/tmp", ".") for arg in argv]
             result = subprocess.run(argv, cwd=folder, capture_output=True, timeout=90)
         output = (result.stdout + result.stderr).decode(errors="replace")
@@ -30,9 +30,9 @@ class LocalFixture:
 
 class MultilangTests(unittest.TestCase):
     def test_splits_and_uniqueness(self):
-        for lang in multi.TEMPLATES:
+        for lang in (*multi.TEMPLATES, *dataset_extra.TEMPLATES):
             rows = list(forge.programs(560, lang))
-            self.assertEqual(rows, list(multi.programs(560, lang)))
+            self.assertEqual(rows, list(forge.SINGLE[lang].programs(560, lang)))
             self.assertEqual(len({s for p in rows for s in (p.clean, p.syntax, p.logic)}), 10080)
             self.assertEqual(Counter(p.split for p in rows),
                              {"train": 1120, "validation": 1120, "test": 1120})
@@ -45,7 +45,7 @@ class MultilangTests(unittest.TestCase):
         class Failure:
             def check(self, *args, **kwargs):
                 return dict(passed=False, exit_code=1, reason="completed", removed=True)
-        for lang in multi.TEMPLATES:
+        for lang in (*multi.TEMPLATES, *dataset_extra.TEMPLATES):
             p = next(forge.programs(1, lang))
             with self.assertRaisesRegex(ValueError, "oracle"):
                 forge._check(Failure(), p, p.logic, behavior=True, passed=False)
@@ -72,3 +72,18 @@ class MultilangTests(unittest.TestCase):
                 ["go", "version"], capture_output=True).stdout.startswith(b"go version"):
             self.skipTest("requires Go")
         self.check_export("go")
+
+    @unittest.skipUnless(shutil.which("mcs") and shutil.which("mono"), "requires Mono")
+    def test_csharp(self):
+        self.check_export("csharp")
+
+    @unittest.skipUnless(shutil.which("php"), "requires PHP")
+    def test_php(self):
+        self.check_export("php")
+
+    @unittest.skipUnless(shutil.which("ruby"), "requires Ruby")
+    def test_ruby(self):
+        self.check_export("ruby")
+
+    def test_sql(self):
+        self.check_export("sql")
