@@ -10,10 +10,12 @@ import uuid
 from ..a7_execution_environment import adapters, supervisor
 from ..a7_execution_environment.workspace import canonical, digest, require
 from .languages import PROFILES, diagnostic
+from .dataset_pascal import with_oracle
 from .project_checks import project_command
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
+    "pascal": ("/usr/bin/fpc", "-FE/tmp", "-FU/tmp", "-o/tmp/a7_pascal"),
     "c": ("/usr/bin/gcc", "-std=c17", "-fsyntax-only"),
     "rust": ("/usr/bin/rustc", "--crate-type=lib", "--emit=metadata", "-o", "/tmp/item.rmeta"),
     "go": ("/usr/local/go/bin/go", "tool", "compile", "-o", "/tmp/item.o"),
@@ -33,6 +35,7 @@ new Function(js)();"""
 # Only the generated Go main prints these markers. Preserve build and
 # runtime failures separately from an observed mismatch.
 BEHAVIOR = {
+    "pascal": '/usr/bin/fpc -FE/tmp -FU/tmp -o/tmp/a7_pascal "$1" || exit 1; exec /tmp/a7_pascal',
     "csharp": '/usr/bin/mcs -out:/tmp/check.exe "$1" && exec /usr/bin/mono /tmp/check.exe',
     "php": 'exec /usr/bin/php -n "$1"',
     "ruby": 'exec /usr/bin/ruby --disable-gems "$1"',
@@ -115,7 +118,8 @@ class Validator:
             data["tsconfig.json"] = canonical(dict(files=list(data), compilerOptions=dict(
                 strict=True, noEmit=True, types=[], target=tsconfig, module="ESNext"))).decode()
         if test is not None:
-            data[next(iter(data))] += "\n" + test
+            path = next(iter(data))
+            data[path] = with_oracle(data[path], test) if language == "pascal" else data[path] + "\n" + test
         name = "a7-eval-" + uuid.uuid4().hex
         with tempfile.TemporaryDirectory(prefix="a7-eval-") as folder:
             work = Path(folder) / "work"

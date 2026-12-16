@@ -24,6 +24,9 @@ SOURCES = {
                "public enum State { On, Off }"),
     "sql": ("SELECT 1+2;", "CREATE TABLE test(id INTEGER);", "SELECT lower('ABC') AS value;"),
     "php": ("<?php function f($n){return $n+1;}", "<?php class Foo {}", "<?php echo 25;"),
+    "pascal": ("program Sample; var n: Integer; begin n := 7 end.",
+               "program Sample; type TPoint = record x: Integer; end; begin end.",
+               "program Sample; procedure P; begin end; begin P end."),
     "ruby": ("def f(n)\n n + 1\nend", "class Box\nend", "puts [1,2].size"),
 }
 
@@ -54,7 +57,8 @@ def fixtures(languages):
                               diagnosis="syntax" if bad else "clean", tool=PROFILES[lang][1])
                 if bad:
                     labels["patch"] = src
-                yield sample(lang, family+str(int(bad)), split, src + ("\n)" if bad else ""),
+                code = src if not bad else src[:-1] if lang == "pascal" else src + "\n)"
+                yield sample(lang, family+str(int(bad)), split, code,
                              labels, family)
 
 

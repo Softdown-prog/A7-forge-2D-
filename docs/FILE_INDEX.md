@@ -1598,6 +1598,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/dataset_cpp.py` — gerador C++17 com seis famílias e testes de comportamento.
 - `tools/a7_code_learning/dataset_multilang.py` — geradores Rust, Go e Java com referências comuns.
 - `tools/a7_code_learning/dataset_extra.py` — geradores C#, PHP, Ruby e SQLite.
+- `tools/a7_code_learning/dataset_pascal.py` — Pascal e Object Pascal, seis famílias, oráculos e perfil `pascal`.
+- `tools/a7_code_learning/tests/test_dataset_pascal.py` — regressão FPC real, capacidade e manifesto.
 - `tools/a7_code_learning/tests/test_dataset_multilang.py` — testes de compilação, comportamento e exportação dos três perfis.
 - `tools/a7_code_learning/tests/test_dataset_cpp.py` — regressão com G++ e GCC.
 - `tools/a7_code_learning/tests/test_dataset_c.py` — regressão GCC real, separação dos splits, hashes e exportação.

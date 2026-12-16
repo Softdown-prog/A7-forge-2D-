@@ -626,3 +626,54 @@ mudam constantes e não representam novas estruturas independentes.
 Para executar os testes locais, use
 `python -m unittest -v tools.a7_code_learning.tests.test_dataset_multilang`.
 Verifique se houve testes omitidos por falta de ferramentas.
+
+## Pascal e Object Pascal
+
+O perfil `--profile pascal` gera programas independentes `.pas` nos modos
+FPC e ObjFPC. A imagem aprovada para o validador deve incluir
+`/usr/bin/fpc`, as unidades RTL e as ferramentas de ligação. A compilação
+escreve apenas em /tmp no sandbox existente, sem executar a versão usada no
+teste de sintaxe. A verificação de comportamento insere as instruções do
+oráculo no bloco principal vazio, recompila e executa dentro do mesmo
+container. Código de saída 42 indica uma divergência observada; falhas de
+compilação, timeout ou falhas de infraestrutura não servem como evidência
+de erro lógico. Os oráculos são armazenados separadamente das entradas.
+
+| Partição | Famílias |
+| --- | --- |
+| Treino | Função aritmética e procedimento com parâmetro por referência |
+| Validação | Array aberto e record |
+| Teste | Classe com construtor e liberação de recursos, seleção case |
+
+Cada variante produz 18 registros (6 famílias × 3 categorias). Com
+`--variants 560` são 10.080 registros, 3.360 por partição. São variações
+numéricas de seis estruturas, e não 10.080 algoritmos diferentes.
+A exportação mantém os requisitos existentes: revisão/licença autorizadas,
+evidências reais, deduplicação, hashes e manifesto somente ao concluir.
+O perfil habilita exclusivamente pascal.compile e pascal.behavior para
+aquela exportação. O cadastro no corpus e nos treinadores é compatível
+com a seleção de `pascal` em uma campanha futura.
+
+Use os mesmos parâmetros de aprovação, imagem, revisão, CPU, memória,
+PIDs, tmpfs e timeout dos demais perfis. Por exemplo, acrescente
+`--profile pascal --variants 560` ao comando de exportação.
+Para testes locais com ferramentas instaladas:
+
+```sh
+python -m unittest -v tools.a7_code_learning.tests.test_dataset_pascal
+```
+
+O teste local usa Free Pascal e os exemplos internos; não substitui a
+homologação da imagem Docker nem a geração validada do lote completo.
+Confira se os testes reais de compilador não foram omitidos.
+
+### Especializações futuras: Pascal Script e Inno Setup
+
+Pascal Script e scripts completos de Inno Setup (.iss) terão perfis
+independentes. O corpus poderá incluir seções Setup, Files, Registry e
+Code, eventos do instalador e testes de instalação/desinstalação. A
+compatibilidade do Free Pascal com Object Pascal não valida as APIs e
+diretivas específicas do Inno Setup. A homologação futura deverá usar o
+compilador oficial do Inno Setup e um ambiente Windows descartável,
+sem executar instaladores no host compartilhado da VPS. Nenhum
+instalador ou treinamento é iniciado por este gerador.
