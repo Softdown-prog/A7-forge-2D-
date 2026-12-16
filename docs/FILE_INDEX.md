@@ -1512,6 +1512,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [repair_tree.py](../tools/a7_operator_engine/repair_tree.py)
 - [repair_workspace.py](../tools/a7_operator_engine/repair_workspace.py)
 - [snapshot.py](../tools/a7_operator_engine/snapshot.py)
+- [supervised_patch.py](../tools/a7_operator_engine/supervised_patch.py)
 - [tests/fixture.py](../tools/a7_operator_engine/tests/fixture.py)
 - [tests/pilot.json](../tools/a7_operator_engine/tests/pilot.json)
 - [tests/test_comparison.py](../tools/a7_operator_engine/tests/test_comparison.py)
@@ -1531,6 +1532,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [tests/test_repair_recall.py](../tools/a7_operator_engine/tests/test_repair_recall.py)
 - [tests/test_repair_tree.py](../tools/a7_operator_engine/tests/test_repair_tree.py)
 - [tests/test_repair_workspace.py](../tools/a7_operator_engine/tests/test_repair_workspace.py)
+- [tests/test_supervised_patch.py](../tools/a7_operator_engine/tests/test_supervised_patch.py)
 
 ## tools/a7_code_learning
 

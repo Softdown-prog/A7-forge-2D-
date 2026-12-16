@@ -1043,3 +1043,44 @@ execuções. As sementes 17, 31 e 53 acertaram 16 de 17 vetores reservados.
 O caso de amostragem insuficiente foi classificado como geometria.
 O pacote de resultados inclui manifest.json, episodes.jsonl e evaluation.json.
 O banco temporário de retomada não faz parte do pacote.
+
+### Correções supervisionadas em projetos locais de confiança
+
+Piloto Linux independente dos grants administrativos do executor. A proposta
+é determinística. Cobre dois-pontos em def simples Python, igual ausente em
+const numérica isolada TypeScript e ponto e vírgula em um único return simples
+C/C++. A regra nativa pode identificar uma continuação de expressão em várias
+linhas. Examine o diff e teste o comportamento antes de aceitar o resultado.
+
+Use somente código, ferramentas e comandos locais de confiança. As cópias
+temporárias separam arquivos, mas o processo tem as permissões do usuário,
+inclusive acesso à rede e a caminhos absolutos. Não exponha como API, não
+aceite comandos de modelos ou repositórios desconhecidos. O hash de aprovação
+confirma a revisão do conteúdo, não autentica um administrador. Dependências
+externas e executáveis encontrados via PATH não são fixados pelo hash.
+
+Exemplo com um projeto pequeno contendo value.py e um teste local test_value.py.
+O primeiro comando apenas mostra plano, comandos, hashes e diff. No segundo,
+substitua HASH pelo campo approval revisado. Use uma pasta nova fora do projeto.
+
+```sh
+checks='[["python3","-B","-m","unittest","test_value"]]'
+python3 -B -m tools.a7_operator_engine.supervised_patch ./projeto value.py "$checks"
+python3 -B -m tools.a7_operator_engine.supervised_patch ./projeto value.py "$checks" \
+  --approve HASH --output ./revisao-001
+```
+
+Cada verificação começa numa cópia nova. A primeira é sintática e obrigatória.
+Python usa compile, TypeScript usa Node 24 sem checagem estática de tipos e
+C/C++ usam gcc/g++ em modo sintático. Forneça de 1 a 16 testes independentes
+que retornem zero apenas em sucesso. Não encadeie comandos que dependam de
+artefatos gravados por testes anteriores. Cada comando tem limite de 20 s.
+
+O projeto aceita até 2000 arquivos regulares e 8 MiB, sem links. Ignora
+.git, __pycache__, .pytest_cache, .venv e node_modules. O checkout original
+permanece intacto. Se nenhum erro for reproduzido o ensaio é abortado.
+Uma regressão, falha remanescente ou tempo excedido na candidata descarta
+a alteração e conserva o snapshot anterior. receipt.json registra os códigos
+de saída, hashes dos primeiros 64 KiB de logs e índices das regressões
+(a sintaxe é o índice zero). Só há candidate/ se todas as verificações
+passarem. O piloto não faz commit, merge, deploy ou promoção automática.
