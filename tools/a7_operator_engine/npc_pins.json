@@ -1,0 +1,134 @@
+{
+  "aela": {
+    "aela.py": "b0f79434beb40b7091521204d092a9cf9cce48388b04064f1eda832926d664a2",
+    "aela.recipe.json": "2391df75d31cb10c55c377001ba3c7edc2ebf688474429a04539808d9cb36c7b"
+  },
+  "capital-banqueiro": {
+    "capital-banqueiro.recipe.json": "49c0a2e21f45727b9c26f091b2e2aa9494d18eb5a44c037556f68192b4679b29",
+    "capital_banqueiro.py": "9a710f80a68d9d48480d90162f8ed4731cb27e00af7b676afc5e4ac2c11dc320"
+  },
+  "capital-comandante-ordem": {
+    "capital-comandante-ordem.recipe.json": "c9b8aee88825b7470ec885f057cb3f1780e63478dd478e8bae19ec7b5470cab8",
+    "capital_comandante_ordem.py": "514f9966a69be4fefcb68c07baa79f66758746e176e27f2b1b4e8ea91a4b088f"
+  },
+  "capital-hospedeira": {
+    "capital-hospedeira.recipe.json": "ec353545886b74dc4e55f94914055c305a19062001c939a23ab5777860c1fa00",
+    "capital_hospedeira.py": "13d132b14679855684c47effdda669fee116ffe95cb9ff135c341e108be42956"
+  },
+  "capital-mestra-arcana": {
+    "capital-mestra-arcana.recipe.json": "fc20f4e715543aaa44a70d1196b627d16565dc0fde88a64e111bd1d26a94c3ad",
+    "capital_mestra_arcana.py": "1f7a2e2879c8061e8fef30471e62e3cda5160e9160749643913d3a0cc07370ef"
+  },
+  "capital-mestre-arqueiro": {
+    "capital-mestre-arqueiro.recipe.json": "04820aff9dd9735bb99ccc6219d7c863803673bdc5425f104e9a41cd2b94453c",
+    "capital_mestre_arqueiro.py": "94afe33b7a4539c1883a68e838f21dcfda0afd6731fe077a7cd90573864bb692"
+  },
+  "capital-morador-bento": {
+    "capital-morador-bento.recipe.json": "754981a5f06fee968c1c377f717bf55347f3c82ab59184119e003a16e7309caa",
+    "capital_morador_bento.py": "950a416604b57a3564c5e7b87daef5dee887695020c854b6eff0188483bf3497"
+  },
+  "capital-morador-cecilia": {
+    "capital-morador-cecilia.recipe.json": "fc37e9d720a137fccb6bf4b4623a2ac24285d6c60df13df878f3c043c16f9c8a",
+    "capital_morador_cecilia.py": "01854a51de41acb22f96741a6a5e549c64f0813779d822c56d7f8b86e558c105"
+  },
+  "capital-morador-clara": {
+    "capital-morador-clara.recipe.json": "a569f19b04147b2118763745ee6d6291b21e7a4172161fe743671f1ed8378288",
+    "capital_morador_clara.py": "0d77f2653877fb013d1190f15b6b88d48e13206ecdffaaca66593bbdc56fd38c"
+  },
+  "capital-morador-ines": {
+    "capital-morador-ines.recipe.json": "8814c7d2468e3af0cd355b52c458539a9c5c5a701335b6354ca4f0d697ef51bf",
+    "capital_morador_ines.py": "4460abf4fd18d5867071ec125f8dfed2a2d61580b8ee4f253990789d0f26092f"
+  },
+  "capital-morador-marta": {
+    "capital-morador-marta.recipe.json": "c89e181bf18e09d9bfef856b0a1a820a73dad7a5c4d7eb90f80f25bdde556373",
+    "capital_morador_marta.py": "fa798c391467591f1e244aa20e9bfd25f9d5ba98c545e7d214590762fcd91168"
+  },
+  "capital-morador-olavo": {
+    "capital-morador-olavo.recipe.json": "33499fe7ac7eb8e30ead494cdf87055693afb61f69a6708e58b21c13c9697960",
+    "capital_morador_olavo.py": "8005742199f1e5f02bf314b15cf14fbdb047849dabebed15022a6beca4f5248a"
+  },
+  "capital-morador-rui": {
+    "capital-morador-rui.recipe.json": "ee0dc7d8d284513954048e0d433fe0e5357f0e892ccb3f16fe1c8908ae8f235e",
+    "capital_morador_rui.py": "e06971bb32af19095f4117680b4c77df9df43dd05d2cd4e1850bd7266729067e"
+  },
+  "capital-morador-tome": {
+    "capital-morador-tome.recipe.json": "2b2014ab85c5d5cb1d887b2dbcadec66d0190770614ca3f0e9591ace27c898da",
+    "capital_morador_tome.py": "975fa3088d726c4950d776f72f61108d4417d43efcf8308faa76dd4dda2b5ddd"
+  },
+  "capital-sacerdotisa": {
+    "capital-sacerdotisa.recipe.json": "ac5f6777b6cb35937189602acd43a1ae5025bfc366efdb66c992339aadce29c3",
+    "capital_sacerdotisa.py": "505260a8a72dad69f8a7dc3dfd8cb33a10993eef00bc366efb1b1b2be4897cc4"
+  },
+  "lina": {
+    "lina.py": "84be88620ac449d43e3820d1d57ede0a1d129a8a514a94893228338c4e46e6b0",
+    "lina.recipe.json": "ffc5aca5345d63596be240d25c1e36cd6081710a8cb9ed7d6186971a01c94bc5"
+  },
+  "mira": {
+    "mira.py": "270e548136ba37e51b7965700be269a4f9a29873a634527a3eb6872628669c00",
+    "mira.recipe.json": "c2fa8284b1bc7e25b3ac572e11b9660f27b0c9d569f0e44603b2e0950bddf148"
+  },
+  "south-brutha": {
+    "south-brutha.recipe.json": "1d4e12955297b866c8abd1e784dc3ca403472ff69556bf646e95ffe1fc2012f3",
+    "south_brutha.py": "6ef68b50c89c80da9dca2c37ad61180ca554bc50eff8068d4f17011d358ed6ae"
+  },
+  "south-gorrak": {
+    "south-gorrak.recipe.json": "9353b6cf67fe79b68adb1de781415eb8c363fbe76cf424c31ca64aaf24c3fdde",
+    "south_gorrak.py": "42482955163132e8fe54904910e5b0f60a8f64f75191dc1d9207a2c63662b9a9"
+  },
+  "south-hesh": {
+    "south-hesh.recipe.json": "7ebf2a9af5e5d441c533d48f9110165e7c36a30497f7ab4b434c522b4481c677",
+    "south_hesh.py": "76d13a269297fcaa847e28dbfd673cb892e27c8edfcc627dbcf3a340025ddd8d"
+  },
+  "south-ixtal": {
+    "south-ixtal.recipe.json": "ec1d5331e6fd45279ffbd9ae97b225a3e3a0412d7e886a2670a3e74184d672bf",
+    "south_ixtal.py": "d9c1f9f9ec25d9cfa5c2e2d30b888dad4ecf97c2822cf48d65c57a90a3df42ae"
+  },
+  "south-khemet": {
+    "south-khemet.recipe.json": "383c4977bd790b18734659cb76be93e9605ee2da1428b45a960af2029cafaf05",
+    "south_khemet.py": "d6622f9f35cb1292aec8720b73d121a63ad9bd00f5364f88756255ac67b3a7e8"
+  },
+  "south-madame": {
+    "south-madame.recipe.json": "0e1cb2766ae7fcd69d718cbc75272ded6202257d2a002f654bad62a0dba04103",
+    "south_madame.py": "1a322f3e7c36f993cf875d6e510c4c964624ac49cabbb85c38a2d78c4ca12f61"
+  },
+  "south-marn": {
+    "south-marn.recipe.json": "4ba0ddcc3e93c99800e4da6ea07d0b692d8c41cce3cee388d095cdaaa685e226",
+    "south_marn.py": "97b348adef704be30682512c0a0585227bb657ae7ffefae00871e212c3e2a30a"
+  },
+  "south-mirage": {
+    "south-mirage.recipe.json": "57d04a473d02e491039b825a3018f2a05f225c2628d342f50dbf23e77ca76a69",
+    "south_mirage.py": "b712a93bc8f940a6d32b6e4cd63660ec25fc8eb4977cbef7bf63e9b5d6c96240"
+  },
+  "south-pip": {
+    "south-pip.recipe.json": "b918670223e13b322b7b8e3c7e37de8d40a2813bd2f9cada1187fcda5748965d",
+    "south_pip.py": "689422db18e8b266e821f2978072e5e3718dbb02fc0ed4ec92f7505b82326e3d"
+  },
+  "south-rukh": {
+    "south-rukh.recipe.json": "3007f5345e3e6d853d4010c85ef3315868e43b18978cc4a6b980d3d2470d3cef",
+    "south_rukh.py": "4abc2953cf1c2fa99e749f73a66d3ed9d010dac5e7114f1b33816b324e15b460"
+  },
+  "south-sylrael": {
+    "south-sylrael.recipe.json": "255cf01b89b74307fd7b50673d11d418d5b60a8ae21d6ee3bdb40b27a676cb0c",
+    "south_sylrael.py": "7fb83c467a0399d27b44f25460d86e30e43ace10b592c924cb6ee3ab85e5b7d5"
+  },
+  "south-zinha": {
+    "south-zinha.recipe.json": "5b09970de7ab3916fcbf23c41a7773d062f1ba1532cede5668f33508dbe9b1cb",
+    "south_zinha.py": "a61a2c3972fb9047bca738e334f60239b3b47401899e4c24a457a4fce24f5dd4"
+  },
+  "toren": {
+    "toren.py": "302d8e01e59971d08339d88753da58ba69f559db99c6e45708afb2654c2bb9a4",
+    "toren.recipe.json": "687951a44f6cacde47733c82c1b664d48d63f359008309f9856d8128fd417c55"
+  },
+  "travel-capital": {
+    "travel-capital.recipe.json": "59dab05651d88a90338adb26582f653af716d8719331c1c3b512fb2a13ed46bb",
+    "travel_capital.py": "18eff6ea7698a18a7825b5f116141b38ede19a7b6a049a5600dfa222a287423b"
+  },
+  "travel-south": {
+    "travel-south.recipe.json": "e562966a669b6afc24eccc3595c1d7efe9a815dd911eac15f4af04d5933f506b",
+    "travel_south.py": "356d015430c4ae56bac32eeac13268e8bcfa4280412aae0972bddae33d77c6ba"
+  },
+  "travel-village": {
+    "travel-village.recipe.json": "205c904b45e99d399e9cda108871ce66de42b0947b3665ce51dd165af451ea0f",
+    "travel_village.py": "d474c4808444f65d06dc2e65b88455d9fc1c359ae4c2eea6a8481ff7a13de74a"
+  }
+}

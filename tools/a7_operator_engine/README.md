@@ -635,3 +635,61 @@ decision_required com SyntaxError e TS2322. Auditoria clear nos três casos,
 remoção confirmada e nenhum contêiner A7 restante. Uma sondagem separada
 mostrou UID 1000 e apenas loopback. A imagem oficial, OOM real, todos os
 cgroups e a VPS permanecem fora desta comprovação.
+
+## Operador de NPCs do CH Blender em CPU
+
+Piloto local independente do executor de planos. Requer NumPy e, para
+revisar PNG, Pillow. Execute da raiz do Forge com um checkout local
+confiável e estável do Ch_blender. Nenhum comando faz despacho ou escrita
+no checkout do CH. O identificador vem separado da frase.
+
+```sh
+export A7_CH_ROOT=../Ch_blender
+python -m tools.a7_operator_engine.npc_operator benchmark
+python -m tools.a7_operator_engine.npc_operator plan "$A7_CH_ROOT" aela "ver ficha"
+python -m tools.a7_operator_engine.npc_operator plan "$A7_CH_ROOT" aela "preparar pedido"
+python -m unittest tools.a7_operator_engine.tests.test_npc_operator
+```
+
+A rede Network de a7_code_learning é treinada em memória com 18 frases
+autorais em português, em CPU, sem pesos publicados. Os 12 casos separados
+medem somente intenção em vocabulário restrito. No ensaio local com NumPy
+2.3.5, regras 12/12, rede 11/12, consenso 12/12. A rede sugeriu preparar
+ao receber “conferir e preparar pedido”. A regra bloqueou. Não há ganho
+demonstrado sobre regras nem evidência de autonomia fora desse conjunto.
+A rede não avalia pixels. Não usar como autorização.
+
+O manifesto npc_pins.json registra SHA-256 dos 66 arquivos produzidos por
+tools/terrania/npc_handoffs.py do CH com os 33 moradores. Conferir com
+o modo check desse gerador antes de revisar qualquer mudança de catálogo.
+Somente os dois arquivos do NPC selecionado são lidos. A proposta inclui
+a receita 3D já existente e o pedido canônico V2 para revisão. O jobId
+é histórico e pode já existir. Não reenviar automaticamente. Não há
+autoria 2D, conversão de imagens ou criação de personagens inéditos.
+
+### Conferir uma saída existente
+
+Exemplo com results/aela.npc-v2.001 do branch terrania-bake-output do CH.
+Use o hash de report.json previamente conferido por canal confiável.
+Não derive a âncora do diretório que estiver validando.
+
+```sh
+python -m tools.a7_operator_engine.npc_operator review \
+  ../ch-output/results/aela.npc-v2.001 aela \
+  3d86b0f06139306f8f5137abc798e517fc140e2e43cd0910cf6330ecfd2c9d80
+```
+
+O comando confere relatório, evidências de geometria e auditoria visual,
+tamanho, formato e integridade do PNG. O exemplo preserva SUBTLE_WINDUP
+na vista west. Não vincula a saída a um novo job nem substitui o preflight,
+a validação de movimento ou a aprovação artística do CH.
+
+Próximas etapas em ordem de dependência
+
+1. Coletar intenções autorizadas separadas por família, comparar erros
+   e abstenções com regras em frases inéditas antes de trocar o roteador.
+2. Integrar um adaptador de execução com autorização externa, ID único,
+   diretório de saída isolado, retomada e recibo vinculado à receita,
+   ao kit e ao resultado. Manter o protocolo de leitura atual intacto.
+3. Medir CPU, memória e duração na VPS em piloto autorizado. Separar
+   aprovação humana, exportação e eventual publicação.
