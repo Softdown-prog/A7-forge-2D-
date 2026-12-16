@@ -10,12 +10,22 @@ import sqlite3
 from ..a7_execution_environment.workspace import canonical, digest, require
 from . import campaign, corpus
 from .curriculum_knowledge import LESSONS, DIALOGUES
+from .curriculum_math_advanced import SKILLS as ADVANCED_MATH, advanced_turn
 
 SCHEMA = "A7_PT_CURRICULUM_SAMPLE_V1"
 MANIFEST = "A7_PT_CURRICULUM_BATCH_V1"
 GENERATOR = "a7-pt-curriculum-v1"
 SUBJECTS = ("portugues","matematica","geometria","trigonometria","git","github","windows","ferramentas")
 MAX_VARIANTS = 1000
+ADVANCED_GENERATOR = "a7-pt-curriculum-advanced-v1"
+COMBINED_GENERATOR = "a7-pt-curriculum-combined-v1"
+PROFILES = {"basic":GENERATOR,"advanced":ADVANCED_GENERATOR,"combined":COMBINED_GENERATOR}
+ADVANCED_SUBJECTS = ("algebra","funcoes","matrizes","vetores","coordenadas")
+
+
+def profile_subjects(profile):
+    require(isinstance(profile,str) and profile in PROFILES,"unknown curriculum profile")
+    return SUBJECTS if profile=="basic" else ADVANCED_SUBJECTS if profile=="advanced" else SUBJECTS+ADVANCED_SUBJECTS
 # Skills -> subject. Each has three split-specific template/numeric families.
 MATH = {
     "sum":"matematica", "product":"matematica",
@@ -86,10 +96,11 @@ def _messages(turns):
     return [dict(role=role,text=text) for q,a in turns for role,text in (("user",q),("assistant",a))]
 
 
-def _record(family,subject,split,index,turns,approval):
-    row=dict(schema=SCHEMA,generator=GENERATOR,language="pt-BR",family=family,
+def _record(family,subject,split,index,turns,approval,*,generator=GENERATOR):
+    row=dict(schema=SCHEMA,generator=generator,language="pt-BR",family=family,
              subject=subject,split=split,variant=index,id=f"{family}-{index:04d}",
-             messages=_messages(turns),origin="a7://curriculum/original-synthetic-v1",
+             messages=_messages(turns),origin=("a7://curriculum/original-synthetic-v1" if generator==GENERATOR
+                 else "a7://curriculum/advanced-math-v1"),
              license=approval["license"],review=dict(reviewer=approval["reviewer"],
                   approved=approval["approved"],privacy_approved=approval["privacy_approved"]))
     return dict(row,sha256=digest(canonical(row)))
@@ -105,27 +116,38 @@ def _approval(value):
     return value
 
 
-def _math_lesson(skill,split,i):
+def _math_lesson(skill,split,i,*,advanced=False):
     offset=corpus.SPLITS.index(split)*MAX_VARIANTS
     require(type(i) is int and offset<i<=offset+MAX_VARIANTS,"variant outside split")
-    q,a=math_turn(skill,i)
+    q,a=advanced_turn(skill,i) if advanced else math_turn(skill,i)
     prefix={"train":"","validation":"Exercício de revisão: ","test":"Resolva e confira: "}[split]
     return prefix+q,a
 
 
-def records(variants,approval):
-    require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
-    approval=_approval(approval)
-    for skill,subject in MATH.items():
+def _skill_records(variants,approval,skills,*,advanced=False):
+    generator=ADVANCED_GENERATOR if advanced else GENERATOR
+    for skill,subject in skills.items():
         for split,offset,count in (("train",0,variants),
                                    ("validation",MAX_VARIANTS,max(1,variants//8)),
                                    ("test",2*MAX_VARIANTS,max(1,variants//8))):
             for i in range(offset+1,offset+count+1):
-                yield _record(skill+"-"+split,subject,split,i,[_math_lesson(skill,split,i)],approval)
-    for family,split,subject,q,a in LESSONS:
-        yield _record(family,subject,split,1,[(q,a)],approval)
-    for family,split,subject,turns in DIALOGUES:
-        yield _record(family,subject,split,1,turns,approval)
+                yield _record(skill+"-"+split,subject,split,i,
+                              [_math_lesson(skill,split,i,advanced=advanced)],approval,
+                              generator=generator)
+
+
+def records(variants,approval,*,profile="basic"):
+    require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
+    profile_subjects(profile)
+    approval=_approval(approval)
+    if profile in ("basic","combined"):
+        yield from _skill_records(variants,approval,MATH)
+        for family,split,subject,q,a in LESSONS:
+            yield _record(family,subject,split,1,[(q,a)],approval)
+        for family,split,subject,turns in DIALOGUES:
+            yield _record(family,subject,split,1,turns,approval)
+    if profile in ("advanced","combined"):
+        yield from _skill_records(variants,approval,ADVANCED_MATH,advanced=True)
 
 
 def validate(row):
@@ -135,12 +157,18 @@ def validate(row):
     review=row.get("review")
     require(isinstance(review,dict) and set(review)=={"reviewer","approved","privacy_approved"},"invalid review")
     approval=_approval(dict(license=row.get("license"),**review))
+    generator=row.get("generator")
+    require(generator in (GENERATOR,ADVANCED_GENERATOR),"unknown sample generator")
+    advanced=generator==ADVANCED_GENERATOR
+    skills=ADVANCED_MATH if advanced else MATH
     math_families={skill+"-"+split:(skill,subject,split)
-                   for skill,subject in MATH.items() for split in corpus.SPLITS}
+                   for skill,subject in skills.items() for split in corpus.SPLITS}
     if family in math_families:
         skill,subject,split=math_families[family]
-        expected=_record(family,subject,split,i,[_math_lesson(skill,split,i)],approval)
+        expected=_record(family,subject,split,i,[_math_lesson(skill,split,i,advanced=advanced)],
+                         approval,generator=generator)
     else:
+        require(not advanced,"unknown advanced family")
         options=[(s,t,[(q,a)]) for f,s,t,q,a in LESSONS if f==family]
         options += [(s,t,turns) for f,s,t,turns in DIALOGUES if f==family]
         require(len(options)==1 and type(i) is int and i==1,"unknown lesson")
@@ -151,8 +179,8 @@ def validate(row):
     return row
 
 
-def _counts():
-    return {s:dict.fromkeys(SUBJECTS,0) for s in corpus.SPLITS}
+def _counts(profile="basic"):
+    return {s:dict.fromkeys(profile_subjects(profile),0) for s in corpus.SPLITS}
 
 
 def _fingerprints(db,row):
@@ -169,17 +197,18 @@ def _index():
     return db
 
 
-def export(directory,variants,approval):
+def export(directory,variants,approval,*,profile="basic"):
     approval=_approval(approval)
     require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
+    profile_subjects(profile)
     path=Path(directory)
     path.mkdir(mode=0o700)
     h=sha256()
-    counts=_counts()
+    counts=_counts(profile)
     db=_index()
     try:
         with (path/"samples.jsonl").open("xb") as stream:
-            for row in records(variants,approval):
+            for row in records(variants,approval,profile=profile):
                 validate(row)
                 _fingerprints(db,row)
                 counts[row["split"]][row["subject"]]+=1
@@ -187,7 +216,7 @@ def export(directory,variants,approval):
                 stream.write(raw)
                 h.update(raw)
         require(all(n for split in counts.values() for n in split.values()),"missing subject split")
-        manifest=dict(schema=MANIFEST,generator=GENERATOR,variants=variants,
+        manifest=dict(schema=MANIFEST,generator=PROFILES[profile],variants=variants,
                       counts=counts,samples_sha256=h.hexdigest(),approval=approval,
                       training_started=False,promoted=False)
         pin=campaign.save(path/"manifest.json",manifest)
@@ -201,14 +230,15 @@ def verified_rows(directory,pin,*,require_approved=True):
     require(isinstance(pin,str) and re.fullmatch("[0-9a-f]{64}",pin),"trusted manifest pin required")
     path=Path(directory)
     m=campaign.load(path/"manifest.json",pin)
-    require(isinstance(m,dict) and m.get("schema")==MANIFEST and m.get("generator")==GENERATOR
+    require(isinstance(m,dict) and m.get("schema")==MANIFEST and m.get("generator") in PROFILES.values()
             and m.get("training_started") is False and m.get("promoted") is False,
             "invalid curriculum manifest")
     approval=_approval(m["approval"])
     require(not require_approved or (approval["approved"] and approval["privacy_approved"]),
             "curriculum batch requires human review")
-    expected=records(m["variants"],approval)
-    counts=_counts()
+    profile=next(p for p,g in PROFILES.items() if g==m["generator"])
+    expected=records(m["variants"],approval,profile=profile)
+    counts=_counts(profile)
     h=sha256()
     db=_index()
     # A private disk-backed snapshot prevents post-verification file changes
@@ -237,13 +267,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--variants",type=int,default=1)
+    p.add_argument("--profile",choices=PROFILES,default="basic")
     p.add_argument("--license",choices=["CC0-1.0"],required=True)
     p.add_argument("--reviewer",required=True)
     p.add_argument("--approved",action="store_true",help="attest human content/license review")
     p.add_argument("--privacy-approved",action="store_true",help="attest human privacy review")
     a=p.parse_args()
     print(json.dumps(export(a.output,a.variants,dict(license=a.license,reviewer=a.reviewer,
-                approved=a.approved,privacy_approved=a.privacy_approved)),allow_nan=False))
+                approved=a.approved,privacy_approved=a.privacy_approved),profile=a.profile),allow_nan=False))
 
 
 if __name__=="__main__":

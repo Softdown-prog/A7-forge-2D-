@@ -1647,3 +1647,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/curriculum_knowledge.py` — lições originais introdutórias de português, Git, GitHub, Windows e ferramentas.
 - `tools/a7_code_learning/instruction_data.py` — janelas causais de diálogo e perda supervisionada somente em respostas.
 - `tools/a7_code_learning/tests/test_curriculum.py` — capacidade, oráculos, cobertura, integridade, revisão e máscara de respostas.
+- `tools/a7_code_learning/curriculum_math_advanced.py` — 32 habilidades exatas de álgebra, funções, matrizes, vetores e coordenadas 2D.
+- `tools/a7_code_learning/tests/test_curriculum_advanced.py` — oráculos independentes, convenções de coordenadas, perfis e janelas supervisionadas.

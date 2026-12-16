@@ -1451,3 +1451,64 @@ administração Windows por versão. Acrescentar famílias e revisar
 balanceamento e possíveis vazamentos semânticos antes de treinamento.
 
 Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum`.
+
+### Fase 10B — matemática avançada para computação e geometria 2D
+
+O perfil `advanced` do gerador `curriculum` acrescenta 32 habilidades
+paramétricas em cinco matérias:
+
+- Álgebra (6): equação linear, sistema 2×2, raízes de quadrática
+  fatorada, distributiva, inequação com coeficiente negativo e PA.
+- Funções (6): avaliação afim, zero, inversa, composição, vértice
+  quadrático e função por partes.
+- Matrizes (6): soma, produto, determinante, inversa triangular 2×2,
+  transposta e produto matriz-vetor.
+- Vetores (6): soma, diferença, produto escalar, determinante
+  orientado em 2D, norma euclidiana e projeção.
+- Coordenadas (8): ponto médio, distância, translação, escala em
+  torno de centro, rotação cartesiana, rotação visual em tela
+  com y para baixo, reflexão vertical e composição escala/translação.
+
+As respostas usam inteiros e Fraction, sem dependência de operações
+em ponto flutuante no gerador. Os testes usam álgebra independente,
+NumPy e verificações de identidade, ortogonalidade e matrizes
+homogêneas. As convenções de coordenadas são explícitas no enunciado
+(cartesiano y para cima versus tela y para baixo); isto ensina as
+fórmulas, não substitui a homologação do renderizador Canvas.
+
+Os perfis `basic` (padrão, fase 10A), `advanced` (somente as cinco
+matérias novas) e `combined` (as 13 matérias num único lote) são
+identificados pelo generator do manifesto. Os registros básicos e
+seus manifestos anteriores continuam no contrato original. Registros
+avançados têm generator e origin próprios, mas reaproveitam schema,
+gate de revisão, pins, verificação integral e janelas assistant-only.
+O perfil combined usa ambos os geradores de linhas com namespaces
+de famílias distintos, sem duplicar o conteúdo básico. Não agregue
+lotes sobrepostos: os perfis compartilham registros determinísticos.
+O gate exige revisão humana; o seletor não aprova conteúdo.
+
+Com N variantes para train por habilidade, cada habilidade tem
+max(1, piso(N/8)) variantes para validation e test em intervalos
+numéricos disjuntos. O perfil advanced com N=250 produz 9.984
+registros (8.000/992/992) agrupados em 96 famílias por split.
+O perfil combined com N=250 produz 15.629 registros em 13 matérias,
+incluindo as 29 lições/diálogos originais. A faixa por perfil é
+N=1..1000, assim o combined pode chegar a 62.529 registros.
+São variações algorítmicas, não problemas humanos independentes;
+partilham estruturas de cálculo entre splits, de modo que as métricas
+não representam generalização semântica ampla.
+
+```sh
+python -m tools.a7_code_learning.curriculum --profile advanced \
+  --output "$NEW_CURRICULUM" --variants 250 --license CC0-1.0 \
+  --reviewer curriculum-preview
+```
+
+O exemplo não aprova, não treina e não promove. O runner de instruction
+tuning ainda é uma etapa futura; a fase 8 continua sendo pretraining
+next-token sobre código clean. Revisar o conteúdo, balancear matérias
+e homologar desempenho/memória na VPS antes do fine-tuning. Matrizes
+gerais de ordem maior, transformações afins arbitrárias, derivadas,
+probabilidade e estatística ainda não estão incluídas.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_advanced`.
