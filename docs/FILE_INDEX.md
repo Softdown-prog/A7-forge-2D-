@@ -1634,3 +1634,6 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_tensor_training.py` — interrupção, retomada exata, limites e integridade.
 - `tools/a7_code_learning/forge_training.py` — ingestão de lotes Forge fixados, classificação/diagnóstico/ferramenta e checkpoints.
 - `tools/a7_code_learning/tests/test_forge_training.py` — 20 linguagens, integridade, seleção, CLI e retomada.
+- `tools/a7_code_learning/tokenizer.py` — tokenizador UTF-8 reversível, janelas next-token e padding.
+- `tools/a7_code_learning/tensor_sequence.py` — operações sequenciais diferenciáveis, embeddings e atenção causal multi-head.
+- `tools/a7_code_learning/tests/test_tensor_sequence.py` — round-trip em 20 linguagens, gradientes, causalidade, padding, limites e atualização sintética.

@@ -1118,3 +1118,56 @@ recibos simulados exclusivamente como fixtures; não homologam os
 compiladores, o corpus real ou a VPS.
 
 Teste: `python -m unittest tools.a7_code_learning.tests.test_forge_training`.
+
+### Motor CPU — fase 6, primitivas para sequências
+
+O módulo `tokenizer` implementa A7_UTF8_BYTES_V1: vocabulário fixo de
+259 IDs (PAD=0, BOS=1, EOS=2, bytes UTF-8 + 3). Preserva exatamente
+Unicode válido, acentos, indentação e quebras de linha, sem normalização
+ou dependência de tokenizadores externos. Ainda não é BPE; um caractere
+pode ocupar vários tokens. A decodificação é estrita e pode rejeitar UTF-8
+incompleto, inclusive uma janela isolada ou uma futura geração inválida.
+
+`windows` produz pares input/target deslocados em um token, por documento,
+sem cruzar arquivos, com contexto limitado. `padded_batch` valida IDs,
+comprimento, deslocamento e limite de exemplos; retorna IDs, alvos e
+comprimentos, com preenchimento PAD. A tokenização não executa amostras
+nem altera a política de seleção e validação da fase 5.
+
+`tensor_sequence` acrescenta gather diferenciável (inclusive índices
+repetidos), permutação, multiplicação matricial em lotes, softmax
+mascarado estável e cross-entropy por token com exclusão de PAD.
+TokenPositionEmbedding tem tabelas treináveis de tokens e posições.
+CausalAttention implementa projeções Q/K/V e saída, múltiplas cabeças,
+máscara causal e de chaves preenchidas; consultas preenchidas têm saída
+zero. Os parâmetros são compatíveis com o otimizador e state_dict
+existentes. A inferência com training=False não constrói grafo.
+
+Exemplo mínimo, sem treino:
+
+```python
+from tools.a7_code_learning import tokenizer as tok
+from tools.a7_code_learning.tensor_sequence import TokenPositionEmbedding, CausalAttention
+
+ids, targets, lengths = tok.padded_batch(
+    tok.windows("Olá", context=8), context=8, max_examples=1)
+embedding = TokenPositionEmbedding(tok.VOCAB_SIZE, 16, 8, seed=1)
+attention = CausalAttention(16, 2, 8, seed=2)
+hidden = attention(embedding(ids, training=False), lengths=lengths, training=False)
+```
+
+A atenção densa tem custo quadrático no contexto. max_score_elements
+(default 1.048.576) rejeita antecipadamente lotes com B*H*T*T acima
+do limite; este limite não representa a RAM total do processo, que
+também inclui gradientes, parâmetros e temporários. Começar com
+contexto e lote pequenos na VPS. O módulo usa somente NumPy; a
+compatibilidade física sem AVX ainda precisa ser homologada na VPS.
+
+Esta fase fornece componentes, não um Transformer completo ou um
+modelo conversacional. Blocos residuais, normalização, feed-forward,
+cabeça de linguagem, treinamento sequencial integrado ao Forge,
+checkpoints e geração permanecem para as próximas fases. O treinador
+lexical da fase 5 permanece intacto. Nenhuma tarefa é disparada
+automaticamente.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_tensor_sequence`.
