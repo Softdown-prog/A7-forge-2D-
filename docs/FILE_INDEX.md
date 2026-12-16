@@ -1589,3 +1589,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [test_panel.py](../tools/a7_advanced_112/test_panel.py)
 - [validate.py](../tools/a7_advanced_112/validate.py)
 - [test_validate.py](../tools/a7_advanced_112/test_validate.py)
+
+- `tools/a7_code_learning/dataset_javascript.py` — famílias JavaScript sintéticas e oráculos sem execução; usar perfil `javascript`.
+- `tools/a7_code_learning/tests/test_dataset_javascript.py` — smoke com Node real, splits, mutações e exportação.
+- `.github/workflows/a7-javascript-dataset-smoke.yml` — validação de PR sem VPS ou treinamento.
