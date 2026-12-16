@@ -1,0 +1,27 @@
+name: A7 advanced 112 validation only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: a7-operator-vps
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.repository == 'Softdown-prog/A7-forge-2D-' && github.ref == 'refs/heads/main'
+    environment: a7-operator-vps
+    runs-on: [self-hosted, vpsops]
+    timeout-minutes: 1440
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate frozen synthetic corpus on CPU
+        shell: bash
+        env:
+          A7_OPERATOR_ROOT: ${{ vars.A7_OPERATOR_ROOT }}
+          A7_OPERATOR_PYTHON: ${{ vars.A7_OPERATOR_PYTHON }}
+          IMAGE_ID: ${{ vars.A7_ADVANCED_IMAGE_ID }}
+          APPROVAL_JSON: ${{ vars.A7_ADVANCED_APPROVAL_PATH }}
+        run: bash tools/a7_advanced_112/preparar.sh

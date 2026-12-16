@@ -10,6 +10,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 ## .github/workflows
 
+- [a7-advanced-112.yml](../.github/workflows/a7-advanced-112.yml)
 - [README.md](../.github/workflows/README.md)
 - [a7-audio-lab-smoke.yml](../.github/workflows/a7-audio-lab-smoke.yml)
 - [a7-character-pilot-smoke.yml](../.github/workflows/a7-character-pilot-smoke.yml)
@@ -1578,3 +1579,10 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 ## tools/a7_operator_engine · análise de alternativas
 
 - [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)
+
+## tools/a7_advanced_112
+
+- [README.md](../tools/a7_advanced_112/README.md)
+- [preparar.sh](../tools/a7_advanced_112/preparar.sh)
+- [validate.py](../tools/a7_advanced_112/validate.py)
+- [test_validate.py](../tools/a7_advanced_112/test_validate.py)
