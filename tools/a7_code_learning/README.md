@@ -516,3 +516,36 @@ workspace/protocol reproduzidos, save/load do campaign reproduzidos
 com o mesmo código. Novos arquivos correspondem aos blobs testados.
 Não é execução da suíte completa, imagem Docker oficial ou hardware
 da VPS. Não foi publicada campanha, corpus ou peso aprovado.
+
+
+### Perfil javascript — gerador sintético isolado (sem treino)
+
+O novo perfil opt-in `--profile javascript` usa Node.js para validação
+de sintaxe (`node --check`) e para testes de comportamento de fontes
+originais e mutantes sintéticos em Docker isolado, sem rede. O validador
+recebe somente `javascript.compile` e `javascript.behavior`;
+`javascript.project_behavior` não é concedido. Este perfil não modifica
+o conjunto Python/TypeScript `advanced` nem seus números/hashes.
+
+Seis famílias, com a família inteira numa única partição:
+`train`: affine, accumulator; `validation`: clamp_low, mapping;
+`test`: recursion, linear_search. Cada instância gera um registro
+`clean`, `syntax` e `logic`: **18 registros por variante**,
+seis por partição, e **30 verificações independentes por variante**.
+Os oráculos executáveis ficam apenas em evidência e não entram
+nas entradas do modelo. Falha inconclusiva impede o manifesto final;
+hashes, revisão, aprovação e licença seguem o contrato do Corpus.
+
+Requer a imagem privada de validação previamente revisada por digest
+com Node.js no caminho `/usr/local/bin/node`. O diretório de saída
+deve ser novo e privado. Usar os mesmos parâmetros de isolamento
+da CLI documentada para `dataset_forge`, trocando somente
+`--profile javascript` (não usar `--allow-project-behavior`).
+Não misturar automaticamente lotes JavaScript e Advanced 112: uma
+união exige reingestão em Corpus e verificação independente
+de similaridade e partições.
+
+O workflow `A7 JavaScript dataset smoke (no training)` exercita
+os templates com Node.js real em runner hospedado GitHub, **não**
+comprova homologação Docker na VPS. Não inicia treino, não promove
+pesos e não publica dataset de produção.

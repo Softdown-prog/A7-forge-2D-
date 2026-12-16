@@ -1,0 +1,26 @@
+name: A7 JavaScript dataset smoke (no training)
+
+on:
+  pull_request:
+    paths:
+      - 'tools/a7_code_learning/**'
+      - '.github/workflows/a7-javascript-dataset-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript-generator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate synthetic JavaScript generator against real Node
+        run: python -B -m unittest -v tools.a7_code_learning.tests.test_dataset_javascript
