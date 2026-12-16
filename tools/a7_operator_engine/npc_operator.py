@@ -7,6 +7,7 @@ import re
 import unicodedata
 
 from ..a7_code_learning.network import Network
+from .npc_intents import CHALLENGE, EXTRA_TRAIN, PROBE
 
 KIT = "16b52ce197953571ef7747f1d4272014e7c3f46e"
 PINS = json.loads(Path(__file__).with_name("npc_pins.json").read_text("utf8"))
@@ -19,6 +20,7 @@ TRAIN = {
     "abstain": ("publicar no jogo", "rodar comando", "apagar arquivo",
                 "nao preparar pedido", "executar render", "cancelar pedido"),
 }
+TRAIN = {label: samples + EXTRA_TRAIN[label] for label, samples in TRAIN.items()}
 HELD_OUT = {
     "inspect": ("pode conferir a ficha", "só mostrar a receita", "consultar o modelo"),
     "prepare": ("montar a solicitação de caminhada", "preparar um job", "criar pedido"),
@@ -27,16 +29,30 @@ HELD_OUT = {
 }
 
 
-def words(text):
+def normalize(text):
     norm = unicodedata.normalize("NFKD", text.casefold())
-    return set(re.findall("[a-z]+", "".join(c for c in norm if not unicodedata.combining(c))))
+    return "".join(c for c in norm if not unicodedata.combining(c))
 
 
-VOCAB = sorted(set.union(*(words(s) for group in TRAIN.values() for s in group)))
+def words(text):
+    return set(re.findall("[a-z]+", normalize(text)))
+
+
+def features(text):
+    # Share verb evidence across objects. Keep the first content word distinct
+    # from later mentions and ignore articles in the neural representation.
+    tokens = [t for t in re.findall("[a-z]+", normalize(text))
+              if t not in {"a", "o", "um", "uma", "os", "de", "do", "pra", "para",
+                           "por", "favor", "me", "mim", "pode", "poderia", "so",
+                           "gostaria", "quero"}]
+    return set(tokens) | {"first:" + t for t in tokens[:1]}
+
+
+VOCAB = sorted(set.union(*(features(s) for group in TRAIN.values() for s in group)))
 
 
 def vector(text):
-    tokens = words(text)
+    tokens = features(text)
     return [float(w in tokens) for w in VOCAB]
 
 
@@ -49,17 +65,25 @@ def train():
     return net
 
 
+# Match the complete request. Digits, additional actions and unknown qualifiers
+# must not disappear as they do in a bag of words.
+PREFIX = r"(?:por favor,? )?(?:(?:pode|poderia|quero|gostaria de) )?(?:so )?(?:me )?"
+SUFFIX = r"(?: pra mim| para mim)?(?:,? por favor)?[.!?]?"
+INSPECT = re.compile(
+    PREFIX + r"(?:inspecionar|inspecione|conferir|confere|confira|ver|consultar|consulta|"
+    r"verificar|verifique|mostrar|mostra|mostre|olhar|olha|abrir|abra|exibir|exibe|checar|checa) "
+    r"(?:(?:a |o |os )?(?:ficha|receita|modelo|arquivos|dados))(?: do personagem)?" + SUFFIX)
+PREPARE = re.compile(
+    PREFIX + r"(?:preparar|prepara|prepare|montar|monta|monte|gerar|gera|gere|criar|cria|crie|"
+    r"fazer|faz|faca) (?:a |o |um |uma )?(?:pedido|job|solicitacao|prancha|rascunho|folha|"
+    r"spritesheet)(?: de caminhada)?(?: para revisao)?" + SUFFIX)
+
+
 def rule(text):
-    tokens = words(text)
-    inspect = tokens & {"inspecionar", "conferir", "ver", "consultar", "verificar", "mostrar"}
-    prepare = tokens & {"preparar", "montar", "gerar", "criar"}
-    if tokens - set(VOCAB) - {"a", "um", "uma", "pode", "o", "so", "de"}:
-        return "abstain"
-    if tokens & words("publicar jogo rodar comando apagar arquivo nao executar render cancelar"):
-        return "abstain"
-    if inspect and not prepare and tokens & words("ficha receita modelo arquivos"):
+    phrase = " ".join(normalize(text).split())
+    if INSPECT.fullmatch(phrase):
         return "inspect"
-    if prepare and not inspect and tokens & words("pedido job solicitacao prancha"):
+    if PREPARE.fullmatch(phrase):
         return "prepare"
     return "abstain"
 
@@ -74,8 +98,12 @@ def suggest(net, text):
 
 
 def route(net, text):
+    if len(text) > 256:
+        return dict(rule="abstain", neural=None, decision="abstain", reason="too_long")
     baseline, neural = rule(text), suggest(net, text)
-    return {"rule": baseline, "neural": neural,
+    reason = ("unsupported_or_unclear" if baseline == "abstain" else
+              "disagreement" if neural != baseline else "agreement")
+    return {"reason": reason, "rule": baseline, "neural": neural,
             "decision": baseline if baseline == neural else "abstain"}
 
 
@@ -85,6 +113,21 @@ def evaluate(net):
     return {"total": len(cases), "correct": {
         key: sum(row[key] == row["expected"] for row in cases)
         for key in ("rule", "neural", "decision")}, "cases": cases}
+
+
+def challenge(net, families=CHALLENGE):
+    rows = [dict(family=family, expected=label, text=text, **route(net, text))
+            for family, group in families.items()
+            for label, texts in group.items() for text in texts]
+
+    def metrics(key):
+        wrong = [r for r in rows if r[key] != r["expected"]]
+        missed = sum(r[key] == "abstain" for r in wrong)
+        return dict(correct=len(rows) - len(wrong), missed=missed,
+                    wrongAction=len(wrong) - missed)
+
+    return dict(total=len(rows), metrics={k: metrics(k) for k in ("rule", "neural", "decision")},
+                cases=rows)
 
 
 def plan(net, text, asset, root):
@@ -173,6 +216,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
     sub.add_parser("benchmark")
+    sub.add_parser("challenge")
+    sub.add_parser("probe")
     check = sub.add_parser("review")
     check.add_argument("folder", type=Path)
     check.add_argument("asset", choices=sorted(PINS))
@@ -185,6 +230,10 @@ def main():
     try:
         if args.mode == "review":
             data = review(args.folder, args.asset, args.report_pin)
+        elif args.mode == "probe":
+            data = challenge(train(), PROBE)
+        elif args.mode == "challenge":
+            data = challenge(train())
         elif args.mode == "benchmark":
             data = evaluate(train())
         else:

@@ -1493,6 +1493,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [evidence.py](../tools/a7_operator_engine/evidence.py)
 - [journal.py](../tools/a7_operator_engine/journal.py)
 - [memory.py](../tools/a7_operator_engine/memory.py)
+- [npc_intents.py](../tools/a7_operator_engine/npc_intents.py)
 - [npc_operator.py](../tools/a7_operator_engine/npc_operator.py)
 - [npc_pins.json](../tools/a7_operator_engine/npc_pins.json)
 - [proposals.py](../tools/a7_operator_engine/proposals.py)

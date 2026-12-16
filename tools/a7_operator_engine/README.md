@@ -651,13 +651,41 @@ python -m tools.a7_operator_engine.npc_operator plan "$A7_CH_ROOT" aela "prepara
 python -m unittest tools.a7_operator_engine.tests.test_npc_operator
 ```
 
-A rede Network de a7_code_learning é treinada em memória com 18 frases
-autorais em português, em CPU, sem pesos publicados. Os 12 casos separados
-medem somente intenção em vocabulário restrito. No ensaio local com NumPy
-2.3.5, regras 12/12, rede 11/12, consenso 12/12. A rede sugeriu preparar
-ao receber “conferir e preparar pedido”. A regra bloqueou. Não há ganho
-demonstrado sobre regras nem evidência de autonomia fora desse conjunto.
-A rede não avalia pixels. Não usar como autorização.
+A rede Network de a7_code_learning usa CPU, 72 frases autorais em português
+e treino em memória. A representação distingue a primeira palavra de conteúdo
+e ignora artigos e expressões de cortesia. A regra exige correspondência
+da frase inteira. O operador só propõe a ação quando ambos concordam.
+O campo reason registra agreement, disagreement, unsupported_or_unclear ou
+too_long (acima de 256 caracteres). O operador não avalia pixels com a rede.
+O resultado não concede permissão de execução.
+
+### Avaliação de intenções em CPU
+
+```sh
+python -m tools.a7_operator_engine.npc_operator challenge
+python -m tools.a7_operator_engine.npc_operator probe
+```
+
+O comando benchmark preserva as 12 frases anteriores. O conjunto challenge
+foi usado durante o desenvolvimento e virou teste de regressão. O probe
+foi escrito após os ajustes e inclui sinônimos fora da gramática. Todos
+os exemplos são sintéticos, com sobreposição de vocabulário e de estruturas.
+Amostras pequenas do mesmo autor não estimam desempenho em produção.
+
+| Conjunto | Consenso anterior bb8b6fc | Regra atual | Rede atual | Consenso atual |
+|---|---:|---:|---:|---:|
+| benchmark | 12/12 | 12/12 | 11/12 | 12/12 |
+| challenge | 18/48 | 48/48 | 30/48 | 48/48 |
+| probe | 12/24 | 18/24 | 13/24 | 18/24 |
+
+Em challenge as seis ações indevidas anteriores caíram para zero no
+consenso. Em probe, das 12 frases válidas, seis foram atendidas e seis
+recusadas (missed). As outras 12 pediam abstenção e foram recusadas.
+A rede isolada piorou no probe de 19/24 para 13/24, com ações indevidas
+(wrongAction) de quatro para nove. O consenso não superou as regras.
+Manter o modelo experimental, sem promoção. Para nova avaliação, reservar
+famílias inéditas e medir pedidos legítimos atendidos separadamente das
+recusas corretas. Não ajustar parâmetros para maximizar o probe.
 
 O manifesto npc_pins.json registra SHA-256 dos 66 arquivos produzidos por
 tools/terrania/npc_handoffs.py do CH com os 33 moradores. Conferir com

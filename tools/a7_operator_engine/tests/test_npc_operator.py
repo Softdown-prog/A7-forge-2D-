@@ -119,3 +119,53 @@ class CatalogTest(unittest.TestCase):
             result = op.plan(net, "preparar pedido", asset, os.environ["A7_CH_ROOT"])
             self.assertEqual(result["recipe"]["assetId"], asset)
             self.assertEqual(result["candidate"]["assetId"], asset)
+
+
+class IntentEvaluationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.net = op.train()
+
+    def test_separate_phrases(self):
+        seen = set()
+        for group in (op.TRAIN, op.HELD_OUT, *op.CHALLENGE.values(), *op.PROBE.values()):
+            for texts in group.values():
+                for text in texts:
+                    key = " ".join(op.normalize(text).split())
+                    self.assertNotIn(key, seen)
+                    seen.add(key)
+        self.assertEqual(sum(map(len, op.TRAIN.values())), 72)
+
+    def test_legacy_commands(self):
+        self.assertEqual(op.evaluate(self.net)["correct"]["decision"], 12)
+
+    def test_informal_requests(self):
+        for text, intent in (("me mostra a ficha", "inspect"),
+                             ("monta uma prancha pra mim", "prepare"),
+                             ("PODERIA GERAR UM RASCUNHO?", "prepare")):
+            with self.subTest(text=text):
+                self.assertEqual(op.route(self.net, text)["decision"], intent)
+
+    def test_reject_partial_matches_despite_neural_suggestion(self):
+        with patch.object(op, "suggest", return_value="prepare"):
+            for text in ("preparar pedido 2", "pedido preparar", "preparar pedido /",
+                         "montar job depois", "não preparar pedido", "montar job e ver ficha"):
+                result = op.route(self.net, text)
+                self.assertEqual(result["decision"], "abstain")
+                self.assertEqual(result["reason"], "unsupported_or_unclear")
+
+    def test_input_limit_before_inference(self):
+        with patch.object(op, "suggest", side_effect=AssertionError):
+            self.assertEqual(op.route(self.net, "x" * 257)["reason"], "too_long")
+
+    def test_counts_and_no_wrong_action(self):
+        for families, expected in ((op.CHALLENGE, 48), (op.PROBE, 24)):
+            data = op.challenge(self.net, families)
+            self.assertEqual(data["total"], expected)
+            for key, scores in data["metrics"].items():
+                self.assertEqual(sum(scores.values()), expected)
+                actions = [r for r in data["cases"] if r[key] not in ("abstain", r["expected"])]
+                self.assertEqual(len(actions), scores["wrongAction"])
+            self.assertEqual(data["metrics"]["decision"]["wrongAction"], 0)
+            self.assertGreaterEqual(data["metrics"]["decision"]["correct"],
+                                    48 if families is op.CHALLENGE else 18)
