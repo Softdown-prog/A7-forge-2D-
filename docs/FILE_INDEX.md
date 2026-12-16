@@ -1643,3 +1643,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_forge_lm_training.py` — fixtures das 20 linguagens, seleção clean, permutação, retomada, limites e CLI.
 - `tools/a7_code_learning/forge_lm_inference.py` — carregamento de checkpoints com pin, amostragem causal, máscara UTF-8, CLI de continuação e diálogo experimental.
 - `tools/a7_code_learning/tests/test_forge_lm_inference.py` — distribuição, UTF-8, orçamento, histórico e carregamento de checkpoint sintético.
+- `tools/a7_code_learning/curriculum.py` — corpus pt-BR didático separado, fórmulas exatas, famílias/splits, manifesto pinado e gate de revisão humana.
+- `tools/a7_code_learning/curriculum_knowledge.py` — lições originais introdutórias de português, Git, GitHub, Windows e ferramentas.
+- `tools/a7_code_learning/instruction_data.py` — janelas causais de diálogo e perda supervisionada somente em respostas.
+- `tools/a7_code_learning/tests/test_curriculum.py` — capacidade, oráculos, cobertura, integridade, revisão e máscara de respostas.
