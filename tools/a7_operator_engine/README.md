@@ -821,3 +821,40 @@ continuar após complete use `replan TOKEN "repita para Mira"`. O contexto vem
 da última ação concluída, inclusive inspeções, e não de propostas pendentes.
 Não repete jobs já preparados na sessão. O comando status permite revisar
 o novo plano antes de avançar. Falhas na interpretação preservam a fila.
+
+### Sexto ciclo · diagnóstico e integração supervisionada CH V2
+
+Após concluir as etapas da sessão, consulte diagnose. O seletor determinístico
+prioriza falhas, depois a próxima etapa, pedidos ainda não preparados para
+exportação, resultados pendentes e vistas com alertas. As sugestões de
+inspeção são orientações ao operador. Não executam correções nem treinam
+a rede. Casos desconhecidos requerem revisão. O identificador histórico
+de candidate nunca deve ser enviado como pedido novo.
+
+```sh
+python -m tools.a7_operator_engine.npc_session ~/a7.db diagnose
+python -m tools.a7_operator_engine.npc_session ~/a7.db stage TOKEN aela
+python -m tools.a7_operator_engine.npc_session ~/a7.db request aela
+python -m tools.a7_operator_engine.npc_session ~/a7.db receive NOVO_TOKEN aela DIRETORIO SHA256
+```
+
+stage relê os arquivos conferidos e grava uma única solicitação por NPC
+na outbox do SQLite. request imprime somente o JSON V2 para transferência
+supervisionada, com jobId específico da sessão. O nome está em filename.
+O operador externo deve validar no CH com bake_request.py antes de enviar.
+Nenhum push, disparo de workflow ou render acontece aqui.
+
+receive exige o diretório estável de saída e o SHA-256 de artifact-manifest.json
+obtido de fonte independente confiável. Confere contrato, job, NPC, kit,
+layout, hashes e tamanhos de report.json, PNG, preflight e auditoria, seguido
+da revisão local existente. O manifesto não comprova sozinho a procedência
+da execução ou os hashes da receita usada. Não valida frames individuais.
+A saída permanece candidata. complete descreve a fila local. A conclusão
+da importação aparece em outbox por NPC no campo review.
+
+Em bridge_blocked use diagnose, corrija a origem e repita a mesma operação
+com a revisão atual. Falhas de execução retornam código 1 na CLI. Não há
+repetição automática. Para reproduzir o teste opcional, A7_AELA_OUTPUT deve
+apontar ao diretório histórico results/aela.npc-v2.001 de terrania-bake-output.
+O teste verifica a rejeição do job antigo e usa uma cópia com metadados
+simulados para testar a importação, sem iniciar nova renderização.

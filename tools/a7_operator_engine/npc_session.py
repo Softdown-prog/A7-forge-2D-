@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
-from . import npc_context as ctx
+from . import npc_context as ctx, npc_bridge as bridge
 
 COMMANDS = {"inspect": "ver ficha", "prepare": "preparar pedido"}
 
@@ -42,6 +42,7 @@ def advance(state):
         if proposal["decision"] != action or proposal["sha256"] != step["pins"]:
             raise ValueError("Proposal mismatch")
     except (OSError, ValueError) as error:
+        state["diagnosis"] = bridge.diagnose(error, "step")
         state["failure"] = str(error)
         state["status"] = "blocked"
         return
@@ -62,10 +63,12 @@ def revise(state, turns):
     else:
         raise ValueError("Provide replacement instructions")
     state.pop("failure", None)
+    state.pop("diagnosis", None)
     state["status"] = "waiting"
 
 
-def session(db, command, *, root=None, turns=None, asset=None, expected=None):
+def session(db, command, *, root=None, turns=None, asset=None, expected=None,
+            folder=None, pin=None):
     """One private SQLite file per session. The caller supplies the reviewed digest."""
     path = Path(db).absolute()
     if path.is_symlink():
@@ -94,12 +97,46 @@ def session(db, command, *, root=None, turns=None, asset=None, expected=None):
             if not row:
                 raise ValueError("Empty session")
             state = json.loads(row[0])
+            if command == "diagnose":
+                return bridge.recommend(state)
+            if command == "request":
+                if asset not in state.get("outbox", {}):
+                    raise ValueError("No staged request")
+                return state["outbox"][asset]["request"]
             if command == "status":
                 return dict(state, token=digest(state))
             if expected != digest(state):
                 raise ValueError("Review latest snapshot before proceeding")
             if command == "step" and state["status"] == "waiting":
                 advance(state)
+            elif command in ("stage", "receive") and state["status"] in ("complete", "bridge_blocked"):
+                if state["status"] == "bridge_blocked":
+                    issue = state["diagnosis"]
+                    if (issue["phase"], issue["asset"]) != (command, asset):
+                        raise ValueError("Resolve the pending bridge failure first")
+                jobs = state.get("outbox", {})
+                if command == "stage" and (asset in jobs or not any(
+                        r["asset"] == asset and r["action"] == "prepare" for r in state["done"])):
+                    raise ValueError("Expected one unstaged preparation")
+                if command == "receive" and "review" in jobs.get(asset, {}):
+                    raise ValueError("Already reviewed")
+                if asset not in ctx.op.PINS:
+                    raise ValueError("Unknown asset")
+                if command == "receive" and asset not in state.get("outbox", {}):
+                    raise ValueError("No staged request")
+                try:
+                    if command == "stage":
+                        bridge.stage(state, asset)
+                    else:
+                        bridge.receive(state["outbox"][asset], folder, pin)
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                    state["status"] = "bridge_blocked"
+                    state["diagnosis"] = dict(bridge.diagnose(error, command), asset=asset)
+                    state["failure"] = str(error)
+                else:
+                    state["status"] = "complete"
+                    state.pop("failure", None)
+                    state.pop("diagnosis", None)
             elif command == "replan":
                 revise(state, turns)
             else:
@@ -119,12 +156,25 @@ def main():
     start.add_argument("--asset", choices=sorted(ctx.op.PINS))
     sub.add_parser("status")
     sub.add_parser("history")
+    sub.add_parser("diagnose")
+    sub.add_parser("request").add_argument("asset")
+    for command in ("stage", "receive"):
+        tool = sub.add_parser(command)
+        tool.add_argument("expected")
+        tool.add_argument("asset")
+        if command == "receive":
+            tool.add_argument("folder", type=Path)
+            tool.add_argument("pin")
     sub.add_parser("step").add_argument("expected")
     revise_parser = sub.add_parser("replan")
     revise_parser.add_argument("expected")
     revise_parser.add_argument("turns", nargs="*")
     try:
-        print(json.dumps(session(**vars(parser.parse_args())), indent=2, ensure_ascii=False))
+        args = parser.parse_args()
+        result = session(**vars(args))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        if args.command in ("step", "stage", "receive") and result.get("failure"):
+            raise SystemExit(1)
     except (ValueError, OSError, sqlite3.Error) as error:
         parser.error(str(error))
 
