@@ -13,6 +13,7 @@ from .languages import PROFILES, diagnostic
 from .dataset_pascal import with_oracle
 from .project_checks import project_command
 from .web_checks import WEB_CHECK
+from .framework_checks import ANGULAR_CHECK
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
@@ -66,10 +67,15 @@ sys.exit(0 if rows == json.loads(expected) else 42)
 """
 
 
-def command(language, files, behavior=False, project=False):
+def command(language, files, behavior=False, project=False, *, framework=None):
     ext, tool, *_ = PROFILES[language]
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
+    if framework is not None:
+        require(framework == "angular" and language == "typescript" and not project
+                and list(files) == ["sample.ts"], "unsupported framework validation")
+        return ["/usr/local/bin/node", "-e", ANGULAR_CHECK,
+                "behavior" if behavior else "compile", "./sample.ts"]
     if language in ("swift", "assembly"):
         require(not project and len(files) == 1, "single native source required")
     if language in ("html", "css"):
@@ -131,18 +137,20 @@ class Validator:
     allowed: frozenset
     docker: str = supervisor.DOCKER
 
-    def check(self, language, sources, *, test=None, tsconfig=None, project_entry=None):
+    def check(self, language, sources, *, test=None, tsconfig=None, project_entry=None, framework=None):
         self.policy.validate()
         require(project_entry is None or (test is not None and tsconfig is None),
                 "project entry requires a behavior test")
-        capability = language + (".project_behavior" if project_entry is not None else
+        require(framework is None or (framework == "angular" and language == "typescript"
+                and project_entry is None and tsconfig is None), "invalid framework check")
+        capability = (framework or language) + (".project_behavior" if project_entry is not None else
                                  ".behavior" if test is not None else
                                  ".project" if tsconfig is not None else ".compile")
         require(capability in self.allowed, "check not granted")
         require(test is None or tsconfig is None, "ambiguous check")
         data = dict(sources)
         argv = (project_command(language, list(data), project_entry) if project_entry is not None
-                else command(language, list(data), test is not None, tsconfig is not None))
+                else command(language, list(data), test is not None, tsconfig is not None, framework=framework))
         if tsconfig is not None:
             # Admin chooses a strict, closed project config, never plugins or extends.
             require(tsconfig in ("ES2020", "ES2022"), "unsupported TS project")
@@ -193,7 +201,11 @@ class Validator:
                 if removed["code"] != 0 or removed["stdout"].strip() != cid.encode():
                     raise supervisor.Blocked("reconcile " + cid)
             streams = observed["stdout"] + observed["stderr"]
+            output = streams.decode(errors="replace")
+            issue = diagnostic(language, output) if status is False else None
+            if framework == "angular" and status is False and re.search(r"\bNG5002\b", output):
+                issue = "NG5002"
             return dict(capability=capability, passed=status, reason=reason, exit_code=observed["code"],
                         input_sha256=digest(canonical(data)), output_sha256=digest(streams),
-                        diagnostic=diagnostic(language, streams.decode(errors="replace")) if status is False else None,
+                        diagnostic=issue,
                         image=self.policy.image_id, seconds=time.monotonic()-start, removed=True)

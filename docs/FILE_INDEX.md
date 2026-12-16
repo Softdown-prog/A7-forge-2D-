@@ -1578,6 +1578,19 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [a7_code_learning/tests/test_project_profile.py](../tools/a7_code_learning/tests/test_project_profile.py)
 - [a7_code_learning/validation.py](../tools/a7_code_learning/validation.py)
 
+- [a7_code_learning/dataset_angular.py](../tools/a7_code_learning/dataset_angular.py)
+- [a7_code_learning/dataset_flask_jinja.py](../tools/a7_code_learning/dataset_flask_jinja.py)
+- [a7_code_learning/dataset_node_rest.py](../tools/a7_code_learning/dataset_node_rest.py)
+- [a7_code_learning/framework_checks.py](../tools/a7_code_learning/framework_checks.py)
+- [a7_code_learning/framework_image/Dockerfile](../tools/a7_code_learning/framework_image/Dockerfile)
+- [a7_code_learning/framework_image/package-lock.json](../tools/a7_code_learning/framework_image/package-lock.json)
+- [a7_code_learning/framework_image/package.json](../tools/a7_code_learning/framework_image/package.json)
+- [a7_code_learning/framework_image/requirements.txt](../tools/a7_code_learning/framework_image/requirements.txt)
+- [a7_code_learning/tests/test_framework_angular.py](../tools/a7_code_learning/tests/test_framework_angular.py)
+- [a7_code_learning/tests/test_framework_forge.py](../tools/a7_code_learning/tests/test_framework_forge.py)
+- [a7_code_learning/tests/test_framework_node.py](../tools/a7_code_learning/tests/test_framework_node.py)
+- [a7_code_learning/tests/test_framework_python.py](../tools/a7_code_learning/tests/test_framework_python.py)
+
 ## tools/a7_operator_engine · análise de alternativas
 
 - [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)

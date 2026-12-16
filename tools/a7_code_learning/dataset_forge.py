@@ -9,6 +9,7 @@ from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
 from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c, dataset_cpp
 from . import dataset_multilang, dataset_extra, dataset_pascal, dataset_shell, dataset_lua, dataset_web, dataset_native
+from . import dataset_angular, dataset_flask_jinja, dataset_node_rest
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -20,7 +21,12 @@ FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 SINGLE = {**dict.fromkeys(dataset_native.TEMPLATES, dataset_native), **dict.fromkeys(dataset_web.TEMPLATES, dataset_web), "lua": dataset_lua, **dict.fromkeys(dataset_shell.TEMPLATES, dataset_shell), "pascal": dataset_pascal, "javascript": dataset_javascript, "c": dataset_c, "cpp": dataset_cpp,
           **dict.fromkeys(dataset_extra.TEMPLATES, dataset_extra),
           **dict.fromkeys(dataset_multilang.TEMPLATES, dataset_multilang)}
-PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", *SINGLE)
+FRAMEWORKS = {"angular": "typescript", "flask": "python", "jinja2": "python",
+              "nodejs": "javascript", "rest-api": "javascript"}
+FRAMEWORK_GENERATORS = {**dict.fromkeys(dataset_angular.TEMPLATES, dataset_angular),
+                        **dict.fromkeys(dataset_flask_jinja.TEMPLATES, dataset_flask_jinja),
+                        **dict.fromkeys(dataset_node_rest.TEMPLATES, dataset_node_rest)}
+PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", *SINGLE, *FRAMEWORK_GENERATORS)
 SYNTAX = {"swift": "error:", "assembly": "Error:", "html": "A7HtmlSyntax:", "css": "A7CssSyntax:", "lua": "<name>", "bash": "syntax error", "powershell": "A7ParserError:", "pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
           "python": "SyntaxError", "javascript": "SyntaxError", "typescript": "TS1005",
           "rust": "error", "go": "syntax error", "java": "error:", "c": "error:", "cpp": "error:"}
@@ -29,6 +35,9 @@ SYNTAX = {"swift": "error:", "assembly": "Error:", "html": "A7HtmlSyntax:", "css
 def programs(variants, profile="pilot"):
     require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
+    if profile in FRAMEWORK_GENERATORS:
+        yield from FRAMEWORK_GENERATORS[profile].programs(variants, profile)
+        return
     if SINGLE.get(profile) in (dataset_multilang, dataset_extra, dataset_shell, dataset_web, dataset_native):
         yield from SINGLE[profile].programs(variants, profile)
         return
@@ -78,12 +87,13 @@ def programs(variants, profile="pilot"):
         yield from advanced_programs(variants)
 
 
-def _check(validator, program, source, *, behavior, passed):
+def _check(validator, program, source, *, behavior, passed, profile="pilot"):
     path = "sample." + PROFILES[program.language][0]
-    report = validator.check(program.language, {path: source}, test=program.test if behavior else None)
+    options = {"framework": "angular"} if profile == "angular" else {}
+    report = validator.check(program.language, {path: source}, test=program.test if behavior else None, **options)
     require(report["passed"] is passed and report["reason"] == "completed"
             and report["removed"] is True, "inconclusive or unexpected verification")
-    if program.language in ("cpp", "pascal", "lua", "html", "css", "swift", "assembly", *dataset_shell.TEMPLATES, *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES) and behavior and not passed:
+    if (profile in FRAMEWORKS or program.language in ("cpp", "pascal", "lua", "html", "css", "swift", "assembly", *dataset_shell.TEMPLATES, *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES)) and behavior and not passed:
         require(report.get("exit_code") == 42, f"expected {program.language} oracle failure")
     return report
 
@@ -101,21 +111,25 @@ def records(validator, variants, revision, approval, *, profile="pilot"):
         yield from dataset_chains.records(validator, variants, revision, approval)
         return
     review = dict(reviewer=approval["reviewer"], approved=True)
+    framework_options = {"profile": profile} if profile in FRAMEWORKS else {}
     for program in programs(variants, profile):
         ext, tool, *_ = PROFILES[program.language]
         path = "sample." + ext
-        clean = [_check(validator, program, program.clean, behavior=False, passed=True),
-                 _check(validator, program, program.clean, behavior=True, passed=True)]
+        clean = [_check(validator, program, program.clean, behavior=False, passed=True, **framework_options),
+                 _check(validator, program, program.clean, behavior=True, passed=True, **framework_options)]
         for category, text in (("clean", program.clean), ("syntax", program.syntax), ("logic", program.logic)):
             reports = clean if category == "clean" else [_check(validator, program, text, behavior=False,
-                                                                   passed=category == "logic")]
+                                                                   passed=category == "logic", **framework_options)]
             if category == "syntax":
-                require(reports[0]["diagnostic"] == SYNTAX[program.language],
+                wanted = (SYNTAX[program.language], "NG5002") if profile == "angular" else (SYNTAX[program.language],)
+                require(reports[0]["diagnostic"] in wanted,
                         "unexpected syntax diagnostic")
             if category == "logic":
-                reports.append(_check(validator, program, text, behavior=True, passed=False))
+                reports.append(_check(validator, program, text, behavior=True, passed=False, **framework_options))
             evidence = dict(schema="A7_CODE_FORGE_EVIDENCE_V1", family=program.family, index=program.index,
                             category=category, test=program.test, reference=clean, observed=reports)
+            if profile in FRAMEWORKS:
+                evidence["forge_profile"] = profile
             labels = dict(classification="valid" if category == "clean" else "invalid", diagnosis=category, tool=tool)
             if category != "clean":
                 labels["patch"] = program.clean
@@ -165,13 +179,15 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
             families += len(ADVANCED_FAMILIES)
         if profile == "projects":
             families = len(dataset_projects.FAMILIES)
-        if profile in dataset_native.TEMPLATES:
+        if profile in FRAMEWORK_GENERATORS:
+            families = len(FRAMEWORK_GENERATORS[profile].TEMPLATES[profile])
+        elif profile in dataset_native.TEMPLATES:
             families = len(dataset_native.TEMPLATES[profile])
         elif profile in dataset_web.TEMPLATES:
             families = len(dataset_web.TEMPLATES[profile])
         elif profile in SINGLE:
             families = len(SINGLE[profile].FAMILIES)
-        expected = variants * (3 if profile in SINGLE else 6) * families
+        expected = variants * (3 if profile in SINGLE or profile in FRAMEWORK_GENERATORS else 6) * families
         if profile == "chains":
             expected = variants * 2 * 2 * len(dataset_chains.FAMILIES)
         require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
@@ -206,7 +222,8 @@ def main():
     if multi != a.allow_project_behavior:
         p.error("profiles projects and chains require --allow-project-behavior; other profiles do not use it")
     capabilities = ("compile", "project_behavior") if multi else ("compile", "behavior")
-    languages = (a.profile,) if a.profile in SINGLE else ("python", "typescript")
+    validator_key = "angular" if a.profile == "angular" else FRAMEWORKS.get(a.profile, a.profile)
+    languages = (validator_key,) if a.profile in SINGLE or a.profile in FRAMEWORK_GENERATORS else ("python", "typescript")
     validator = Validator(policy, frozenset(l+"."+k for l in languages for k in capabilities), a.docker)
     print(json.dumps(export(a.directory, validator, a.variants, a.revision,
                             corpus.decode(a.approval.read_bytes()), profile=a.profile), allow_nan=False))

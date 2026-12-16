@@ -1920,3 +1920,46 @@ os pesos atuais.
 Teste: `python -m unittest tools.a7_code_learning.tests.test_learning_readiness`.
 Inclui fixtures Forge com provas simuladas, transferência e recusa
 de lote/checkpoint inválidos; não é a verificação física na VPS.
+
+### Perfis de frameworks: Angular, Flask, REST, Node.js e Jinja2
+
+Os cinco perfis Forge abaixo não adicionam linguagens ao vocabulário do
+modelo. Os registros continuam classificados como TypeScript, Python ou
+JavaScript, com o perfil salvo no manifesto e na evidência. Cada perfil
+tem seis famílias originais (duas por partição), com fontes corretas,
+erros de sintaxe e mutações de comportamento. São **18 exemplos por
+variante por perfil**; variar parâmetros não cria novas famílias.
+
+| `--profile` | Linguagem | Verificação de comportamento |
+| --- | --- | --- |
+| `angular` | TypeScript | Angular 22, compilação AOT com `strictTemplates` e teste de componentes/providers em Node.js; não é um teste visual de navegador. |
+| `flask` | Python | Flask real com cliente de testes, sem porta ou servidor público. |
+| `rest-api` | JavaScript | Contratos de método, status e JSON com Request/Response em memória, sem rede. |
+| `nodejs` | JavaScript | APIs nativas do Node.js, incluindo buffers, streams e eventos. |
+| `jinja2` | Python | Renderização real de templates Jinja2 incorporados à fonte Python. |
+
+O perfil Angular exige as permissões separadas `angular.compile` e
+`angular.behavior` (concedidas apenas pela CLI para esse perfil). As
+outras quatro reutilizam o verificador da linguagem-base e só aceitam
+código 42 para a mutação semântica; erro de importação, timeout e
+dependência indisponível não são evidência de defeito no exemplo.
+O processo do Angular usa configuração fixa do verificador, sem plugins
+ou argumentos vindos do exemplo. Nenhum perfil inicia treino.
+
+A imagem opcional `tools/a7_code_learning/framework_image` instala Node.js,
+Angular e as bibliotecas Python em uma imagem separada para inspeção.
+Construa-a fora das execuções ativas; revise e forneça ao Forge o
+**ID imutável** da imagem, sem instalar ferramentas na VPS principal.
+Exemplo de piloto explícito, com aprovação e revisão fornecidas:
+
+```sh
+python -m tools.a7_code_learning.dataset_forge ./lote-angular \
+  --profile angular --variants 1 --revision "$REV" --approval "$APROVACAO" \
+  --image "$IMAGEM_VALIDADA" --memory-mib 768 --cpus 1 --pids 64 \
+  --tmpfs-mib 128 --timeout 60
+```
+
+O validador já monta apenas a cópia de trabalho em leitura, sem rede.
+A aprovação da imagem e a homologação do lote na VPS são separadas dos
+testes locais. Antes de unir perfis ou usar checkpoints, reaplique o
+gate do Corpus à união; conteúdo repetido entre partições é rejeitado.
