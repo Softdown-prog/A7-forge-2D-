@@ -728,3 +728,16 @@ integral dos 10.080 registros permanecem etapas separadas. LuaJIT, Luau
 e APIs específicas de motores de jogos não são cobertos por esse perfil.
 HTML, CSS, Swift e Assembly serão perfis próprios. Não há início de
 treinamento nem alterações de CI.
+
+### Motor CPU experimental
+
+`cpu_engine.CpuEngine` usa NumPy e a rede existente para executar um número
+explícito de minibatches, com validação das entradas e relatório de perdas.
+É opt-in: o treinador e o lote já em execução não mudam. A paridade inicial
+compara perdas, pesos e estado do otimizador em um exemplo local fixo. Esse
+teste não mede vantagem de qualidade nem homologa outra máquina.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest \
+  tools.a7_code_learning.tests.test_cpu_engine
+```
