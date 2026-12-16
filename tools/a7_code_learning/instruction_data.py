@@ -1,8 +1,23 @@
-"""Prepare role-masked next-token windows for a future instruction trainer."""
+"""Prepare role-masked next-token windows for instruction tuning."""
 import numpy as np
 
 from . import curriculum, tokenizer
 from .tensor_sequence import sequence_cross_entropy
+
+
+SCHEMA = "A7_INSTRUCTION_TRAINING_V1"
+POLICY = "assistant-only-curriculum-v1"
+
+
+def validate_initialization(value):
+    import re
+    if (not isinstance(value,dict) or
+            not (value == {"kind":"scratch"} or
+                 (set(value)=={"kind","sha256","step"} and value["kind"]=="forge-pretrained"
+                  and isinstance(value["sha256"],str) and re.fullmatch("[0-9a-f]{64}",value["sha256"])
+                  and type(value["step"]) is int and value["step"]>0))):
+        raise ValueError("invalid instruction initialization")
+    return value
 
 
 def response_windows(row, *, context):

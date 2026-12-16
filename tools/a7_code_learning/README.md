@@ -1451,3 +1451,290 @@ administração Windows por versão. Acrescentar famílias e revisar
 balanceamento e possíveis vazamentos semânticos antes de treinamento.
 
 Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum`.
+
+### Fase 10B — matemática avançada para computação e geometria 2D
+
+O perfil `advanced` do gerador `curriculum` acrescenta 32 habilidades
+paramétricas em cinco matérias:
+
+- Álgebra (6): equação linear, sistema 2×2, raízes de quadrática
+  fatorada, distributiva, inequação com coeficiente negativo e PA.
+- Funções (6): avaliação afim, zero, inversa, composição, vértice
+  quadrático e função por partes.
+- Matrizes (6): soma, produto, determinante, inversa triangular 2×2,
+  transposta e produto matriz-vetor.
+- Vetores (6): soma, diferença, produto escalar, determinante
+  orientado em 2D, norma euclidiana e projeção.
+- Coordenadas (8): ponto médio, distância, translação, escala em
+  torno de centro, rotação cartesiana, rotação visual em tela
+  com y para baixo, reflexão vertical e composição escala/translação.
+
+As respostas usam inteiros e Fraction, sem dependência de operações
+em ponto flutuante no gerador. Os testes usam álgebra independente,
+NumPy e verificações de identidade, ortogonalidade e matrizes
+homogêneas. As convenções de coordenadas são explícitas no enunciado
+(cartesiano y para cima versus tela y para baixo); isto ensina as
+fórmulas, não substitui a homologação do renderizador Canvas.
+
+Os perfis `basic` (padrão, fase 10A), `advanced` (somente as cinco
+matérias novas) e `combined` (as 13 matérias num único lote) são
+identificados pelo generator do manifesto. Os registros básicos e
+seus manifestos anteriores continuam no contrato original. Registros
+avançados têm generator e origin próprios, mas reaproveitam schema,
+gate de revisão, pins, verificação integral e janelas assistant-only.
+O perfil combined usa ambos os geradores de linhas com namespaces
+de famílias distintos, sem duplicar o conteúdo básico. Não agregue
+lotes sobrepostos: os perfis compartilham registros determinísticos.
+O gate exige revisão humana; o seletor não aprova conteúdo.
+
+Com N variantes para train por habilidade, cada habilidade tem
+max(1, piso(N/8)) variantes para validation e test em intervalos
+numéricos disjuntos. O perfil advanced com N=250 produz 9.984
+registros (8.000/992/992) agrupados em 96 famílias por split.
+O perfil combined com N=250 produz 15.629 registros em 13 matérias,
+incluindo as 29 lições/diálogos originais. A faixa por perfil é
+N=1..1000, assim o combined pode chegar a 62.529 registros.
+São variações algorítmicas, não problemas humanos independentes;
+partilham estruturas de cálculo entre splits, de modo que as métricas
+não representam generalização semântica ampla.
+
+```sh
+python -m tools.a7_code_learning.curriculum --profile advanced \
+  --output "$NEW_CURRICULUM" --variants 250 --license CC0-1.0 \
+  --reviewer curriculum-preview
+```
+
+O exemplo não aprova, não treina e não promove. O runner de instruction
+tuning ainda é uma etapa futura; a fase 8 continua sendo pretraining
+next-token sobre código clean. Revisar o conteúdo, balancear matérias
+e homologar desempenho/memória na VPS antes do fine-tuning. Matrizes
+gerais de ordem maior, transformações afins arbitrárias, derivadas,
+probabilidade e estatística ainda não estão incluídas.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_advanced`.
+
+### Fase 10C — STEM aplicado, física, curvas e animação procedural
+
+O perfil `applied` acrescenta 32 habilidades paramétricas, divididas
+em seis novas matérias:
+
+- Probabilidade (5): evento simples, complemento, independência,
+  retirada sem reposição e probabilidade condicional.
+- Estatística (5): média, mediana, moda, variância populacional e
+  média ponderada.
+- Cálculo (6): limites contínuo/removível, derivadas de potência,
+  produto e cadeia, e integral definida de função afim.
+- Física (6): movimento uniforme, posição/velocidade com aceleração
+  constante, aceleração média, força resultante e energia cinética.
+- Geometria computacional (5): orientação 2D cartesiana, interseção
+  AABB, inclusão em retângulo, área por fórmula do cadarço e
+  interseção de segmentos horizontais/verticais. Os exemplos usam
+  intervalos fechados: tocar a borda conta como interseção.
+- Animação (5): interpolação linear de posições, Bézier quadrática
+  e cúbica, smoothstep e algoritmo de De Casteljau.
+
+O gerador usa inteiros e Fraction. Os testes independentes usam
+combinações, statistics, polinômios NumPy, cinemática por velocidade
+média, matrizes/determinantes e De Casteljau para conferir a avaliação
+das curvas. As unidades de física e as convenções de eixos são
+explícitas. Trata-se de exercícios didáticos; não implementa um
+motor de física, colisões gerais, integrador numérico ou renderização.
+
+O perfil `full` reúne os 19 assuntos, preservando a identidade e
+ordem dos registros antigos dos perfis basic, advanced e combined.
+Aplicado tem identificador de generator/origem próprio; full tem
+gerador de manifesto próprio. A validação reconstrói cada registro
+e exige pin e aprovação humana como antes. Os registros são
+compatíveis com as janelas supervisionadas da fase 10A.
+Com N=250, applied contém 9.984 exemplos (8.000 train, 992 validation,
+992 test), enquanto full contém 25.613 (20.515/2.549/2.549).
+No teto N=1.000, full comporta 102.529 registros, incluindo 29
+lições/diálogos estáticos. A quantidade de variações algorítmicas
+não equivale à diversidade de problemas independentes; é preciso
+equilibrar as matérias e expandir conteúdo não matemático.
+Não combine lotes sobrepostos de perfis sem deduplicação.
+
+Prévia sem aprovação ou treino:
+
+```sh
+python -m tools.a7_code_learning.curriculum --profile applied \
+  --output "$NEW_CURRICULUM" --variants 250 --license CC0-1.0 \
+  --reviewer curriculum-preview
+```
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_applied`.
+Ainda faltam, entre outras habilidades: distribuições estatísticas
+mais amplas, integrais gerais, física com vetores e colisões não
+axiais, interseção geral de segmentos, Bézier com controles livres
+e parâmetros de extremidade. O runner de instruction tuning está na
+fase 11; revisão humana, avaliação semântica e homologação VPS continuam pendentes.
+Nenhum treinamento ou renderização é acionado pelo gerador.
+
+### Fase 10D — fundamentos de informática e ferramentas operacionais
+
+O perfil `computing` acrescenta oito matérias, com 24 habilidades
+paramétricas de cálculo/estado e 41 lições estáticas originais, além
+de quatro diálogos de dois turnos. As lições de GitHub CLI e operação
+de sistemas são curadas: não inflamos a quantidade trocando apenas
+nomes de repositórios ou contêineres.
+
+- Linux: caminhos de diretórios (sem links simbólicos), contagem de
+  novas linhas, permissões, espaço em disco e consulta de processos.
+- Windows: caminhos do CMD moderno, unidades de armazenamento,
+  tasklist, ipconfig, PowerShell e cuidados com sistemas antigos.
+- Git: histórico ahead/behind, árvore de trabalho versus índice,
+  fetch, diff, remotos e resolução responsável de conflitos.
+- GitHub: gh pr view/checks, gh issue list, gh run list e gh api GET
+  com acesso autorizado; distinguir leitura de alterações.
+- Docker: portas host/contêiner, MiB/bytes, inspeção de estado/logs,
+  imagens/volumes e revisão de recursos antes de uma remoção.
+- Redes: endereço de rede/broadcast, máscara, associação e intervalo
+  de hosts IPv4 (/24 a /28 em endereços privados), DNS, TCP/UDP,
+  HTTPS, loopback e diagnóstico não invasivo.
+- Bancos de dados: cinco exercícios SQLite de resultado de consulta
+  e rollback, chaves, índices, parâmetros, transações PostgreSQL e
+  distinção entre Redis e bancos relacionais.
+- Algoritmos: busca binária, ordenação estável, FIFO/LIFO, BFS,
+  contagem de iterações, complexidade e casos de borda.
+
+As variantes são estados hipotéticos, não comandos executados por
+um agente. Os testes usam operações matemáticas e algoritmos
+independentes, SQLite exclusivamente em memória e, se disponível,
+Git em repositório temporário sem remotos, hooks ou credenciais.
+Nenhum comando do material é executado automaticamente. A
+compatibilidade exata do CMD/PowerShell por versão, Docker,
+GitHub CLI/API e infraestrutura real ainda precisa de homologação
+separada. A parte Windows histórica continua introdutória no
+perfil basic; não se recomenda utilizar sistemas sem suporte
+em rede pública. Não ensinar a remover indiscriminadamente
+containers, volumes, arquivos ou reescrever histórico.
+
+Perfil `complete`: agrega o perfil full anterior e computing, com
+24 matérias únicas (Windows, Git e GitHub já existiam) e 106
+habilidades parametrizadas no total, além de 74 registros curados
+(29 anteriores e 45 novos). Todos os geradores/manifestos antigos
+permanecem idênticos; os novos têm identificadores próprios e
+usam o gate de revisão humana, SHA-256, deduplicação de prompts,
+splits por família e janelas de resposta supervisionada existentes.
+Com N=333, computing contém 10.005 registros (8.021/992/992) e
+complete contém 44.064 (35.342/4.361/4.361). Capacidade configurável
+máxima de complete: 132.574 registros (N=1000), não um corpus
+de produção homologado. O perfil computing possui só sete
+registros GitHub curados; assim como outros assuntos conceituais,
+requer expansão genuína e balanceamento antes de fine-tuning.
+Não agregue perfis sobrepostos sem uma política de deduplicação.
+
+Prévia sem aprovação ou treinamento:
+
+```sh
+python -m tools.a7_code_learning.curriculum --profile computing \
+  --output "$NEW_CURRICULUM" --variants 333 --license CC0-1.0 \
+  --reviewer curriculum-preview
+```
+
+Referências oficiais para revisão das lições (redação original):
+- Git: https://git-scm.com/docs/git-status e https://git-scm.com/docs/git-fetch/
+- GitHub CLI: https://cli.github.com/manual/gh_pr e https://cli.github.com/manual/gh_api
+- GitHub Actions: https://cli.github.com/manual/gh_run_list
+- Docker: https://docs.docker.com/engine/network/port-publishing,
+  https://docs.docker.com/engine/containers/resource_constraints,
+  https://docs.docker.com/reference/cli/docker/container/ls/ e
+  https://docs.docker.com/reference/cli/docker/container/logs/
+- Coreutils: https://www.gnu.org/software/coreutils/manual/
+- Windows: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist e
+  https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+- PowerShell: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem
+- SQLite: https://sqlite.org/lang_aggfunc.html
+- PostgreSQL: https://www.postgresql.org/docs/current/tutorial.html
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_curriculum_computing`.
+O currículo não treina automaticamente nem executa ferramentas.
+O runner explícito de instruction tuning está na fase 11, abaixo.
+Expandir posteriormente
+hardware, administração Windows por versão, Linux, GitHub CLI/API,
+Docker Compose, SQL avançado e protocolos com revisão e validação
+específicas.
+
+
+### Fase 11 — treinador conversacional supervisionado (NumPy CPU)
+
+`instruction_training` liga o currículo pt-BR ao Transformer próprio.
+Não instala TensorFlow, PyTorch ou Transformers, não usa GPU e não
+aciona treinamento, CI ou homologação automaticamente. A cadeia é
+separada do pretraining dos exemplos das 20 linguagens:
+
+1. Gerar o currículo (por exemplo, perfil complete com 24 matérias).
+2. Revisar conteúdo, licença e privacidade; fixar independentemente o
+   SHA-256 do manifesto aprovado. O runner recusa prévias não aprovadas.
+3. Indexar documentos e janelas em SQLite temporário; verificar todas
+   as amostras, inclusive as não selecionadas, antes de qualquer update.
+   Não combinar perfis sobrepostos: IDs ou prompts normalizados
+   repetidos entre lotes e famílias que cruzam splits são recusados.
+4. Escolher explicitamente pesos iniciais: `--initialize-from PATH PIN`
+   copia apenas os pesos do checkpoint de pretraining Forge (fase 8)
+   com arquitetura idêntica, cria Adam novo; `--from-scratch` é para
+   experimentos sem conhecimento anterior; `--resume PATH PIN`
+   retoma pesos, Adam, passo e cursor do próprio instruction tuning.
+5. Otimizar somente as respostas do A7 (bytes UTF-8 e EOS), mantendo
+   o texto anterior como contexto causal. Prompts não são alvos da
+   loss. Janelas truncadas podem perder parte da pergunta longa.
+
+Cada update pega um minibatch da próxima matéria em ordem circular
+determinística, com permutação afim dos seus ordinais por época e
+sem matriz global de tokens. Equilibra número de updates, não número
+de exemplos distintos ou tokens. Matérias pequenas repetem mais;
+a exposição por matéria (updates, janelas, tokens) é registrada.
+Não confundir balanceamento com diversidade; novos diálogos reais
+ou originais revisados ainda são necessários.
+
+Exemplo **opt-in**, depois de homologar pesos e dados (a arquitetura
+deve ser exatamente a do checkpoint de origem; ajustar flags):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.instruction_training \
+  --batch "$APPROVED_CURRICULUM" "$CURRICULUM_PIN" \
+  --initialize-from "$FORGE_CHECKPOINT" "$FORGE_PIN" \
+  --context 32 --width 16 --heads 2 --hidden 32 --layers 2 --batch-size 2 \
+  --steps 100 --checkpoint-every 10 --eval-batches-per-subject 8 \
+  --output "$NEW_RUN"
+```
+
+Sem `--subjects`, usa todas as matérias presentes nos lotes fornecidos
+e exige cobertura em train/validation/test. Para um piloto menor:
+`--subjects portugues matematica`. É possível combinar perfis
+disjuntos com várias flags `--batch DIR PIN`. O checkpoint imutável
+`A7_INSTRUCTION_TRAINING_V1` inclui origem, arquitetura, tokenizer,
+versão NumPy, seeds, hashes dos lotes/janelas, cobertura, configuração,
+cursor, pesos e Adam. Para retomada, manter as mesmas flags de dados,
+arquitetura, seed e LR, trocar a inicialização por `--resume PATH PIN`
+e utilizar outro diretório de saída. Os passos da CLI são adicionais.
+O pin é emitido a cada salvamento; guardá-lo fora do artefato.
+
+A avaliação usa validation por padrão, e test só mediante
+`--evaluate-test`. Relata perda/perplexidade por token de resposta,
+perda média por matéria, cobertura e se cada split foi inteiramente
+percorrido. `--eval-batches-per-subject` limita a avaliação a um
+prefixo determinístico de cada matéria (não é estimativa aleatória
+nem aprovação de qualidade). A inferência da fase 9 agora entende
+ambos os schemas, com `--checkpoint PATH --pin PIN --chat`; não
+reconstrói Adam nem executa os comandos aprendidos.
+
+Limites para CPU/VPS: `--max-doc-bytes`, `--max-index-mib`,
+`--max-windows`, `--max-checkpoint-mib` (leitura de checkpoint),
+tetos de parâmetros e de elementos de trabalho/atenção. O gate de
+currículo mantém seu próprio snapshot SQLite em disco; o orçamento
+do índice do treinador não cobre esse snapshot, journals, serialização
+JSON ou RAM total. `--seconds` restringe updates entre passos, não
+ingestão, gravação de checkpoint, avaliação ou tempo total.
+A arquitetura e os limites precisam de aferição na máquina real,
+especialmente em VPS de 4 GiB sem AVX.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_instruction_training`.
+As fixtures cobrem as 24 matérias, integridade, separação, máscara,
+balanceamento, retomada exata no mesmo ambiente NumPy, transferência
+de pesos e leitura pela CLI de inferência. São atualizações pequenas
+sintéticas, não um modelo conversacional homologado. Mesmo depois
+de treino real, loss baixa não garante proficiência em português,
+correção matemática ou retenção de código; medir isso com questões
+independentes, oráculos e regressão das 20 linguagens antes de
+promover qualquer checkpoint.

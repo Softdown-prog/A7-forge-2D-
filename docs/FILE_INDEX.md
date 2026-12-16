@@ -1647,3 +1647,13 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/curriculum_knowledge.py` — lições originais introdutórias de português, Git, GitHub, Windows e ferramentas.
 - `tools/a7_code_learning/instruction_data.py` — janelas causais de diálogo e perda supervisionada somente em respostas.
 - `tools/a7_code_learning/tests/test_curriculum.py` — capacidade, oráculos, cobertura, integridade, revisão e máscara de respostas.
+- `tools/a7_code_learning/curriculum_math_advanced.py` — 32 habilidades exatas de álgebra, funções, matrizes, vetores e coordenadas 2D.
+- `tools/a7_code_learning/tests/test_curriculum_advanced.py` — oráculos independentes, convenções de coordenadas, perfis e janelas supervisionadas.
+- `tools/a7_code_learning/curriculum_math_applied.py` — 32 habilidades de probabilidade, estatística, cálculo, física, geometria computacional e animação.
+- `tools/a7_code_learning/tests/test_curriculum_applied.py` — oráculos independentes, fronteiras geométricas, Bézier, perfis e máscaras de resposta.
+- `tools/a7_code_learning/curriculum_computing.py` — exercícios offline verificáveis de sistemas, Git, Docker, IPv4, SQLite e algoritmos.
+- `tools/a7_code_learning/curriculum_computing_knowledge.py` — lições originais e diálogos curados de informática operacional.
+- `tools/a7_code_learning/tests/test_curriculum_computing.py` — oráculos independentes, Git/SQLite isolados, perfis, revisão e máscaras de resposta.
+
+- `tools/a7_code_learning/instruction_training.py` — instruction tuning pt-BR opt-in, índice de currículos aprovados, balanceamento por matéria, transferência de pesos Forge, retomada e avaliação reservada.
+- `tools/a7_code_learning/tests/test_instruction_training.py` — 24 matérias, revisão, máscara, permutação, retomada, transferência e CLI em fixtures sintéticas.
