@@ -721,3 +721,31 @@ Próximas etapas em ordem de dependência
    ao kit e ao resultado. Manter o protocolo de leitura atual intacto.
 3. Medir CPU, memória e duração na VPS em piloto autorizado. Separar
    aprovação humana, exportação e eventual publicação.
+
+### Terceiro ciclo de aprendizado em CPU
+
+Execute da raiz com `python -m tools.a7_operator_engine.npc_operator compare`.
+O comando treina as duas versões em memória com sementes 17, 31 e 53.
+O modo plan mantém a versão de 72 exemplos. A candidata tem 108 exemplos
+com pares de pedidos válidos e incompatíveis, negações e qualificadores.
+Além das palavras, recebe atributos manuais de verbo, objeto, contagem,
+negação, termos desconhecidos e símbolos. O teste compara o conjunto
+dessas mudanças. Não isola a contribuição de cada alteração.
+
+| Rede isolada | Anterior (17/31/53) | Candidata (17/31/53) |
+|---|---|---|
+| Original, 12 | 11/11/11 | 12/12/11 |
+| Desenvolvimento, 48 | 30/31/31 | 46/46/46 |
+| Sondagem anterior, 24 | 13/14/15 | 18/18/18 |
+| Transferência, 24 | 17/15/16 | 20/20/20 |
+
+As 24 frases de transferência foram separadas antes do treino. Não há
+duplicatas textuais normalizadas entre treino e avaliação, mas duas delas
+produzem vetores já vistos em cada versão. O relatório expõe seenVectors
+e neuralErrors. As sementes variam a inicialização, mantendo as mesmas frases.
+
+Em transferência a rede anterior sugeriu 7, 9 e 8 ações erradas. A candidata
+recusou os 12 casos fora de escopo e atendeu 8 dos 12 válidos. As regras
+também acertaram 20. Na semente 53 o consenso candidato perdeu um acerto
+no conjunto original. Sem promoção. Para a próxima rodada, separar famílias
+por representação e testar expressões informais inéditas com revisão externa.

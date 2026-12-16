@@ -169,3 +169,34 @@ class IntentEvaluationTest(unittest.TestCase):
             self.assertEqual(data["metrics"]["decision"]["wrongAction"], 0)
             self.assertGreaterEqual(data["metrics"]["decision"]["correct"],
                                     48 if families is op.CHALLENGE else 18)
+
+
+class CandidateTest(unittest.TestCase):
+    def test_no_duplicate_phrases(self):
+        groups = (op.CANDIDATE, op.HELD_OUT, *op.CHALLENGE.values(),
+                  *op.PROBE.values(), *op.TRANSFER.values())
+        phrases = [" ".join(op.normalize(s).split())
+                   for group in groups for texts in group.values() for s in texts]
+        self.assertEqual(len(phrases), len(set(phrases)))
+        self.assertEqual(sum(map(len, op.CANDIDATE.values())), 108)
+
+    def test_no_rule_in_neural_prediction(self):
+        with patch.object(op, "rule", side_effect=AssertionError):
+            net = op.train(candidate=True)
+            self.assertEqual(op.suggest(net, "ver ficha"), "inspect")
+            self.assertEqual(op.suggest(net, "não verificar o modelo"), "abstain")
+        self.assertFalse(op.train().config["candidate"])
+
+    def test_compare(self):
+        runs = op.comparison()
+        self.assertEqual(len(runs), 6)
+        for run in runs:
+            for suite in run["scores"].values():
+                self.assertEqual(sum(suite["neural"].values()), suite["total"])
+                self.assertEqual(len(suite["neuralErrors"]),
+                                 suite["total"] - suite["neural"]["correct"])
+            if run["candidate"]:
+                transfer = run["scores"]["transfer"]
+                self.assertEqual(transfer["neural"]["wrongAction"], 0)
+                self.assertGreaterEqual(transfer["neural"]["correct"], 20)
+                self.assertEqual(transfer["seenVectors"], 2)

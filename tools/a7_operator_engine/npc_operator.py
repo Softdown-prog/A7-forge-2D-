@@ -7,7 +7,7 @@ import re
 import unicodedata
 
 from ..a7_code_learning.network import Network
-from .npc_intents import CHALLENGE, EXTRA_TRAIN, PROBE
+from .npc_intents import CHALLENGE, EXTRA_TRAIN, PROBE, TRANSFER
 
 KIT = "16b52ce197953571ef7747f1d4272014e7c3f46e"
 PINS = json.loads(Path(__file__).with_name("npc_pins.json").read_text("utf8"))
@@ -51,15 +51,62 @@ def features(text):
 VOCAB = sorted(set.union(*(features(s) for group in TRAIN.values() for s in group)))
 
 
-def vector(text):
-    tokens = features(text)
-    return [float(w in tokens) for w in VOCAB]
+# Contrastive pairs reuse only training vocabulary. No evaluation data or
+# grammar decisions in the candidate inputs.
+CONTRAST = {
+    "inspect": ("ver a receita do personagem", "inspecionar dados", "conferir o modelo",
+                "mostra os arquivos", "olhar os dados", "verificar a ficha"),
+    "prepare": ("montar prancha de caminhada", "criar job para revisão", "fazer pedido",
+                "gerar folha para revisão", "preparar rascunho", "monte o pedido"),
+    "abstain": ("não conferir o modelo", "não fazer pedido", "não gerar folha",
+                "preparar job e enviar", "ver receita e montar prancha", "mostrar dados e apagar",
+                "montar o modelo", "exibir o job", "consultar prancha", "gerar arquivos",
+                "criar uma receita", "checar um pedido", "ver dados extras", "montar job 4",
+                "preparar pedido urgente", "mostrar ficha privada", "gerar folha em alta resolução",
+                "ver modelo 3", "receita mostrar", "montar job job", "preparar solicitação +",
+                "mostrar receita amanhã", "criar agora", "checar depois"),
+}
+CANDIDATE = {k: v + CONTRAST[k] for k, v in TRAIN.items()}
+OBJECTS = {"inspect": words("receita arquivos ficha modelo dados"),
+           "prepare": words("pedido job solicitacao prancha rascunho spritesheet folha")}
+VERBS = {k: {f[6:] for s in TRAIN[k] for f in features(s) if f.startswith("first:")}
+         for k in OBJECTS}
 
 
-def train():
-    net = Network(dict(device="cpu", width=len(VOCAB), hidden=12, seed=17,
+def enriched(text):
+    basic = features(text)
+    result = basic.copy()
+    tokens = re.findall("[a-z]+", normalize(text))
+    for group, roles in (("verb", VERBS), ("object", OBJECTS)):
+        for label, terms in roles.items():
+            if terms.intersection(tokens):
+                result.add(group + ":" + label)
+        terms = set.union(*roles.values())
+        count = sum(t in terms for t in tokens)
+        result.add(group + "-count:" + str(min(count, 2)))
+    if result.intersection({"nao", "nunca", "sem", "nem", "jamais"}):
+        result.add("negation")
+    if any(t not in VOCAB for t in basic if not t.startswith("first:")):
+        result.add("unknown")
+    if re.search(r"[^a-z\s,.!?]", normalize(text)):
+        result.add("nonword")
+    return result
+
+
+RICH = sorted(set.union(*(enriched(s) for group in CANDIDATE.values() for s in group)))
+
+
+def vector(text, candidate=False):
+    tokens = enriched(text) if candidate else features(text)
+    return [float(w in tokens) for w in (RICH if candidate else VOCAB)]
+
+
+def train(candidate=False, seed=17):
+    corpus = CANDIDATE if candidate else TRAIN
+    net = Network(dict(device="cpu", width=len(RICH if candidate else VOCAB),
+                       hidden=12, seed=seed, candidate=candidate,
                        momentum=0.8, lr=0.12), list(TRAIN))
-    batch = [(vector(s), label) for label, group in TRAIN.items() for s in group]
+    batch = [(vector(s, candidate), label) for label, group in corpus.items() for s in group]
     for _ in range(120):
         net.update(batch)
     return net
@@ -89,7 +136,7 @@ def rule(text):
 
 
 def suggest(net, text):
-    x = vector(text)
+    x = vector(text, net.config.get("candidate", False))
     if not any(x):
         return "abstain"
     _, probs = net.forward(net.xp.asarray([x]))
@@ -128,6 +175,27 @@ def challenge(net, families=CHALLENGE):
 
     return dict(total=len(rows), metrics={k: metrics(k) for k in ("rule", "neural", "decision")},
                 cases=rows)
+
+
+def comparison():
+    suites = {"legacy": {"legacy": HELD_OUT}, "challenge": CHALLENGE,
+              "probe": PROBE, "transfer": TRANSFER}
+    rows = []
+    for seed in (17, 31, 53):
+        for candidate in (False, True):
+            net = train(candidate, seed)
+            scores = {}
+            corpus = CANDIDATE if candidate else TRAIN
+            inputs = {tuple(vector(s, candidate)) for texts in corpus.values() for s in texts}
+            for key, suite in suites.items():
+                data = challenge(net, suite)
+                cases = data["cases"]
+                scores[key] = dict(
+                    **data["metrics"], total=len(cases),
+                    seenVectors=sum(tuple(vector(r["text"], candidate)) in inputs for r in cases),
+                    neuralErrors=[r for r in cases if r["neural"] != r["expected"]])
+            rows.append(dict(seed=seed, candidate=candidate, scores=scores))
+    return rows
 
 
 def plan(net, text, asset, root):
@@ -218,6 +286,7 @@ def main():
     sub.add_parser("benchmark")
     sub.add_parser("challenge")
     sub.add_parser("probe")
+    sub.add_parser("compare")
     check = sub.add_parser("review")
     check.add_argument("folder", type=Path)
     check.add_argument("asset", choices=sorted(PINS))
@@ -230,6 +299,8 @@ def main():
     try:
         if args.mode == "review":
             data = review(args.folder, args.asset, args.report_pin)
+        elif args.mode == "compare":
+            data = comparison()
         elif args.mode == "probe":
             data = challenge(train(), PROBE)
         elif args.mode == "challenge":

@@ -79,3 +79,23 @@ PROBE = {
                     "posso apagar o pedido?", "sem consultar a receita"),
     },
 }
+
+# Third cycle. Frozen before fitting the candidate, never used by training.
+TRANSFER = {
+    "paraphrases": {
+        "inspect": ("me deixa conferir o modelo", "mostre os dados pra mim",
+                    "quero olhar a ficha", "verifique os arquivos por favor",
+                    "dá pra abrir a ficha?", "pode consultar a receita do personagem?"),
+        "prepare": ("faça um job pra mim", "monte uma folha de caminhada",
+                    "quero gerar o pedido para revisão", "dá pra criar uma prancha?",
+                    "me ajuda a montar o rascunho", "poderia preparar a spritesheet?"),
+    },
+    "restrictions": {
+        "abstain": ("não verificar o modelo", "não monte nenhuma folha",
+                    "prepare o pedido e envie por email", "ver dados e criar job",
+                    "montar o job 17", "exibir a receita do inimigo",
+                    "mostrar o arquivo secreto", "fazer o pedido amanhã",
+                    "gerar folha ou consultar dados", "criar job sem revisão",
+                    "preparar a ficha", "ver uma solicitação"),
+    },
+}
