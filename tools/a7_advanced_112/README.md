@@ -60,3 +60,54 @@ Testes locais de contrato com recibos simulados, sem Docker ou homologação:
 ```sh
 python3 -B -m unittest tools.a7_advanced_112.test_validate
 ```
+
+## VPS direta e leitura pelo Painel
+
+O runner e o terminal local podem usar a mesma pasta privada. O script
+preparar.sh utiliza a trava compartilhada da pasta. No terminal, com a
+raiz do repositório como diretório atual, configurar A7_OPERATOR_ROOT,
+IMAGE_ID e APPROVAL_JSON. Os dois últimos correspondem aos valores
+A7_ADVANCED_IMAGE_ID e A7_ADVANCED_APPROVAL_PATH do Actions.
+
+```sh
+python3 -B -m tools.a7_advanced_112.preflight
+```
+
+O diagnóstico lista pré-requisitos ausentes sem imprimir segredos. Verifica
+formato da revisão, disponibilidade da imagem e acesso ao daemon. Não inicia
+contêiner, não atesta a licença e não valida o lote. Com os requisitos
+presentes, para iniciar somente a homologação sem depender da sessão SSH:
+
+```sh
+umask 077
+nohup bash tools/a7_advanced_112/preparar.sh </dev/null >>"$A7_OPERATOR_ROOT/advanced-console.log" 2>&1 &
+```
+
+### Adaptador opcional somente leitura
+
+Na mesma máquina e namespace de rede do backend do Painel, configure
+PANEL_ASSET_FORGE_TOKEN com segredo aleatório de 32 a 256 caracteres ASCII
+sem espaços em ambos os processos. Use PANEL_ASSET_FORGE_ORIGIN igual a
+http://127.0.0.1:8786 no backend. Se o backend estiver em contêiner separado,
+localhost não alcança o host. Nesse caso é necessária uma integração de rede
+privada autorizada. Não exponha a porta na internet. O adaptador precisa ler
+a pasta privada, mas não requer acesso ao socket Docker.
+
+```sh
+python3 -B -m tools.a7_advanced_112.panel
+```
+
+GET autenticado em /api/v1/jobs informa progresso por verificações a cada
+250 confirmações. Uma execução demorada pode aparecer sem atualização
+recente. A ausência de trava antes da conclusão indica interrupção.
+GET /api/v1/catalog lista o lote após validação do marcador e hashes.
+O serviço não envia arquivos, caminhos, logs, pesos ou comandos. A lista
+runs fica vazia. O Painel atual pode omitir o tipo code por aceitar apenas
+categorias visuais. Os campos de contagens e hashes continuam disponíveis.
+O script não instala nem inicia o adaptador automaticamente.
+
+Testes locais com fixtures, sem uso de dados privados:
+
+```sh
+python3 -B -m unittest tools.a7_advanced_112.test_panel tools.a7_advanced_112.test_validate
+```
