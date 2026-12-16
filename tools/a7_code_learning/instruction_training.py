@@ -17,6 +17,7 @@ from . import campaign, corpus, curriculum, instruction_data as data, tokenizer
 from .forge_lm_training import _metrics, positive, SCHEMA as PRETRAIN_SCHEMA
 from .forge_lm_inference import InferenceLimits, load_model, read_checkpoint
 from .tensor_optimizers import Adam
+from .learning_health import GradientHealth
 from .transformer import CausalLanguageModel, TransformerConfig
 
 ORDER = "subject-round-robin-sha256-affine-v1"
@@ -214,6 +215,7 @@ class InstructionTrainer:
                                     and seconds>0),"invalid time budget")
         require(on_checkpoint is None or callable(on_checkpoint),"invalid checkpoint callback")
         start=self.optimizer.steps
+        health=GradientHealth()
         deadline=None if seconds is None else time.monotonic()+seconds
         exposure={s:dict(updates=0,windows=0,tokens=0) for s in self.index.subjects}
         n=w=0
@@ -235,7 +237,7 @@ class InstructionTrainer:
             value=float(loss.data)
             require(math.isfinite(value) and value>=0,"invalid instruction loss")
             loss.backward()
-            self.optimizer.step()
+            health.observe(self.optimizer.step())
             n+=count
             w+=len(x)
             total+=value*count
@@ -250,7 +252,7 @@ class InstructionTrainer:
         if (end-start)%checkpoint_every:
             path,pin=publish()
         return dict(start_step=start,step=end,checkpoint=str(path),sha256=pin,
-                    exposure=exposure,**_metrics(n,total,w))
+                    exposure=exposure,gradient_health=health.report(),**_metrics(n,total,w))
 
     def evaluate(self,split,*,max_batches_per_subject=None):
         require(split in ("validation","test"),"reserved evaluation split required")

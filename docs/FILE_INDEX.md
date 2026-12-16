@@ -1661,3 +1661,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/benchmark_questions.py` — 68 canários públicos originais, 24 matérias e 20 linguagens, separados do currículo.
 - `tools/a7_code_learning/multidisciplinary_eval.py` — diagnóstico comparativo de checkpoints pinados, respostas exatas, perda de código reservado, alertas e relatório imutável.
 - `tools/a7_code_learning/tests/test_multidisciplinary_eval.py` — cobertura, pontuação, retenção, identidade do índice, comparação e CLI com fixtures.
+
+- `tools/a7_code_learning/learning_health.py` — telemetria de gradientes e clipping em memória constante.
+- `tools/a7_code_learning/learning_probe.py` — ensaio sintético de absorção, seleção de LR e avaliação autoregressiva separada.
+- `tools/a7_code_learning/training_readiness.py` — preflight de runtime, espaço, lotes pinados, checkpoint e forward sem update.
+- `tools/a7_code_learning/tests/test_learning_readiness.py` — regressão do ensaio, readiness, gates e transferência.

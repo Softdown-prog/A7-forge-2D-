@@ -1806,3 +1806,117 @@ Teste local: `python -m unittest tools.a7_code_learning.tests.test_multidiscipli
 Usa fixtures sintéticas, oráculos simples, logits controlados para
 contrato de pontuação e checkpoints pequenos; não mede desempenho
 do modelo de produção, não instala compiladores e não inicia CI.
+
+### Fase 13A — auditoria de prontidão e ensaio de absorção
+
+A primeira execução real não requer todas as 20 linguagens
+nem o currículo completo. Ela precisa de **ao menos um lote Forge
+real homologado, com manifesto e pin SHA-256 confiável, cobertura clean
+em train/validation/test para a seleção, um runtime NumPy funcional e
+um diretório privado novo**. Os compiladores pertencem ao contêiner
+de validação de datasets, não ao contêiner de treino. O workflow
+`a7-operator-vps.yml` existente chama outro treinador (decisões do
+operador); não é um launcher do Transformer deste pacote.
+
+Auditoria do estado no commit anterior (84a1d5f): os geradores,
+treinadores, checkpoints, inferência e diagnóstico comparativo já
+existiam. A main não contém lotes/checkpoints de produção do
+Code Learning; os últimos workflows de smoke C17 e JavaScript
+confirmam somente aquelas fixtures, não a cobertura das 20 linguagens
+nem seu armazenamento na VPS. Dados privados da VPS não foram
+inspecionados; não afirmar que estejam ausentes ou homologados.
+
+**1. Preflight sem update nem publicação de pesos.** Executar no
+mesmo contêiner/ambiente Python do futuro treino, apontando para
+o lote e pin reais localizados pelo operador. Exemplo Lua (trocar
+por qualquer linguagem já homologada):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.training_readiness \
+  --stage forge --batch "$REAL_BATCH_DIR" "$REAL_BATCH_PIN" --languages lua \
+  --context 32 --width 16 --heads 2 --hidden 32 --layers 2 --batch-size 2 \
+  --output "$NEW_RUN"
+```
+
+Relata versão do NumPy/Python, flag AVX visível (Linux), espaço
+livre temporário e de saída, limites do modelo, ingestão e identidade
+do índice, cobertura de splits, checkpoint quando fornecido e
+forward numérico do primeiro minibatch. Se faltar lote, Pin,
+espaço, configuração, aprovação, cobertura ou compatibilidade, emite
+JSON com `status: blocked` e código de saída 2. Uma aprovação significa
+`ready_for_bounded_pilot`, não homologação completa de desempenho.
+O diretório de treino não é criado. O índice temporário pode exigir
+disco/tempo, mas é descartado. O valor de arrays do modelo/Adam é
+um piso teórico, não RSS; a checagem de disco usa permissões e
+espaço livre, não reserva armazenamento. O relatório deve ser
+coletado na revisão e no ambiente reais antes do piloto.
+
+**2. Ensaio de absorção independente de datasets reais**:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.learning_probe \
+  --steps 100 --lr 0.001 0.003 0.01 --seed 42
+```
+
+Treina em RAM um Transformer pequeno em regra artificial P/Q
+com dígito irrelevante: 12 exemplos de treino, quatro de
+desenvolvimento, quatro de teste, dígitos distintos por split.
+Compara perda e acerto autoregressivo dos dois tokens (resposta e
+EOS) antes/depois; elege taxa por loss de desenvolvimento e só
+então avalia no teste. Nenhum dado real, checkpoint de produção
+ou modelo do usuário é alterado. Não extrapolar essa taxa para
+o treinamento real. Configuração local NumPy 2.3.5 com seed 42:
+loss de desenvolvimento inicial 5.6381 nats, final 1.73265
+(0.001), 0.04253 (0.003), 0.00165 (0.01). A configuração escolhida
+acertou 4/4 no teste. Seeds 43 e 44 também 4/4 após seleção.
+São exemplos mínimos públicos, não prova de raciocínio geral.
+
+**3. Primeiro piloto, após preflight passar e autorização de execução**.
+Usar as mesmas flags e pins do passo 1; apenas adicionar steps,
+checkpoints e um limite de validação:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.a7_code_learning.forge_lm_training \
+  --batch "$REAL_BATCH_DIR" "$REAL_BATCH_PIN" --languages lua \
+  --context 32 --width 16 --heads 2 --hidden 32 --layers 2 --batch-size 2 \
+  --steps 100 --checkpoint-every 10 --eval-batches-per-language 8 \
+  --output "$NEW_RUN"
+```
+
+A nova flag limita a **validação** e, se solicitado, o teste
+nos splits reservados; não reduz os exemplos de treino e informa
+explicitamente a cobertura. Sem flag mantém avaliação integral.
+Ambos os treinadores agora reportam norma do gradiente, quantos
+updates sofreram clipping, gradientes inteiramente nulos e normas
+não representáveis, com memória constante. Isso permite detectar
+taxas instáveis antes de aumentar a escala. A retomada Forge usa
+leitura de checkpoint limitada por `--max-checkpoint-mib` (128
+por padrão), mantendo o contrato anterior para snapshots válidos.
+Nenhum LR de produção foi alterado automaticamente.
+
+**4. Instruction tuning** apenas após revisão do currículo e
+obtenção de checkpoint Forge válido. Usar `training_readiness
+--stage instruction --batch DIR PIN --initialize-from PATH PIN`
+com a arquitetura exata e a mesma seleção/flags do comando de
+treino da fase 11. Também aceita explicitamente scratch ou resume.
+Depois comparar o checkpoint-base e o candidato pela fase 12.
+Retenção/curvas em corpora reais e combinação de replay com novas
+matérias serão objeto da próxima medição.
+
+**Limitação para a meta de agente persistente:** o Transformer
+padrão tem cerca de 36 mil parâmetros e contexto de 64 tokens de
+bytes, não 64 palavras. O piloto usa ainda menos contexto. O
+pretraining next-token aprende apenas fontes clean, não toda a
+lógica de diagnóstico, reparo, planejamento e uso de ferramentas.
+Datasets efetivamente instrucionais de código, tarefas multi-arquivo,
+contexto maior ou recuperação de contexto, avaliação de execução,
+fila persistente, estado/histórico externo, oráculos e limites de
+autorização continuam necessários para um sistema que trabalha por
+horas/dias em projetos. Isso não é bloqueio do primeiro piloto.
+Não aumentar contexto/capacidade sem medir tempo, RAM e
+qualidade no Xeon sem AVX; não prometer um assistente geral com
+os pesos atuais.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_learning_readiness`.
+Inclui fixtures Forge com provas simuladas, transferência e recusa
+de lote/checkpoint inválidos; não é a verificação física na VPS.

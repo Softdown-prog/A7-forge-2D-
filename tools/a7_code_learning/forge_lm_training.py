@@ -2,6 +2,7 @@
 import argparse
 from copy import deepcopy
 from hashlib import sha256
+from itertools import islice
 import json
 import math
 from pathlib import Path
@@ -17,6 +18,7 @@ from . import campaign, corpus, tokenizer
 from .forge_training import load_batches
 from .languages import PROFILES
 from .tensor_optimizers import Adam
+from .learning_health import GradientHealth
 from .transformer import CausalLanguageModel, TransformerConfig
 
 SCHEMA = "A7_FORGE_LM_TRAINING_V1"
@@ -186,10 +188,11 @@ class LanguageTrainer:
     def save(self, path):
         return campaign.save(path,self.snapshot())
 
-    def restore(self, path, pin):
+    def restore(self, path, pin, *, max_checkpoint_mib=128):
         require(isinstance(pin,str) and re.fullmatch("[0-9a-f]{64}",pin),
                 "trusted checkpoint pin required")
-        doc = campaign.load(path,pin)
+        from .forge_lm_inference import read_checkpoint
+        doc = read_checkpoint(path,pin,max_mib=max_checkpoint_mib)
         c = self._contract()
         require(isinstance(doc,dict) and set(doc) == set(c)|{"step","cursor","model","optimizer"}
                 and all(canonical(doc[k]) == canonical(v) for k,v in c.items())
@@ -209,6 +212,7 @@ class LanguageTrainer:
                                     and seconds > 0), "invalid time budget")
         require(on_checkpoint is None or callable(on_checkpoint), "invalid checkpoint callback")
         start = self.optimizer.steps
+        health = GradientHealth()
         tokens = windows = 0
         loss_sum = 0.
         deadline = None if seconds is None else time.monotonic()+seconds
@@ -227,7 +231,7 @@ class LanguageTrainer:
             n = int(lengths.sum())
             value = float(loss.data)
             loss.backward()
-            self.optimizer.step()
+            health.observe(self.optimizer.step())
             tokens += n
             windows += len(x)
             loss_sum += value*n
@@ -237,28 +241,32 @@ class LanguageTrainer:
         end = self.optimizer.steps
         if (end-start)%checkpoint_every:
             path,pin = publish()
-        return dict(start_step=start,step=end,checkpoint=str(path),sha256=pin,
+        return dict(start_step=start,step=end,checkpoint=str(path),sha256=pin,gradient_health=health.report(),
                     **_metrics(tokens,loss_sum,windows))
 
-    def evaluate(self, split):
+    def evaluate(self, split, *, max_batches_per_language=None):
         require(split in ("validation","test"),"reserved evaluation split required")
+        if max_batches_per_language is not None:
+            positive(max_batches_per_language)
         groups = {}
         n_total = w_total = 0
         loss_total = 0.
         for language in self.index.languages:
             n = w = 0
             total = 0.
-            for x,y,lengths in self.index.heldout(split,language):
+            for x,y,lengths in islice(self.index.heldout(split,language),max_batches_per_language):
                 count = int(lengths.sum())
                 value = float(self.model.loss(x,y,lengths=lengths,training=False).data)
                 total += value*count
                 n += count
                 w += len(x)
-            groups[language] = _metrics(n,total,w)
+            expected = self.index.counts[split][language]["tokens"]
+            groups[language] = dict(**_metrics(n,total,w),available_tokens=expected,complete=n==expected)
             n_total += n
             w_total += w
             loss_total += total
-        return dict(split=split,groups=groups,**_metrics(n_total,loss_total,w_total))
+        return dict(split=split,groups=groups,complete=all(g["complete"] for g in groups.values()),
+                    **_metrics(n_total,loss_total,w_total))
 
 
 def main():
@@ -270,7 +278,7 @@ def main():
     for name,default in (("context",64),("width",32),("heads",4),("hidden",64),
                          ("layers",2),("batch-size",2),("seed",42),
                          ("max-doc-bytes",1_048_576),("max-index-mib",512),
-                         ("max-windows",10_000_000),("max-parameters",2_000_000),
+                         ("max-windows",10_000_000),("max-checkpoint-mib",128),("max-parameters",2_000_000),
                          ("max-score-elements",1_048_576),("max-work-elements",8_388_608)):
         p.add_argument("--"+name,type=int,default=default)
     p.add_argument("--lr",type=float,default=.001)
@@ -279,6 +287,7 @@ def main():
     p.add_argument("--seconds",type=float)
     p.add_argument("--resume",nargs=2,metavar=("PATH","PIN"))
     p.add_argument("--evaluate-test",action="store_true")
+    p.add_argument("--eval-batches-per-language",type=int)
     a = p.parse_args()
     cfg = TransformerConfig(context=a.context,width=a.width,heads=a.heads,hidden=a.hidden,
                             layers=a.layers,max_parameters=a.max_parameters,
@@ -286,6 +295,8 @@ def main():
     cfg.check_batch(a.batch_size,a.context)
     positive(a.steps)
     positive(a.checkpoint_every)
+    if a.eval_batches_per_language is not None:
+        positive(a.eval_batches_per_language)
     db,pins = load_batches(a.batch,exclude_families=a.exclude_family)
     index = None
     try:
@@ -297,14 +308,14 @@ def main():
     try:
         trainer = LanguageTrainer(index,cfg,seed=a.seed,lr=a.lr)
         if a.resume:
-            trainer = trainer.restore(*a.resume)
+            trainer = trainer.restore(*a.resume,max_checkpoint_mib=a.max_checkpoint_mib)
         a.output.mkdir(mode=0o700)
         report = trainer.run(steps=a.steps,directory=a.output,checkpoint_every=a.checkpoint_every,
             seconds=a.seconds,on_checkpoint=lambda path,pin:print(
                 json.dumps({"checkpoint":str(path),"sha256":pin}),file=sys.stderr,flush=True))
-        report.update(coverage=index.counts,validation=trainer.evaluate("validation"),promoted=False)
+        report.update(coverage=index.counts,validation=trainer.evaluate("validation",max_batches_per_language=a.eval_batches_per_language),promoted=False)
         if a.evaluate_test:
-            report["test"] = trainer.evaluate("test")
+            report["test"] = trainer.evaluate("test",max_batches_per_language=a.eval_batches_per_language)
         print(json.dumps(report,allow_nan=False))
     finally:
         index.close()
