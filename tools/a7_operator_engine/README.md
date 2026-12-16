@@ -1084,3 +1084,38 @@ a alteração e conserva o snapshot anterior. receipt.json registra os códigos
 de saída, hashes dos primeiros 64 KiB de logs e índices das regressões
 (a sintaxe é o índice zero). Só há candidate/ se todas as verificações
 passarem. O piloto não faz commit, merge, deploy ou promoção automática.
+
+### Correções em conjunto e memória de resultados
+
+O piloto local mantém as mesmas restrições de confiança, comandos e tamanho
+do supervised_patch. Use a mesma raiz de projeto e um SQLite privado externo.
+Não compartilhe o banco entre usuários. A análise inicial não executa os testes.
+
+```sh
+checks='[["python3","-B","-m","unittest","test_total"]]'
+python3 -B -m tools.a7_operator_engine.patch_batch ./projeto ~/a7-repairs.db "$checks" a.py b.py
+python3 -B -m tools.a7_operator_engine.patch_batch ./projeto ~/a7-repairs.db "$checks" a.py b.py \
+  --approve HASH --output ./tentativa-001
+```
+
+Selecione de um a cinco arquivos, cada qual com uma edição reconhecida.
+O campo changes contém os diffs. Em alternatives, paths identifica exatamente
+quais diffs o hash aprova. Com cinco arquivos são 31 combinações. Só a
+selecionada é testada. Cada alternativa verifica a sintaxe de todos os
+arquivos indicados e executa os mesmos testes funcionais. O resultado
+é uma árvore privada completa ou o descarte de todas as mudanças.
+O original permanece inalterado. Não há execução automática de outra opção.
+
+O SQLite guarda por aprovação o último desfecho técnico, atributos agregados,
+índices de regressão e hash do recibo. A consulta usa até 512 resultados do
+projeto. Erros de infraestrutura identificados pelo executor não viram exemplos.
+Uma saída não zero de um teste comum conta como falha. Resultados anteriores
+são indicações e não dispensam novos testes. A versão das ferramentas externas
+não faz parte do hash. Use outro banco se mudar o ambiente.
+
+A ordem prioriza combinações aprovadas pelos testes, depois inéditas e por
+último rejeitadas. A partir de quatro resultados com ambas as classes, uma
+rede em CPU é treinada em memória para ordenar somente as inéditas pelo número
+de edições, extensões e sinais de continuação de expressão no diff. A pontuação
+não é probabilidade calibrada. Não foi demonstrado ganho sobre a ordem fixa.
+A geração de edições ainda usa as regras limitadas do piloto anterior.

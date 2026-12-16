@@ -93,8 +93,7 @@ def syntax_check(name):
     return ["gcc" if suffix == ".c" else "g++", "-fsyntax-only", name]
 
 
-def prepare(root, name, checks):
-    files = snapshot(root)
+def _prepare(root, name, checks, files):
     require(name in files and all(proposals.PATH.fullmatch(p) for p in name.split("/")),
             "Unknown source")
     require(isinstance(checks, list) and 1 <= len(checks) <= 16 and all(
@@ -110,6 +109,10 @@ def prepare(root, name, checks):
                 snapshot=manifest(files), before=sha(before), after=sha(after),
                 diff=diff, checks=[syntax_check(name), *checks], timeout=20)
     return dict(plan, approval=fingerprint(plan)), files, after
+
+
+def prepare(root, name, checks):
+    return _prepare(root, name, checks, snapshot(root))
 
 
 def materialize(root, files):
@@ -143,16 +146,21 @@ def run_check(files, command, timeout):
 
 def apply(root, name, checks, approval, output):
     plan, files, after = prepare(root, name, checks)
+    return _evaluate(root, plan, files, {name: after}, approval, output)
+
+
+def _evaluate(root, plan, files, replacements, approval, output):
     require(plan["approval"] == approval, "Review changed, stale or missing approval")
     require(not output.resolve().is_relative_to(root.resolve()), "Use independent output")
     output.mkdir(mode=0o700, exist_ok=False)
     report = dict(plan=plan, status="aborted", baseline=[], candidate=[], regressions=[])
-    original = files[name]
+    original = files.copy()
     try:
         for cmd in plan["checks"]:
             report["baseline"].append(run_check(files, cmd, plan["timeout"]))
         require(any(r["exit"] for r in report["baseline"]), "No reproduced failure")
-        files[name] = (after, original[1])
+        for name, after in replacements.items():
+            files[name] = (after, original[name][1])
         for index, cmd in enumerate(plan["checks"]):
             result = run_check(files, cmd, plan["timeout"])
             report["candidate"].append(result)
@@ -170,11 +178,12 @@ def apply(root, name, checks, approval, output):
             report["status"] = "verified_candidate"
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         report["error"] = type(exc).__name__
-        if files[name] != original:
+        if files != original:
             report["status"] = "rolled_back"
     finally:
         if report["status"] != "verified_candidate":
-            files[name] = original
+            files.clear()
+            files.update(original)
             require(manifest(files) == plan["snapshot"], "Rollback verification failed")
         report["finalSnapshot"] = manifest(files)
         (output / "receipt.json").write_text(json.dumps(report, indent=2), encoding="utf8")
