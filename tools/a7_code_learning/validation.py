@@ -35,8 +35,9 @@ def command(language, files, behavior=False, project=False):
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
     if behavior:
-        require(language in ("python", "typescript") and len(files) == 1, "unsupported behavior")
+        require(language in ("python", "typescript", "javascript") and len(files) == 1, "unsupported behavior")
         return (["/usr/local/bin/python3", "-I", "-B", "./"+files[0]] if language == "python"
+                else ["/usr/local/bin/node", "./"+files[0]] if language == "javascript"
                 else ["/usr/local/bin/node", "-e", TS_RUN, "./"+files[0]])
     if project:
         require(language == "typescript", "unsupported config")
