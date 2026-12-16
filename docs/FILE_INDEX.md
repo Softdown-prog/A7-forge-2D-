@@ -1614,3 +1614,6 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/dataset_web.py` — perfis HTML e CSS, mutações e oráculos JSON por família.
 - `tools/a7_code_learning/web_checks.py` — validação restrita de estrutura, semântica HTML via lxml e CSSOM/layout via Chromium.
 - `tools/a7_code_learning/tests/test_dataset_web.py` — capacidade, escopo, semântica, layout e exportação.
+
+- `tools/a7_code_learning/dataset_native.py` — perfis Swift e Assembly GNU x86-64, famílias, mutações e oráculos.
+- `tools/a7_code_learning/tests/test_dataset_native.py` — capacidade, compilação/montagem, comportamento e exportação.

@@ -8,7 +8,7 @@ from pathlib import Path
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
 from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c, dataset_cpp
-from . import dataset_multilang, dataset_extra, dataset_pascal, dataset_shell, dataset_lua, dataset_web
+from . import dataset_multilang, dataset_extra, dataset_pascal, dataset_shell, dataset_lua, dataset_web, dataset_native
 from .languages import PROFILES
 from .dataset_families import Program, EXTRA_FAMILIES, additional_programs
 from .dataset_advanced import ADVANCED_FAMILIES, advanced_programs
@@ -17,11 +17,11 @@ SCHEMA = "A7_CODE_FORGE_BATCH_V1"
 FAMILIES = (("train", "affine"), ("validation", "floor"), ("test", "triangle"))
 
 
-SINGLE = {**dict.fromkeys(dataset_web.TEMPLATES, dataset_web), "lua": dataset_lua, **dict.fromkeys(dataset_shell.TEMPLATES, dataset_shell), "pascal": dataset_pascal, "javascript": dataset_javascript, "c": dataset_c, "cpp": dataset_cpp,
+SINGLE = {**dict.fromkeys(dataset_native.TEMPLATES, dataset_native), **dict.fromkeys(dataset_web.TEMPLATES, dataset_web), "lua": dataset_lua, **dict.fromkeys(dataset_shell.TEMPLATES, dataset_shell), "pascal": dataset_pascal, "javascript": dataset_javascript, "c": dataset_c, "cpp": dataset_cpp,
           **dict.fromkeys(dataset_extra.TEMPLATES, dataset_extra),
           **dict.fromkeys(dataset_multilang.TEMPLATES, dataset_multilang)}
 PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", *SINGLE)
-SYNTAX = {"html": "A7HtmlSyntax:", "css": "A7CssSyntax:", "lua": "<name>", "bash": "syntax error", "powershell": "A7ParserError:", "pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
+SYNTAX = {"swift": "error:", "assembly": "Error:", "html": "A7HtmlSyntax:", "css": "A7CssSyntax:", "lua": "<name>", "bash": "syntax error", "powershell": "A7ParserError:", "pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
           "python": "SyntaxError", "javascript": "SyntaxError", "typescript": "TS1005",
           "rust": "error", "go": "syntax error", "java": "error:", "c": "error:", "cpp": "error:"}
 
@@ -29,7 +29,7 @@ SYNTAX = {"html": "A7HtmlSyntax:", "css": "A7CssSyntax:", "lua": "<name>", "bash
 def programs(variants, profile="pilot"):
     require(profile in PROFILES_FORGE, "unknown forge profile")
     positive(variants)
-    if SINGLE.get(profile) in (dataset_multilang, dataset_extra, dataset_shell, dataset_web):
+    if SINGLE.get(profile) in (dataset_multilang, dataset_extra, dataset_shell, dataset_web, dataset_native):
         yield from SINGLE[profile].programs(variants, profile)
         return
     if profile in SINGLE:
@@ -83,7 +83,7 @@ def _check(validator, program, source, *, behavior, passed):
     report = validator.check(program.language, {path: source}, test=program.test if behavior else None)
     require(report["passed"] is passed and report["reason"] == "completed"
             and report["removed"] is True, "inconclusive or unexpected verification")
-    if program.language in ("cpp", "pascal", "lua", "html", "css", *dataset_shell.TEMPLATES, *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES) and behavior and not passed:
+    if program.language in ("cpp", "pascal", "lua", "html", "css", "swift", "assembly", *dataset_shell.TEMPLATES, *dataset_multilang.TEMPLATES, *dataset_extra.TEMPLATES) and behavior and not passed:
         require(report.get("exit_code") == 42, f"expected {program.language} oracle failure")
     return report
 
@@ -165,7 +165,9 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
             families += len(ADVANCED_FAMILIES)
         if profile == "projects":
             families = len(dataset_projects.FAMILIES)
-        if profile in dataset_web.TEMPLATES:
+        if profile in dataset_native.TEMPLATES:
+            families = len(dataset_native.TEMPLATES[profile])
+        elif profile in dataset_web.TEMPLATES:
             families = len(dataset_web.TEMPLATES[profile])
         elif profile in SINGLE:
             families = len(SINGLE[profile].FAMILIES)

@@ -788,3 +788,66 @@ Teste local:
 Sem lxml ou Chromium funcional, os testes comportamentais correspondentes
 são omitidos e **não** constituem homologação. A implementação não inicia
 treinamento, CI, instalação de dependências na VPS ou promoção de datasets.
+
+
+## Swift e Assembly — código nativo
+
+Os perfis `--profile swift` e `--profile assembly` completam as vinte
+linguagens/formatos previstos nesta fase. Cada perfil tem seis famílias
+separadas por estrutura, e 560 variantes planejam 10.080 registros
+(3.360 por split), com fontes corretas, erros sintáticos e erros lógicos.
+São variantes parametrizadas, não 10 mil algoritmos independentes.
+O limite é 100.000 variantes por perfil.
+
+| Split | Swift | Assembly |
+|---|---|---|
+| train | closure com captura; Optional e fallback | multiplicação/afim; máscara de bits |
+| validation | filtro de arrays; enum/switch | comparação assinada; acumulador com laço |
+| test | struct mutável; dicionário | seleção por desvios; diferença de inteiros |
+
+### Escopo e validação
+
+- Swift: código em modo de linguagem Swift 5, em Linux, sem UIKit, SwiftUI
+  ou dependências de terceiros. A checagem usa `/usr/bin/swiftc
+  -swift-version 5 -module-cache-path /tmp/a7_swift_cache -typecheck`.
+  O verificador comportamental compila o trecho com o oráculo independente,
+  que importa Glibc para sinalizar divergência com saída 42.
+  A compatibilidade do toolchain com a CPU real da VPS deve ser homologada.
+- Assembly: GNU as (AT&T), **Linux x86-64/ELF, ABI System V AMD64**,
+  argumentos inteiros em RDI/RSI e retorno em RAX. Os programas sintéticos
+  trabalham somente com registradores caller-saved, operações inteiras
+  e desvios locais; não incluem chamadas externas, acesso arbitrário à
+  memória nem syscalls na entrada do modelo. O harness independente
+  usa uma entrada _start, chama task, compara os resultados e encerra
+  com código 0 ou 42. A checagem sintática executa
+  `/usr/bin/as --64 --fatal-warnings`; comportamento monta, linka com
+  `/usr/bin/ld -m elf_x86_64 -z noexecstack` e executa somente no
+  ambiente isolado. NASM/Intel, ARM, Windows ABI, AVX e SIMD não fazem
+  parte deste perfil.
+- Oráculos calculados separadamente em Python, incluindo limites,
+  casos vazios e valores negativos quando aplicáveis. Não são entradas
+  de treinamento. Erros de ferramentas, crashes, timeouts ou compilação
+  malsucedida não são evidência de erro lógico: exige-se código 42.
+
+### Imagem e execução
+
+Imagem Docker revisada e fixada por digest, com os binários acima
+disponíveis nos caminhos indicados. Swift requer toolchain e runtime
+Linux compatíveis; Assembly requer GNU binutils e execução nativa
+x86-64. A imagem não é instalada automaticamente. Continuam vigentes
+as capacidades explícitas `swift.compile`, `swift.behavior`,
+`assembly.compile`, `assembly.behavior`, o sistema de arquivos somente
+leitura, rede desativada, limites de CPU/memória/PIDs/tempo e a remoção
+obrigatória do container. Os testes locais executam somente as fixtures
+originais, nunca fontes externas.
+
+Use o comando Dataset Forge documentado anteriormente com
+`--profile swift --variants 560` ou `--profile assembly --variants 560`,
+revisão fixa, pasta nova, aprovação e imagem apropriada. O manifesto
+somente é publicado após verificações e ingestão bem-sucedidas.
+
+Teste: `python -m unittest -v tools.a7_code_learning.tests.test_dataset_native`.
+Os testes reais de Swift ou Assembly sem o toolchain/arquitetura
+correspondente são omitidos, não aprovados. A validação Docker e a
+geração integral dos lotes são etapas separadas. Este desenvolvimento
+não inicia treinamento, CI ou implantação na VPS.

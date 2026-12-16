@@ -16,6 +16,8 @@ from .web_checks import WEB_CHECK
 
 # Dedicated tool images must be reviewed independently. No automatic grants.
 COMMANDS = {
+    "swift": ("/usr/bin/swiftc", "-swift-version", "5", "-module-cache-path", "/tmp/a7_swift_cache", "-typecheck"),
+    "assembly": ("/usr/bin/as", "--64", "--fatal-warnings", "-o", "/tmp/a7_sample.o"),
     "lua": ("/usr/bin/luac5.4", "-p"),
     "bash": ("/bin/bash", "--noprofile", "--norc", "-n"),
     "pascal": ("/usr/bin/fpc", "-FE/tmp", "-FU/tmp", "-o/tmp/a7_pascal"),
@@ -38,6 +40,9 @@ new Function(js)();"""
 # Only the generated Go main prints these markers. Preserve build and
 # runtime failures separately from an observed mismatch.
 BEHAVIOR = {
+    "swift": '/usr/bin/swiftc -swift-version 5 -module-cache-path /tmp/a7_swift_cache "$1" -o /tmp/a7_swift || exit 1; exec /tmp/a7_swift',
+    "assembly": '/usr/bin/as --64 --fatal-warnings -o /tmp/a7_sample.o "$1" || exit 1; '
+                '/usr/bin/ld -m elf_x86_64 -z noexecstack -o /tmp/a7_asm /tmp/a7_sample.o || exit 1; exec /tmp/a7_asm',
     "pascal": '/usr/bin/fpc -FE/tmp -FU/tmp -o/tmp/a7_pascal "$1" || exit 1; exec /tmp/a7_pascal',
     "csharp": '/usr/bin/mcs -out:/tmp/check.exe "$1" && exec /usr/bin/mono /tmp/check.exe',
     "php": 'exec /usr/bin/php -n "$1"',
@@ -65,6 +70,8 @@ def command(language, files, behavior=False, project=False):
     ext, tool, *_ = PROFILES[language]
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
+    if language in ("swift", "assembly"):
+        require(not project and len(files) == 1, "single native source required")
     if language in ("html", "css"):
         require(not project and len(files) == 1, "single web source required")
         return ["/usr/local/bin/python3", "-I", "-B", "-c", WEB_CHECK, language,
