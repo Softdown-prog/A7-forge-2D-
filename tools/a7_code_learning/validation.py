@@ -35,7 +35,14 @@ def command(language, files, behavior=False, project=False):
     require(files and all(p.endswith("."+ext) and all(adapters.COMPONENT.fullmatch(x)
             for x in p.split("/")) for p in files), "invalid compiler input")
     if behavior:
-        require(language in ("python", "typescript", "javascript") and len(files) == 1, "unsupported behavior")
+        require(language in ("python", "typescript", "javascript", "c") and len(files) == 1, "unsupported behavior")
+        if language == "c":
+            # Built-in synthetic C17 only; compile and execute in the same sandbox.
+            # Executable is in container tmpfs. Never compile or execute on the host.
+            source = "./"+files[0]
+            return ["/bin/sh", "-c",
+                    'exec /usr/bin/gcc -std=c17 -O0 -Wall -Wextra -Werror "$1" -o /tmp/a7_check && exec /tmp/a7_check',
+                    "a7-c-validate", source]
         return (["/usr/local/bin/python3", "-I", "-B", "./"+files[0]] if language == "python"
                 else ["/usr/local/bin/node", "./"+files[0]] if language == "javascript"
                 else ["/usr/local/bin/node", "-e", TS_RUN, "./"+files[0]])

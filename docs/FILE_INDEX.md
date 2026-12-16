@@ -1593,3 +1593,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/dataset_javascript.py` — famílias JavaScript sintéticas e oráculos sem execução; usar perfil `javascript`.
 - `tools/a7_code_learning/tests/test_dataset_javascript.py` — smoke com Node real, splits, mutações e exportação.
 - `.github/workflows/a7-javascript-dataset-smoke.yml` — validação de PR sem VPS ou treinamento.
+
+- `tools/a7_code_learning/dataset_c.py` — gerador sintético C17 e oráculos próprios, perfil `c`.
+- `tools/a7_code_learning/tests/test_dataset_c.py` — regressão GCC real, separação dos splits, hashes e exportação.
+- `.github/workflows/a7-c-dataset-smoke.yml` — teste GCC em GitHub Actions sem VPS ou treinamento.

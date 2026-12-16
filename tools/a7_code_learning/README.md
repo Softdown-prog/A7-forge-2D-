@@ -549,3 +549,26 @@ O workflow `A7 JavaScript dataset smoke (no training)` exercita
 os templates com Node.js real em runner hospedado GitHub, **não**
 comprova homologação Docker na VPS. Não inicia treino, não promove
 pesos e não publica dataset de produção.
+
+
+### Perfil C17 — gerador sintético separado (sem treinamento)
+
+`--profile c` produz seis famílias originais em C17 com partições fixas
+por família: `train` (affine, accumulator), `validation` (clamp_low,
+mapping) e `test` (recursion, linear_search). Cada variante gera 18
+registros (6 por partição): `clean`, `syntax` e `logic`, e exige 30
+verificações por variante, incluindo compilação GCC e execução dos
+oráculos independentes. Os testes são evidência, nunca dados de entrada.
+
+A capacidade `c.behavior` compila um programa C17 sintético confiável
+com GCC e executa o binário em `/tmp` dentro do mesmo Docker isolado.
+Permanece sujeito a bloqueio por imagem não revisada, limites de CPU,
+memória, tempo e pids; sem rede e sem bind gravável do host. Não se
+aplica a fontes externas ou não confiáveis. É um perfil opt-in, não
+altera os lotes JavaScript, Python, TypeScript ou Advanced 112.
+
+O workflow `A7 C17 dataset smoke (no training)` verifica com GCC real
+em runner hospedado GitHub. Esta validação não substitui homologação
+Docker na VPS. Exportação exige aprovação, imagem por digest e
+diretório privado novo; erros inconclusivos impedem manifesto final.
+Não ativa treino, não promove pesos nem publica lotes de produção.
