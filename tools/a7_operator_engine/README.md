@@ -955,3 +955,45 @@ A rede comum perdeu os dois pedidos de reinspeção em todas as rodadas.
 A balanceada encontrou ambos, com 2, 1 e 2 falsos positivos. Uma previsão
 não concede autorização. Não substituir o controle de recuperação da sessão.
 Avaliar em incidentes independentes revisados antes de promover pesos.
+### Nono ciclo · experiências controladas A7_NPC_EXPERIENCE_V1
+
+Coleta local em CPU com os 33 NPCs do catálogo do CH Blender. As falhas
+foram induzidas em cópias privadas, sem alterar o checkout original. Não
+são incidentes espontâneos de produção. Não houve renderização. O laboratório
+usa diretórios temporários e SQLite, não isolamento de máquina virtual.
+Os invólucros Python são lidos como bytes, nunca executados.
+
+Para reproduzir a coleta com os dois checkouts locais, execute na raiz do A7.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -B -m tools.a7_operator_engine.npc_lab \
+  ../Ch_blender ./lote-novo --archive ../ch-output/results/aela.npc-v2.001
+```
+
+O diretório de destino deve ser novo. Sem --archive são 264 episódios.
+O arquivo histórico da Aela vem da branch terrania-bake-output, com
+SHA-256 do manifesto b4436c2a8269f5b89bdf59cf13a2a7adcc60906c04ca63c15f8cf7166b9629a3.
+O workflow manual usa somente o catálogo quando A7_CH_ROOT está definido,
+com resultados temporários e resumo no log.
+
+Cada linha de episodes.jsonl agrupa uma experiência. O controle limpo
+precede a remoção ou alteração de um arquivo. O laboratório exige duas
+rejeições consecutivas pelo mesmo motivo antes de restaurar os bytes
+originais. A restauração é feita pelo laboratório. A rede não repara
+arquivos. O laboratório então confirma o recibo de inspeção ou o pedido
+local e reabre a sessão. Para o arquivo histórico, chama o verificador da
+ponte e compara a revisão final ao controle limpo. O identificador de
+sessão varia, portanto hashes de recibos e do lote podem mudar entre coletas.
+
+- 132 inspeções, 132 preparações locais e 8 verificações de saída histórica.
+- 544 rejeições esperadas, 272 recuperações verificadas.
+- manifest.json contém contagens e SHA-256 do JSONL. Execuções interrompidas
+  podem deixar um parcial. Não aceitar lote sem manifesto.
+- evaluation.json contém avaliação consultiva das redes do ciclo 7 com
+  semente 17. Somente observation entra na inferência. attempts, fault,
+  repair, diagnóstico, hashes e recibos são evidências, não entradas.
+- Houve 272 acertos em cada tarefa, mas apenas 10 vetores distintos.
+  Seis vetores, correspondentes a 200 episódios, já ocorriam no treino.
+  Este lote serve para regressão. Não medir generalização por divisão
+  aleatória das linhas. Agrupar por assinatura de entrada e reservar novas
+  famílias de falha. Nenhum peso foi alterado.
