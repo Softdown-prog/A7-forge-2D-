@@ -821,3 +821,80 @@ continuar após complete use `replan TOKEN "repita para Mira"`. O contexto vem
 da última ação concluída, inclusive inspeções, e não de propostas pendentes.
 Não repete jobs já preparados na sessão. O comando status permite revisar
 o novo plano antes de avançar. Falhas na interpretação preservam a fila.
+
+### Sexto ciclo · diagnóstico e integração supervisionada CH V2
+
+Após concluir as etapas da sessão, consulte diagnose. O seletor determinístico
+prioriza falhas, depois a próxima etapa, pedidos ainda não preparados para
+exportação, resultados pendentes e vistas com alertas. As sugestões de
+inspeção são orientações ao operador. Não executam correções nem treinam
+a rede. Casos desconhecidos requerem revisão. O identificador histórico
+de candidate nunca deve ser enviado como pedido novo.
+
+```sh
+python -m tools.a7_operator_engine.npc_session ~/a7.db diagnose
+python -m tools.a7_operator_engine.npc_session ~/a7.db stage TOKEN aela
+python -m tools.a7_operator_engine.npc_session ~/a7.db request aela
+python -m tools.a7_operator_engine.npc_session ~/a7.db receive NOVO_TOKEN aela DIRETORIO SHA256
+```
+
+stage relê os arquivos conferidos e grava uma única solicitação por NPC
+na outbox do SQLite. request imprime somente o JSON V2 para transferência
+supervisionada, com jobId específico da sessão. O nome está em filename.
+O operador externo deve validar no CH com bake_request.py antes de enviar.
+Nenhum push, disparo de workflow ou render acontece aqui.
+
+receive exige o diretório estável de saída e o SHA-256 de artifact-manifest.json
+obtido de fonte independente confiável. Confere contrato, job, NPC, kit,
+layout, hashes e tamanhos de report.json, PNG, preflight e auditoria, seguido
+da revisão local existente. O manifesto não comprova sozinho a procedência
+da execução ou os hashes da receita usada. Não valida frames individuais.
+A saída permanece candidata. complete descreve a fila local. A conclusão
+da importação aparece em outbox por NPC no campo review.
+
+Em bridge_blocked use diagnose, corrija a origem e repita a mesma operação
+com a revisão atual. Falhas de execução retornam código 1 na CLI. Não há
+repetição automática. Para reproduzir o teste opcional, A7_AELA_OUTPUT deve
+apontar ao diretório histórico results/aela.npc-v2.001 de terrania-bake-output.
+O teste verifica a rejeição do job antigo e usa uma cópia com metadados
+simulados para testar a importação, sem iniciar nova renderização.
+
+### Sétimo ciclo · diagnóstico e recuperação consultiva em CPU
+
+Execute `python -B -m tools.a7_operator_engine.npc_learning` para comparar
+as sementes 17, 31 e 53. Duas redes recebem fase e palavras do erro, uma
+para diagnóstico e outra para ferramenta. São 48 exemplos sintéticos de
+treino, sem logs privados ou promoção de pesos. O treino é efêmero.
+
+As duas redes acertaram os oito exemplos próximos do treino em cada rodada.
+Três desses vetores já eram conhecidos. Nos oito casos de transferência
+sem vetores repetidos, os diagnósticos acertaram 6, 6 e 7, e as ferramentas
+5, 6 e 5. Abstenções contam como erro. Não se demonstrou ganho sobre regras.
+As sementes usam as mesmas frases.
+
+Em uma sessão bloqueada, use os comandos abaixo com o Python do piloto.
+
+```sh
+python -B -m tools.a7_operator_engine.npc_session ~/a7.db advise
+python -B -m tools.a7_operator_engine.npc_session ~/a7.db recover TOKEN
+```
+
+advise mostra a comparação com as regras e a revisão da experiência.
+recover exige o token da revisão atual e consenso. Procura nas últimas
+64 revisões da mesma sessão um bloqueio igual seguido por replanejamento
+e inspeção bem-sucedida do mesmo NPC com os mesmos hashes. Só repete uma
+inspeção, relendo o conteúdo. Se a causa continua, mantém o bloqueio.
+Não restaura arquivos, prepara pedidos, altera permissões ou envia jobs.
+A experiência é o recibo local, sem atualização automática dos pesos.
+
+#### Piloto manual na VPS
+
+Após integração na main, selecionar A7 NPC supervised CPU pilot em Actions
+e iniciar pela main no runner autorizado do ambiente a7-operator-vps.
+O fluxo usa a fila a7-operator-vps, limita bibliotecas numéricas a uma
+thread, requer Python 3.11+, NumPy e Pillow já instalados. A variável
+A7_OPERATOR_PYTHON escolhe o Python. A7_CH_ROOT opcional aponta para
+checkout local confiável do CH. Sem ela os testes de catálogo são pulados.
+Com ela o piloto prepara um pedido de Aela em SQLite temporário sem
+despachar render. Não instala dependências, não usa o token do painel,
+não envia arquivos e não registra modelos. Conferir skips no log.

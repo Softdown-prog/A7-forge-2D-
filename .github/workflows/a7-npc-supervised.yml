@@ -1,0 +1,39 @@
+name: A7 NPC supervised CPU pilot
+on:
+  workflow_dispatch:
+    inputs:
+      runner_label:
+        description: Existing authorized VPS runner label
+        type: string
+        required: true
+        default: vpsops
+permissions:
+  contents: read
+concurrency:
+  group: a7-operator-vps
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == 'Softdown-prog/A7-forge-2D-' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: a7-operator-vps
+    runs-on: [self-hosted, "${{ inputs.runner_label }}"]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: CPU diagnosis and local recovery
+        env:
+          A7_OPERATOR_PYTHON: ${{ vars.A7_OPERATOR_PYTHON }}
+          A7_CH_ROOT: ${{ vars.A7_CH_ROOT }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python_bin="${A7_OPERATOR_PYTHON:-python3}"
+          "$python_bin" -B -c 'import sys, numpy, PIL; assert sys.version_info >= (3,11)'
+          "$python_bin" -B -m tools.a7_operator_engine.npc_learning
+          "$python_bin" -B -m unittest -v tools.a7_operator_engine.tests.test_npc_{operator,context,session,bridge,learning}
