@@ -1171,3 +1171,63 @@ lexical da fase 5 permanece intacto. Nenhuma tarefa é disparada
 automaticamente.
 
 Teste: `python -m unittest tools.a7_code_learning.tests.test_tensor_sequence`.
+
+### Motor CPU — fase 7, Transformer causal decoder-only
+
+O módulo `transformer` combina o motor de autograd e as operações de
+sequência anteriores em um modelo de linguagem decoder-only
+A7_CAUSAL_TRANSFORMER_V1. Não depende de PyTorch, TensorFlow ou da
+biblioteca Transformers. Usa embeddings de bytes e posições aprendidas,
+blocos pre-LayerNorm com duas conexões residuais, atenção causal
+multi-head, MLP ReLU por posição, normalização final e projeção para os
+259 logits do vocabulário A7_UTF8_BYTES_V1. Gain/offset de LayerNorm
+são treináveis; a normalização é por token, sem estatísticas do lote.
+Não há dropout, compartilhamento de pesos, cache KV ou BPE nesta versão.
+
+```python
+from tools.a7_code_learning import tokenizer as tok
+from tools.a7_code_learning.transformer import CausalLanguageModel, TransformerConfig
+
+cfg = TransformerConfig(context=32, width=16, heads=2, hidden=32, layers=2)
+model = CausalLanguageModel(cfg, seed=42)
+x, y, lengths = tok.padded_batch(tok.windows("Olá, mundo!", context=32),
+                                  context=32, max_examples=1)
+loss = model.loss(x, y, lengths=lengths, training=False)
+scores = model.next_logits(x, lengths=lengths)  # (batch, 259), sem geração
+print(cfg.parameter_count, float(loss.data), scores.shape)
+```
+
+O construtor verifica orçamento de parâmetros antes da alocação. A
+execução valida contexto, orçamento B*H*T*T por camada e um proxy de
+elementos de trabalho que considera todas as camadas, vocabulário e MLP.
+São limites de forma/configuração, não limites exatos de RSS; autograd,
+Adam, buffers BLAS e serialização também utilizam RAM. A configuração
+padrão é pequena (contexto 64, largura 32, 4 cabeças, MLP 64, 2 blocos),
+e o NumPy continua usando float64. Na VPS sem AVX, comece com lotes
+pequenos e meça RAM e throughput antes de aumentar dimensões.
+
+IDs e alvos usam PAD exclusivamente depois dos comprimentos informados.
+Sem lengths, toda a sequência é válida e PAD é rejeitado; janelas
+parciais não precisam começar com BOS. A perda exige pares deslocados
+em um token e ignora PAD. Atenção e logits mascarados são zero nas
+posições de preenchimento, e posições futuras não alteram logits
+anteriores. A inferência não cria grafo diferenciável.
+`next_logits` retorna os scores na última posição válida, não texto.
+
+`named_parameters` é compatível com Adam/SGD; `state_dict` e
+`load_state_dict` incluem todos os parâmetros. `architecture()` registra
+o contrato de arquitetura, vocabulário e configuração para futuros
+checkpoints. O state_dict sozinho não é um checkpoint autenticado nem
+inclui estado do otimizador, posição no corpus ou proveniência.
+
+Teste: `python -m unittest tools.a7_code_learning.tests.test_transformer`.
+Os testes incluem comparação independente de gradientes, isolamento
+causal, padding, orçamento, restauração e redução de perda em uma
+fixture minúscula sintética. Isso não mede qualidade conversacional.
+
+A fase 5 (classificação, diagnóstico e ferramenta em datasets Forge)
+permanece intacta. A fase 8 deve conectar o objetivo next-token aos
+lotes de produção aprovados, privilegiar registros/splits verificados,
+streaming, checkpoints conjuntos e métricas; a fase 9 implementará
+decodificação e conversação. Nenhum treinamento de produção ou
+execução na VPS é disparado por este módulo.

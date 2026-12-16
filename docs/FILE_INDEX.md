@@ -1637,3 +1637,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tokenizer.py` — tokenizador UTF-8 reversível, janelas next-token e padding.
 - `tools/a7_code_learning/tensor_sequence.py` — operações sequenciais diferenciáveis, embeddings e atenção causal multi-head.
 - `tools/a7_code_learning/tests/test_tensor_sequence.py` — round-trip em 20 linguagens, gradientes, causalidade, padding, limites e atualização sintética.
+- `tools/a7_code_learning/transformer.py` — Transformer decoder-only CPU, LayerNorm, MLP, blocos residuais, logits next-token e orçamento configurável.
+- `tools/a7_code_learning/tests/test_transformer.py` — validação numérica, causalidade, padding, limites, estado e smoke de otimização sintética.
