@@ -937,3 +937,72 @@ comparação controlada sobre splits retidos; posteriormente embeddings,
 tokenização e atenção. Acurácia e capacidade de conversar em português
 dependem também da arquitetura, dados, objetivos e avaliação — autograd
 por si só não aumenta a acurácia do modelo atual.
+
+
+### Motor CPU — fase 3: camadas, parâmetros e otimizadores
+
+Continuação do núcleo NumPy experimental do PR #239. Os módulos
+`tensor_layers` e `tensor_optimizers` são opt-in; não alteram a
+arquitetura, os checkpoints ou a campanha do treinador hashed_tanh_v1.
+
+- `Parameter`: identidade persistente, valor Tensor imutável por grafo;
+  cada atualização substitui a folha, de modo que grafos antigos não
+  atualizam os parâmetros atuais.
+- `Dense`, `ReLU`, `Tanh`, `Sequential`: composição de camadas de
+  rank 2, entrada (batch, features), parâmetros nomeados por posição.
+  Inicialização Glorot ou He uniforme com seed explícita por camada.
+  `training=False` retorna saída sem grafo de gradientes.
+- `SGD` com momentum e `Adam` com correção de bias dos dois momentos:
+  passos transacionais em CPU, validação de gradientes e estado,
+  clipping opcional pela norma L2 global, cálculo escalado para evitar
+  overflow na norma. `StepResult.gradient_norm` é None quando a norma
+  não cabe em float64; clip_factor é a razão representável.
+- Gradientes dos parâmetros precisam pertencer ao mesmo backward
+  concluído. Não há acumulação de gradiente entre passes ou parâmetros
+  compartilhados nesta fase. Cada step bem-sucedido invalida os
+  gradientes anteriores. `zero_grad()` troca as folhas; deve ser
+  invocado antes do forward, nunca entre forward e backward.
+
+Exemplo sintético, sem corpus de produção:
+
+```python
+from tools.a7_code_learning.tensor_layers import Dense, Sequential, Tanh
+from tools.a7_code_learning.tensor_optimizers import Adam
+from tools.a7_code_learning.tensor_losses import mean_squared_error
+
+model = Sequential(Dense(2, 8, seed=42), Tanh(), Dense(8, 1, seed=43))
+optimizer = Adam(model.named_parameters(), lr=0.01, max_grad_norm=1.0)
+loss = mean_squared_error(model([[1., 2.]]), [[0.5]])
+loss.backward()
+receipt = optimizer.step()
+print(receipt.step, loss.data)
+prediction = model([[1., 2.]], training=False)
+```
+
+A API `model.state_dict()` retorna pesos nomeados, e
+`optimizer.state_dict()` inclui o esquema A7_NUMPY_OPTIMIZER_V1,
+algoritmo, hiperparâmetros, passo e slots. Ambos têm valores serializáveis
+em JSON e validação de chaves, formatos e finitude ao restaurar. Para
+retomar, reconstrua a mesma arquitetura e otimizador, carregue o estado
+do modelo e depois o do otimizador a partir do mesmo instantâneo. Esta
+fase ainda não oferece checkpoint conjunto atômico em disco, vinculação
+criptográfica ao corpus/arquitetura, estado do dataloader ou coordenação
+concorrente; isso será tarefa própria. Não misture pesos e slots de
+passos diferentes. Não chame step após backward que falhou.
+
+Testes locais (incluem microfixture de regressão sintética independente,
+não evidência de acurácia de produção):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v \
+  tools.a7_code_learning.tests.test_tensor \
+  tools.a7_code_learning.tests.test_cpu_engine \
+  tools.a7_code_learning.tests.test_tensor_layers \
+  tools.a7_code_learning.tests.test_tensor_optimizers
+```
+
+A próxima etapa é um executor de treino genérico com orçamento de
+minibatches, dataloader determinístico, checkpoint conjunto versionado
+e retomada exata, antes de ligar esse caminho a campanhas de produção.
+A homologação física na VPS sem AVX, o consumo de memória e a comparação
+de qualidade com o modelo atual ainda estão pendentes.

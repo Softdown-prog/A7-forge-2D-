@@ -1624,3 +1624,9 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tensor.py` — tensores NumPy CPU e diferenciação automática reversa.
 - `tools/a7_code_learning/tensor_losses.py` — perdas diferenciáveis Cross-Entropy e MSE.
 - `tools/a7_code_learning/tests/test_tensor.py` — diferenças finitas, estabilidade, contratos e autograd.
+
+
+- `tools/a7_code_learning/tensor_layers.py` — parâmetros, inicialização, Dense, ativações e Sequential.
+- `tools/a7_code_learning/tensor_optimizers.py` — SGD, Adam, clipping global e estado serializável.
+- `tools/a7_code_learning/tests/test_tensor_layers.py` — gradientes de camadas, snapshots e inferência.
+- `tools/a7_code_learning/tests/test_tensor_optimizers.py` — atualizações independentes, clipping, falhas e retomada.

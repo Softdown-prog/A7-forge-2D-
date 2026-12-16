@@ -26,7 +26,7 @@ def _sum_to_shape(gradient, shape):
 class Tensor:
     """Immutable values, per-backward gradients, no global tape or device state."""
     __array_priority__ = 1000
-    __slots__ = ("_data", "_requires_grad", "_grad", "_parents", "_vjp")
+    __slots__ = ("_data", "_requires_grad", "_grad", "_grad_pass", "_parents", "_vjp")
 
     def __init__(self, value, *, requires_grad=False):
         if type(requires_grad) is not bool:
@@ -34,6 +34,7 @@ class Tensor:
         self._data = _array(value)
         self._requires_grad = requires_grad
         self._grad = None
+        self._grad_pass = None
         self._parents = ()
         self._vjp = None
 
@@ -218,5 +219,10 @@ class Tensor:
                         raise FloatingPointError("invalid parent gradient")
                     pending[parent] = pending[parent]+part if parent in pending else part
         # Nothing is committed on numerical or shape failure.
-        for node in order:
-            node._grad = np.array(pending[node], copy=True)
+        # All gradients from one successful pass carry the same identity.
+        # Optimizers can reject mixing gradients from unrelated objectives.
+        prepared = [np.array(pending[node], copy=True) for node in order]
+        pass_id = object()
+        for node, grad in zip(order, prepared):
+            node._grad = grad
+            node._grad_pass = pass_id
