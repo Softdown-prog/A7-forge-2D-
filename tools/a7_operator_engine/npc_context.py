@@ -82,8 +82,8 @@ def resolve(text, active):
     return phrase, active
 
 
-def propose(root, turns, asset=None, *, intent=None, context=None):
-    """Turn boundaries are explicit. Never return a partial plan on ambiguity."""
+def resolve_turns(turns, asset=None, *, previous=None, intent=None, context=None):
+    """Resolve intents without reading a CH checkout."""
     if asset is not None and asset not in op.PINS:
         raise ValueError("Unknown initial NPC")
     if not isinstance(turns, list) or not 1 <= len(turns) <= 8:
@@ -92,7 +92,6 @@ def propose(root, turns, asset=None, *, intent=None, context=None):
     context = context or train()
     result = dict(contract="A7_NPC_SEQUENCE_V1", reviewRequired=True, steps=[])
     pending = []
-    previous = None
     for turn, raw in enumerate(turns, 1):
         if not isinstance(raw, str) or not 1 <= len(raw) <= 256:
             raise ValueError("Invalid turn")
@@ -108,12 +107,21 @@ def propose(root, turns, asset=None, *, intent=None, context=None):
             else:
                 action = op.route(intent, phrase)["decision"]
             if not asset or action == "abstain":
-                return dict(result, status="clarify", turn=turn, clause=clause)
+                return [], dict(result, status="clarify", turn=turn, clause=clause)
             if action == "prepare" and any(a == asset and b == action for a, b, *_ in pending):
-                return dict(result, status="duplicate_job", turn=turn)
+                return [], dict(result, status="duplicate_job", turn=turn)
             pending.append((asset, action, turn, repeat, phrase))
             previous = action
 
+    return pending, result
+
+
+def propose(root, turns, asset=None, *, intent=None, context=None):
+    """Turn boundaries are explicit. Never return a partial plan on ambiguity."""
+    intent = intent or op.train()
+    pending, result = resolve_turns(turns, asset, intent=intent, context=context)
+    if not pending:
+        return result
     steps = []
     for i, (asset, action, turn, repeated, phrase) in enumerate(pending, 1):
         if repeated:

@@ -784,3 +784,40 @@ a inspeção diante de “não faz igual”. A gramática bloqueia essa frase.
 O controle mascarado testa a influência do contexto. Uma regra de cópia
 com gramática também resolve esses exemplos. Não há evidência de vantagem
 sobre regras ou de compreensão geral. Manter experimental.
+
+### Quinto ciclo · sessão local supervisionada
+
+Use um SQLite novo por sessão em diretório privado fora dos repositórios.
+O processo deve ser o único usuário de confiança com acesso a esse diretório.
+A sessão armazena o caminho absoluto do checkout, propostas, receitas,
+hashes e falhas em texto claro. Cada revisão guarda uma cópia completa.
+Destina-se a pilotos curtos. O token identifica a revisão exibida e evita
+avanços concorrentes ou repetidos. Não autentica pessoas nem protege contra
+edição do banco. Nunca ofereça esta CLI diretamente como API pública.
+
+```sh
+python -m tools.a7_operator_engine.npc_session ~/a7.db start ../Ch_blender \
+  "ver ficha da Aela e depois preparar pedido" "repita para Mira"
+python -m tools.a7_operator_engine.npc_session ~/a7.db status
+# Após revisar pending[0], substitua TOKEN pelo token da revisão atual.
+python -m tools.a7_operator_engine.npc_session ~/a7.db step TOKEN
+python -m tools.a7_operator_engine.npc_session ~/a7.db history
+```
+
+Cada step verifica os arquivos de um NPC e grava o recibo local em done.
+Para prepare o recibo contém o pedido candidato. O processo não executa
+Python do checkout, Blender, Docker, workflows ou publicação. O protocolo
+de autorização do executor de código continua separado e intacto.
+O SQLite serializa avanços com BEGIN IMMEDIATE. Uma interrupção antes
+do commit pode repetir a leitura, sem efeito remoto. Após commit consulte
+status para continuar com a próxima etapa. A CLI não executa em segundo plano.
+
+Em blocked, preserve history e investigue o erro. Após restaurar os arquivos
+confiáveis, use `replan TOKEN`. O replanejamento determinístico insere uma
+inspeção antes da primeira nova tentativa de preparo. Não corrige arquivos,
+não ignora divergências e exige nova revisão por etapa. Uma inspeção que
+falhou retorna à espera da revisão. Para substituir toda a fila pendente ou
+continuar após complete use `replan TOKEN "repita para Mira"`. O contexto vem
+da última ação concluída, inclusive inspeções, e não de propostas pendentes.
+Não repete jobs já preparados na sessão. O comando status permite revisar
+o novo plano antes de avançar. Falhas na interpretação preservam a fila.
