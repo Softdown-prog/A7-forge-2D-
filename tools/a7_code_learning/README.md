@@ -1997,3 +1997,46 @@ respostas. Isso não valida navegação real nem inicia treino.
 
 Veja o [plano de projetos completos](../../docs/A7_CURRICULO_PROJETOS_COMPLETOS.md)
 para a sequência de 5 → 10 → 25 → 50 → 100 arquivos.
+
+### `project5`: primeiro projeto de inventário com cinco arquivos
+
+Novo perfil opt-in de projetos Python da biblioteca padrão. Cada caso
+contém requisito em Markdown, adaptador, regras de domínio, persistência
+local e testes visíveis. Três famílias são reservadas integralmente por
+partição: reserva (treino), reposição com diário (validação) e transferência
+(teste). Cada variante produz seis registros no total: três referências
+corretas e três mutações funcionais. A mutação precisa compilar e produzir
+a divergência prevista no teste independente; timeout, erro de importação
+ou falha de infraestrutura bloqueia a exportação.
+
+O oráculo não aparece nos cinco arquivos de entrada nem no patch; o
+resultante `evidence.jsonl` fica separado para o verificador e não deve
+ser usado como enunciado. A finalidade é diagnóstico e reparo supervisionado.
+O pretraining de próximos tokens continua pegando apenas fontes válidas;
+exportar este corpus não ensina automaticamente o modelo a corrigir projetos.
+
+```sh
+python -m tools.a7_code_learning.dataset_forge ./lote-inventario \
+  --profile project5 --allow-project-behavior --variants 1 \
+  --revision "$REV" --approval "$APROVACAO" --image "$IMAGEM_VALIDADA" \
+  --memory-mib 256 --cpus 1 --pids 32 --tmpfs-mib 32 --timeout 45
+```
+
+`project5_rehearsal` ensaia a retomada sem modelo: `prepare` reproduz
+a falha e para com um checkpoint fixado a requisito, código, oráculo,
+revisão e imagem. `resume` recebe o pin e verifica o reparo **de referência**
+na cópia isolada, sem reexecutar a etapa inicial. Uma tentativa que foi
+interrompida deixa um recibo de reserva e exige inspeção, não nova execução
+automática. Use Gerenciador Docker não-root e imagem Python já revisada.
+
+```sh
+python -m tools.a7_code_learning.project5_rehearsal --stage prepare \
+  --directory ./ensaio-inventario --family reserve --revision "$REV" --image "$IMAGEM_VALIDADA"
+python -m tools.a7_code_learning.project5_rehearsal --stage resume \
+  --directory ./ensaio-inventario --family reserve --revision "$REV" --image "$IMAGEM_VALIDADA" \
+  --checkpoint-pin "$PIN_DO_PREPARE"
+```
+
+É um teste do corpus, da validação e da retomada. Ainda falta comparar
+propostas de um modelo com a referência em projetos inéditos; nada aqui
+publica código gerado, inicia treino ou promove pesos.

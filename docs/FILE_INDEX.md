@@ -1600,6 +1600,12 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [a7_code_learning/tests/test_curriculum_operational.py](../tools/a7_code_learning/tests/test_curriculum_operational.py)
 - [a7_code_learning/tests/test_curriculum_web_navigation.py](../tools/a7_code_learning/tests/test_curriculum_web_navigation.py)
 
+- [a7_code_learning/dataset_project5.py](../tools/a7_code_learning/dataset_project5.py)
+
+- [a7_code_learning/project5_rehearsal.py](../tools/a7_code_learning/project5_rehearsal.py)
+
+- [a7_code_learning/tests/test_project5.py](../tools/a7_code_learning/tests/test_project5.py)
+
 ## tools/a7_operator_engine · análise de alternativas
 
 - [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)

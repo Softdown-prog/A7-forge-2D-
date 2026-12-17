@@ -43,6 +43,10 @@ Não aumente volume repetindo o mesmo cenário com constantes diferentes.
 
 ## Primeiro projeto verificável: cinco arquivos
 
+O perfil inicial [project5](../tools/a7_code_learning/dataset_project5.py)
+já formaliza três famílias de inventário. O [ensaio de retomada](../tools/a7_code_learning/project5_rehearsal.py)
+verifica um reparo conhecido; avaliação do A7 em projetos inéditos ainda está pendente.
+
 Comece com um serviço local de inventário, sem rede externa e sem banco
 de produção. Conte cinco arquivos de entrada: requisitos do projeto,
 um módulo de domínio, um módulo de persistência local, um adaptador e
