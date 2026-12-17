@@ -2076,3 +2076,51 @@ A leitura e a saída têm limite padrão de 128 MiB cada. A RAM de pico
 pode ser várias vezes maior devido às cópias e à serialização JSON.
 
 Teste com `python -m unittest tools.a7_code_learning.tests.test_model_growth`.
+
+### Salto direto para 2 milhões de parâmetros e continuação na CPU
+
+O comando abaixo valida o checkpoint e os lotes originais, expande o
+Transformer, salva uma cópia imutável antes de qualquer update e treina
+100 passos adicionais. Use o Python e a versão NumPy da campanha original.
+Use o checkpoint e pin do piloto advanced-112 ou os de outro Transformer
+Forge LM / instruction tuning. O pin do lote é o do manifesto. Repita
+`--batch` para cada lote se a campanha original usou vários. Não use
+arquivos avulsos de pesos nem um classificador. Escolha uma pasta nova
+em armazenamento privado persistente e execute a partir da raiz do checkout.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u -m tools.a7_code_learning.million_training \
+  --resume "$CHECKPOINT" "$CHECKPOINT_PIN" --batch "$BATCH_DIR" "$BATCH_PIN" \
+  --output "$NEW_RUN" --steps 100 --checkpoint-every 50 --eval-batches 2
+```
+
+Sem `--steps`, só expande. Para continuar, use o arquivo mais recente,
+seu pin de recibo, outra pasta e passos adicionais no mesmo comando.
+Ao reconhecer um modelo já expandido ele retoma diretamente. A cada
+salvamento grava um arquivo separado .receipt.json. O campo sha256 no
+payload desse recibo é o pin do checkpoint. O relatório final registra
+a perda antes e depois sobre o mesmo prefixo de validação por grupo.
+Os dados, ordem, cursor, taxa de aprendizado, quantidade de cabeças e
+contexto continuam os da origem. A janela de contexto não aumenta.
+
+O perfil fixa largura 128, cinco blocos e hidden 1280. São 2.049.155
+parâmetros com contexto 32 e 2.053.251 com contexto 64. Exige largura
+original divisora de 128, até cinco blocos e hidden máximo de 1280.
+Os canais residuais são repetidos, preservando médias e variâncias da
+LayerNorm. Q e K são reescalados para manter os escores por cabeça.
+Os pesos de entrada repetidos são divididos pelo fator de replicação.
+Os dois momentos Adam são transformados pelas escalas dos gradientes
+sob simetria inicial. Novas unidades e blocos têm projeções de saída
+zeradas e entradas aleatórias. Verifica logits em quatro entradas e no
+próximo minibatch antes de salvar. Os ganhos após continuar o treino
+precisam ser avaliados em tarefas inéditas.
+
+Este comando usa limites locais de 2.200.000 parâmetros, 16.777.216
+elementos de trabalho e leitura de 256 MiB por checkpoint. Para o
+chat use `forge_lm_inference --checkpoint PATH --pin PIN --chat
+--max-parameters 2200000 --max-work-elements 16777216 --max-checkpoint-mib 256`.
+Os outros comandos conservam seus limites padrão. Reserve 256 MiB
+livres por checkpoint previsto, além do espaço dos índices, logs e
+recibos. A serialização JSON pode dominar a duração de treinos curtos.
+Não há promoção automática. Teste com
+`python -m unittest tools.a7_code_learning.tests.test_million_training`.

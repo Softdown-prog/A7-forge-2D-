@@ -1696,3 +1696,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_learning_readiness.py` — regressão do ensaio, readiness, gates e transferência.
 - `tools/a7_code_learning/model_growth.py` — expansão de blocos e neurônios internos com migração do Adam e verificação de logits.
 - `tools/a7_code_learning/tests/test_model_growth.py` — retenção inicial, novos gradientes, retomada Forge e conversacional, limites e integridade.
+- `tools/a7_code_learning/million_training.py` — ampliação direta para cerca de 2 milhões de parâmetros e continuação da campanha original em CPU.
+- `tools/a7_code_learning/tests/test_million_training.py` — perfil completo, preservação das previsões e atualização dos novos pesos.
