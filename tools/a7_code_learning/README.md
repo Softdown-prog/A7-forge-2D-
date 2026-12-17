@@ -2040,3 +2040,39 @@ python -m tools.a7_code_learning.project5_rehearsal --stage resume \
 É um teste do corpus, da validação e da retomada. Ainda falta comparar
 propostas de um modelo com a referência em projetos inéditos; nada aqui
 publica código gerado, inicia treino ou promove pesos.
+
+### Expansão progressiva do Transformer
+
+`model_growth` cria um novo checkpoint Forge LM ou instruction tuning
+a partir de um checkpoint treinado e seu pin externo. Não executa updates.
+O modelo padrão com 36.035 parâmetros (width 32, contexto 64, hidden 64,
+duas camadas) passa a 57.059 com os valores abaixo. Os argumentos são
+totais desejados, não incrementos. Omitir um deles conserva seu valor.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m tools.a7_code_learning.model_growth \
+  --checkpoint "$CHECKPOINT" --pin "$PIN" --layers 3 --hidden 128 \
+  --output "$NEW_CHECKPOINT"
+```
+
+Guarde o JSON de saída com os pins de origem e destino. A migração
+preserva pesos, momentos do Adam, passo global, cursor e contrato de
+dados. Novas posições dos momentos começam em zero e usam o passo
+global existente para correção de viés. As saídas residuais dos novos
+blocos e os pesos de saída dos novos neurônios começam zerados.
+Assim a expansão mantém inicialmente a função aprendida, com possíveis
+diferenças de arredondamento. O comando compara logits em quatro entradas
+antes de salvar. Isso não demonstra retenção depois de novos updates.
+
+Para continuar, use o mesmo treinador, lotes e opções da origem com
+`--resume "$NEW_CHECKPOINT" "$NEW_PIN"`, os novos valores de
+`--layers` e `--hidden` e um diretório de treino novo. Reexecute
+o preflight com essas opções para verificar dados e cursor. A comparação
+da fase 12 exige arquitetura igual, portanto use o checkpoint expandido
+antes e depois do treino nessa comparação. A migração não altera width,
+heads, contexto ou tokenizador. Não aceita arquivos de pesos avulsos,
+classificadores ou reduções. Os limites originais e locais se aplicam.
+A leitura e a saída têm limite padrão de 128 MiB cada. A RAM de pico
+pode ser várias vezes maior devido às cópias e à serialização JSON.
+
+Teste com `python -m unittest tools.a7_code_learning.tests.test_model_growth`.

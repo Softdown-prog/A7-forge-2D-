@@ -1694,3 +1694,5 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/learning_probe.py` — ensaio sintético de absorção, seleção de LR e avaliação autoregressiva separada.
 - `tools/a7_code_learning/training_readiness.py` — preflight de runtime, espaço, lotes pinados, checkpoint e forward sem update.
 - `tools/a7_code_learning/tests/test_learning_readiness.py` — regressão do ensaio, readiness, gates e transferência.
+- `tools/a7_code_learning/model_growth.py` — expansão de blocos e neurônios internos com migração do Adam e verificação de logits.
+- `tools/a7_code_learning/tests/test_model_growth.py` — retenção inicial, novos gradientes, retomada Forge e conversacional, limites e integridade.
