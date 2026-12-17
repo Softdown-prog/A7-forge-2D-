@@ -1963,3 +1963,37 @@ O validador já monta apenas a cópia de trabalho em leitura, sem rede.
 A aprovação da imagem e a homologação do lote na VPS são separadas dos
 testes locais. Antes de unir perfis ou usar checkpoints, reaplique o
 gate do Corpus à união; conteúdo repetido entre partições é rejeitado.
+
+### Currículo pt-BR complementar: navegação web e criptografia
+
+Perfis fixos de instruções e diálogos, independentes do Forge de código:
+
+| Perfil | Treino | Validação | Teste |
+| --- | ---: | ---: | ---: |
+| `web-navigation` | 6 | 5 | 5 |
+| `cryptography` | 4 | 4 | 4 |
+| `operational` (união) | 10 | 9 | 9 |
+
+A navegação usa observações fictícias: documentação e fontes oficiais,
+versões, páginas dinâmicas, localizadores por papel/nome, verificação de estado
+e limites de login e autorização. Não acessa sites nem executa ações. A
+criptografia cobre integridade, autenticação e assinaturas com bibliotecas,
+incluindo testes locais de vetores públicos [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html).
+Não há chaves reais nem algoritmos criptográficos novos.
+
+```sh
+python -m tools.a7_code_learning.curriculum \
+  --profile operational --variants 1 --output ./curriculo-operacional \
+  --license CC0-1.0 --reviewer "$REVISOR"
+```
+
+Os perfis são feitos de casos autorados. Não aceitam multiplicação por
+variantes; `complete` mantém sua composição anterior. Use o perfil combinado
+**ou** os dois separados, não ambos na mesma ingestão. Lotes precisam
+de revisão humana e pin para o treinador aceitar. Os canários independentes
+`python -m tools.a7_code_learning.operational_eval --checkpoint "$PESOS" --pin "$PIN"`
+só medem decisões em texto; registram contexto insuficiente e não executam
+respostas. Isso não valida navegação real nem inicia treino.
+
+Veja o [plano de projetos completos](../../docs/A7_CURRICULO_PROJETOS_COMPLETOS.md)
+para a sequência de 5 → 10 → 25 → 50 → 100 arquivos.

@@ -34,6 +34,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 ## docs
 
+- [A7_CURRICULO_PROJETOS_COMPLETOS.md](A7_CURRICULO_PROJETOS_COMPLETOS.md)
+
 - [A7_CI_MANUAL_TEMPORARY.md](A7_CI_MANUAL_TEMPORARY.md)
 - [A7_DRAW_ENGINE_V1.md](A7_DRAW_ENGINE_V1.md)
 - [A7_FLOWERING_REFERENCE.md](A7_FLOWERING_REFERENCE.md)
@@ -1590,6 +1592,13 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [a7_code_learning/tests/test_framework_forge.py](../tools/a7_code_learning/tests/test_framework_forge.py)
 - [a7_code_learning/tests/test_framework_node.py](../tools/a7_code_learning/tests/test_framework_node.py)
 - [a7_code_learning/tests/test_framework_python.py](../tools/a7_code_learning/tests/test_framework_python.py)
+
+- [a7_code_learning/curriculum_web_navigation.py](../tools/a7_code_learning/curriculum_web_navigation.py)
+- [a7_code_learning/curriculum_cryptography.py](../tools/a7_code_learning/curriculum_cryptography.py)
+- [a7_code_learning/operational_eval.py](../tools/a7_code_learning/operational_eval.py)
+- [a7_code_learning/tests/test_curriculum_cryptography.py](../tools/a7_code_learning/tests/test_curriculum_cryptography.py)
+- [a7_code_learning/tests/test_curriculum_operational.py](../tools/a7_code_learning/tests/test_curriculum_operational.py)
+- [a7_code_learning/tests/test_curriculum_web_navigation.py](../tools/a7_code_learning/tests/test_curriculum_web_navigation.py)
 
 ## tools/a7_operator_engine · análise de alternativas
 

@@ -33,7 +33,7 @@ class InstructionIndex:
         require(type(seed) is int and seed>=0,"invalid seed")
         batches = list(batches)
         require(batches and len({pin for _,pin in batches})==len(batches),"missing or repeated batch")
-        allowed = set(curriculum.profile_subjects("complete"))
+        allowed = set(curriculum.supported_subjects())
         if subjects is not None:
             subjects = list(subjects)
             require(subjects and len(set(subjects))==len(subjects)
@@ -285,7 +285,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--batch",nargs=2,action="append",required=True,metavar=("DIR","PIN"))
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--subjects",nargs="+",choices=sorted(curriculum.profile_subjects("complete")))
+    p.add_argument("--subjects",nargs="+",choices=sorted(curriculum.supported_subjects()))
     for name,default in (("context",64),("width",32),("heads",4),("hidden",64),
                          ("layers",2),("batch-size",2),("seed",42),("max-doc-bytes",65536),
                          ("max-index-mib",512),("max-windows",10_000_000),
