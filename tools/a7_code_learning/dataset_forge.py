@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..a7_execution_environment.workspace import canonical, digest, require
 from ..a7_operator_engine.protocol import fields, identifier, positive
-from . import corpus, dataset_projects, dataset_chains, dataset_javascript, dataset_c, dataset_cpp
+from . import corpus, dataset_projects, dataset_chains, dataset_project5, dataset_javascript, dataset_c, dataset_cpp
 from . import dataset_multilang, dataset_extra, dataset_pascal, dataset_shell, dataset_lua, dataset_web, dataset_native
 from . import dataset_angular, dataset_flask_jinja, dataset_node_rest
 from .languages import PROFILES
@@ -26,7 +26,7 @@ FRAMEWORKS = {"angular": "typescript", "flask": "python", "jinja2": "python",
 FRAMEWORK_GENERATORS = {**dict.fromkeys(dataset_angular.TEMPLATES, dataset_angular),
                         **dict.fromkeys(dataset_flask_jinja.TEMPLATES, dataset_flask_jinja),
                         **dict.fromkeys(dataset_node_rest.TEMPLATES, dataset_node_rest)}
-PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", *SINGLE, *FRAMEWORK_GENERATORS)
+PROFILES_FORGE = ("pilot", "expanded", "advanced", "projects", "chains", "project5", *SINGLE, *FRAMEWORK_GENERATORS)
 SYNTAX = {"swift": "error:", "assembly": "Error:", "html": "A7HtmlSyntax:", "css": "A7CssSyntax:", "lua": "<name>", "bash": "syntax error", "powershell": "A7ParserError:", "pascal": "Fatal: Syntax error", "csharp": "CS1525", "php": "Parse error", "ruby": "syntax error", "sql": "syntax error",
           "python": "SyntaxError", "javascript": "SyntaxError", "typescript": "TS1005",
           "rust": "error", "go": "syntax error", "java": "error:", "c": "error:", "cpp": "error:"}
@@ -46,6 +46,9 @@ def programs(variants, profile="pilot"):
         return
     if profile == "projects":
         yield from dataset_projects.projects(variants)
+        return
+    if profile == "project5":
+        yield from dataset_project5.projects(variants)
         return
     if profile == "chains":
         yield from dataset_chains.chains(variants)
@@ -106,6 +109,9 @@ def records(validator, variants, revision, approval, *, profile="pilot"):
                 for k in ("license", "license_evidence")), "license review required")
     if profile == "projects":
         yield from dataset_projects.records(validator, variants, revision, approval)
+        return
+    if profile == "project5":
+        yield from dataset_project5.records(validator, variants, revision, approval)
         return
     if profile == "chains":
         yield from dataset_chains.records(validator, variants, revision, approval)
@@ -188,6 +194,8 @@ def export(directory, validator, variants, revision, approval, *, profile="pilot
         elif profile in SINGLE:
             families = len(SINGLE[profile].FAMILIES)
         expected = variants * (3 if profile in SINGLE or profile in FRAMEWORK_GENERATORS else 6) * families
+        if profile == "project5":
+            expected = variants * 2 * len(dataset_project5.FAMILIES)
         if profile == "chains":
             expected = variants * 2 * 2 * len(dataset_chains.FAMILIES)
         require(sum(x["count"] for x in manifest["splits"].values()) == expected, "incomplete batch")
@@ -218,12 +226,14 @@ def main():
     a = p.parse_args()
     policy = Policy(a.image, a.memory_mib, a.cpus, a.pids, a.timeout, a.tmpfs_mib)
     policy.validate()
-    multi = a.profile in ("projects", "chains")
+    multi = a.profile in ("projects", "chains", "project5")
     if multi != a.allow_project_behavior:
-        p.error("profiles projects and chains require --allow-project-behavior; other profiles do not use it")
+        p.error("profiles projects, chains and project5 require --allow-project-behavior; other profiles do not use it")
     capabilities = ("compile", "project_behavior") if multi else ("compile", "behavior")
     validator_key = "angular" if a.profile == "angular" else FRAMEWORKS.get(a.profile, a.profile)
     languages = (validator_key,) if a.profile in SINGLE or a.profile in FRAMEWORK_GENERATORS else ("python", "typescript")
+    if a.profile == "project5":
+        languages = ("python",)
     validator = Validator(policy, frozenset(l+"."+k for l in languages for k in capabilities), a.docker)
     print(json.dumps(export(a.directory, validator, a.variants, a.revision,
                             corpus.decode(a.approval.read_bytes()), profile=a.profile), allow_nan=False))

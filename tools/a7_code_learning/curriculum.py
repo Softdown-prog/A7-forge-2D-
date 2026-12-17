@@ -8,7 +8,7 @@ import re
 import sqlite3
 
 from ..a7_execution_environment.workspace import canonical, digest, require
-from . import campaign, corpus
+from . import campaign, corpus, curriculum_web_navigation, curriculum_cryptography
 from .curriculum_knowledge import LESSONS, DIALOGUES
 from .curriculum_math_advanced import SKILLS as ADVANCED_MATH, advanced_turn
 from .curriculum_math_applied import SKILLS as APPLIED_MATH, applied_turn
@@ -26,23 +26,44 @@ APPLIED_GENERATOR = "a7-pt-curriculum-applied-v1"
 FULL_GENERATOR = "a7-pt-curriculum-full-v1"
 COMPUTING_GENERATOR = "a7-pt-curriculum-computing-v1"
 COMPLETE_GENERATOR = "a7-pt-curriculum-complete-v1"
+WEB_GENERATOR = "a7-pt-curriculum-web-navigation-v1"
+CRYPTO_GENERATOR = "a7-pt-curriculum-cryptography-v1"
+OPERATIONAL_GENERATOR = "a7-pt-curriculum-operational-v1"
+OPERATIONAL_MATERIAL = {WEB_GENERATOR: curriculum_web_navigation,
+                        CRYPTO_GENERATOR: curriculum_cryptography}
+OPERATIONAL_PROFILES = {"web-navigation": (WEB_GENERATOR,),
+                        "cryptography": (CRYPTO_GENERATOR,),
+                        "operational": (WEB_GENERATOR, CRYPTO_GENERATOR)}
 PROFILES = {"basic":GENERATOR,"advanced":ADVANCED_GENERATOR,"combined":COMBINED_GENERATOR,
             "applied":APPLIED_GENERATOR,"full":FULL_GENERATOR,
-            "computing":COMPUTING_GENERATOR,"complete":COMPLETE_GENERATOR}
+            "computing":COMPUTING_GENERATOR,"complete":COMPLETE_GENERATOR,
+            "web-navigation":WEB_GENERATOR,"cryptography":CRYPTO_GENERATOR,
+            "operational":OPERATIONAL_GENERATOR}
 ORIGINS = {GENERATOR:"a7://curriculum/original-synthetic-v1",
            ADVANCED_GENERATOR:"a7://curriculum/advanced-math-v1",
            APPLIED_GENERATOR:"a7://curriculum/applied-stem-v1",
-           COMPUTING_GENERATOR:"a7://curriculum/computing-v1"}
+           COMPUTING_GENERATOR:"a7://curriculum/computing-v1",
+           WEB_GENERATOR:"a7://curriculum/web-navigation-v1",
+           CRYPTO_GENERATOR:"a7://curriculum/cryptography-v1"}
 ADVANCED_SUBJECTS = ("algebra","funcoes","matrizes","vetores","coordenadas")
 APPLIED_SUBJECTS = ("probabilidade","estatistica","calculo","fisica","geometria-computacional","animacao")
 
 
 def profile_subjects(profile):
     require(isinstance(profile,str) and profile in PROFILES,"unknown curriculum profile")
+    if profile in OPERATIONAL_PROFILES:
+        return tuple(OPERATIONAL_MATERIAL[g].SUBJECT for g in OPERATIONAL_PROFILES[profile])
     full=SUBJECTS+ADVANCED_SUBJECTS+APPLIED_SUBJECTS
     return {"basic":SUBJECTS,"advanced":ADVANCED_SUBJECTS,"combined":SUBJECTS+ADVANCED_SUBJECTS,
             "applied":APPLIED_SUBJECTS,"full":full,"computing":COMPUTING_SUBJECTS,
             "complete":tuple(dict.fromkeys(full+COMPUTING_SUBJECTS))}[profile]
+
+
+def supported_subjects():
+    """All selectable topics, without changing the pinned legacy profiles."""
+    return profile_subjects("complete")+profile_subjects("operational")
+
+
 # Skills -> subject. Each has three split-specific template/numeric families.
 MATH = {
     "sum":"matematica", "product":"matematica",
@@ -156,6 +177,15 @@ def records(variants,approval,*,profile="basic"):
     require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
     profile_subjects(profile)
     approval=_approval(approval)
+    if profile in OPERATIONAL_PROFILES:
+        require(variants==1,"operational fixtures require --variants 1")
+        for generator in OPERATIONAL_PROFILES[profile]:
+            material=OPERATIONAL_MATERIAL[generator]
+            for family,split,subject,q,a in material.LESSONS:
+                yield _record(family,subject,split,1,[(q,a)],approval,generator=generator)
+            for family,split,subject,turns in material.DIALOGUES:
+                yield _record(family,subject,split,1,turns,approval,generator=generator)
+        return
     if profile in ("basic","combined","full","complete"):
         yield from _skill_records(variants,approval,MATH)
         for family,split,subject,q,a in LESSONS:
@@ -184,7 +214,7 @@ def validate(row):
     generator=row.get("generator")
     require(generator in ORIGINS,"unknown sample generator")
     skills={GENERATOR:MATH,ADVANCED_GENERATOR:ADVANCED_MATH,APPLIED_GENERATOR:APPLIED_MATH,
-            COMPUTING_GENERATOR:COMPUTING}[generator]
+            COMPUTING_GENERATOR:COMPUTING}.get(generator,{})
     math_families={skill+"-"+split:(skill,subject,split)
                    for skill,subject in skills.items() for split in corpus.SPLITS}
     if family in math_families:
@@ -192,8 +222,11 @@ def validate(row):
         expected=_record(family,subject,split,i,[_math_lesson(skill,split,i,generator=generator)],
                          approval,generator=generator)
     else:
-        require(generator in (GENERATOR,COMPUTING_GENERATOR),"unknown mathematical family")
-        lessons,dialogues=(LESSONS,DIALOGUES) if generator==GENERATOR else (COMPUTING_LESSONS,COMPUTING_DIALOGUES)
+        fixtures={GENERATOR:(LESSONS,DIALOGUES),
+                  COMPUTING_GENERATOR:(COMPUTING_LESSONS,COMPUTING_DIALOGUES),
+                  **{g:(m.LESSONS,m.DIALOGUES) for g,m in OPERATIONAL_MATERIAL.items()}}
+        require(generator in fixtures,"unknown mathematical family")
+        lessons,dialogues=fixtures[generator]
         options=[(s,t,[(q,a)]) for f,s,t,q,a in lessons if f==family]
         options += [(s,t,turns) for f,s,t,turns in dialogues if f==family]
         require(len(options)==1 and type(i) is int and i==1,"unknown lesson")
@@ -226,6 +259,7 @@ def export(directory,variants,approval,*,profile="basic"):
     approval=_approval(approval)
     require(type(variants) is int and 1<=variants<=MAX_VARIANTS,"variant budget exceeded")
     profile_subjects(profile)
+    require(profile not in OPERATIONAL_PROFILES or variants==1,"operational fixtures require --variants 1")
     path=Path(directory)
     path.mkdir(mode=0o700)
     h=sha256()

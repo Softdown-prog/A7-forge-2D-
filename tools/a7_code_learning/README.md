@@ -1963,3 +1963,164 @@ O validador já monta apenas a cópia de trabalho em leitura, sem rede.
 A aprovação da imagem e a homologação do lote na VPS são separadas dos
 testes locais. Antes de unir perfis ou usar checkpoints, reaplique o
 gate do Corpus à união; conteúdo repetido entre partições é rejeitado.
+
+### Currículo pt-BR complementar: navegação web e criptografia
+
+Perfis fixos de instruções e diálogos, independentes do Forge de código:
+
+| Perfil | Treino | Validação | Teste |
+| --- | ---: | ---: | ---: |
+| `web-navigation` | 6 | 5 | 5 |
+| `cryptography` | 4 | 4 | 4 |
+| `operational` (união) | 10 | 9 | 9 |
+
+A navegação usa observações fictícias: documentação e fontes oficiais,
+versões, páginas dinâmicas, localizadores por papel/nome, verificação de estado
+e limites de login e autorização. Não acessa sites nem executa ações. A
+criptografia cobre integridade, autenticação e assinaturas com bibliotecas,
+incluindo testes locais de vetores públicos [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html).
+Não há chaves reais nem algoritmos criptográficos novos.
+
+```sh
+python -m tools.a7_code_learning.curriculum \
+  --profile operational --variants 1 --output ./curriculo-operacional \
+  --license CC0-1.0 --reviewer "$REVISOR"
+```
+
+Os perfis são feitos de casos autorados. Não aceitam multiplicação por
+variantes; `complete` mantém sua composição anterior. Use o perfil combinado
+**ou** os dois separados, não ambos na mesma ingestão. Lotes precisam
+de revisão humana e pin para o treinador aceitar. Os canários independentes
+`python -m tools.a7_code_learning.operational_eval --checkpoint "$PESOS" --pin "$PIN"`
+só medem decisões em texto; registram contexto insuficiente e não executam
+respostas. Isso não valida navegação real nem inicia treino.
+
+Veja o [plano de projetos completos](../../docs/A7_CURRICULO_PROJETOS_COMPLETOS.md)
+para a sequência de 5 → 10 → 25 → 50 → 100 arquivos.
+
+### `project5`: primeiro projeto de inventário com cinco arquivos
+
+Novo perfil opt-in de projetos Python da biblioteca padrão. Cada caso
+contém requisito em Markdown, adaptador, regras de domínio, persistência
+local e testes visíveis. Três famílias são reservadas integralmente por
+partição: reserva (treino), reposição com diário (validação) e transferência
+(teste). Cada variante produz seis registros no total: três referências
+corretas e três mutações funcionais. A mutação precisa compilar e produzir
+a divergência prevista no teste independente; timeout, erro de importação
+ou falha de infraestrutura bloqueia a exportação.
+
+O oráculo não aparece nos cinco arquivos de entrada nem no patch; o
+resultante `evidence.jsonl` fica separado para o verificador e não deve
+ser usado como enunciado. A finalidade é diagnóstico e reparo supervisionado.
+O pretraining de próximos tokens continua pegando apenas fontes válidas;
+exportar este corpus não ensina automaticamente o modelo a corrigir projetos.
+
+```sh
+python -m tools.a7_code_learning.dataset_forge ./lote-inventario \
+  --profile project5 --allow-project-behavior --variants 1 \
+  --revision "$REV" --approval "$APROVACAO" --image "$IMAGEM_VALIDADA" \
+  --memory-mib 256 --cpus 1 --pids 32 --tmpfs-mib 32 --timeout 45
+```
+
+`project5_rehearsal` ensaia a retomada sem modelo: `prepare` reproduz
+a falha e para com um checkpoint fixado a requisito, código, oráculo,
+revisão e imagem. `resume` recebe o pin e verifica o reparo **de referência**
+na cópia isolada, sem reexecutar a etapa inicial. Uma tentativa que foi
+interrompida deixa um recibo de reserva e exige inspeção, não nova execução
+automática. Use Gerenciador Docker não-root e imagem Python já revisada.
+
+```sh
+python -m tools.a7_code_learning.project5_rehearsal --stage prepare \
+  --directory ./ensaio-inventario --family reserve --revision "$REV" --image "$IMAGEM_VALIDADA"
+python -m tools.a7_code_learning.project5_rehearsal --stage resume \
+  --directory ./ensaio-inventario --family reserve --revision "$REV" --image "$IMAGEM_VALIDADA" \
+  --checkpoint-pin "$PIN_DO_PREPARE"
+```
+
+É um teste do corpus, da validação e da retomada. Ainda falta comparar
+propostas de um modelo com a referência em projetos inéditos; nada aqui
+publica código gerado, inicia treino ou promove pesos.
+
+### Expansão progressiva do Transformer
+
+`model_growth` cria um novo checkpoint Forge LM ou instruction tuning
+a partir de um checkpoint treinado e seu pin externo. Não executa updates.
+O modelo padrão com 36.035 parâmetros (width 32, contexto 64, hidden 64,
+duas camadas) passa a 57.059 com os valores abaixo. Os argumentos são
+totais desejados, não incrementos. Omitir um deles conserva seu valor.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m tools.a7_code_learning.model_growth \
+  --checkpoint "$CHECKPOINT" --pin "$PIN" --layers 3 --hidden 128 \
+  --output "$NEW_CHECKPOINT"
+```
+
+Guarde o JSON de saída com os pins de origem e destino. A migração
+preserva pesos, momentos do Adam, passo global, cursor e contrato de
+dados. Novas posições dos momentos começam em zero e usam o passo
+global existente para correção de viés. As saídas residuais dos novos
+blocos e os pesos de saída dos novos neurônios começam zerados.
+Assim a expansão mantém inicialmente a função aprendida, com possíveis
+diferenças de arredondamento. O comando compara logits em quatro entradas
+antes de salvar. Isso não demonstra retenção depois de novos updates.
+
+Para continuar, use o mesmo treinador, lotes e opções da origem com
+`--resume "$NEW_CHECKPOINT" "$NEW_PIN"`, os novos valores de
+`--layers` e `--hidden` e um diretório de treino novo. Reexecute
+o preflight com essas opções para verificar dados e cursor. A comparação
+da fase 12 exige arquitetura igual, portanto use o checkpoint expandido
+antes e depois do treino nessa comparação. A migração não altera width,
+heads, contexto ou tokenizador. Não aceita arquivos de pesos avulsos,
+classificadores ou reduções. Os limites originais e locais se aplicam.
+A leitura e a saída têm limite padrão de 128 MiB cada. A RAM de pico
+pode ser várias vezes maior devido às cópias e à serialização JSON.
+
+Teste com `python -m unittest tools.a7_code_learning.tests.test_model_growth`.
+
+### Salto direto para 2 milhões de parâmetros e continuação na CPU
+
+O comando abaixo valida o checkpoint e os lotes originais, expande o
+Transformer, salva uma cópia imutável antes de qualquer update e treina
+100 passos adicionais. Use o Python e a versão NumPy da campanha original.
+Use o checkpoint e pin do piloto advanced-112 ou os de outro Transformer
+Forge LM / instruction tuning. O pin do lote é o do manifesto. Repita
+`--batch` para cada lote se a campanha original usou vários. Não use
+arquivos avulsos de pesos nem um classificador. Escolha uma pasta nova
+em armazenamento privado persistente e execute a partir da raiz do checkout.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u -m tools.a7_code_learning.million_training \
+  --resume "$CHECKPOINT" "$CHECKPOINT_PIN" --batch "$BATCH_DIR" "$BATCH_PIN" \
+  --output "$NEW_RUN" --steps 100 --checkpoint-every 50 --eval-batches 2
+```
+
+Sem `--steps`, só expande. Para continuar, use o arquivo mais recente,
+seu pin de recibo, outra pasta e passos adicionais no mesmo comando.
+Ao reconhecer um modelo já expandido ele retoma diretamente. A cada
+salvamento grava um arquivo separado .receipt.json. O campo sha256 no
+payload desse recibo é o pin do checkpoint. O relatório final registra
+a perda antes e depois sobre o mesmo prefixo de validação por grupo.
+Os dados, ordem, cursor, taxa de aprendizado, quantidade de cabeças e
+contexto continuam os da origem. A janela de contexto não aumenta.
+
+O perfil fixa largura 128, cinco blocos e hidden 1280. São 2.049.155
+parâmetros com contexto 32 e 2.053.251 com contexto 64. Exige largura
+original divisora de 128, até cinco blocos e hidden máximo de 1280.
+Os canais residuais são repetidos, preservando médias e variâncias da
+LayerNorm. Q e K são reescalados para manter os escores por cabeça.
+Os pesos de entrada repetidos são divididos pelo fator de replicação.
+Os dois momentos Adam são transformados pelas escalas dos gradientes
+sob simetria inicial. Novas unidades e blocos têm projeções de saída
+zeradas e entradas aleatórias. Verifica logits em quatro entradas e no
+próximo minibatch antes de salvar. Os ganhos após continuar o treino
+precisam ser avaliados em tarefas inéditas.
+
+Este comando usa limites locais de 2.200.000 parâmetros, 16.777.216
+elementos de trabalho e leitura de 256 MiB por checkpoint. Para o
+chat use `forge_lm_inference --checkpoint PATH --pin PIN --chat
+--max-parameters 2200000 --max-work-elements 16777216 --max-checkpoint-mib 256`.
+Os outros comandos conservam seus limites padrão. Reserve 256 MiB
+livres por checkpoint previsto, além do espaço dos índices, logs e
+recibos. A serialização JSON pode dominar a duração de treinos curtos.
+Não há promoção automática. Teste com
+`python -m unittest tools.a7_code_learning.tests.test_million_training`.

@@ -34,6 +34,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 ## docs
 
+- [A7_CURRICULO_PROJETOS_COMPLETOS.md](A7_CURRICULO_PROJETOS_COMPLETOS.md)
+
 - [A7_CI_MANUAL_TEMPORARY.md](A7_CI_MANUAL_TEMPORARY.md)
 - [A7_DRAW_ENGINE_V1.md](A7_DRAW_ENGINE_V1.md)
 - [A7_FLOWERING_REFERENCE.md](A7_FLOWERING_REFERENCE.md)
@@ -1591,6 +1593,19 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [a7_code_learning/tests/test_framework_node.py](../tools/a7_code_learning/tests/test_framework_node.py)
 - [a7_code_learning/tests/test_framework_python.py](../tools/a7_code_learning/tests/test_framework_python.py)
 
+- [a7_code_learning/curriculum_web_navigation.py](../tools/a7_code_learning/curriculum_web_navigation.py)
+- [a7_code_learning/curriculum_cryptography.py](../tools/a7_code_learning/curriculum_cryptography.py)
+- [a7_code_learning/operational_eval.py](../tools/a7_code_learning/operational_eval.py)
+- [a7_code_learning/tests/test_curriculum_cryptography.py](../tools/a7_code_learning/tests/test_curriculum_cryptography.py)
+- [a7_code_learning/tests/test_curriculum_operational.py](../tools/a7_code_learning/tests/test_curriculum_operational.py)
+- [a7_code_learning/tests/test_curriculum_web_navigation.py](../tools/a7_code_learning/tests/test_curriculum_web_navigation.py)
+
+- [a7_code_learning/dataset_project5.py](../tools/a7_code_learning/dataset_project5.py)
+
+- [a7_code_learning/project5_rehearsal.py](../tools/a7_code_learning/project5_rehearsal.py)
+
+- [a7_code_learning/tests/test_project5.py](../tools/a7_code_learning/tests/test_project5.py)
+
 ## tools/a7_operator_engine · análise de alternativas
 
 - [a7_operator_engine/alternatives.py](../tools/a7_operator_engine/alternatives.py)
@@ -1679,3 +1694,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/learning_probe.py` — ensaio sintético de absorção, seleção de LR e avaliação autoregressiva separada.
 - `tools/a7_code_learning/training_readiness.py` — preflight de runtime, espaço, lotes pinados, checkpoint e forward sem update.
 - `tools/a7_code_learning/tests/test_learning_readiness.py` — regressão do ensaio, readiness, gates e transferência.
+- `tools/a7_code_learning/model_growth.py` — expansão de blocos e neurônios internos com migração do Adam e verificação de logits.
+- `tools/a7_code_learning/tests/test_model_growth.py` — retenção inicial, novos gradientes, retomada Forge e conversacional, limites e integridade.
+- `tools/a7_code_learning/million_training.py` — ampliação direta para cerca de 2 milhões de parâmetros e continuação da campanha original em CPU.
+- `tools/a7_code_learning/tests/test_million_training.py` — perfil completo, preservação das previsões e atualização dos novos pesos.

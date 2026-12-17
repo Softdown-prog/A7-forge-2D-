@@ -142,7 +142,7 @@ def main():
     p.add_argument("--batch",nargs=2,action="append",default=[],metavar=("DIR","PIN"))
     p.add_argument("--output",required=True,type=Path,help="intended new training directory; not created")
     p.add_argument("--languages",nargs="+",choices=sorted(PROFILES))
-    p.add_argument("--subjects",nargs="+",choices=sorted(curriculum.profile_subjects("complete")))
+    p.add_argument("--subjects",nargs="+",choices=sorted(curriculum.supported_subjects()))
     p.add_argument("--exclude-family",action="append",default=[])
     modes=p.add_mutually_exclusive_group()
     modes.add_argument("--initialize-from",nargs=2,metavar=("PATH","PIN"))
