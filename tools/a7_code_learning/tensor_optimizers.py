@@ -75,14 +75,24 @@ class Optimizer:
             gradients = {name:(g/scale)*(limit/unit_norm) for name,g in gradients.items()}
         return gradients, norm if math.isfinite(norm) else None, factor
 
-    def step(self):
+    def set_lr(self, value):
+        self._config["lr"] = _number(value,"lr",lower=0)
+
+    def step(self, *, weight_decay=0., observe_layers=None):
+        decay = self._config["lr"] * _number(weight_decay,"weight_decay",lower=0,inclusive=True)
+        if decay >= 1:
+            raise ValueError("learning rate times weight decay must be below one")
         gradients,norm,factor = self._gradients()
+        if observe_layers is not None:
+            observe_layers(gradients)
         proposed, next_state = {}, {}
         # All candidate parameters and optimizer slots are validated before
         # committing any update. Failed steps leave values/slots/counter intact.
         with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
             for name,p in self._parameters.items():
                 value,slots = self._candidate(p.value, gradients[name], self._state[name], self._steps+1)
+                if decay and len(p.shape) >= 2:
+                    value = value - decay*p.value
                 if any(a.shape != p.shape or not np.isfinite(a).all() for a in slots.values()):
                     raise FloatingPointError("invalid optimizer slot")
                 proposed[name] = p._prepare(value)

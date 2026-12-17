@@ -15,6 +15,7 @@ from .forge_lm_training import LanguageTrainer, SequenceIndex, positive
 from .forge_training import load_batches
 from .instruction_training import InstructionIndex, InstructionTrainer
 from .model_growth import _compare
+from .validation_control import ValidationControl
 from .transformer import TransformerConfig
 
 LIMITS = InferenceLimits(max_parameters=2_200_000, max_checkpoint_mib=256,
@@ -133,10 +134,19 @@ def _restore(path,pin,batches):
         raise
 
 
-def run(path,pin,batches,output,*,steps=0,checkpoint_every=100,eval_batches=2):
+def run(path,pin,batches,output,*,steps=0,checkpoint_every=50,eval_batches=8,
+        lr=None,patience=3,lr_factor=.5,min_delta=.001,weight_decay=0.):
     require(type(steps) is int and steps>=0,"nonnegative additional steps required")
     positive(checkpoint_every)
-    positive(eval_batches)
+    if eval_batches is not None:
+        positive(eval_batches)
+    require(lr is None or (np.isfinite(lr) and lr>0),"invalid learning rate")
+    require(np.isfinite(weight_decay) and weight_decay>=0,"invalid weight decay")
+    def evaluate(current):
+        if isinstance(current,InstructionTrainer):
+            return current.evaluate("validation",max_batches_per_subject=eval_batches)
+        return current.evaluate("validation",max_batches_per_language=eval_batches)
+    control = ValidationControl(evaluate=evaluate,patience=patience,factor=lr_factor,min_delta=min_delta)
     output = Path(output)
     require(not output.exists() and output.parent.is_dir(),"new run directory required")
     started = time.monotonic()
@@ -146,6 +156,11 @@ def run(path,pin,batches,output,*,steps=0,checkpoint_every=100,eval_batches=2):
         old = trainer.model.config
         target = target_config(old,index.batch_size)
         growing = old.parameter_count < target.parameter_count
+        initial_lr = trainer.lr
+        if lr is not None:
+            trainer.optimizer.set_lr(lr)
+            trainer.lr = lr
+        require(trainer.lr*weight_decay < 1,"invalid decay for this learning rate")
         files = int(growing)+(steps+checkpoint_every-1)//checkpoint_every
         require(files>0,"already expanded, supply additional steps")
         require(shutil.disk_usage(output.parent).free >= files*LIMITS.max_checkpoint_mib*2**20,
@@ -160,18 +175,26 @@ def run(path,pin,batches,output,*,steps=0,checkpoint_every=100,eval_batches=2):
         if growing:
             trainer,diff = expand(trainer)
             dest = output/"expanded.json"
-            receipt(dest,trainer.save(dest))
+            path,pin_expanded = dest,trainer.save(dest)
+            receipt(dest,pin_expanded)
+        else:
+            pin_expanded = pin
         report = dict(source_sha256=pin,old_parameters=old.parameter_count,
                       architecture=trainer.model.architecture(),parameters=trainer.model.config.parameter_count,
                       initial_step=trainer.optimizer.steps,max_abs_logit_difference=diff,
                       additional_steps=steps,promoted=False)
         if steps:
-            kw = ({"max_batches_per_subject":eval_batches} if isinstance(trainer,InstructionTrainer)
-                  else {"max_batches_per_language":eval_batches})
-            report["before"] = trainer.evaluate("validation",**kw)
+            control.evaluate(trainer)
+            control.record(path,pin_expanded,initial=True)
+            report["before"] = control.history[0]["validation"]
+            report.update(source_lr=initial_lr,weight_decay=weight_decay,requested_steps=steps)
             report["training"] = trainer.run(steps=steps,directory=output,
-                                               checkpoint_every=checkpoint_every,on_checkpoint=receipt)
-            report["after"] = trainer.evaluate("validation",**kw)
+                checkpoint_every=checkpoint_every,on_checkpoint=receipt,controller=control,
+                weight_decay=weight_decay)
+            report["additional_steps"] = trainer.optimizer.steps-report["initial_step"]
+            report["after"] = control.history[-1]["validation"]
+            report["control"] = control.report()
+            campaign.save(output/"best.json",control.best)
         report["seconds"] = time.monotonic()-started
         campaign.save(output/"report.json",report)
         return report
@@ -185,11 +208,20 @@ def main():
     p.add_argument("--batch",nargs=2,action="append",required=True,metavar=("DIR","PIN"))
     p.add_argument("--output",required=True,type=Path)
     p.add_argument("--steps",type=int,default=0)
-    p.add_argument("--checkpoint-every",type=int,default=100)
-    p.add_argument("--eval-batches",type=int,default=2)
+    p.add_argument("--checkpoint-every",type=int,default=50)
+    validation = p.add_mutually_exclusive_group()
+    validation.add_argument("--eval-batches",type=int,default=8)
+    validation.add_argument("--full-validation",action="store_true")
+    p.add_argument("--lr",type=float)
+    p.add_argument("--lr-factor",type=float,default=.5)
+    p.add_argument("--patience",type=int,default=3)
+    p.add_argument("--min-delta",type=float,default=.001)
+    p.add_argument("--weight-decay",type=float,default=0.)
     a = p.parse_args()
     print(json.dumps(run(*a.resume,a.batch,a.output,steps=a.steps,checkpoint_every=a.checkpoint_every,
-                         eval_batches=a.eval_batches),allow_nan=False))
+                         eval_batches=None if a.full_validation else a.eval_batches,
+                         lr=a.lr,patience=a.patience,lr_factor=a.lr_factor,min_delta=a.min_delta,
+                         weight_decay=a.weight_decay),allow_nan=False))
 
 
 if __name__=="__main__":

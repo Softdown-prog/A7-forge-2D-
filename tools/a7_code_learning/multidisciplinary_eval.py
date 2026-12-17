@@ -1,7 +1,7 @@
 """Paired, read-only diagnostics for A7 checkpoints and held-out Forge code."""
 import argparse
 from hashlib import sha256
-from itertools import islice
+from .family_validation import POLICY as SAMPLE_POLICY
 import json
 import math
 from pathlib import Path
@@ -90,7 +90,8 @@ def evaluate_code(model,index,*,split="validation",max_batches_per_language=8):
     for language in index.languages:
         tokens=windows=0
         loss_sum=0.
-        for x,y,lengths in islice(index.heldout(split,language),max_batches_per_language):
+        families={}
+        for x,y,lengths in index.heldout(split,language,limit=max_batches_per_language,coverage=families):
             count=int(lengths.sum())
             loss=float(model.loss(x,y,lengths=lengths,training=False).data)
             require(math.isfinite(loss) and loss>=0,"invalid code evaluation loss")
@@ -98,12 +99,13 @@ def evaluate_code(model,index,*,split="validation",max_batches_per_language=8):
             windows+=len(x)
             loss_sum+=count*loss
         expected=index.counts[split][language]["tokens"]
-        groups[language]=dict(**_metrics(tokens,loss_sum,windows),available_tokens=expected,
+        groups[language]=dict(**_metrics(tokens,loss_sum,windows),families=families,available_tokens=expected,
                               complete=expected==tokens)
         n+=tokens
         w+=windows
         total+=loss_sum
-    identity=sha256(canonical(dict(index=index.metadata(),split=split,
+    identity=sha256(canonical(dict(index=index.metadata(),split=split,policy=SAMPLE_POLICY,
+                                     selections={k:v["families"]["sha256"] for k,v in groups.items()},
                                      max_batches=max_batches_per_language))).hexdigest()
     return dict(split=split,index_sha256=identity,groups=groups,complete=all(g["complete"] for g in groups.values()),
                 macro_loss=sum(g["loss"] for g in groups.values())/len(groups),

@@ -1713,9 +1713,8 @@ O pin é emitido a cada salvamento; guardá-lo fora do artefato.
 A avaliação usa validation por padrão, e test só mediante
 `--evaluate-test`. Relata perda/perplexidade por token de resposta,
 perda média por matéria, cobertura e se cada split foi inteiramente
-percorrido. `--eval-batches-per-subject` limita a avaliação a um
-prefixo determinístico de cada matéria (não é estimativa aleatória
-nem aprovação de qualidade). A inferência da fase 9 agora entende
+percorrido. `--eval-batches-per-subject` limita os minibatches por
+matéria, alternando famílias de forma determinística. A inferência da fase 9 agora entende
 ambos os schemas, com `--checkpoint PATH --pin PIN --chat`; não
 reconstrói Adam nem executa os comandos aprendidos.
 
@@ -1783,8 +1782,7 @@ Por padrão, a avaliação de código exige as 20 linguagens; a seleção
 `--languages` restringe somente essa avaliação e não as 68 perguntas.
 A tolerância 0.1 é somente exemplo, não limiar de homologação.
 `--full-code` percorre o split inteiro; sem ela, avalia até oito
-minibatches por linguagem, prefixo determinístico que não é amostra
-aleatória. O split test exige seleção explícita. Reporta se a origem
+minibatches por linguagem, alternando famílias de forma determinística. O split test exige seleção explícita. Reporta se a origem
 de pretraining registrada no checkpoint candidato corresponde ao
 baseline e se os pins dos lotes de código coincidem; isso não garante
 que todas as famílias, seleção ou exclusões sejam idênticas. Sem
@@ -2091,17 +2089,43 @@ em armazenamento privado persistente e execute a partir da raiz do checkout.
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u -m tools.a7_code_learning.million_training \
   --resume "$CHECKPOINT" "$CHECKPOINT_PIN" --batch "$BATCH_DIR" "$BATCH_PIN" \
-  --output "$NEW_RUN" --steps 100 --checkpoint-every 50 --eval-batches 2
+  --output "$NEW_RUN" --steps 100 --checkpoint-every 50 --eval-batches 8
 ```
 
-Sem `--steps`, só expande. Para continuar, use o arquivo mais recente,
-seu pin de recibo, outra pasta e passos adicionais no mesmo comando.
-Ao reconhecer um modelo já expandido ele retoma diretamente. A cada
-salvamento grava um arquivo separado .receipt.json. O campo sha256 no
-payload desse recibo é o pin do checkpoint. O relatório final registra
-a perda antes e depois sobre o mesmo prefixo de validação por grupo.
-Os dados, ordem, cursor, taxa de aprendizado, quantidade de cabeças e
-contexto continuam os da origem. A janela de contexto não aumenta.
+Sem `--steps`, só expande. Para continuar a partir de um checkpoint,
+informe o arquivo e o pin do respectivo recibo `.receipt.json`, outra
+pasta e os passos adicionais. Um modelo já expandido retoma diretamente.
+Dados, ordem de treino, cursor, cabeças e contexto permanecem os da origem.
+
+A campanha de 2 milhões mede a perda inicial e reavalia a cada salvamento
+(padrão de 50 passos), inclusive no último intervalo parcial. A amostra é
+fixa por campanha. Cada linguagem ou matéria recebe até oito minibatches
+por padrão, alternando famílias com janelas ordenadas por hash e semente.
+O relatório mostra janelas disponíveis e selecionadas, famílias ausentes e
+a assinatura da seleção. Se faltar uma família presente na validação, a
+campanha recusa a comparação antes de atualizar pesos. Aumente
+`--eval-batches` ou use `--full-validation` para percorrer toda a validação.
+Reavalie o checkpoint antigo com a nova amostra antes de comparar perdas
+históricas. O conjunto de teste permanece reservado.
+
+- A taxa inicial vem do checkpoint, salvo ajuste explícito com `--lr`.
+  Se a perda agregada não cair mais de `--min-delta` (0,001) desde a
+  última melhora significativa, a taxa é multiplicada por `--lr-factor`
+  (0,5). Na terceira avaliação consecutiva sem essa melhora a campanha
+  para (`--patience 3`, mínimo 2). A taxa fica salva no Adam. Uma nova
+  execução reinicia a contagem e toma o checkpoint fornecido como base.
+- `--weight-decay` aplica regularização desacoplada às matrizes. O padrão
+  é zero e o valor deve ser informado novamente a cada execução.
+- Cada novo checkpoint de treino recebe um arquivo `.validation.json`.
+  Ao fim, `best.json` indica o caminho e o pin da menor perda observada,
+  inclusive a inicial. Preserve o arquivo apontado. Em caso de empate vale
+  o mais antigo. Não há promoção automática.
+- `report.json` inclui passos pedidos e executados, histórico, taxas,
+  contagem de gradientes limitados e normas por bloco após o corte.
+  A menor perda ainda exige verificação funcional em projetos inéditos.
+
+Teste sem atualizar pesos com
+`python -m unittest tools.a7_code_learning.tests.test_validation_control`.
 
 O perfil fixa largura 128, cinco blocos e hidden 1280. São 2.049.155
 parâmetros com contexto 32 e 2.053.251 com contexto 64. Exige largura

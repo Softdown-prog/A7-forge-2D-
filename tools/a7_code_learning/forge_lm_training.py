@@ -2,7 +2,7 @@
 import argparse
 from copy import deepcopy
 from hashlib import sha256
-from itertools import islice
+from .family_validation import heldout as family_heldout
 import json
 import math
 from pathlib import Path
@@ -62,7 +62,7 @@ class SequenceIndex:
             pages = max_index_mib*2**20//page
             self._db.execute(f"PRAGMA max_page_count={pages}")
             self._db.executescript("""
-                CREATE TABLE windows(split TEXT, ordinal INTEGER, lang TEXT, ids BLOB,
+                CREATE TABLE windows(split TEXT, ordinal INTEGER, lang TEXT, ids BLOB, family TEXT,
                                      PRIMARY KEY(split,ordinal)) WITHOUT ROWID;
                 CREATE INDEX window_language ON windows(split,lang,ordinal);
                 CREATE TABLE documents(split TEXT,lang TEXT,hash TEXT,
@@ -94,8 +94,8 @@ class SequenceIndex:
                         for x,y in tokenizer.windows(text,context=context):
                             require(total_windows < max_windows, "window budget exceeded")
                             blob = np.asarray(x+[y[-1]],dtype="<u2").tobytes()
-                            self._db.execute("INSERT INTO windows VALUES(?,?,?,?)",
-                                             (split,ordinal,lang,blob))
+                            self._db.execute("INSERT INTO windows VALUES(?,?,?,?,?)",
+                                             (split,ordinal,lang,blob,row["project_family"]))
                             h.update(canonical([ordinal,lang,key,len(blob)]))
                             h.update(blob)
                             ordinal += 1
@@ -158,13 +158,8 @@ class SequenceIndex:
                                   (i,)).fetchone()[0] for i in ix]
         return self._pad(blobs)
 
-    def heldout(self, split, language):
-        require(split in ("validation","test") and language in self.languages,
-                "reserved evaluation split/language required")
-        cursor = self._db.execute("SELECT ids FROM windows WHERE split=? AND lang=? ORDER BY ordinal",
-                                  (split,language))
-        while rows := cursor.fetchmany(self.batch_size):
-            yield self._pad([row[0] for row in rows])
+    def heldout(self, split, language, *, limit=None, coverage=None):
+        return family_heldout(self,split,language,instruction=False,limit=limit,coverage=coverage)
 
 
 class LanguageTrainer:
@@ -205,7 +200,7 @@ class LanguageTrainer:
         require(canonical(fresh.snapshot()) == canonical(doc), "noncanonical language checkpoint")
         return fresh
 
-    def run(self, *, steps, directory, checkpoint_every, seconds=None, on_checkpoint=None):
+    def run(self, *, steps, directory, checkpoint_every, seconds=None, on_checkpoint=None, controller=None, weight_decay=0.):
         positive(steps)
         positive(checkpoint_every)
         require(seconds is None or (type(seconds) in (int,float) and math.isfinite(seconds)
@@ -219,7 +214,11 @@ class LanguageTrainer:
         path = pin = None
         def publish():
             path = Path(directory)/f"step-{self.optimizer.steps:012d}.json"
+            if controller is not None:
+                controller.evaluate(self)
             pin = self.save(path)
+            if controller is not None:
+                controller.record(path,pin)
             if on_checkpoint is not None:
                 on_checkpoint(path,pin)
             return path,pin
@@ -231,13 +230,15 @@ class LanguageTrainer:
             n = int(lengths.sum())
             value = float(loss.data)
             loss.backward()
-            health.observe(self.optimizer.step())
+            health.observe(self.optimizer.step(weight_decay=weight_decay,observe_layers=health.observe_layers))
             tokens += n
             windows += len(x)
             loss_sum += value*n
             del loss,x,y,lengths
             if (i+1)%checkpoint_every == 0:
                 path,pin = publish()
+                if controller is not None and controller.stopped:
+                    break
         end = self.optimizer.steps
         if (end-start)%checkpoint_every:
             path,pin = publish()
@@ -254,14 +255,15 @@ class LanguageTrainer:
         for language in self.index.languages:
             n = w = 0
             total = 0.
-            for x,y,lengths in islice(self.index.heldout(split,language),max_batches_per_language):
+            families = {}
+            for x,y,lengths in self.index.heldout(split,language,limit=max_batches_per_language,coverage=families):
                 count = int(lengths.sum())
                 value = float(self.model.loss(x,y,lengths=lengths,training=False).data)
                 total += value*count
                 n += count
                 w += len(x)
             expected = self.index.counts[split][language]["tokens"]
-            groups[language] = dict(**_metrics(n,total,w),available_tokens=expected,complete=n==expected)
+            groups[language] = dict(**_metrics(n,total,w),families=families,available_tokens=expected,complete=n==expected)
             n_total += n
             w_total += w
             loss_total += total

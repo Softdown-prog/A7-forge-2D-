@@ -2,7 +2,7 @@
 import argparse
 from copy import deepcopy
 from hashlib import sha256
-from itertools import islice
+from .family_validation import heldout as family_heldout
 import json
 import math
 from pathlib import Path
@@ -52,7 +52,7 @@ class InstructionIndex:
                 CREATE TABLE prompts(hash TEXT PRIMARY KEY) WITHOUT ROWID;
                 CREATE TABLE families(family TEXT PRIMARY KEY, split TEXT) WITHOUT ROWID;
                 CREATE TABLE windows(split TEXT, subject TEXT, ordinal INTEGER,
-                    ids BLOB, mask BLOB, PRIMARY KEY(split,subject,ordinal)) WITHOUT ROWID;
+                    ids BLOB, mask BLOB, family TEXT, PRIMARY KEY(split,subject,ordinal)) WITHOUT ROWID;
             """)
             h = sha256()
             total = 0
@@ -84,8 +84,8 @@ class InstructionIndex:
                             ids = np.asarray(x+[y[-1]],dtype="<u2").tobytes()
                             m = np.asarray(mask,dtype=np.uint8).tobytes()
                             ordinal = item["windows"]
-                            self._db.execute("INSERT INTO windows VALUES(?,?,?,?,?)",
-                                             (split,subject,ordinal,ids,m))
+                            self._db.execute("INSERT INTO windows VALUES(?,?,?,?,?,?)",
+                                             (split,subject,ordinal,ids,m,family))
                             h.update(canonical([split,subject,ordinal,len(ids),len(m)]))
                             h.update(ids)
                             h.update(m)
@@ -147,13 +147,8 @@ class InstructionIndex:
             "SELECT ids,mask FROM windows WHERE split='train' AND subject=? AND ordinal=?",
             (pos["subject"],i)).fetchone() for i in self._ordinals(pos))
 
-    def heldout(self,split,subject):
-        require(split in ("validation","test") and subject in self.subjects,
-                "reserved evaluation split/subject required")
-        cursor=self._db.execute("SELECT ids,mask FROM windows WHERE split=? AND subject=? ORDER BY ordinal",
-                                (split,subject))
-        while rows:=cursor.fetchmany(self.batch_size):
-            yield self._pad(rows)
+    def heldout(self, split, subject, *, limit=None, coverage=None):
+        return family_heldout(self,split,subject,instruction=True,limit=limit,coverage=coverage)
 
 
 class InstructionTrainer:
@@ -208,7 +203,7 @@ class InstructionTrainer:
         require(canonical(fresh.snapshot())==canonical(doc),"noncanonical instruction checkpoint")
         return fresh
 
-    def run(self,*,steps,directory,checkpoint_every,seconds=None,on_checkpoint=None):
+    def run(self,*,steps,directory,checkpoint_every,seconds=None,on_checkpoint=None, controller=None, weight_decay=0.):
         positive(steps)
         positive(checkpoint_every)
         require(seconds is None or (type(seconds) in (int,float) and math.isfinite(seconds)
@@ -223,7 +218,11 @@ class InstructionTrainer:
         path=pin=None
         def publish():
             path=Path(directory)/f"step-{self.optimizer.steps:012d}.json"
+            if controller is not None:
+                controller.evaluate(self)
             pin=self.save(path)
+            if controller is not None:
+                controller.record(path,pin)
             if on_checkpoint is not None:
                 on_checkpoint(path,pin)
             return path,pin
@@ -237,7 +236,7 @@ class InstructionTrainer:
             value=float(loss.data)
             require(math.isfinite(value) and value>=0,"invalid instruction loss")
             loss.backward()
-            health.observe(self.optimizer.step())
+            health.observe(self.optimizer.step(weight_decay=weight_decay,observe_layers=health.observe_layers))
             n+=count
             w+=len(x)
             total+=value*count
@@ -248,6 +247,8 @@ class InstructionTrainer:
             del loss,x,y,lengths,mask
             if (i+1)%checkpoint_every==0:
                 path,pin=publish()
+                if controller is not None and controller.stopped:
+                    break
         end=self.optimizer.steps
         if (end-start)%checkpoint_every:
             path,pin=publish()
@@ -264,7 +265,8 @@ class InstructionTrainer:
         for subject in self.index.subjects:
             count=windows=0
             loss_sum=0.
-            for x,y,lengths,mask in islice(self.index.heldout(split,subject),max_batches_per_subject):
+            families={}
+            for x,y,lengths,mask in self.index.heldout(split,subject,limit=max_batches_per_subject,coverage=families):
                 tokens=int(mask.sum())
                 value=float(data.response_loss(self.model,x,y,lengths,mask,training=False).data)
                 count+=tokens
@@ -272,7 +274,7 @@ class InstructionTrainer:
                 loss_sum+=value*tokens
             group=_metrics(count,loss_sum,windows)
             expected=self.index.counts[split][subject]["tokens"]
-            groups[subject]=dict(**group,available_tokens=expected,complete=count==expected)
+            groups[subject]=dict(**group,families=families,available_tokens=expected,complete=count==expected)
             n+=count
             w+=windows
             total+=loss_sum
