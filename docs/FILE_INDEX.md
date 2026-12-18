@@ -1720,3 +1720,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [tools/a7_code_learning/diversidade/matematica.txt](../tools/a7_code_learning/diversidade/matematica.txt)
 - [tools/a7_code_learning/diversidade/autoria.txt](../tools/a7_code_learning/diversidade/autoria.txt)
 - [tools/a7_code_learning/diversidade/requisitos.txt](../tools/a7_code_learning/diversidade/requisitos.txt)
+
+## Expansão A7 1B
+
+- [tools/a7_code_learning/billion.py](../tools/a7_code_learning/billion.py)
+- [tools/a7_code_learning/tests/test_billion.py](../tools/a7_code_learning/tests/test_billion.py)

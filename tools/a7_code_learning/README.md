@@ -2157,3 +2157,33 @@ Não há promoção automática. Teste com
 ## Lote diverso v1
 
 [Gerador independente, auditoria dos 100 mil pares e avaliação por família](diversidade/README.md). Sem treino ou substituição dos lotes anteriores.
+
+## Expansão opcional A7 1B
+
+Perfil independente do modelo padrão. 1.000.012.291 parâmetros NumPy float64,
+40 blocos, largura 1408, 4 cabeças, MLP 6048 e contexto de 64 bytes.
+A partir de um A7_WEIGHTS_ONLY_V1 gzip compatível (piloto 128/4/1280/5),
+repete canais com reescala e inicializa em zero as projeções de saída adicionais.
+A simetria inicial preserva as previsões. Não aumenta conhecimento por si só.
+Sem Adam antigo, atualização, promoção ou mudança no Colab.
+
+```sh
+python -m tools.a7_code_learning.billion
+python -m tools.a7_code_learning.billion --source pesos.json.gz --output A7-1B-seeded.zip
+python -m tools.a7_code_learning.billion --verify A7-1B-seeded.zip
+python -m unittest tools.a7_code_learning.tests.test_billion
+```
+
+A7_1B_SEEDED_V1 inclui pesos privados originais, configuração, semente,
+versão NumPy e hashes dos tensores expandidos. Tratar o ZIP como privado.
+Verificação bloco a bloco compara logits de um prompt com o original e
+recalcula hashes. Usar a mesma versão do código e NumPy (teste em 2.3.5).
+Não é um checkpoint de treino. Não usar o leitor JSON legado neste ZIP.
+
+Em máquina com memória suficiente, a função
+`billion.materialize(path, weight_budget_bytes=8_000_098_328)`
+reconstrói um CausalLanguageModel treinável e confere os hashes.
+O orçamento é uma declaração do chamador apenas para pesos, não mede RAM livre.
+Planejar folga para cópias temporárias. Só pesos, gradientes e dois momentos Adam
+somam cerca de 32 GB, fora ativações, temporários e serialização.
+Não materializar na VPS de 4 GB. Não há integração automática com o treinador 2M.
