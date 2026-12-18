@@ -82,7 +82,18 @@ def digest(spec):
 def resources(root):
     mem = next(int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
                if line.startswith("MemAvailable:"))
-    return mem >= 2_560 * 1024 and shutil.disk_usage(root).free >= 2 * 1024**3
+    # Retain the original floor unless Linux enforces a tighter service cap.
+    floor_mib = 2_560
+    try:
+        membership = next(line[3:] for line in Path("/proc/self/cgroup").read_text().splitlines()
+                          if line.startswith("0::"))
+        group = Path("/sys/fs/cgroup") / membership.lstrip("/")
+        cap = int((group / "memory.max").read_text().strip())
+        if 512 * 2**20 <= cap <= 1024 * 2**20:
+            floor_mib = max(1_536, (cap + 2**20 - 1) // 2**20 + 768)
+    except (OSError, ValueError, StopIteration):
+        pass
+    return mem >= floor_mib * 1024 and shutil.disk_usage(root).free >= 2 * 1024**3
 
 
 def decision(baseline, final, spec):
