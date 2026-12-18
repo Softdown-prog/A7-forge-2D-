@@ -1,0 +1,82 @@
+train scale affine template_scale|O resultado deve ser o dobro da entrada.
+train assembly-affine|Calcule dez vezes a entrada mais três.
+train sum vector_sum array_sum sequence accumulator|Some os valores ao saldo inicial sem subtrair nenhum deles.
+train counter class_counter struct|Cada chamada deve aumentar o saldo pelo valor recebido.
+test triangle assembly-accumulator|Some todos os termos do laço ao total inicial.
+train threshold|O limite 2 também deve ser aceito.
+train assembly-threshold|Aceite valores a partir de 10, inclusive.
+validation floor clamp_low|Aplique um piso de 2, preservando valores maiores.
+validation count filter_count cpp-filter|Conte só valores estritamente maiores que 2.
+validation swift-filter|Conte os elementos a partir de 10, inclusive.
+test lookup case_lookup|Para uma chave ausente, use 2 como padrão e preserve os casos conhecidos.
+test assembly-lookup dictionary|Para uma chave ausente, devolva 10.
+test mapping|Se a chave não existir, devolva -1.
+test gap record_gap pair_gap|Calcule o segundo valor menos o primeiro e depois some 2.
+test assembly-gap|Calcule o segundo argumento menos o primeiro e acrescente 10.
+validation mask|Retenha apenas os bits presentes na máscara 10.
+train composition|O resultado deve ser o produto dos dois valores ajustados.
+validation recursion|Calcule o fatorial multiplicado por 2, inclusive para zero.
+test linear_search|Retorne a posição da primeira ocorrência ou -2 se não encontrar.
+train inheritance|A subclasse deve acrescentar um bônus de 2 à pontuação da base.
+train generic_box|Depois de extrair o valor da caixa, devolva o dobro.
+train exception_fallback|Use -2 como retorno quando o divisor for zero.
+train record_shape|Acrescente uma taxa fixa de 2 ao custo dos itens.
+test async_pipeline|Triplique o valor recebido da etapa assíncrona.
+train type_narrowing|Para números devolva o dobro, para texto o comprimento mais 2.
+train project-invoice|A fatura custa duas vezes a entrada mais uma taxa de 1.
+validation project-eligibility chain-selection|Conte todos os valores a partir de 2, inclusive.
+test project-series|A série deve conter as somas dos inteiros de 0 até antes de cada índice.
+train chain-charge|Dobre a quantidade, acrescente 2 ao subtotal e cobre duas vezes o subtotal.
+test chain-display|Converta as duas palavras para maiúsculas e separe os itens decorados com dois-pontos.
+train project5-reserve|Uma reserva válida deve reduzir o saldo. Preserve o tratamento de falhas.
+validation project5-restock|Some a reposição ao estoque existente. Um item novo começa com saldo zero.
+test project5-transfer|Debite a origem e credite o destino sem perder unidades.
+validation closure|Acrescente o deslocamento positivo declarado ao valor recebido.
+test swift-optional|Para uma entrada ausente, retorne 10.
+test cpp-optional metatable|Quando faltar o valor direto, recupere o padrão positivo 2.
+train enum|O modo de bônus vale 10.
+validation substring|Extraia três caracteres ASCII a partir do segundo, incluindo o quarto.
+train numeric-loop|Acumule o dobro de cada índice sobre o saldo inicial.
+train form-label|Associe o rótulo ao campo numérico pelo identificador.
+train navigation|O primeiro link deve apontar a #chapter-2 e o segundo ao anexo.
+validation data-table|A linha de Caixa deve ter só o nome e a quantidade 2.
+validation ordered-list|Coloque Verificar antes de Finalizar sem mudar o número inicial.
+test figure|A descrição acessível deve ser Mapa da região 2.
+test landmark|O título existente deve nomear o artigo para leitores de tela.
+train box|A largura externa total do bloco deve ser 40px.
+train flex|A distância horizontal entre itens deve ser 40px.
+validation grid|Use duas colunas de 40px com o espaçamento atual.
+validation cascade|A regra mais específica deve destacar a nota ativa.
+test typography|Centralize o texto horizontalmente.
+test position|Posicione o marcador a 40px da esquerda sem mover o topo.
+train signal-counter|Cada clique acrescenta exatamente uma caixa.
+train pure-pipe|Peso arredondado igual a 3 já entra na categoria bulk.
+train provider-token|Cobre no mínimo uma hora, mesmo se a duração for zero.
+validation input-lifecycle|Limite o valor recebido ao intervalo fechado de 1 a 3, sem deslocá-lo.
+test tracked-list|Exiba as caixas visíveis da mais leve para a mais pesada.
+test typed-event|Bloqueie novas confirmações antes de emitir o primeiro evento.
+train query-default|Sem parâmetro válido, use o padrão positivo 2.
+train typed-route|A etiqueta usa o número da prateleira acrescido de 2.
+validation response-metadata|Indique processamento aceito com status 202.
+validation blueprint-prefix|A rota de resumo deve atender em /reading/summary.
+test json-payload|Cada unidade vale dois pontos. Se units faltar, atribua zero pontos.
+test redirect-target|Redirecione para a semana 2 sem parâmetros de consulta.
+train sequence-loop|Apresente os itens na ordem de entrada.
+train conditional-branch|A pontuação 2 já pertence à faixa avançada.
+validation macro-argument|Passe à macro o total exato, sem incremento.
+test sort-filter|Ordene os itens em ordem crescente.
+test template-inheritance|Preserve o bloco da base e acrescente dois-pontos antes do conteúdo filho.
+test empty-fallback|Mostre Sem legenda também quando o subtítulo for vazio.
+validation path-extension|Remova o sufixo .txt do nome antes de montar o arquivo de saída.
+train buffer-encoding|Represente os bytes UTF-8 em hexadecimal.
+test once-event|Consuma apenas a primeira entrega, mesmo se chegarem várias.
+validation stream-limit|Some ao total os bytes UTF-8 de cada trecho, inclusive caracteres acentuados.
+test url-repeated-query|Retenha as duas primeiras tags na ordem recebida.
+test binary-counter|Leia quatro bytes sem sinal em ordem big-endian antes do ajuste.
+train api-lookup-status|Recurso inexistente deve responder com 404.
+train api-method-negotiation|Em caso de método inválido, anuncie GET no cabeçalho Allow.
+validation api-create-json-schema|Rejeite título vazio ou não textual com 422 e aceite texto não vazio.
+validation api-conditional-read|Retorne 304 somente se a tag recebida coincidir com a atual.
+test api-page-offset|Cada página contém dois resultados e a primeira começa na posição zero.
+test api-delete-empty-body|Remova efetivamente a chave para que uma segunda exclusão indique ausência.
+validation procedure|O procedimento deve somar 2 ao valor passado por referência.

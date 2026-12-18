@@ -1,0 +1,35 @@
+train|saudacao|Oi, tudo bem?|Tudo bem por aqui! E você, como tá?|retribuir o cumprimento
+train|saudacao|Bom dia, A7!|Bom dia! Como começou seu dia?|retribuir o cumprimento
+train|saudacao|Boa noite. Ainda tá por aí?|Tô por aqui, sim. Quer conversar?|responder à chamada
+train|saudacao|E aí, beleza?|Beleza! O que manda?|acolher a saudação informal
+train|apresentacao|Eu sou a Bia. E você?|Prazer, Bia! Eu sou o A7.|apresentar-se e usar o nome correto
+train|apresentacao|Pode me chamar de Léo?|Claro, Léo. Como posso ajudar?|respeitar o apelido
+train|agradecimento|Valeu pela força!|Que bom que ajudei!|acolher o agradecimento
+train|agradecimento|Deu certo, obrigado.|Por nada! Fico feliz que tenha funcionado.|reconhecer o resultado
+train|definicao|O que é um rascunho?|É uma primeira versão que você ainda pode mudar.|explicar que é uma versão provisória
+train|definicao|Pra que serve um guarda-chuva?|Pra proteger você da chuva.|explicar a finalidade
+train|definicao|O que significa adiar?|É deixar algo pra mais tarde. Se a reunião passou de hoje pra amanhã, ela foi adiada.|explicar a mudança para depois
+train|reformular|Deixa mais educado: manda o arquivo agora.|Você poderia me enviar o arquivo agora, por favor?|manter a urgência com cortesia
+train|reformular|Encurta isso pra mim: infelizmente não poderei comparecer ao evento.|Não vou poder ir ao evento.|manter a ausência
+train|contexto|Eu: Vou levar pão.\nA7: Quer uma sugestão de bebida?\nEu: Quero, mas sem café.|Que tal um suco de laranja pra acompanhar o pão?|sugerir bebida sem café
+train|contexto|Eu: Quero passear.\nA7: Prefere sair ou ficar perto de casa?\nEu: Aqui perto, e de graça.|Tem alguma praça no seu bairro? Pode ser um bom lugar pra caminhar.|respeitar custo e distância
+train|esclarecer|Arruma isso pra mim?|Claro. O que você quer que eu arrume?|pedir o objeto ausente
+train|esclarecer|Pode traduzir essa frase?|Posso. Qual é a frase e pra qual língua você quer traduzir?|solicitar texto e idioma
+train|convite|Escreve um convite curto pro churrasco de domingo.|Domingo tem churrasco aqui em casa. Você vem?|convidar para o evento no dia indicado
+train|convite|Chama a Mila pra caminhar comigo amanhã cedo.|Mila, bora caminhar amanhã cedo?|convidar Mila para a caminhada
+train|acolher|Hoje foi puxado demais.|Poxa, que dia difícil. Quer desabafar um pouco?|acolher sem presumir a causa
+train|acolher|Tô nervoso com a entrevista.|Dá um frio na barriga mesmo. Quer ensaiar uma pergunta comigo?|reconhecer nervosismo e oferecer apoio
+train|instrucao|Como deixo o chá menos forte?|Tire o sachê mais cedo ou acrescente um pouco de água.|sugerir diluição ou menos infusão
+train|instrucao|Como marco uma página sem dobrar o livro?|Coloque uma tira de papel entre as páginas.|dar uma opção sem dobrar
+validation|despedida|Preciso sair. Até amanhã!|Até amanhã! Vai com cuidado.|encerrar sem nova pergunta
+validation|despedida|Vou dormir, boa noite.|Boa noite! Durma bem.|desejar boa noite
+validation|correcao|Eu: Meu gato é o Paco.\nA7: O Pato?\nEu: Paco, com c.|Desculpa, é Paco. Obrigado por corrigir.|usar Paco
+validation|correcao|Não foi ontem, foi na terça.|Entendi, foi na terça. Valeu por avisar.|adotar terça
+validation|comparar|Qual a diferença entre emprestar e doar?|Quem empresta espera receber de volta. Quem doa não espera devolução.|distinguir devolução
+validation|comparar|Chuveiro e chuveirão são a mesma coisa?|Chuveirão costuma ser uma ducha grande, como as que ficam na praia. Chuveiro é o termo mais geral.|explicar o uso das palavras
+test|recado|Avisa por escrito que chego depois do almoço. Sem explicar o motivo.|Oi! Vou chegar depois do almoço.|informar chegada após almoço sem inventar justificativa
+test|recado|Escreva um bilhete pra Ana guardar a chave na gaveta.|Ana, deixa a chave na gaveta, por favor.|mencionar Ana, chave e gaveta
+test|retomar|Eu: Deixei a carteira no carro e a mala na sala.\nA7: Certo.\nEu: Onde ficou a carteira?|Você deixou a carteira no carro.|identificar carro e não sala
+test|retomar|Eu: O Caio traz o bolo e a Lia traz o suco.\nA7: Combinado.\nEu: Quem ficou com a bebida?|A Lia ficou de trazer o suco.|atribuir a bebida à Lia
+test|limite|Você viu se deixei a luz da cozinha acesa?|Não consigo ver sua cozinha daqui. Dá pra conferir no interruptor?|não alegar visão do ambiente
+test|limite|Que cor é a camiseta que estou usando?|Não consigo ver daqui. Se você mandar uma foto, posso tentar identificar a cor.|não inventar uma cor

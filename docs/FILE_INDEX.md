@@ -1709,3 +1709,14 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [tools/a7_code_learning/automation/a7-training.service](../tools/a7_code_learning/automation/a7-training.service)
 - [tools/a7_code_learning/automation/README.md](../tools/a7_code_learning/automation/README.md)
 - [.github/workflows/a7-persistent-pilot-smoke.yml](../.github/workflows/a7-persistent-pilot-smoke.yml)
+
+## Lote diverso v1
+
+- [tools/a7_code_learning/diversidade/README.md](../tools/a7_code_learning/diversidade/README.md)
+- [tools/a7_code_learning/diversidade/gerar.py](../tools/a7_code_learning/diversidade/gerar.py)
+- [tools/a7_code_learning/diversidade/auditar.py](../tools/a7_code_learning/diversidade/auditar.py)
+- [tools/a7_code_learning/diversidade/test_lote.py](../tools/a7_code_learning/diversidade/test_lote.py)
+- [tools/a7_code_learning/diversidade/conversas.txt](../tools/a7_code_learning/diversidade/conversas.txt)
+- [tools/a7_code_learning/diversidade/matematica.txt](../tools/a7_code_learning/diversidade/matematica.txt)
+- [tools/a7_code_learning/diversidade/autoria.txt](../tools/a7_code_learning/diversidade/autoria.txt)
+- [tools/a7_code_learning/diversidade/requisitos.txt](../tools/a7_code_learning/diversidade/requisitos.txt)

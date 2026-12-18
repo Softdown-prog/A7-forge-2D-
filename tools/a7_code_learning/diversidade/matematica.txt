@@ -1,0 +1,23 @@
+train|troco|Paguei R$ 20 por dois pães de R$ 3 cada. Quanto volta?|Os pães custam R$ 6. Voltam R$ 14.|14
+train|troco|Três bilhetes custam R$ 7 cada. Dei R$ 50. Qual é o troco?|São R$ 21 pelos bilhetes. O troco é R$ 29.|29
+train|fracao|Usei metade da tinta e depois um terço do que restou. Que fração da lata sobrou?|Restaram dois terços de metade da lata, ou seja, 1/3.|1/3
+train|area|Um piso de 4 m por 5 m tem um recorte de 2 m por 1 m. Qual a área útil?|Dos 20 m², tiramos 2 m². Sobram 18 m².|18
+train|media|Tive notas 6 e 8. Que terceira nota dá média 8?|A soma precisa ser 24. Como já há 14 pontos, faltam 10.|10
+train|porcentagem|Uma jaqueta de R$ 80 teve desconto de 25%. Quanto custa agora?|O desconto é R$ 20. A jaqueta sai por R$ 60.|60
+train|porcentagem|O preço subiu 10% e depois caiu 10%. Partindo de R$ 100, onde chega?|Sobe para R$ 110 e cai R$ 11. Fica em R$ 99.|99
+train|proporcao|Uma receita para seis pessoas leva 300 g de arroz. Quanto uso para quatro?|São 50 g por pessoa. Use 200 g.|200
+train|equacao|O dobro de um número mais 7 é 25. Que número é esse?|Tirando 7 ficam 18. A metade é 9.|9
+train|tempo|Saí às 23h45 e cheguei à 0h20. Quantos minutos levei?|Foram 15 minutos até a meia-noite e mais 20 depois. Ao todo, 35 minutos.|35
+train|unidades|Quantos mililitros faltam para completar 2 L se tenho 750 mL?|Dois litros são 2000 mL. Faltam 1250 mL.|1250
+train|probabilidade|Em uma sacola há duas bolas azuis e três verdes. Sem reposição, qual a chance de tirar duas azuis seguidas?|A chance é 2/5 vezes 1/4, ou 1/10.|1/10
+train|ordem|Qual é maior, 0,8 ou 3/4?|Três quartos valem 0,75. O maior é 0,8.|0,8
+train|intervalos|Uma cerca reta de 12 m tem um poste a cada 3 m, incluindo as duas pontas. Quantos postes são?|São quatro intervalos, mas há um poste inicial. São 5 postes.|5
+train|sinais|Estava a −4 °C e esquentou 7 graus. Qual a temperatura agora?|Depois de subir quatro graus chega a zero. Com mais três, fica em 3 °C.|3
+validation|mediana|Qual é a mediana de 9, 2, 8 e 1?|Em ordem ficam 1, 2, 8 e 9. A média dos dois centrais é 5.|5
+validation|combinacoes|Quatro pessoas se cumprimentam uma vez por dupla. Quantos cumprimentos há?|Contando cada dupla uma vez, temos 3 + 2 + 1 = 6.|6
+validation|arredondar|Cada van leva oito pessoas. Quantas vans são necessárias para 33 passageiros?|Quatro vans levam 32. Para o último passageiro é preciso outra, totalizando 5 vans.|5
+validation|arredondar|Tenho 18 metros de fita. Quantos pedaços inteiros de 4 metros consigo cortar?|Quatro pedaços usam 16 metros. Os dois restantes não bastam. São 4 pedaços.|4
+test|ciclos|Dois alarmes tocam juntos agora e se repetem a cada 6 e 8 minutos. Quando coincidem de novo?|O primeiro múltiplo positivo comum de 6 e 8 é 24 minutos.|24
+test|sistema|Há dez bicicletas e triciclos ao todo, com 24 rodas. Quantos são triciclos?|Dez bicicletas teriam 20 rodas. Cada triciclo acrescenta uma, então há 4 triciclos.|4
+test|perimetro|Um retângulo tem perímetro de 30 cm e largura de 6 cm. Qual seu comprimento?|Metade do perímetro é 15 cm. Tirando a largura, restam 9 cm.|9
+test|inclusao|De 20 alunos, 12 jogam bola, 9 nadam e 5 fazem ambos. Quantos não fazem nenhum?|Participam 12 + 9 − 5 = 16 alunos. Ficam de fora 4.|4

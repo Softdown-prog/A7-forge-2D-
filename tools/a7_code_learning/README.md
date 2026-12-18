@@ -2153,3 +2153,7 @@ Não há promoção automática. Teste com
 ## Fila permanente de pilotos CPU
 
 [Supervisor systemd e runbook](automation/README.md): fila local pinada, readiness, segmentos de 25 steps, retomada, logs persistentes, avaliação numérica e limites. Independente do Painel e do Dot; sem produção/promoção automática.
+
+## Lote diverso v1
+
+[Gerador independente, auditoria dos 100 mil pares e avaliação por família](diversidade/README.md). Sem treino ou substituição dos lotes anteriores.
