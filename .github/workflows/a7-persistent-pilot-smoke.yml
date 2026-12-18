@@ -1,20 +1,25 @@
 name: A7 persistent pilot smoke (synthetic only)
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/a7-persistent-pilot-smoke.yml']
   workflow_dispatch:
     inputs:
       runner_label:
         description: Existing authorized VPS runner label
         required: true
         type: string
+        default: vpsops
 permissions:
   contents: read
 concurrency:
-  group: a7-persistent-pilot-smoke
+  group: a7-operator-vps
   cancel-in-progress: false
 jobs:
   smoke:
     if: github.repository == 'Softdown-prog/A7-forge-2D-' && github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, "${{ inputs.runner_label }}"]
+    environment: a7-operator-vps
+    runs-on: [self-hosted, "${{ inputs.runner_label || 'vpsops' }}"]
     timeout-minutes: 10
     env:
       OPENBLAS_NUM_THREADS: '1'
@@ -25,6 +30,16 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
+      - name: Read-only host prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf "UID: "; id -u
+          printf "PID 1: "; ps -p 1 -o comm=
+          if command -v systemctl >/dev/null; then systemctl is-system-running || true; fi
+          if test -f /.dockerenv; then echo "Container environment detected"; fi
+          printf "Available memory: "; awk '/^MemAvailable:/ {print $2 " KiB"}' /proc/meminfo
+          df -h .
       - name: Verify runtime and synthetic queue
         shell: bash
         run: |
