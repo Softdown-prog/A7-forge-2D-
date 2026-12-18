@@ -8,6 +8,7 @@ import numpy as np
 
 from . import tokenizer, instruction_data as data
 from .learning_health import GradientHealth
+from .forge_lm_inference import Sampling, complete
 from .tensor_optimizers import Adam
 from .transformer import TransformerConfig, CausalLanguageModel
 
@@ -75,13 +76,82 @@ def run(*,steps=100,rates=(.001,.003,.01),seed=42):
                 promoted=False)
 
 
+
+DOUBLE_SPLITS = {
+    "train": ("a", "b", "m", "n", "x", "y", "valor", "total"),
+    "development": ("z", "item", "saldo"),
+    "test": ("k", "preco", "quantidade"),
+}
+DOUBLE_CONTEXT = 64
+
+
+def _double_prompt(name, variant):
+    question = (f"Python: dobre {name}.", f"Python: dobro de {name}.")[variant]
+    return data.instruction_prompt(question)
+
+
+def _double_batch(names):
+    rows = []
+    for name in names:
+        for variant in range(2):
+            prefix = tokenizer.encode(_double_prompt(name, variant))[:-1]
+            answer = tokenizer.encode(" 2*"+name,boundaries=False)+[tokenizer.EOS]
+            seq = prefix+answer
+            rows.append((seq[:-1],seq[1:],[i>=len(prefix) for i in range(1,len(seq))]))
+    return data.padded_instruction_batch(rows,context=DOUBLE_CONTEXT,max_examples=16)
+
+
+def _double_metrics(model,names):
+    batch = _double_batch(names)
+    loss = float(data.response_loss(model,*batch,training=False).data)
+    answers = []
+    for name in names:
+        for variant in range(2):
+            prompt = _double_prompt(name,variant)
+            result = complete(model,prompt,sampling=Sampling(temperature=0),
+                              max_new_tokens=16,context_policy="stop")
+            output = "".join(result.text.split())
+            answers.append(dict(prompt=prompt,output=result.text,expected="2*"+name,
+                                exact=output in ("2*"+name,name+"*2")))
+    return dict(loss=loss,total=len(answers),exact=sum(a["exact"] for a in answers),
+                answers=answers)
+
+
+def run_double(*,steps=100,lr=.003,seed=42):
+    """Synthetic curriculum control on one operation, with unseen variable names."""
+    if type(steps) is not int or not 1<=steps<=500:
+        raise ValueError("probe steps must be 1..500")
+    if type(lr) not in (int,float) or not math.isfinite(lr) or not 0<lr<=.1:
+        raise ValueError("invalid probe learning rate")
+    cfg=TransformerConfig(context=DOUBLE_CONTEXT,width=16,heads=2,hidden=32,layers=1)
+    model=CausalLanguageModel(cfg,seed=seed)
+    optimizer=Adam(model.named_parameters(),lr=lr,max_grad_norm=1.)
+    train=_double_batch(DOUBLE_SPLITS["train"])
+    baseline={k:_double_metrics(model,ns) for k,ns in DOUBLE_SPLITS.items()}
+    for _ in range(steps):
+        loss=data.response_loss(model,*train)
+        loss.backward()
+        optimizer.step()
+    return dict(schema=SCHEMA,operation="double",seed=seed,lr=lr,
+                steps=optimizer.steps,context=DOUBLE_CONTEXT,parameters=cfg.parameter_count,
+                baseline=baseline,final={k:_double_metrics(model,ns)
+                                         for k,ns in DOUBLE_SPLITS.items()},
+                synthetic_only=True,production_training_started=False,promoted=False)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--steps",type=int,default=100)
-    p.add_argument("--lr",type=float,nargs="+",default=[.001,.003,.01])
+    p.add_argument("--operation",choices=("classification","double"),default="classification")
+    p.add_argument("--lr",type=float,nargs="+")
     p.add_argument("--seed",type=int,default=42)
     a=p.parse_args()
-    print(json.dumps(run(steps=a.steps,rates=a.lr,seed=a.seed),allow_nan=False))
+    if a.operation=="double":
+        if a.lr is not None and len(a.lr)!=1:
+            p.error("the double operation requires one learning rate")
+        result=run_double(steps=a.steps,lr=(a.lr or [.003])[0],seed=a.seed)
+    else:
+        result=run(steps=a.steps,rates=a.lr or [.001,.003,.01],seed=a.seed)
+    print(json.dumps(result,allow_nan=False))
 
 
 if __name__=="__main__":

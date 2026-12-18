@@ -41,6 +41,7 @@ class InstructionIndex:
         selected = allowed if subjects is None else set(subjects)
         self.context,self.batch_size,self.seed = context,batch_size,seed
         self.counts = {s:{} for s in corpus.SPLITS}
+        self._context_counts = {s:{} for s in corpus.SPLITS}
         self._db = sqlite3.connect("")
         try:
             self._db.execute("PRAGMA temp_store=FILE")
@@ -79,7 +80,8 @@ class InstructionIndex:
                         item = self.counts[split].setdefault(subject,dict(documents=0,windows=0,tokens=0))
                         item["documents"]+=1
                         h.update(raw)
-                        for x,y,mask in data.response_windows(row,context=context):
+                        ctx = self._context_counts[split].setdefault(subject,{})
+                        for x,y,mask in data.response_windows(row,context=context,context_counts=ctx):
                             require(total<max_windows,"window budget exceeded")
                             ids = np.asarray(x+[y[-1]],dtype="<u2").tobytes()
                             m = np.asarray(mask,dtype=np.uint8).tobytes()
@@ -113,6 +115,10 @@ class InstructionIndex:
 
     def close(self):
         self._db.close()
+
+    def context_report(self):
+        """Diagnostics stay out of checkpoint compatibility metadata."""
+        return deepcopy(self._context_counts)
 
     def metadata(self):
         return deepcopy(self._metadata)
@@ -304,6 +310,8 @@ def main():
     modes.add_argument("--resume",nargs=2,metavar=("PATH","PIN"))
     p.add_argument("--eval-batches-per-subject",type=int)
     p.add_argument("--evaluate-test",action="store_true")
+    p.add_argument("--reject-truncated-prompts",action="store_true",
+        help="reject the batch before training if any window clips current user text")
     a=p.parse_args()
     cfg=TransformerConfig(context=a.context,width=a.width,heads=a.heads,hidden=a.hidden,
                           layers=a.layers,max_parameters=a.max_parameters,
@@ -318,6 +326,15 @@ def main():
                            subjects=a.subjects,max_doc_bytes=a.max_doc_bytes,
                            max_index_mib=a.max_index_mib,max_windows=a.max_windows)
     try:
+        context_report=index.context_report()
+        clipped=sum(group["user_text_clipped_windows"]
+                    for groups in context_report.values() for group in groups.values())
+        if clipped:
+            print(json.dumps(dict(warning="instruction_user_text_truncated",
+                context=cfg.context,user_text_clipped_windows=clipped,
+                context_coverage=context_report)),file=sys.stderr,flush=True)
+        if clipped and a.reject_truncated_prompts:
+            p.error("instruction windows truncate current user text; review examples or --context")
         opts=dict(seed=a.seed,lr=a.lr)
         if a.resume:
             trainer=InstructionTrainer.restore(index,cfg,**opts,path=a.resume[0],pin=a.resume[1],
@@ -333,6 +350,7 @@ def main():
             seconds=a.seconds,on_checkpoint=lambda path,pin:print(
                 json.dumps(dict(checkpoint=str(path),sha256=pin)),file=sys.stderr,flush=True))
         report.update(initialization=trainer.initialization,coverage=index.counts,
+                      context_coverage=context_report,
                       validation=trainer.evaluate("validation",max_batches_per_subject=a.eval_batches_per_subject),
                       promoted=False)
         if a.evaluate_test:

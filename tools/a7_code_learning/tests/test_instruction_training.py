@@ -183,7 +183,12 @@ class InstructionTrainingTests(unittest.TestCase):
         with patch("sys.argv",args),contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit):
                 it.main()
-        stdout=io.StringIO()
+        stdout,stderr=io.StringIO(),io.StringIO()
+        with patch("sys.argv",args+["--from-scratch","--reject-truncated-prompts"]),\
+                contextlib.redirect_stderr(stderr),self.assertRaises(SystemExit):
+            it.main()
+        self.assertIn("instruction_user_text_truncated",stderr.getvalue())
+        self.assertFalse((self.root/"cli").exists())
         with patch("sys.argv",args+["--from-scratch"]),contextlib.redirect_stdout(stdout),\
                 contextlib.redirect_stderr(io.StringIO()):
             it.main()
@@ -192,6 +197,9 @@ class InstructionTrainingTests(unittest.TestCase):
         self.assertFalse(result["promoted"])
         self.assertNotIn("test",result)
         self.assertEqual(result["initialization"],{"kind":"scratch"})
+        self.assertIn("context_coverage",result)
+        self.assertGreater(sum(x["user_text_clipped_windows"]
+                               for x in result["context_coverage"]["train"].values()),0)
 
 
 if __name__=="__main__":

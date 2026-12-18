@@ -31,6 +31,17 @@ class LearningReadinessTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             probe.run(steps=501)
 
+    def test_double_probe_isolates_variable_names(self):
+        values=list(probe.DOUBLE_SPLITS.values())
+        self.assertEqual(len(set().union(*map(set,values))),sum(map(len,values)))
+        result=probe.run_double(steps=2)
+        self.assertEqual(result["operation"],"double")
+        self.assertEqual(result["steps"],2)
+        for key,names in probe.DOUBLE_SPLITS.items():
+            self.assertEqual(result["final"][key]["total"],2*len(names))
+        self.assertFalse(result["production_training_started"])
+        self.assertFalse(result["promoted"])
+
     def check(self,**kwargs):
         opts=dict(stage="forge",batches=[],config=self.cfg,batch_size=2,seed=42,lr=.003,
                   output=self.root/"new",languages=["lua"],min_free_mib=1,max_index_mib=8)
@@ -77,6 +88,9 @@ class LearningReadinessTests(unittest.TestCase):
         good=self.check(**opts)
         self.assertEqual(good["status"],"ready_for_bounded_pilot")
         self.assertEqual(good["checks"][-1]["result"]["optimizer_step"],0)
+        coverage=next(x["result"]["context_coverage"] for x in good["checks"]
+                      if x["check"]=="verified_data_and_index")
+        self.assertGreater(coverage["train"]["portugues"]["user_text_clipped_windows"],0)
         bad=self.check(**(opts|dict(initialize_from=(base["checkpoint"],"0"*64))))
         self.assertEqual(bad["status"],"blocked")
 

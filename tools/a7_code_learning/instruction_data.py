@@ -20,11 +20,22 @@ def validate_initialization(value):
     return value
 
 
-def response_windows(row, *, context):
+USER_PREFIX = "Usuário: "
+ANSWER_MARKER = "\nA7:"
+USER_PREFIX_BYTES = len(USER_PREFIX.encode("utf-8"))
+ANSWER_MARKER_BYTES = len(ANSWER_MARKER.encode("utf-8"))
+
+
+def instruction_prompt(text):
+    return USER_PREFIX+text+ANSWER_MARKER
+
+
+def response_windows(row, *, context, context_counts=None):
     """Every assistant byte and EOS supervised once per turn, never user/prefix labels.
 
     Windows use a half-context answer stride (at least one) to retain preceding
-    dialogue/answer bytes. Very long prompts can exceed available model context.
+    dialogue/answer bytes. Optional counters describe clipping without changing
+    the windows, target masks or checkpoint format.
     """
     curriculum.validate(row)
     if type(context) is not int or context < 2:
@@ -32,7 +43,7 @@ def response_windows(row, *, context):
     history = [tokenizer.BOS]
     stride = max(1,context//2)
     for user,assistant in zip(row["messages"][::2],row["messages"][1::2]):
-        prompt = tokenizer.encode("Usuário: "+user["text"]+"\nA7:",boundaries=False)
+        prompt = tokenizer.encode(instruction_prompt(user["text"]),boundaries=False)
         answer = tokenizer.encode(" "+assistant["text"],boundaries=False)
         prefix = history+prompt
         tokens = prefix+answer+[tokenizer.EOS]
@@ -40,6 +51,20 @@ def response_windows(row, *, context):
         for lo in range(first,len(tokens),stride):
             hi = min(len(tokens),lo+stride)
             start = max(0,hi-context-1)
+            if context_counts is not None:
+                prompt_start = len(history)
+                user_start = prompt_start+USER_PREFIX_BYTES
+                user_end = first-ANSWER_MARKER_BYTES
+                dropped_prompt = max(0,min(start,first)-prompt_start)
+                dropped_user = max(0,min(start,user_end)-user_start)
+                for key,value in (
+                    ("windows",1),
+                    ("prompt_clipped_windows",int(dropped_prompt>0)),
+                    ("user_text_clipped_windows",int(dropped_user>0)),
+                    ("user_text_clipped_bytes",dropped_user),
+                    ("history_clipped_windows",int(min(start,prompt_start)>1)),
+                ):
+                    context_counts[key] = context_counts.get(key,0)+value
             # Targets are tokens[start+1:hi]; supervise only current answer chunk.
             yield (tokens[start:hi-1],tokens[start+1:hi],
                    [i>=lo for i in range(start+1,hi)])

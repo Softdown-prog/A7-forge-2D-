@@ -101,7 +101,10 @@ def check(*,stage,batches,config,batch_size,seed,lr,output,languages=None,subjec
                     db.db.close()
             else:
                 index=InstructionIndex(batches,subjects=subjects,**opts)
-            return index.metadata()
+            result=index.metadata()
+            if stage=="instruction":
+                result["context_coverage"]=index.context_report()
+            return result
         try:
             if record("verified_data_and_index",data_check) and good_mode:
                 def first_batch():

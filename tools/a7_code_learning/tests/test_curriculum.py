@@ -118,6 +118,23 @@ class InstructionTests(unittest.TestCase):
                 output.extend(t for t,m in zip(y,mask) if m)
             self.assertEqual(output,expected)
 
+    def test_utf8_context_diagnostics_do_not_change_windows(self):
+        row=next(r for r in c.records(1,PENDING) if r["family"]=="pt-dialogo")
+        sample="Ação: maçã, põe, café."
+        self.assertEqual(tok.decode(tok.encode(sample),skip_special=True),sample)
+        self.assertEqual(len(tok.encode(sample,boundaries=False)),len(sample.encode("utf-8")))
+        self.assertGreater(len(tok.encode(sample,boundaries=False)),len(sample))
+        self.assertIn("\nA7:",data.instruction_prompt(sample))
+        self.assertNotIn("\\nA7:",data.instruction_prompt(sample))
+        for ctx in (8,256):
+            with self.subTest(context=ctx):
+                counts={}
+                windows=list(data.response_windows(row,context=ctx,context_counts=counts))
+                self.assertEqual(windows,list(data.response_windows(row,context=ctx)))
+                self.assertEqual(counts["windows"],len(windows))
+                self.assertEqual(bool(counts["user_text_clipped_windows"]),ctx==8)
+                self.assertEqual(bool(counts["user_text_clipped_bytes"]),ctx==8)
+
     def test_masked_loss_and_update(self):
         row=next(c.records(1,PENDING))
         examples=list(data.response_windows(row,context=32))

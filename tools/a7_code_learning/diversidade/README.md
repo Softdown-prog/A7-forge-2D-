@@ -163,3 +163,24 @@ acertos/total e média das taxas por família por etapa. Um teste pequeno é exp
 Verificação local parcial das referências: 15 Python básicos, 6 JavaScript, 6 Node.js,
 6 REST, 6 SQL e 3 conjuntos novos de casos (blocos, valido e alternar). Sem homologação
 das outras soluções, sem execução de respostas do A7. O teste de contrato é estrutural.
+
+## Diagnóstico da janela e de uma operação
+
+O treinador nativo de instruções e a checagem de prontidão informam
+`context_coverage` por divisão e assunto.
+Se uma janela corta bytes da mensagem atual do usuário, o CLI também emite
+`instruction_user_text_truncated` em stderr. Use `--reject-truncated-prompts`
+para bloquear o treino antes de criar a saída. O modo padrão preserva as janelas,
+a compatibilidade com checkpoints e a configuração do modelo. Como cada token
+representa um byte UTF-8, 64 tokens não equivalem a 64 caracteres.
+
+Para um controle sintético em CPU, sem usar nem exportar pesos de produção:
+
+```sh
+python -m tools.a7_code_learning.learning_probe --operation double --steps 100 --lr 0.003
+```
+
+O controle usa somente a operação de dobrar uma variável e mantém nomes separados
+no treino, desenvolvimento e teste. Ele mede a geração, não executa código gerado,
+e usa um modelo pequeno iniciado do zero; não é uma avaliação dos pesos do A7 de
+dois milhões.
