@@ -155,3 +155,5 @@ Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/do
 [A7 Dev Pool](../tools/a7_dev_pool/README.md) — mapa, busca de símbolos, análise de impacto, contratos e seleção de testes via comando local ou issue GitHub.
 
 - [Verificador determinístico do Lote 002](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md) — operações afins e Bézier, CPU, sem treino.
+
+- [Automação permanente de pilotos CPU](../tools/a7_code_learning/automation/README.md) — fila durável, checkpoints, logs e recuperação.

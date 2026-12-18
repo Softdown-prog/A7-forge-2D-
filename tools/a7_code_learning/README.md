@@ -2148,3 +2148,8 @@ livres por checkpoint previsto, além do espaço dos índices, logs e
 recibos. A serialização JSON pode dominar a duração de treinos curtos.
 Não há promoção automática. Teste com
 `python -m unittest tools.a7_code_learning.tests.test_million_training`.
+
+
+## Fila permanente de pilotos CPU
+
+[Supervisor systemd e runbook](automation/README.md): fila local pinada, readiness, segmentos de 25 steps, retomada, logs persistentes, avaliação numérica e limites. Independente do Painel e do Dot; sem produção/promoção automática.

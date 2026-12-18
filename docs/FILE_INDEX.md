@@ -1701,3 +1701,11 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - `tools/a7_code_learning/tests/test_validation_control.py` — testes de cobertura, telemetria e decisões simuladas sem treino.
 - `tools/a7_code_learning/million_training.py` — ampliação direta para cerca de 2 milhões de parâmetros e continuação da campanha original em CPU.
 - `tools/a7_code_learning/tests/test_million_training.py` — perfil completo, preservação das previsões e atualização dos novos pesos.
+
+## Automação de pilotos Code Learning
+
+- [tools/a7_code_learning/automation/worker.py](../tools/a7_code_learning/automation/worker.py)
+- [tools/a7_code_learning/automation/test_worker.py](../tools/a7_code_learning/automation/test_worker.py)
+- [tools/a7_code_learning/automation/a7-training.service](../tools/a7_code_learning/automation/a7-training.service)
+- [tools/a7_code_learning/automation/README.md](../tools/a7_code_learning/automation/README.md)
+- [.github/workflows/a7-persistent-pilot-smoke.yml](../.github/workflows/a7-persistent-pilot-smoke.yml)

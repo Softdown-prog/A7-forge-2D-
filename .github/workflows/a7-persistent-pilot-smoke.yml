@@ -1,0 +1,34 @@
+name: A7 persistent pilot smoke (synthetic only)
+on:
+  workflow_dispatch:
+    inputs:
+      runner_label:
+        description: Existing authorized VPS runner label
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: a7-persistent-pilot-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.repository == 'Softdown-prog/A7-forge-2D-' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, "${{ inputs.runner_label }}"]
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHON_BIN: "${{ vars.A7_OPERATOR_PYTHON }}"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify runtime and synthetic queue
+        shell: bash
+        run: |
+          set -euo pipefail
+          python_bin="${PYTHON_BIN:-python3}"
+          "$python_bin" -c 'from tools.a7_code_learning.training_readiness import runtime; print(runtime())'
+          "$python_bin" -m unittest tools.a7_code_learning.automation.test_worker
