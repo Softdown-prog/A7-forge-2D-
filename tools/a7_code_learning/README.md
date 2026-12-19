@@ -2187,3 +2187,22 @@ O orçamento é uma declaração do chamador apenas para pesos, não mede RAM li
 Planejar folga para cópias temporárias. Só pesos, gradientes e dois momentos Adam
 somam cerca de 32 GB, fora ativações, temporários e serialização.
 Não materializar na VPS de 4 GB. Não há integração automática com o treinador 2M.
+
+## A7 50M
+
+Perfil independente de 50.019.139 parâmetros (640 canais, 4 cabeças, 10 blocos,
+MLP 2592, contexto 64). Usa os pesos originais dentro do pacote 1B sem materializar
+1B. Alternativamente use --source com o gzip A7_WEIGHTS_ONLY_V1 do piloto.
+Não importa mudanças posteriores à expansão 1B. Nenhum treino ou promoção.
+
+```sh
+python -m tools.a7_code_learning.fifty_million --seeded A7-1B-seeded.zip --output A7-50M.npz
+python -m unittest tools.a7_code_learning.tests.test_fifty_million
+```
+
+O NPZ privado contém os tensores completos em float64, sem otimizador.
+Para inferência em Python, use `from tools.a7_code_learning import fifty_million`
+e `model = fifty_million.load("A7-50M.npz")`. A carga requer um arquivo confiável.
+O leitor de checkpoints JSON e o notebook 2M não carregam esse formato diretamente.
+Os pesos ocupam 400.153.112 bytes. Com gradientes e dois momentos Adam o mínimo
+teórico é de 1,60 GB antes de ativações, cópias e temporários.
