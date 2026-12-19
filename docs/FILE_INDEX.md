@@ -1726,7 +1726,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [tools/a7_code_learning/billion.py](../tools/a7_code_learning/billion.py)
 - [tools/a7_code_learning/tests/test_billion.py](../tools/a7_code_learning/tests/test_billion.py)
 
-## Expansão A7 50M
+## Expansão A7 25M
 
-- [tools/a7_code_learning/fifty_million.py](../tools/a7_code_learning/fifty_million.py)
-- [tools/a7_code_learning/tests/test_fifty_million.py](../tools/a7_code_learning/tests/test_fifty_million.py)
+- [tools/a7_code_learning/twenty_five_million.py](../tools/a7_code_learning/twenty_five_million.py)
+- [tools/a7_code_learning/tests/test_twenty_five_million.py](../tools/a7_code_learning/tests/test_twenty_five_million.py)

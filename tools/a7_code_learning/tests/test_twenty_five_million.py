@@ -4,19 +4,19 @@ from unittest import TestCase, mock
 
 import numpy as np
 
-from .. import fifty_million as f
+from .. import twenty_five_million as f
 
 
-class FiftyMillionTests(TestCase):
+class TwentyFiveMillionTests(TestCase):
     def test_budget(self):
-        self.assertEqual(f.TARGET.parameter_count, 50_019_139)
+        self.assertEqual(f.TARGET.parameter_count, 24_993_539)
         f.TARGET.check_batch(1, 64)
         with self.assertRaises(ValueError):
             f.expand(f.CausalLanguageModel(f.TransformerConfig(width=12), seed=1))
 
     def test_round_trip(self):
         base = f.CausalLanguageModel(f.TransformerConfig(width=8, hidden=16, layers=1), seed=3)
-        cfg = f.TransformerConfig(width=40, hidden=32, layers=2)
+        cfg = f.TransformerConfig(width=32, hidden=32, layers=2)
         with TemporaryDirectory() as tmp, mock.patch.object(f, 'TARGET', cfg):
             path = Path(tmp)/'model.npz'
             grown = f.expand(base)

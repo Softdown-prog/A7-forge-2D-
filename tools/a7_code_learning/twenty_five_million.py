@@ -1,4 +1,4 @@
-"""A7 50M: independent dense NumPy weights, without optimizer state."""
+"""A7 25M: independent dense NumPy weights, without optimizer state."""
 import argparse
 import json
 from pathlib import Path
@@ -8,9 +8,9 @@ import numpy as np
 from . import billion
 from .transformer import CausalLanguageModel, TransformerConfig
 
-TARGET = TransformerConfig(context=64, width=640, heads=4, hidden=2592, layers=10,
-                           max_parameters=50_019_139, max_work_elements=64_000_000)
-FORMAT = 'A7_50M_NPZ_V1'
+TARGET = TransformerConfig(context=64, width=512, heads=4, hidden=1984, layers=8,
+                           max_parameters=24_993_539, max_work_elements=64_000_000)
+FORMAT = 'A7_25M_NPZ_V1'
 
 
 def expand(base):
@@ -28,7 +28,7 @@ def expand(base):
 
 def save(model, path):
     if model.config != TARGET:
-        raise ValueError('expected 50M model')
+        raise ValueError('expected 25M model')
     with Path(path).open('xb') as out:
         np.savez_compressed(out, metadata=json.dumps([FORMAT, model.architecture()]),
                             **{k:p.value for k,p in model.named_parameters().items()})
