@@ -12,6 +12,13 @@
 
 O inventário fixa cada revisão e caminho para pesquisa. Cobre os diretórios de ferramentas de City Horizon e CH Blender, o núcleo do Visitor Forge e ferramentas auxiliares do A7, o pacote Dataset, os scripts gráficos e de QA selecionados dos jogos, SAC Terrania, tools_python e o editor de 2d2. Inclui fontes e scripts históricos. Exclui mídia, receitas, documentação e caminhos de testes identificados pelo prefixo. Um arquivo listado não equivale a uma ferramenta de produção aprovada.
 
+## Complementos históricos · 22/12/2026
+
+- [Linha do tempo da pesquisa Softdown](linha-do-tempo.md) — 16 marcos datados, com os commits originais.
+- [Diário técnico das sessões com o Dot](diario-dot.md) — 53 registros datados de testes, renders, dificuldades, correções, vídeos e experimentos de aprendizado.
+- [Origem dos prompts e decisões de arquitetura](origem-prompts-pipeline.md) — instruções de agosto para animação 2D→3D→2D, pilotos Unity/Blender em setembro, prompt mestre do CH Blender em outubro e evolução do núcleo gráfico em dezembro.
+- [SoftVideo Engine](softvideo.md) — criação do motor audiovisual, commits de dezembro, captura, MCP, benchmarks, Motion Lab e demonstrações dos jogos.
+
 ## Primeiros registros e tentativa online
 
 O [levantamento anterior a agosto](11-antes-de-agosto.md) começa em novembro de 2024 e inclui [oito revisões ligadas a jogos](12-revisoes-ate-julho.csv). A [pesquisa sobre Terranium Online](10-terranium-online.md) situa a tentativa de navegador entre o RPG nativo e City Horizon e distingue o que veio do chat do que está demonstrado no código.
