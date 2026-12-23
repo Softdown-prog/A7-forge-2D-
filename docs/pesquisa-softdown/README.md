@@ -74,3 +74,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Histórico técnico do Antigravity — 23/12/2026
 
 - [23 — Raspagem da sessão de Terrania e CH Blender](23-antigravity-terrania-ch-blender.md): 2.069 etapas carregadas, 94 blocos de conversa (47 pares), dez commits confirmados, decisões de render, máscaras, equipamentos, falhas e índice de SHA-256 relatados; transcrição bruta mantida privadamente.
+
+## Pipelines integrados da Softdown — 23/12/2026
+
+- [24 — Pipelines de criação: procedural, Asset Forge 2D e CH Blender](24-pipelines-integrados-softdown.md): arquitetura, contratos, entradas/saídas, motivos e 54 revisões históricas com horários BRT/UTC, além de modelo para registrar futuras decisões e resultados.
