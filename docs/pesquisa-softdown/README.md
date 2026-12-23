@@ -12,6 +12,10 @@
 
 O inventário fixa cada revisão e caminho para pesquisa. Cobre os diretórios de ferramentas de City Horizon e CH Blender, o núcleo do Visitor Forge e ferramentas auxiliares do A7, o pacote Dataset, os scripts gráficos e de QA selecionados dos jogos, SAC Terrania, tools_python e o editor de 2d2. Inclui fontes e scripts históricos. Exclui mídia, receitas, documentação e caminhos de testes identificados pelo prefixo. Um arquivo listado não equivale a uma ferramenta de produção aprovada.
 
+## Comparação externa · 23/12/2026
+
+- [Comparação cronológica auditável: Softdown × anúncios da OpenAI](17-comparacao-openai-2026.md) — 20 revisões originais em sete repositórios, seis publicações primárias, datas em BRT/UTC, diferença em dias até GPT-Ada e matriz de correspondências/diferenças (incluindo Character Studio, CH Blender, mapas, animação, QA, Dataset Forge e operador).
+
 ## Complementos históricos · 22/12/2026
 
 - [Linha do tempo da pesquisa Softdown](linha-do-tempo.md) — 16 marcos datados, com os commits originais.
