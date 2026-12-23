@@ -1730,3 +1730,12 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 - [tools/a7_code_learning/twenty_five_million.py](../tools/a7_code_learning/twenty_five_million.py)
 - [tools/a7_code_learning/tests/test_twenty_five_million.py](../tools/a7_code_learning/tests/test_twenty_five_million.py)
+
+## docs/pesquisa-softdown
+
+- [01-pesquisas.md](pesquisa-softdown/01-pesquisas.md)
+- [02-repositorios.md](pesquisa-softdown/02-repositorios.md)
+- [03-transferencia.md](pesquisa-softdown/03-transferencia.md)
+- [04-operador.md](pesquisa-softdown/04-operador.md)
+- [A7-PESQUISA-SOFTDOWN.md](pesquisa-softdown/A7-PESQUISA-SOFTDOWN.md)
+- [README.md](pesquisa-softdown/README.md)
