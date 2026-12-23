@@ -62,3 +62,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 - [20 — Inventário do A7 Operator (CSV)](20-inventario-operador-gpt-ada.csv): 27 arquivos e históricos.
 - [Dataset Forge — estudo](https://github.com/Softdown-prog/A7-dataset-/blob/main/docs/PESQUISA_GPT_ADA_MODULOS.md) · [CSV](https://github.com/Softdown-prog/A7-dataset-/blob/main/docs/PESQUISA_GPT_ADA_INVENTARIO.csv): 197 arquivos, 42 históricos.
 - [CH Blender — estudo](https://github.com/Softdown-prog/Ch_blender/blob/main/docs/PESQUISA_GPT_ADA_MODULOS.md) · [CSV](https://github.com/Softdown-prog/Ch_blender/blob/main/docs/PESQUISA_GPT_ADA_INVENTARIO.csv): 314 arquivos, 31 históricos.
+
+## Cronologia interna e ferramentas específicas do GPT-Ada — 23/12/2026
+
+- [21 — Investigação de datas de desenvolvimento do GPT-Ada e Character Studio](21-cronologia-desenvolvimento-gpt-ada.md): versões pré-lançamento documentadas, 13 capacidades e ferramentas analíticas, PR de integração de CH Character Studio, precedentes do filme e do nome, fontes públicas, lacunas de datas internas e perguntas para esclarecimento. Distingue início de avaliação (22/11) de início de desenvolvimento e anúncio (21/12).
