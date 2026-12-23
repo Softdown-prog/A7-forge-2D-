@@ -34,6 +34,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 
 ## docs
 
+- [ATTRIBUTION_AND_COMMERCIAL_USE.md](ATTRIBUTION_AND_COMMERCIAL_USE.md)
+
 - [A7_CURRICULO_PROJETOS_COMPLETOS.md](A7_CURRICULO_PROJETOS_COMPLETOS.md)
 
 - [A7_CI_MANUAL_TEMPORARY.md](A7_CI_MANUAL_TEMPORARY.md)

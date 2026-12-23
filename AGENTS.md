@@ -1,5 +1,7 @@
 # Instruções para agentes — Asset Forge
 
+**Autoria e uso externo:** consulte a [política de atribuição, autorização e participação comercial](docs/ATTRIBUTION_AND_COMMERCIAL_USE.md). Preserve créditos e licenças de terceiros; não conceda autorização comercial em nome do proprietário nem modifique os termos de licenciamento existentes.
+
 ## Objetivo e fronteiras
 
 O proprietário esclareceu em 08/12/2026: o objetivo prioritário é desenhar assets procedurais **2D antes de enviá-los ao CH Blender**. Não tratar receitas 3D do Blender como se fossem receitas 2D de entrada, nem considerar malha/polígonos volumétricos requisito do desenho 2D. A análise de atlas pré-renderizado pode orientar formas, máscaras, silhuetas e tonalidade, mas não recupera por si só autoria 2D, sombras físicas ou propriedade semântica de cada pixel.

@@ -1,5 +1,7 @@
 # A7 Asset Forge
 
+> **Autoria e utilização:** criação e desenvolvimento original por Softdown. O uso de material protegido que dependa de autorização da Softdown exige crédito ao criador; a exploração comercial que dependa dessa autorização requer acordo prévio por escrito, com participação nos lucros ou remuneração expressamente acordada. Consulte a [política de atribuição e uso comercial](docs/ATTRIBUTION_AND_COMMERCIAL_USE.md). As licenças existentes, os direitos de terceiros e as exceções legais permanecem respeitados.
+
 **Agentes:** comece pelo [AGENTS.md](AGENTS.md) e pelo [mapa por responsabilidade](docs/domains/README.md). Consulte o [índice de ferramentas](docs/INDEX.md), [inventário completo](docs/FILE_INDEX.md) e [relatório de reorganização](docs/domains/FINAL_REVIEW.md).
 
 **Direção do produto:** autoria procedural 2D antes do CH Blender. O texto abaixo descreve o estado implementado da revisão atual (motor volumétrico ativo e desenho 2D legado). A recuperação da autoria 2D genérica é uma tarefa separada; não confundir a prévia volumétrica com o objetivo do desenhador 2D.

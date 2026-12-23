@@ -1,5 +1,7 @@
 # Asset Forge — índice de navegação para agentes
 
+[Política de atribuição, autorização e participação comercial](ATTRIBUTION_AND_COMMERCIAL_USE.md)
+
 [Pesquisa da Softdown — decisões, comparações e histórico](pesquisa-softdown/README.md)
 
 Leia primeiro [AGENTS.md](../AGENTS.md). Este mapa descreve a estrutura efetivamente existente; não confunda documentos históricos com ferramentas instaladas.
