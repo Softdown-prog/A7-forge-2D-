@@ -181,3 +181,22 @@ O autor compartilhou o relatório de um piloto de extração visual A7 em cinco 
 Quatro originais excederam o teto de 1 MP, três imagens geraram máscaras contando as cópias reduzidas, e o pico local relatado foi 99,1 MiB. Não eram testes na VPS. **Decisão proposta naquele momento:** classificar sprite isolado, folha, ficha e cena; recortar células na resolução original quando a grade for confiável; limitar memória por folha e quadro; preservar o original e pedir revisão em caso ambíguo; avaliar o extrator antes de admitir material para aprendizado. A sequência mostra que ingestão de imagem, extração útil e treinamento são etapas diferentes.
 
 Esses quatro registros descrevem resultados negativos e critérios de decisão que complementam o [diário](diario-dot.md), a [movimentação](movimentacao-personagens.md) e a matriz da seção 6.
+
+## 8. Decisões recuperadas do Codex Cloud · execução e terrenos
+
+**06/12/2026, 19h22–19h26 BRT — teste isolado do CH Blender na VPS.** Para evitar que um teste de render alterasse a infraestrutura de produção, o piloto introduziu uma operação restrita de verificação e reutilização de contêiner existente, com identificação da imagem, trava exclusiva e recibo específico da execução, incluindo resultado e hash da imagem. O [commit 4d7c724](https://github.com/Softdown-prog/Painel/commit/4d7c7245a0b6b53cfef832da446a5682478ea149) foi confirmado na revisão, cujo relatório registra 70 testes do CH Blender, 19 do broker e seis de manutenção, todos offline. O piloto não despachou workflow, não fez deploy nem acessou a VPS. Faltava revisar a configuração do contêiner e a trava comum ao atualizador. **Decisão de engenharia:** separar preparação, admissão, execução e confirmação do resultado; não confundir testes simulados com validação real.
+
+**06/12/2026, 22h01–22h07 BRT — validação dos oito chunks procedurais.** O exportador apresentava incompatibilidade de importação do módulo de proxy. O [commit e1284a3](https://github.com/Softdown-prog/Ch_blender/commit/e1284a3ae5e7a22d1e8dc963b57688e056a9becd) corrige o exportador e preserva a matriz do planner. No relatório da [execução 47726597078](https://github.com/Softdown-prog/Ch_blender/actions/runs/47726597078), todos os oito chunks do piloto passaram em runners hospedados Ubuntu 24.04; não eram renders na VPS. A verificação relatou:
+
+| Medida | Resultado |
+|---|---:|
+| Terrenos | 8 PNGs RGB, 512×512 |
+| Seed do manifesto | 842136 |
+| Erro máximo de borda (limite 8) | 1 |
+| Erro médio RGB máximo (limite 3) | 0,16489 |
+| Maior PNG (limite 524.288 bytes) | 335.079 bytes |
+| Escala de heróis na prancha | Cavaleiro, Mago e Druida 70 px; Arqueiro 71 px |
+
+O relatório registra hashes SHA-256 dos arquivos, oito testes locais do módulo procedural e revisão visual de três chunks. **Decisão de engenharia:** corrigir exportação na branch de teste, preservar a matriz original e validar continuidade de borda, material, memória de saída e escala dos personagens antes de integrar. Não houve alteração da main do CH Blender, do Terrania ou da VPS nesse piloto.
+
+Os dois commits foram conferidos diretamente no GitHub. As métricas são do relatório contemporâneo do Codex Cloud; não foram reexecutadas nesta consolidação. A decisão anterior de compatibilidade com CPU antiga consta da seção 3; a conversa local específica sobre adaptação ao processador não foi recuperada nesta consulta.
