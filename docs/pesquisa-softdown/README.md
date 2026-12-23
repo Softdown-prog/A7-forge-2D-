@@ -70,3 +70,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Origem da decisão procedural — 23/12/2026
 
 - [22 — Origem do fluxo procedural → CH Blender → Blender → asset final](22-origem-procedural-ch-blender.md): trajetória de agosto a dezembro, erros e decisões, conversão orientada à fonte real do Terrania em 06/12, código e contratos, limites dos resultados e constatação de que a gênese técnica integral do método da OpenAI não foi identificada nas fontes públicas consultadas.
+
+## Histórico técnico do Antigravity — 23/12/2026
+
+- [23 — Raspagem da sessão de Terrania e CH Blender](23-antigravity-terrania-ch-blender.md): 2.069 etapas carregadas, 94 blocos de conversa (47 pares), dez commits confirmados, decisões de render, máscaras, equipamentos, falhas e índice de SHA-256 relatados; transcrição bruta mantida privadamente.
