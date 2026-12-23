@@ -15,9 +15,12 @@ O inventário fixa cada revisão e caminho para pesquisa. Cobre os diretórios d
 ## Complementos históricos · 22/12/2026
 
 - [Linha do tempo da pesquisa Softdown](linha-do-tempo.md) — 16 marcos datados, com os commits originais.
-- [Diário técnico das sessões com o Dot](diario-dot.md) — 53 registros datados de testes, renders, dificuldades, correções, vídeos e experimentos de aprendizado.
+- [Diário técnico das sessões com o Dot](diario-dot.md) — 53 registros datados de testes, renders, dificuldades, correções e vídeos, mais 15 registros horários de treinamento e avaliação em 20/12.
 - [Origem dos prompts e decisões de arquitetura](origem-prompts-pipeline.md) — instruções de agosto para animação 2D→3D→2D, pilotos Unity/Blender em setembro, prompt mestre do CH Blender em outubro e evolução do núcleo gráfico em dezembro.
 - [SoftVideo Engine](softvideo.md) — criação do motor audiovisual, commits de dezembro, captura, MCP, benchmarks, Motion Lab e demonstrações dos jogos.
+
+- [Mapa de cobertura dos módulos](mapa-cobertura.md) — conferência dos 1.384 caminhos únicos em nove repositórios, agrupados por família.
+- [Ferramentas Python de movimentação de personagens](movimentacao-personagens.md) — rig, cinemática inversa, contato dos pés, caminhada e validação, com 62 links de arquivos.
 
 ## Primeiros registros e tentativa online
 
