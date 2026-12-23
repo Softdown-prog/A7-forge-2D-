@@ -100,3 +100,27 @@ O processo não terminou nas receitas: foram entregues GIFs, PNGs, pranchas de c
 ## Escopo e continuidade
 
 A experiência de criar ativos gráficos exigiu revisar proporção, perspectiva, iluminação, silhueta, máscara, encaixe de equipamento, apoio dos pés, fases da caminhada, formato de exportação e desempenho no jogo. As falhas de infraestrutura foram preservadas como problemas distintos da qualidade artística e do treinamento. Este capítulo registra o trabalho técnico recuperado das sessões com o Dot, não uma transcrição integral de todas as conversas. Os commits e arquivos dos demais capítulos complementam o histórico; resultados relatados no chat que não têm link público devem ser identificados como tais, em vez de inventar evidência ou divulgar arquivos privados.
+
+## Complemento · domingo, 20/12/2026: persistência e avaliação do modelo A7
+
+O autor relatou ter dedicado o domingo das 06h às 22h às tentativas de treino. Essa duração é um relato do esforço, não uma medição contínua de uso do computador ou energia. Os horários verificáveis abaixo foram recuperados de mensagens técnicas contemporâneas, convertidas para Brasília. O trabalho prosseguiu com checagens na madrugada de 21/12.
+
+| Horário | Registro técnico |
+|---|---|
+| 08h27 | Corpus de português brasileiro preparado: 1.191 frases, 318 blocos de prosa e 20 diálogos; avaliação com 18 questões separada. Pacote com fontes e licenças. |
+| 08h49 | Fila adaptada no Debian: checkpoint 25, retomada em outro processo, passo 50 e parada para revisão. Resultado da prova: 0/18. |
+| 10h29 | Rodada de 193 passos e 480 exemplos: melhora na previsão de prosa e português contemporâneo, porém 0/40 continuações inéditas com sentido; uma resposta foi apenas ponto final. |
+| 13h31 | Rodada de 828 passos interrompida; último checkpoint observado no passo 125, mas o ambiente retornou sem o arquivo. Não presumir resultado nem treinar novamente sem recuperação. |
+| 15h09 | Outra rodada interrompida: checkpoint 728 recuperado e reaberto. Avaliação sem novo treino: 0/12 trechos inéditos coerentes; repetições. |
+| 16h03 | Notebook Colab CPU preparado com corpus, prova separada e persistência no Drive; dados e leitura pelo modelo conferidos, treino ainda não iniciado no Colab. |
+| 17h20–17h31 | Sessão CPU conectada e execução iniciada; persistência ainda dependia da autorização do Google Drive. |
+| 18h57–19h01 | Nova sessão Colab e solicitação de acesso ao Drive. Checkpoint 1 salvo e reaberto com pesos e estado do treino; continuação limitada ao passo 25. |
+| 19h35 | Passo 25 terminou no limite configurado; checkpoint de aproximadamente 596 MB reabriu. Perda da prova 6,45→3,34; 0/12 continuações com sentido. |
+| 20h40 | Passo 50 salvo e reaberto. Perda 3,34→3,15; 0/12. |
+| 21h06 | Passo 75 salvo e reaberto. Perda 3,15→3,01; 0/12. |
+| 21h12 | Controle em cópia do checkpoint 75: 20 passos repetindo um parágrafo. O modelo completou a frase de treino “O quintal cheirava a terra molhada.” Checkpoint anterior intocado. A comparação separa capacidade de memorizar um texto da generalização para material inédito. |
+| 22h53 | Reconexão do Colab pediu novamente autorização para persistência. Nenhum treino confirmado iniciado nesse momento. |
+| 23h17 | Passo 100 salvo sem sobrescrever 75. Perda 3,01→2,97; 0/12. No primeiro relatório, reabertura do checkpoint 100 ainda não confirmada. |
+| 21/12, 00h03 | Checkpoint 100 reaberto. Diagnóstico sem treino: 35/144 posições corretas com entrada guiada (texto correto a cada passo), contra 20/144 em geração livre. Divergência geralmente até o segundo byte e saídas repetitivas. O teste não isolou a causa entre quantidade de treino, configuração ou arquitetura. |
+
+O registro preserva separadamente interrupções de ambiente, salvamentos, os testes de controle que funcionaram e a ausência de generalização. A queda da perda e a reprodução de uma frase conhecida não constituem prova de aprendizado conversacional. Nenhum peso foi promovido por esses ensaios. Os resultados não fundamentam uma atribuição de causa externa; a falha de generalização permaneceu sem diagnóstico definitivo. Os dados de acesso e os links privados dos checkpoints foram omitidos.
