@@ -4,6 +4,10 @@
 
 Como manter o mesmo personagem reconhecível quando mudam a câmera, a pose e o tamanho na tela? A pesquisa passou por três decisões que podem ser examinadas separadamente. O autor descreve partes e poses. O motor reproduz a receita em vistas comparáveis. A revisão verifica se o resultado funciona na escala do jogo.
 
+## Antes do Forge · Terranium (2d2)
+
+Comece pela [origem do RPG](05-terranium.md) e pelo [diário das sessões](06-sessoes.md). Consulte a [auditoria das animações](07-animacoes.md), a [migração para Terrania](08-migracao.md) e o [histórico por arquivo das seis revisões](09-historico-2d2.csv). O recorte de agosto amplia o levantamento original sem alterar a contagem anterior.
+
 ## Roteiro de leitura
 
 1. [Pesquisas e decisões do chat](01-pesquisas.md) — o que motivou cada tentativa e o que levou a rever o resultado.
