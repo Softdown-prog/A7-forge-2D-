@@ -89,3 +89,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 - [27 — Inventário cronológico de 555 turnos (CSV)](27-codex-inventario-local.csv): horários BRT/UTC e marcadores técnicos; sem transcrição privada, anexos ou credenciais.
 - [28 — CH Blender Legacy: adaptação de SSE4.2 a SSE2](28-ch-blender-legacy-sse2.md): especificação de 03/10; 18 patches, 22 arquivos upstream, oito commits verificados, 6.243 comandos, 159 binários revisados, 32 testes registrados e render real de quatro vistas; distinção entre validação técnica e produção.
 - [29 — Codex na nuvem: animação, máscaras, terrenos e Forge 2D](29-codex-nuvem-animacao-mascaras-terrenos.md): 277 turnos em cinco sessões de agosto a outubro, 24 commits em três repositórios e três execuções históricas verificadas; dossiê de caminhada, máscaras RGB, água 3D pré-renderizada e autotiles.
+
+## Originalidade e assets de City Horizon — 23/12/2026
+
+- [30 — Roda-gigante, barca, estação e cidade litorânea](30-city-horizon-originalidade-assets.md): receitas, builders, manifestos, datas, política explícita de não copiar desenho proprietário e escopo da comparação externa.
