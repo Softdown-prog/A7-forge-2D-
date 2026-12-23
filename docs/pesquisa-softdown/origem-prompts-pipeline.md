@@ -145,3 +145,39 @@ As alternativas e decisões acima são atribuídas ao projeto Softdown e às res
 | 15/12/2026 | Propor correção de NPC não equivale a executá-la em outro projeto. | Definir identificador à parte da frase, trabalhar com checkout local do CH Blender e separar revisão de PNG, alteração da receita e integração. | [bb8b6fc](https://github.com/Softdown-prog/A7-forge-2D-/commit/bb8b6fc274d400563ca364afefa3cfe8751dafe8). |
 
 As linhas denominadas “revisão de referência” identificam a versão na qual a arquitetura foi constatada, não uma data inferida de criação. A matriz complementa os capítulos de [pesquisas](01-pesquisas.md), [operador](04-operador.md) e [oficinas](15-oficinas.md), sem substituir suas fontes.
+
+## 7. Casos recuperados de recorte, geração de imagens e validação visual
+
+**Consolidação: 23/12/2026.** Quatro episódios de sessões antigas complementam as decisões anteriores. Os horários são de Brasília; as conversas são resumidas tecnicamente, sem expor links privados.
+
+### 26/09/2026, 17h09–17h29 — “Melhorar caminhada do personagem”
+
+O piloto da direção leste separou pernas e braços de um visitante existente. Em 56 px, as pernas ficaram rígidas, a roupa perdeu acabamento e os quadros gerados individualmente não alternaram de fato o pé dianteiro. A consulta daquele dia encontrou quatro PNGs do visitante e não encontrou sua fonte Blender ou camadas equivalentes; usar outros FBX mudaria a identidade. Às 17h16, o autor autorizou reconstruir a partir dos PNGs.
+
+A tentativa relatada às 17h25, reconstruindo o passo e espelhando a vista oeste, não revelou as partes ocultas da anatomia. Outra revisão, às 17h29, apresentou bordas e sobreposições na calça e sapatos. A folha que já tinha sido rejeitada não foi reaproveitada. **Decisão:** desenhar poses completas ou reconstruir uma fonte articulável, com câmera fixa, validar antes de integrar. O relato informa que o repositório não foi alterado nestes pilotos rejeitados. Este caso explica por que uma operação de recorte não bastava para resolver o movimento.
+
+### 04/10/2026, 17h41–18h00 — “Aprendizados Para City Horizon”
+
+Uma captura do carrossel passou no workflow, mas a inspeção mostrou quatro carrosséis lado a lado, separados do footprint 4×4. O job tinha carregado a spritesheet de 48 quadros de 256×256 como uma imagem estática. O autor perguntou se o problema era no mapa, Map Forge, construção ou asset. A resposta separou o erro de validação do asset e pediu corrigir o job, extraindo o quadro zero antes de posicionar o objeto.
+
+Dois commits foram verificados diretamente: [54ef5e6, workflow de recorte](https://github.com/Softdown-prog/City-horizon-/commit/54ef5e6799fd5476cbaa27fef961d9e62910ab7b) e [f04c770, configuração do teste](https://github.com/Softdown-prog/City-horizon-/commit/f04c7705804aa6d0e4fafcf188e7021db45d9a0c). O relato informa os parâmetros `mapforgeFrameIndex: 0`, largura e altura de 256 px. **Decisão:** o recorte correto precede a homologação de escala e âncora. O resultado verde anterior não basta; não alterar asset ou construção por um erro no teste.
+
+### 08/12/2026, 18h05–18h10 — “Conversa casual PT-BR”
+
+O autor discutiu reaproveitar referências de um projeto Windows anterior para extrair conhecimento visual, e testou uma folha de arqueiro com movimentos. A avaliação reconheceu coerência do layout e leitura da classe, mas constatou apenas uma direção, espaços vazios no ataque/reação e efeitos incompatíveis com o padrão pretendido. **Decisão:** distinguir referência de treinamento ou estudo de um sprite homologado para o Terrania, que exige quatro direções reais e identidade consistente. A folha não foi apresentada como asset final pronto para integração.
+
+### 09/12/2026, 00h43 — “Resumo do repositório”
+
+O autor compartilhou o relatório de um piloto de extração visual A7 em cinco imagens reais. A revisão [7b5f670](https://github.com/Softdown-prog/A7-forge-2D-/commit/7b5f6702d181f18a8010cefc8985144a56af26a7) foi conferida; inclui cliente/worker de ingestão, fila, armazenamento, análise visual e testes. As seguintes medições são do relatório contemporâneo, não uma nova execução:
+
+| Referência | Resultado observado |
+|---|---|
+| Ficha ilustrada 1536×1024 | Original excedeu limite; a cópia menor não isolou arte de texto e ornamentos. |
+| Spritesheet 1280×853 | Cópia reduzida produziu oito máscaras/SVGs candidatos; furos indevidos e ordem não homologada. |
+| Barco PNG 512×512 | Máscara coincidiu com o alfa no limiar testado (IoU 1,0). |
+| Casa isométrica 1254×1254 | Silhueta geral extraída da cópia reduzida, com falhas internas. |
+| Cena 1408×768 | Fundo indeterminado; o extrator não forçou recorte. |
+
+Quatro originais excederam o teto de 1 MP, três imagens geraram máscaras contando as cópias reduzidas, e o pico local relatado foi 99,1 MiB. Não eram testes na VPS. **Decisão proposta naquele momento:** classificar sprite isolado, folha, ficha e cena; recortar células na resolução original quando a grade for confiável; limitar memória por folha e quadro; preservar o original e pedir revisão em caso ambíguo; avaliar o extrator antes de admitir material para aprendizado. A sequência mostra que ingestão de imagem, extração útil e treinamento são etapas diferentes.
+
+Esses quatro registros descrevem resultados negativos e critérios de decisão que complementam o [diário](diario-dot.md), a [movimentação](movimentacao-personagens.md) e a matriz da seção 6.
