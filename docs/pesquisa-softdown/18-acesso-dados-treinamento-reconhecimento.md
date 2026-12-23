@@ -51,3 +51,5 @@ Este registro preserva a proposta apresentada pelo responsável; não confirma q
 Para trabalhos futuros, o responsável pode revisar os controles de dados para decidir se autoriza aprimoramento. Desativar a preferência não apaga necessariamente usos passados e não é uma solicitação de retirada de modelo. Nenhuma preferência foi alterada durante esta edição.
 
 **Limites:** síntese documental, não parecer jurídico, perícia de treinamento ou avaliação financeira. Não foram consultados registros internos de treinamento, configurações privadas da conta nem contratos comerciais. Nenhum modelo, código de produção ou workflow foi alterado.
+
+**Complemento histórico de 23/12/2026:** [capítulo 31 — manifestações anteriores ao anúncio](31-manifestacoes-anteriores-contribuicoes.md) reúne os fragmentos recuperados de setembro a 15/12 em que o responsável propôs feedback, expressou preocupação e discutiu hipótese de aproveitamento de dados e contribuições. A cronologia dessas manifestações é separada de prova de uso efetivo.

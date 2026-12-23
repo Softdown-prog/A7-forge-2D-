@@ -93,3 +93,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Originalidade e assets de City Horizon — 23/12/2026
 
 - [30 — Roda-gigante, barca, estação e cidade litorânea](30-city-horizon-originalidade-assets.md): receitas, builders, manifestos, datas, política explícita de não copiar desenho proprietário e escopo da comparação externa.
+
+## Histórico das manifestações sobre contribuições técnicas — 23/12/2026
+
+- [31 — Manifestações anteriores sobre aproveitamento de contribuições técnicas e feedback](31-manifestacoes-anteriores-contribuicoes.md): 14 registros ou grupos datados entre setembro e dezembro; diferencia feedback, hipótese de aproveitamento e contexto, com sínteses das respostas contemporâneas e limites da busca.
