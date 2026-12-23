@@ -22,6 +22,8 @@ O inventário fixa cada revisão e caminho para pesquisa. Cobre os diretórios d
 - [Mapa de cobertura dos módulos](mapa-cobertura.md) — conferência dos 1.384 caminhos únicos em nove repositórios, agrupados por família.
 - [Ferramentas Python de movimentação de personagens](movimentacao-personagens.md) — rig, cinemática inversa, contato dos pés, caminhada e validação, com 62 links de arquivos.
 
+- [Demonstrações e receitas originais](demonstracoes-visuais.md) — registros datados e links dos arquivos publicados de três personagens do Terrania; o vídeo de 38 s é referenciado por texto, sem novo upload.
+
 ## Primeiros registros e tentativa online
 
 O [levantamento anterior a agosto](11-antes-de-agosto.md) começa em novembro de 2024 e inclui [oito revisões ligadas a jogos](12-revisoes-ate-julho.csv). A [pesquisa sobre Terranium Online](10-terranium-online.md) situa a tentativa de navegador entre o RPG nativo e City Horizon e distingue o que veio do chat do que está demonstrado no código.
