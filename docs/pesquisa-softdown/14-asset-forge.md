@@ -38,3 +38,20 @@ Para investigar uma arma flutuando, compare primeiro seu encaixe em repouso e em
 O [contrato dos workers](../A7_WORKERS.md) dá ao agente a tarefa de interpretar o pedido e preparar JSON. O executor local recebe a receita completa. O [operador](04-operador.md) possui pilotos para escolher operações e propor correções. O [Operator Engine](https://github.com/Softdown-prog/A7-forge-2D-/blob/59503a6e8d85216a65f4a2350809357ad9e073b1/tools/a7_operator_engine/README.md) registra planos e recibos. Esses componentes têm níveis distintos de autonomia.
 
 No caminho volumétrico, a [prévia CPU](https://github.com/Softdown-prog/A7-forge-2D-/blob/59503a6e8d85216a65f4a2350809357ad9e073b1/tools/visitor_forge_2d/docs/A7_VOLUMETRIC_V1.md) e a malha exportada compartilham geometria. O OBJ/MTL estático não carrega o rig, os clipes nem todos os materiais procedurais. Uma passagem ao CH Blender exige conferir câmera, escala, materiais e movimento. A documentação da [revisão do Forge](https://github.com/Softdown-prog/A7-forge-2D-/blob/59503a6e8d85216a65f4a2350809357ad9e073b1/README.md) também distingue a prévia volumétrica implementada da recuperação da autoria 2D genérica.
+
+## Motor volumétrico independente · decisões de geometria e compatibilidade
+
+**Recorte indicado pelo autor em 23/12/2026:** [Visitor Forge na revisão 790fb21](https://github.com/Softdown-prog/A7-forge-2D-/tree/790fb21ee5acbf5f0c2674cb878e082e102a234f/tools/visitor_forge_2d). A especificação [A7_VOLUMETRIC_V1](https://github.com/Softdown-prog/A7-forge-2D-/blob/790fb21ee5acbf5f0c2674cb878e082e102a234f/tools/visitor_forge_2d/docs/A7_VOLUMETRIC_V1.md) descreve uma prévia experimental por CPU, distinta do desenho procedural 2D e do render Blender. O registro de dezembro do [piloto do pirata](https://github.com/Softdown-prog/A7-forge-2D-/commit/39c24a19599c048a53f6191d063b0aaf27ca9209) é um marco anterior da evolução de partes e articulações.
+
+| Decisão técnica | Problema que resolve / condição registrada |
+|---|---|
+| Uma geometria para as quatro câmeras e para exportação | Mesmas malhas são usadas pelo rasterizador de triângulos CPU e pelo OBJ; não criar perspectivas espelhando PNGs. Z para cima, frente em −Y, câmera ortográfica de 28° e supersampling padrão 2×. |
+| Materiais e iluminação em coordenadas de mundo | Variação consistente de textura nas vistas, com padrões, rugosidade, metal, emissão e sombras aproximadas. Não equivale a path tracing; OBJ/MTL não transporta todos os padrões nem nós de shader. |
+| Toro nativo | Preservar o furo de um anel: raio maior e menor positivos, segmentos limitados e malha fechada, sem trocar por disco sólido. |
+| Perfil facetado radial | Representar partes de rochas e estruturas com anéis de amostras e triangulação determinística. Limitar o número de faces, em vez de aceitar malha arbitrária. |
+| Cilindro e tronco de cone | Preservar raios, fase angular, escala e rotação; fechar extremidades e evitar triângulos degenerados. Ainda existem diferenças de orientação e suavização em relação ao Blender. |
+| Icosfera e tubos Bézier | Compartilhar vértices, amostrar a trajetória e interpolar raios; rejeitar degenerações e orçamento superior a 300 mil triângulos em vez de reduzir parâmetros silenciosamente. |
+| Sólido poligonal | Triangular por ear clipping e extrudar; rejeitar interseções, não planaridade e degeneração, sem inventar ou reparar geometria omitida. |
+| Revisão no navegador | Visualizador de PNG/manifesto em vez de duplicar a malha em JavaScript. Desktop e emulação Android são verificações distintas de um teste em aparelho real. |
+
+A especificação separa a geometria que consegue ser preservada dos aspectos que precisam ser verificados na passagem ao CH Blender: bounds, escala de 70 px, materiais, ângulo e animação. Essas limitações fazem parte da história de engenharia; o formato pode evoluir sem declarar paridade artística antecipadamente. A data do recorte não é a data inicial de cada primitiva. As etapas posteriores de rig e movimento estão no [capítulo de movimentação](movimentacao-personagens.md). Não houve novo benchmark, render ou teste nesta atualização.
