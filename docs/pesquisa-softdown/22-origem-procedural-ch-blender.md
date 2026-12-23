@@ -112,3 +112,7 @@ Para esclarecer a possível correspondência: solicitar a data de concepção de
 ## 6. Fontes, escopo e preservação
 
 A reconstrução integra os resumos técnicos de sessões recuperadas em 23/12, os cadernos históricos anteriores e os arquivos históricos de Git relidos diretamente nesta edição. Foram confirmados os commits d1c3c8a, e1811c9, 32d0f15, ecd77b1, 76172a8, 12e80c0, 7aedc09, 5589b87, 935367e, 8e2ad04, e1284a3 e 499f103, além dos arquivos específicos com blobs citados na seção 3. A pesquisa de fontes públicas não é uma auditoria interna da OpenAI. Não foram republicadas conversas privadas, tokens, configurações de conta ou credenciais. O capítulo é complemento histórico-documental, não certificação jurídica de autoria nem alegação de infração.
+
+## Complemento: recuperação do Codex local (23/12)
+
+O [capítulo 26](26-codex-historico-local.md) e o [inventário de 555 turnos](27-codex-inventario-local.csv) acrescentam fonte independente de histórico local: Sprite Tool Python em 26/08; Terranium Animator 2.5D com Panda3D em 30/08 às 17:04:39 BRT; pedido explícito PNG→3D→PNG às 17:50:57; proposta de worker com Blender headless às 17:55:56 BRT (20:55:56 UTC); teste Blender de cafeteria em 05/09 às 11:28:39 BRT, com eventos de criação/edição de script. Estes horários distinguem pesquisa, protótipo, concepção explícita de Blender e execução, anteriores à consolidação do runner em 19/09. As datas são de início de turno; os resultados históricos não foram reexecutados.
