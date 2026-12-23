@@ -1,8 +1,27 @@
-# A7 Forge 2D — pesquisa aplicada à criação de assets para jogos
+# Softdown — pesquisa e desenvolvimento de ferramentas para jogos
 
-**Responsável pelo projeto: Softdown** · Registro de 22 de dezembro de 2026
+**Responsável pelo projeto: Softdown** · 22 de dezembro de 2026
 
-## Histórico de dezembro de 2026
+## Onde começou
+
+O primeiro registro localizado do City Horizon é de [criação do projeto (11/09)](https://github.com/Softdown-prog/City-horizon-/commit/3ea84fbd09db68c1d8e5ec4a515e6ceab02d4f7e). Antes de existir o repositório separado do CH Blender, já havia um [piloto visual (19/09)](https://github.com/Softdown-prog/City-horizon-/commit/7cfca72eb659b5c74de416818809829a5ba5e7f3) e um [orquestrador de produção (19/09)](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997). O [README do City Horizon](https://github.com/Softdown-prog/City-horizon-#readme) explica a divisão de trabalho. O Blender produz os sprites fora do jogo. O jogo em C++ e SDL3 usa PNGs em uma cena 2D isométrica. É assim que o projeto constrói a aparência 2.5D.
+
+## Como as ferramentas se separaram
+
+- **Desenho procedural 2D.** O Visitor Forge ganhou um [núcleo reutilizável (24/09)](https://github.com/Softdown-prog/City-horizon-/commit/8780f97805d4b5ff8df8d4b77324ac35c4dfef51) e um [gerador de arte (24/09)](https://github.com/Softdown-prog/City-horizon-/commit/fd3bbe88d3ec1150491d67736e29501ed32dbe11). O histórico do A7 registra a [cópia do Forge 2D a partir do City Horizon (01/10)](https://github.com/Softdown-prog/A7-forge-2D-/commit/ecd77b12945c9490695c13a7b3c915a3c44f5836).
+- **Produção 3D.** A [migração do CH Blender (03/10)](https://github.com/Softdown-prog/Ch_blender/commit/76172a8c6afb9c39fc21e9961a5f9763e188507f) exigiu uma [transferência de dependências (03/10)](https://github.com/Softdown-prog/Ch_blender/commit/564ec96d490f8f065bb19db72e5bd81b68fbec1c). O carrossel mostra o trabalho de ajuste. Houve correções para [dar espaço acima do modelo (04/10)](https://github.com/Softdown-prog/Ch_blender/commit/5eafdfe331da7b33860b79dd6bd5f5183a00e593), [proteger a profundidade da câmera ortográfica (04/10)](https://github.com/Softdown-prog/Ch_blender/commit/2dff37d8a2b8849dd492e6976830cbf23048b936) e [evitar que novos envios cancelassem renders ativos (04/10)](https://github.com/Softdown-prog/Ch_blender/commit/6bb5a199d72e163df4eb35bbc4a3bdf345941f5e).
+- **Som.** O City Horizon registra o [orquestrador do CH Audio Lab (29/09)](https://github.com/Softdown-prog/City-horizon-/commit/8dd9ac327dfc8067fdbe10b7b23b1828af5219b3) e um [teste de chiado de vapor (29/09)](https://github.com/Softdown-prog/City-horizon-/commit/514484a600eaf3b1f7ba1211053528a5756c060e). O A7 registra a [migração do núcleo e dos provedores (12/10)](https://github.com/Softdown-prog/A7-forge-2D-/commit/512e375bf0452dfb497bb51e68e3235a3a60fb78). No Lan House Simulator, o [mixer Web Audio (13/10)](https://github.com/Softdown-prog/Lan-House-Simulator/commit/6bf07ef3deddb8c9a6940efee0f7ff602fcfbed0) reuniu cliques, dinheiro e teclado procedural. Um [som de lata foi desativado (13/10)](https://github.com/Softdown-prog/Lan-House-Simulator/commit/2069132a42dbb01bc750dd4a2973ada392a4d71e) durante a revisão.
+- **Terrania.** O jogo começou com [Canvas 2D procedural (29/10)](https://github.com/Softdown-prog/Terrania/commit/7aedc099cb1debadb0d730bf8b1c0998bfa80924). O [Gigante de Gelo (05/12)](https://github.com/Softdown-prog/Terrania/commit/3ac89ce9edd355942878ea29e7a9dae128463d01) serviu de piloto de pré-renderização. Depois aparecem [33 moradores com silhuetas variadas (07/12)](https://github.com/Softdown-prog/Terrania/commit/0b97f4620df0ac366425415f469f3a07f7c49f31), a [conciliação com a política RGBA (07/12)](https://github.com/Softdown-prog/Terrania/commit/fe3b6a4e49e869c1bf56b7a494e93dddac275de0) e o [Slime comum (11/12)](https://github.com/Softdown-prog/Terrania/commit/f2c0ce112b21b8e15eda37c445dd0333a49f7171). O [CH Blender](https://github.com/Softdown-prog/Ch_blender#readme) documenta a transição de sprites espelhados para quatro direções reais e as pendências da versão V2.
+
+## Da autoria de assets à pesquisa com modelos
+
+O [Forge 2D](https://github.com/Softdown-prog/a7-forge-2d#readme) descreve o Draw Engine V2, grafos, pincéis, materiais e o empacotamento de animações. O [Asset Forge](https://github.com/Softdown-prog/A7-forge-2D-#readme) registra uma mudança de direção. A prévia volumétrica em CPU gera quatro vistas, mas a retomada da autoria 2D genérica aparece como trabalho separado. Essa distinção explica por que uma prévia pronta ainda exigia trabalho no desenhador.
+
+O [A7 Dataset Forge](https://github.com/Softdown-prog/A7-dataset-#readme) começou com [geometria procedural com relevo (09/12)](https://github.com/Softdown-prog/A7-dataset-/commit/922f26380e591cb401c2b512bd16b40f752e2ee1). O histórico registra [isolamento de refinamentos correlacionados (10/12)](https://github.com/Softdown-prog/A7-dataset-/commit/e0cfe281ee6cfc454ef8fcc9810978979ccf7da4), [medição de tempo e memória (09/12)](https://github.com/Softdown-prog/A7-dataset-/commit/2f0531ee503ffabda7d0dd1b8e30ebb3b605ba24) e [avaliação de proporções reservadas para teste (09/12)](https://github.com/Softdown-prog/A7-dataset-/commit/9f27cd70ac0d74fd352592f4e7908f6cc927b2bc). O gerador de dados e os pilotos de aprendizado têm funções distintas.
+
+O operador passou a integrar ferramentas gráficas e diagnósticos. A [correção da localização de diagnósticos Python (12/12)](https://github.com/Softdown-prog/A7-forge-2D-/commit/2269017b665a55e84900c92bd4fd9e65251d025f) é um exemplo de revisão. Os registros abaixo mostram também o piloto de NPCs em CPU e a conferência dos resultados do CH Blender.
+
+### Marcos do A7 em dezembro de 2026
 
 Datas conforme o GitHub. Cada link aponta para o registro original. Os títulos abaixo reproduzem as mensagens dos commits ou o título do PR integrado.
 
@@ -13,3 +32,983 @@ Datas conforme o GitHub. Cada link aponta para o registro original. Os títulos 
 - 12/12 · [871b907](https://github.com/Softdown-prog/A7-forge-2D-/commit/871b907bf95387550efb633d0a805b4819ba3aea) — feat(ai): route operator through graphics studio
 - 15/12 · [bb8b6fc](https://github.com/Softdown-prog/A7-forge-2D-/commit/bb8b6fc274d400563ca364afefa3cfe8751dafe8) — Adiciona piloto CPU do operador A7 para propostas e revisão de NPCs do CH Blender
 - 15/12 · [6d2dff7](https://github.com/Softdown-prog/A7-forge-2D-/commit/6d2dff7c7e056658b57a5ca34cf1951bcb87bebf) — A7 em CPU prepara pedidos de NPC e confere resultados do CH Blender
+
+
+## Índice de fontes
+
+930 registros por repositório e SHA, agrupados por projeto. Buscas por palavras nos títulos e mensagens, limitadas a 100 resultados por consulta, mais uma sincronização do Forge. O índice inclui contexto, merges e alterações auxiliares. Uma alteração pode aparecer em vários repositórios. Os títulos podem estar abreviados. A contagem não mede funcionalidades ou autoria individual. O histórico integral de cada projeto permite investigar lacunas.
+
+| Projeto | Registros | GitHub |
+|---|---:|---|
+| [City-horizon-](https://github.com/Softdown-prog/City-horizon-) | 373 | [Histórico](https://github.com/Softdown-prog/City-horizon-/commits/HEAD/) |
+| [Ch_blender](https://github.com/Softdown-prog/Ch_blender) | 96 | [Histórico](https://github.com/Softdown-prog/Ch_blender/commits/HEAD/) |
+| [A7-forge-2D-](https://github.com/Softdown-prog/A7-forge-2D-) | 258 | [Histórico](https://github.com/Softdown-prog/A7-forge-2D-/commits/HEAD/) |
+| [a7-forge-2d](https://github.com/Softdown-prog/a7-forge-2d) | 2 | [Histórico](https://github.com/Softdown-prog/a7-forge-2d/commits/HEAD/) |
+| [Lan-House-Simulator](https://github.com/Softdown-prog/Lan-House-Simulator) | 55 | [Histórico](https://github.com/Softdown-prog/Lan-House-Simulator/commits/HEAD/) |
+| [Terrania](https://github.com/Softdown-prog/Terrania) | 95 | [Histórico](https://github.com/Softdown-prog/Terrania/commits/HEAD/) |
+| [A7-dataset-](https://github.com/Softdown-prog/A7-dataset-) | 51 | [Histórico](https://github.com/Softdown-prog/A7-dataset-/commits/HEAD/) |
+
+### City-horizon-
+
+Buscas por blender, audio, forge, 2.5D, procedural, isometric.
+
+- 2026-09-13 [e8acb55](https://github.com/Softdown-prog/City-horizon-/commit/e8acb55a778c2c134e44268967d0bee99c8163c6) Add native_bridge.py for map_forge core
+- 2026-09-13 [48351b0](https://github.com/Softdown-prog/City-horizon-/commit/48351b0d1491485f865ef17972f993e88daf2af9) Update map forge, UI assets, shoreline autotile, and placement engine
+- 2026-09-14 [d404d25](https://github.com/Softdown-prog/City-horizon-/commit/d404d25e9dd92e2a17659fb830b73f35beef3aaa) Start native C++ Map Forge 2 migration
+- 2026-09-14 [ca9d1f5](https://github.com/Softdown-prog/City-horizon-/commit/ca9d1f550c415e59b633120f4fd9ff639dee3ddd) Simplify Map Forge 2 Windows workflow trigger
+- 2026-09-14 [205ec1d](https://github.com/Softdown-prog/City-horizon-/commit/205ec1d45f287dba95145a207fdbe402ec8cc8f7) Use first-party actions and aqt for Map Forge 2 Qt build
+- 2026-09-14 [db0adf0](https://github.com/Softdown-prog/City-horizon-/commit/db0adf06750adac0249dc0596c4305b915a99738) Build Studio content foundation with Map Forge 2
+- 2026-09-14 [464dcac](https://github.com/Softdown-prog/City-horizon-/commit/464dcac36a811d97ab0677afacb7388540f72938) Wire Map Forge 2 to SDL3 and canonical renderer
+- 2026-09-18 [a440c81](https://github.com/Softdown-prog/City-horizon-/commit/a440c811c2ec23aaf3deb19e326290dc770eebbc) Add controlled procedural variation contract
+- 2026-09-18 [2c0c98d](https://github.com/Softdown-prog/City-horizon-/commit/2c0c98d17d4776d7770e8b0959e9db72843d0bba) Add procedural building variation engine interface
+- 2026-09-18 [ec78ff7](https://github.com/Softdown-prog/City-horizon-/commit/ec78ff72647df1995c38d08b2ba446662db27a7a) Compile procedural building variation engine
+- 2026-09-18 [d4273c9](https://github.com/Softdown-prog/City-horizon-/commit/d4273c93be5cb20525a11cc4e730781af110a0b1) Record deterministic procedural variation in exports
+- 2026-09-18 [a0877f3](https://github.com/Softdown-prog/City-horizon-/commit/a0877f3754f8266db43c88298e6d59577c474080) Expose controlled procedural variation controls
+- 2026-09-18 [00d7240](https://github.com/Softdown-prog/City-horizon-/commit/00d7240efd57cdf998dbc2d58a6512aca66d6518) Add controlled procedural variation authoring UI
+- 2026-09-18 [d43d282](https://github.com/Softdown-prog/City-horizon-/commit/d43d282fb9a05a13ce01397dda9d2f5944d9b096) Add canonical controlled procedural variation contract
+- 2026-09-18 [d05f83f](https://github.com/Softdown-prog/City-horizon-/commit/d05f83fec817418312503c4027ef7bec10aca685) Register controlled procedural variation in Classic Tycoon preset
+- 2026-09-18 [61f3fb0](https://github.com/Softdown-prog/City-horizon-/commit/61f3fb068df1bdb472c95cc9cddeca16d2993945) Freeze required access during procedural variation
+- 2026-09-18 [d85326b](https://github.com/Softdown-prog/City-horizon-/commit/d85326b94723312130ba77176cd6f946e1fbe053) Preserve realized procedural assets when reopening
+- 2026-09-19 [7cfca72](https://github.com/Softdown-prog/City-horizon-/commit/7cfca72eb659b5c74de416818809829a5ba5e7f3) Add Blender Tycoon Photo Studio visual POC
+- 2026-09-19 [d1c3c8a](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997) feat(tools): add blender_bake_runner generic pipeline orchestrator
+- 2026-09-19 [1dc6023](https://github.com/Softdown-prog/City-horizon-/commit/1dc60237385428cdb018a5d2b9552afbaf281197) Complete Blender asset production pipeline
+- 2026-09-19 [6181f84](https://github.com/Softdown-prog/City-horizon-/commit/6181f84a77b790e9393a00261e092547a13d5b86) Add broadleaf park tree source asset for Blender baker
+- 2026-09-19 [809df5c](https://github.com/Softdown-prog/City-horizon-/commit/809df5cdce53a44b5d07e82c4b010fc058660ec8) Bake broadleaf park tree in Tycoon Blender pipeline
+- 2026-09-19 [70b6468](https://github.com/Softdown-prog/City-horizon-/commit/70b64683110355c5962faf55aac8537553bbae95) Add dedicated Blender bake workflow for park tree
+- 2026-09-19 [89a660c](https://github.com/Softdown-prog/City-horizon-/commit/89a660c02f6589b41621bf0ac536156681f8df3a) feat(tycoon_baker): implement GAP1+GAP2+GAP3 for production-ready 2D pre-rendered assets
+- 2026-09-19 [31728ed](https://github.com/Softdown-prog/City-horizon-/commit/31728ed5de0737bab1c23dc69628232346afbd02) feat(tycoon_baker): GAP4 - procedural PBR material library (TycoonMaterialLibrary)
+- 2026-09-19 [b64e191](https://github.com/Softdown-prog/City-horizon-/commit/b64e191d3dbfe3df426c0f418a058bba1fe91086) feat(tycoon_baker): GAP7 - N-frame 4-direction animation bake pipeline
+- 2026-09-19 [1b624ec](https://github.com/Softdown-prog/City-horizon-/commit/1b624ecbcdc89fe0ac4345872363daaa215a4a61) Add Blender water surface tile bake
+- 2026-09-19 [68043bf](https://github.com/Softdown-prog/City-horizon-/commit/68043bf1a0d6e0b51502067179d48dc89234376c) Capture Blender water tile in Map Forge
+- 2026-09-19 [2862734](https://github.com/Softdown-prog/City-horizon-/commit/2862734ef9b73efab4287a3f39cb8d2bb6bfe529) Purge legacy visual assets and document Blender source of truth
+- 2026-09-19 [aef9c13](https://github.com/Softdown-prog/City-horizon-/commit/aef9c13794e83799323c136361a46a886030c96a) ci: add canonical residential house Blender bake
+- 2026-09-19 [a0f77a5](https://github.com/Softdown-prog/City-horizon-/commit/a0f77a53b29ba3090dd6149e6c19287b323d37fd) ci: bake residential house through canonical Blender studio
+- 2026-09-19 [a161103](https://github.com/Softdown-prog/City-horizon-/commit/a161103a9f948afb78166ac84e887c7759c0714f) feat(map_forge): Map Forge SDL3 viewport window sync, WA_OpaquePaintEvent, terrain catalog filter, and homologated contracts
+- 2026-09-19 [25bd630](https://github.com/Softdown-prog/City-horizon-/commit/25bd630d7330948a0e0d0d449dac70a46d55abc4) feat(map_forge/tests): add viewport DPI smoke test (CH_STUDIO_CANONICAL_VIEWPORT_V1 freeze gate)
+- 2026-09-19 [d3299df](https://github.com/Softdown-prog/City-horizon-/commit/d3299dffbb8933c05281b132d3631c1fb5815f6d) Render Map Forge water on the ground plane
+- 2026-09-19 [5654f52](https://github.com/Softdown-prog/City-horizon-/commit/5654f524b8353429c447cc8d7be49d7adf37d73e) Place water tile on Map Forge ground plane
+- 2026-09-19 [3f97265](https://github.com/Softdown-prog/City-horizon-/commit/3f972651ca4a0d904f417a6f7cd9d95c0289d22d) Remove procedural carousel variant transforms
+- 2026-09-19 [96dd66f](https://github.com/Softdown-prog/City-horizon-/commit/96dd66f0eb7e1a61ab390b8efca54c4609fffdbf) Add procedural classic leaf-card tree baker
+- 2026-09-19 [74ff2d9](https://github.com/Softdown-prog/City-horizon-/commit/74ff2d9442f92c10ff3f3d64d7a0db7dd2bef71b) Bake first procedural building shape grammar
+- 2026-09-19 [510a687](https://github.com/Softdown-prog/City-horizon-/commit/510a687460af55d5da163df0a7c06ed9464e8b18) Keep procedural grammar bake isolated from generic asset matrix
+- 2026-09-19 [48a73fb](https://github.com/Softdown-prog/City-horizon-/commit/48a73fb5104b9499f0fe309f113470dcfb44b3a8) Add dedicated procedural building grammar bake
+- 2026-09-19 [bec57ff](https://github.com/Softdown-prog/City-horizon-/commit/bec57ff9c6f5181075d3e94667a95e6294038d16) Simplify procedural building bake workflow
+- 2026-09-20 [5b5c030](https://github.com/Softdown-prog/City-horizon-/commit/5b5c0306638e4f4f44704ce1860858662ca68ac4) assets: add procedural suburban house and agent onboarding docs
+- 2026-09-21 [d5cb84b](https://github.com/Softdown-prog/City-horizon-/commit/d5cb84b97b0163e5709c56727c5a14f79919cd0c) art: add direct Blender raspadinha vendor preview
+- 2026-09-21 [12f07c3](https://github.com/Softdown-prog/City-horizon-/commit/12f07c3fefcbc3161b3e56c89f6ad8470ea690c1) ci: cache Blender 4.2.3 package
+- 2026-09-21 [edb8a4d](https://github.com/Softdown-prog/City-horizon-/commit/edb8a4da3ad6480b5ac7f653a053cf48e324bca6) docs: align agent rules with current Blender and asset workflow
+- 2026-09-21 [181aeef](https://github.com/Softdown-prog/City-horizon-/commit/181aeef307a1c57d57fa93d191c67c41c74e528d) ci: fix Blender preview import path
+- 2026-09-21 [9e994b5](https://github.com/Softdown-prog/City-horizon-/commit/9e994b54ed7ff9fd221635dffb4fe6a1478c28bd) docs: clarify procedural versus direct Blender asset paths
+- 2026-09-21 [63d77cb](https://github.com/Softdown-prog/City-horizon-/commit/63d77cbc2604439b7e8d03aca3af7d8662df16dd) ci: repair cached Blender preview workflow
+- 2026-09-21 [637cde2](https://github.com/Softdown-prog/City-horizon-/commit/637cde27da862903ac5cbe6375a1e6b5e5f9c210) ci: allow Blender to use project Python path
+- 2026-09-21 [c1d8bb4](https://github.com/Softdown-prog/City-horizon-/commit/c1d8bb476d11e4a957f02565cf95e7486d3e50cd) art: fix raspadinha rig and bake four Blender directions
+- 2026-09-21 [0c03fc7](https://github.com/Softdown-prog/City-horizon-/commit/0c03fc71a405079ab57df4b94175fb0fdc868eec) docs: define internal CH Blender 4.2.3 fork policy
+- 2026-09-21 [46dc3d7](https://github.com/Softdown-prog/City-horizon-/commit/46dc3d7ebac1896a3ed8c038bf97084a4c265257) tools: add CH Blender upstream manifest
+- 2026-09-21 [a7dfc43](https://github.com/Softdown-prog/City-horizon-/commit/a7dfc4370098b41d5b4da007036d76f8efb78c08) tools: add CH Blender Windows bootstrap
+- 2026-09-21 [b801068](https://github.com/Softdown-prog/City-horizon-/commit/b801068a7f50519ce7692e365a8d1ff779f30ad5) tools: add deterministic CH Blender agent worker
+- 2026-09-21 [45d3c82](https://github.com/Softdown-prog/City-horizon-/commit/45d3c8257c0339c5ce22540319fe933f42994e8d) tools: add agent-first CH Blender CLI
+- 2026-09-21 [fa3f3df](https://github.com/Softdown-prog/City-horizon-/commit/fa3f3dff1c10b1b9015e9c0cba516d3695fe9cbb) ci: add shared cached CH Blender setup action
+- 2026-09-21 [81e88ad](https://github.com/Softdown-prog/City-horizon-/commit/81e88ad61dbe74e5115173a99d6c28baecd2282b) tools: declare CH Blender agent and cache contracts
+- 2026-09-21 [24ae94d](https://github.com/Softdown-prog/City-horizon-/commit/24ae94d4f5f6d2dbff36ac5c3b94af55f41a8954) docs: document CH Blender agent interface
+- 2026-09-21 [33b6430](https://github.com/Softdown-prog/City-horizon-/commit/33b64303a0cc76c5998741756b29254a4172461e) ci: add deterministic CH Blender agent worker
+- 2026-09-21 [efdef31](https://github.com/Softdown-prog/City-horizon-/commit/efdef316ff2b7a283b8843adf82abde991f36a06) test: add CH Blender agent smoke script
+- 2026-09-21 [2e989c1](https://github.com/Softdown-prog/City-horizon-/commit/2e989c1fbc722c5103258c1d9edb139a11842496) ci: queue CH Blender agent smoke job
+- 2026-09-21 [9dfb8b3](https://github.com/Softdown-prog/City-horizon-/commit/9dfb8b39ecba8e234cb9a63ce32019a51d3f773d) ci: make CH Blender agent-first and share cached runtime
+- 2026-09-21 [dd65417](https://github.com/Softdown-prog/City-horizon-/commit/dd65417f281bdc781c652994c55c888124459b34) build: add deterministic CH Blender source patch pipeline
+- 2026-09-21 [ad360ef](https://github.com/Softdown-prog/City-horizon-/commit/ad360ef5c667d152e771c967cf0e1a9b221abb80) tools: add fail-fast Blender preflight and proxy gates
+- 2026-09-21 [715b293](https://github.com/Softdown-prog/City-horizon-/commit/715b293039824cd4f2965d86f559e4e1bce14333) fix: preserve vendor head transform before Blender proxy
+- 2026-09-21 [2d91f0b](https://github.com/Softdown-prog/City-horizon-/commit/2d91f0b25b3c025c84e26b262eb250ada534c7db) tools: add procedural ferris wheel Blender prototype
+- 2026-09-21 [2284d6b](https://github.com/Softdown-prog/City-horizon-/commit/2284d6bb82afa57d55116815b11897903b335654) docs: hand off CH Blender final-gate task to Sonnet
+- 2026-09-21 [fe8942f](https://github.com/Softdown-prog/City-horizon-/commit/fe8942f51e8bb81dc823a0d8d8378ebe6f6ea675) feat: add CH Blender guarded Ferris wheel authoring gate
+- 2026-09-21 [e67da78](https://github.com/Softdown-prog/City-horizon-/commit/e67da780e70353aaa538c1f6c077b794faee1526) job: final four-direction bake for prop.raspadinha_vendor.01 (Stage 3)
+- 2026-09-21 [acef65c](https://github.com/Softdown-prog/City-horizon-/commit/acef65c9032d3a66b77f7a29a07cfbb21ab3985e) ci: queue Ferris wheel CH Blender preflight
+- 2026-09-21 [538ba24](https://github.com/Softdown-prog/City-horizon-/commit/538ba248716bf33979f8abe660bd585b65f34fa6) feat(anim): Phase 2 IDLE+GREET animation pipeline for raspadinha_vendor
+- 2026-09-21 [a41d95b](https://github.com/Softdown-prog/City-horizon-/commit/a41d95b509ac7e7c06b6f79421524935b34d9794) asset: author guarded agricultural shop for CH Blender
+- 2026-09-21 [365d2d7](https://github.com/Softdown-prog/City-horizon-/commit/365d2d7362dffcb0fcf28032a7ee7b2d9b77e97a) art: apply Ferris wheel detail pass in CH Blender
+- 2026-09-21 [929243e](https://github.com/Softdown-prog/City-horizon-/commit/929243ed5661c1ffdbc42d63a6df91981309f64d) assets: add procedural ferris wheel prototype recipe
+- 2026-09-22 [bd8ca2e](https://github.com/Softdown-prog/City-horizon-/commit/bd8ca2e00a100df3ad4cc0b3facaaf3d301306b5) ci: promote approved agricultural shop Blender bake
+- 2026-09-22 [45dd722](https://github.com/Softdown-prog/City-horizon-/commit/45dd7226e5faac791f86f6ad2b660d9617b14817) feat: apply Ferris wheel maturity pass in CH Blender
+- 2026-09-22 [091395a](https://github.com/Softdown-prog/City-horizon-/commit/091395a93f506d72852ff11708ef503b9d49953d) tools: add CH Blender color mask authoring helpers
+- 2026-09-22 [8558ead](https://github.com/Softdown-prog/City-horizon-/commit/8558eadb26b6c8d49d7593f9bc787b94c6ab0fce) docs: add CH Blender color mask agent guide
+- 2026-09-22 [dd76bd4](https://github.com/Softdown-prog/City-horizon-/commit/dd76bd42d2e377b3707ab782ccb29b94763904ce) blender: integrate CH_COLOR_MASK_V1 into canonical bake
+- 2026-09-22 [ad4620e](https://github.com/Softdown-prog/City-horizon-/commit/ad4620ee1f8a946ac6a0a0d4d635bc8dd1ac403a) blender: add guarded crop overlay builder
+- 2026-09-22 [3f5c248](https://github.com/Softdown-prog/City-horizon-/commit/3f5c2480cb097ed879449c7105dc19c08f46f8f7) blender: queue wheat ripe preflight
+- 2026-09-22 [874682f](https://github.com/Softdown-prog/City-horizon-/commit/874682fb441ca80dd83e0e590b265cbde080e274) blender: queue wheat ripe proxy
+- 2026-09-22 [ba36dca](https://github.com/Softdown-prog/City-horizon-/commit/ba36dca7c371e754970b7f8c1f64ea1a63a0691f) Make audio settings controls interactive
+- 2026-09-22 [e445bcf](https://github.com/Softdown-prog/City-horizon-/commit/e445bcf11c8575093b070da134364815f51699ea) tools: add reusable audio asset worker
+- 2026-09-22 [7823adc](https://github.com/Softdown-prog/City-horizon-/commit/7823adce8d6328718acefaa56de9e8fd24cd1dc3) audio: add UI mouse click conversion job
+- 2026-09-22 [2f3e2d8](https://github.com/Softdown-prog/City-horizon-/commit/2f3e2d853f4d7da3aaa5227967c11684cf226f0c) ci: add reusable audio asset processing workflow
+- 2026-09-22 [b78a34d](https://github.com/Softdown-prog/City-horizon-/commit/b78a34d72bb2a6d297f1ad9463978b0fec96e97d) audio: integrate UI mouse click effect
+- 2026-09-22 [10e24fa](https://github.com/Softdown-prog/City-horizon-/commit/10e24faa68f2794d6ecbdd20068fbe2f1bf9eaf1) tools: support music extraction in audio worker
+- 2026-09-22 [8b38669](https://github.com/Softdown-prog/City-horizon-/commit/8b386696dc3a97b6ee2b6c497344f31b923658b6) audio: add loading music extraction job
+- 2026-09-22 [7fa2c9d](https://github.com/Softdown-prog/City-horizon-/commit/7fa2c9d8bd3eeba3a96e31f51da18d11c2dd12cd) audio: integrate UI mouse click effect
+- 2026-09-22 [ceacc8d](https://github.com/Softdown-prog/City-horizon-/commit/ceacc8dd120efbf04d655a92edb95e40eac24b21) ci: serialize audio asset processing
+- 2026-09-22 [d826085](https://github.com/Softdown-prog/City-horizon-/commit/d826085c4023752acee830fe95bf427d14595b35) audio: integrate UI click and loading music
+- 2026-09-22 [7cf8a6c](https://github.com/Softdown-prog/City-horizon-/commit/7cf8a6c0311db56469a6bcbda36908cad4220fd6) asset: add procedural bakery recipe
+- 2026-09-22 [d6d0f6a](https://github.com/Softdown-prog/City-horizon-/commit/d6d0f6a70a8c83d909e4e1021354e25bded6d824) tools: add guarded procedural commercial builder
+- 2026-09-22 [3c71bdd](https://github.com/Softdown-prog/City-horizon-/commit/3c71bdd39e7689a7c711496af1706029b3991fc6) job: preflight procedural bakery
+- 2026-09-22 [7182e24](https://github.com/Softdown-prog/City-horizon-/commit/7182e2489422b2f5490644f89f50f7404a735c96) job: render procedural bakery SOUTH proxy
+- 2026-09-22 [d622af8](https://github.com/Softdown-prog/City-horizon-/commit/d622af8ac8d2e5e967eef6865dbb06132f33335d) job: bake approved procedural bakery in four directions
+- 2026-09-22 [b334b57](https://github.com/Softdown-prog/City-horizon-/commit/b334b57fbd04c97575aa1a729507a55391a07540) asset: enrich procedural small commercial detail vocabulary
+- 2026-09-22 [186f697](https://github.com/Softdown-prog/City-horizon-/commit/186f697ace849bb23181ab9a2efe09108b230d3b) asset: refine procedural bakery storefront details
+- 2026-09-22 [4ea62de](https://github.com/Softdown-prog/City-horizon-/commit/4ea62defed4c3549361f4da3c7f5d1ce85dd64df) job: render refined procedural bakery SOUTH proxy
+- 2026-09-22 [5148697](https://github.com/Softdown-prog/City-horizon-/commit/5148697abed723b4e5be6e0bfb338deeef6b6b61) Integrate procedural pause menu into gameplay UI
+- 2026-09-22 [2a82327](https://github.com/Softdown-prog/City-horizon-/commit/2a82327d2f2ecc6ad67af23a52da412375be0fe5) Migrate settings overlay to procedural UI
+- 2026-09-22 [37fc8ff](https://github.com/Softdown-prog/City-horizon-/commit/37fc8ff9b896ba8dfdfc972a1a09cedaf8a67818) Add procedural save load menu
+- 2026-09-22 [c8f02be](https://github.com/Softdown-prog/City-horizon-/commit/c8f02be527fa13c7b6ea6f28b132c80ea351bd65) Migrate administration and reports to procedural UI
+- 2026-09-22 [1f8e76e](https://github.com/Softdown-prog/City-horizon-/commit/1f8e76e3eac1b5c14b59931b70843f7efee475ff) Open game on procedural main menu
+- 2026-09-22 [514556b](https://github.com/Softdown-prog/City-horizon-/commit/514556b7d58d00b8b88ea122788da9a254f32f4f) Add temporary procedural loading patch script
+- 2026-09-22 [7178b28](https://github.com/Softdown-prog/City-horizon-/commit/7178b28fb0d4f834c1af6aec54a41219bbdb28f9) Add one-shot procedural loading migration
+- 2026-09-22 [4c271da](https://github.com/Softdown-prog/City-horizon-/commit/4c271da7af60a245552209e0e52af3ecd4361351) Trigger procedural loading migration
+- 2026-09-22 [63db40e](https://github.com/Softdown-prog/City-horizon-/commit/63db40eac9855b02a370f5a677d0cce85fdd4c16) Replace loading artwork with procedural progress UI
+- 2026-09-22 [0ad9c87](https://github.com/Softdown-prog/City-horizon-/commit/0ad9c872b80f2a5387220aa168b64776abbdfd4e) Remove temporary procedural loading patch script
+- 2026-09-22 [e0e03dc](https://github.com/Softdown-prog/City-horizon-/commit/e0e03dcbe9dc782382b63463ed7e3a6a22c35ce6) Remove temporary procedural loading trigger
+- 2026-09-22 [bfb0485](https://github.com/Softdown-prog/City-horizon-/commit/bfb0485fef6c3278316f5a7d775947135c660bdb) Remove temporary procedural loading workflow
+- 2026-09-22 [c3ad24a](https://github.com/Softdown-prog/City-horizon-/commit/c3ad24af47936ebfb190b67a37cbdcf4a8c0e67c) asset: add procedural coffee shop recipe
+- 2026-09-22 [f277054](https://github.com/Softdown-prog/City-horizon-/commit/f277054960327f538fc6362ac930fa9cf7fab8fd) job: preflight procedural coffee shop
+- 2026-09-22 [6a97d2a](https://github.com/Softdown-prog/City-horizon-/commit/6a97d2a01c329771230c27f30902e514e72f8f74) job: render procedural coffee shop south proxy
+- 2026-09-22 [936efb1](https://github.com/Softdown-prog/City-horizon-/commit/936efb1e7dde6f5f2c35fce66d12a578635c5548) job: bake approved procedural coffee shop in four directions
+- 2026-09-22 [bafdbce](https://github.com/Softdown-prog/City-horizon-/commit/bafdbce88e22401d2eb410b5e2f81973bccae4e7) ui: add procedural service icon pack
+- 2026-09-22 [ed35c15](https://github.com/Softdown-prog/City-horizon-/commit/ed35c15313c0f92477036cf98bbf0dc72199b70f) assets: add procedural wheat crop overlay recipe
+- 2026-09-22 [2c68dc3](https://github.com/Softdown-prog/City-horizon-/commit/2c68dc38dd8da779318bcf92b166a47324ac7480) assets: add procedural sugar cane crop overlay recipe
+- 2026-09-22 [64f4b7b](https://github.com/Softdown-prog/City-horizon-/commit/64f4b7b6e131f4ccc88ccc726b6da7bbd65b988e) assets: add procedural coffee crop overlay recipe
+- 2026-09-22 [decfa39](https://github.com/Softdown-prog/City-horizon-/commit/decfa397060ddfb6fe3e246f625eb6f3e69f075a) tools: add procedural crop overlay generator
+- 2026-09-22 [e291c2e](https://github.com/Softdown-prog/City-horizon-/commit/e291c2e275db2a9dd1e2efc0bc089723a9e33926) asset: add procedural animated ice cream shop recipe
+- 2026-09-22 [ce5ada4](https://github.com/Softdown-prog/City-horizon-/commit/ce5ada4cb441270437063f2b9c92811267dbb37b) tool: add procedural ice cream shop expander
+- 2026-09-22 [e77e653](https://github.com/Softdown-prog/City-horizon-/commit/e77e653f8060b70cad819a1c3bc99711321b9ae0) tool: add guarded ice cream shop procedural builder
+- 2026-09-22 [4b017b8](https://github.com/Softdown-prog/City-horizon-/commit/4b017b88f71c7f79901afd00cc3841aa076980b9) job: preflight procedural ice cream shop
+- 2026-09-22 [3abd847](https://github.com/Softdown-prog/City-horizon-/commit/3abd847e189a9cbf8611288572921acfb6ba6913) fix: isolate ice cream procedural expander in guarded builder
+- 2026-09-22 [cff2af5](https://github.com/Softdown-prog/City-horizon-/commit/cff2af5a30a4bb0e0b61ac2479122b82e9c19719) job: retry ice cream shop procedural preflight
+- 2026-09-22 [e561c30](https://github.com/Softdown-prog/City-horizon-/commit/e561c30aba81bb8125f819c8d1c526463a038bd7) job: render SOUTH proxy for procedural ice cream shop
+- 2026-09-22 [adadf81](https://github.com/Softdown-prog/City-horizon-/commit/adadf814fe8cccc9d9485127256ebfa1846211b8) asset: refine procedural ice cream shop facade v2
+- 2026-09-23 [613bae0](https://github.com/Softdown-prog/City-horizon-/commit/613bae0868260e3c0c969dbac074c87cdc4d9ec1) fix blender crop overlay argument forwarding
+- 2026-09-23 [ca35bbd](https://github.com/Softdown-prog/City-horizon-/commit/ca35bbd17d3b11466e13f97359ce01a59bdc375b) blender: rerun wheat ripe proxy after builder fix
+- 2026-09-23 [20edcc9](https://github.com/Softdown-prog/City-horizon-/commit/20edcc9e6804ea7ad6d109f77e106edfd74c4697) blender: trigger wheat ripe proxy job
+- 2026-09-23 [fe4f89a](https://github.com/Softdown-prog/City-horizon-/commit/fe4f89a06dd7ebad19914e2f18a7f4d80d7fe780) blender: add dedicated ground asset job lane
+- 2026-09-23 [3af7936](https://github.com/Softdown-prog/City-horizon-/commit/3af7936f7f790a2220e79ccf8badaeed023c85ad) blender: add dedicated ground asset worker
+- 2026-09-23 [94177ce](https://github.com/Softdown-prog/City-horizon-/commit/94177ce5102c357c388f1a350a9b1e86b9eaa17c) blender: queue wheat crop proxy in ground lane
+- 2026-09-23 [badbba6](https://github.com/Softdown-prog/City-horizon-/commit/badbba680173192bd945870a396273bcf5af9bf8) blender: rerun wheat ground proxy after material contract fix
+- 2026-09-23 [e4f69df](https://github.com/Softdown-prog/City-horizon-/commit/e4f69df8c14ae54a348d5cbab75ac9e58f6dbe5e) blender: add guarded ice cream activity overlay adapter
+- 2026-09-23 [b7742c0](https://github.com/Softdown-prog/City-horizon-/commit/b7742c0141b0ffa24329e10a5dd7043170cfa412) fix: install and enable MPFB as Blender extension
+- 2026-09-23 [14a8e4a](https://github.com/Softdown-prog/City-horizon-/commit/14a8e4a427408616c126cc213bf461fc3d4a6600) blender: add guarded final baker for ice cream shop
+- 2026-09-23 [45346a8](https://github.com/Softdown-prog/City-horizon-/commit/45346a879e1246b08af22adb78280bd40e5b3c3a) test: add high-quality CH Blender review profile
+- 2026-09-23 [65c7fb4](https://github.com/Softdown-prog/City-horizon-/commit/65c7fb47110ee92270d1da7d49209ad6256d0313) character forge: add MPFB capability probe
+- 2026-09-23 [4895741](https://github.com/Softdown-prog/City-horizon-/commit/4895741e4da569203c90145caa1aef4d01304c96) job: probe MPFB availability for Character Forge
+- 2026-09-23 [389dea8](https://github.com/Softdown-prog/City-horizon-/commit/389dea899fb0267138b33c12ee418380d7250691) character forge: add pinned MPFB bootstrap
+- 2026-09-23 [60f5e5a](https://github.com/Softdown-prog/City-horizon-/commit/60f5e5a537fd108a3bbc0f54e420c1284d44e1ea) ci: bootstrap MPFB only for Character Forge jobs
+- 2026-09-23 [8b4cd76](https://github.com/Softdown-prog/City-horizon-/commit/8b4cd765b72eeac2a6a741d39fd9a4fa984030a2) character forge: add MPFB basic human probe render
+- 2026-09-23 [9d24607](https://github.com/Softdown-prog/City-horizon-/commit/9d24607a39d984d2743db560ed4f7e583bf5f3f2) job: generate MPFB male SOUTH Character Forge probe
+- 2026-09-23 [3b8d394](https://github.com/Softdown-prog/City-horizon-/commit/3b8d3943c67b44e135c8d3a703317da2b8a917f0) job: retry MPFB male SOUTH Character Forge probe
+- 2026-09-23 [c877aba](https://github.com/Softdown-prog/City-horizon-/commit/c877abaeb96a7280c88f64351530920ef815499c) job: retry MPFB male SOUTH Character Forge probe v3
+- 2026-09-23 [3e69a52](https://github.com/Softdown-prog/City-horizon-/commit/3e69a52c55f604dc11b0cacc70b574f29dcf8027) fix: preserve MPFB extension state in Character Forge
+- 2026-09-23 [14c3299](https://github.com/Softdown-prog/City-horizon-/commit/14c3299299477add4d1b47c5a1afa6b7cb470331) character forge: add dressed stylized MPFB visitor proxy
+- 2026-09-23 [611039d](https://github.com/Softdown-prog/City-horizon-/commit/611039dcf5b7c4afd29f3c6d582d987ac46159d9) character forge: refine visitor garment masks
+- 2026-09-23 [1912113](https://github.com/Softdown-prog/City-horizon-/commit/19121139c2fa8b63c378bb8ff865de4717917758) character forge: add cached MakeHuman system assets bootstrap
+- 2026-09-23 [e588f2a](https://github.com/Softdown-prog/City-horizon-/commit/e588f2a65cf20680a7232638bbc39611828a5c79) ci: cache MakeHuman system assets for Character Forge
+- 2026-09-23 [cb5de1f](https://github.com/Softdown-prog/City-horizon-/commit/cb5de1f333531aa675e8813c66e0c859c2fabdf3) character forge: render visitor with official MakeHuman assets
+- 2026-09-23 [628faa8](https://github.com/Softdown-prog/City-horizon-/commit/628faa860472f7e950ea953f547bb84d1442528b) character forge: include shared eye materials and pin asset pack checksum
+- 2026-09-23 [d153523](https://github.com/Softdown-prog/City-horizon-/commit/d1535238c4b5baa3e834d21edc07ac5428632abb) ci: preserve MakeHuman asset cache across failed Character Forge jobs
+- 2026-09-23 [8148420](https://github.com/Softdown-prog/City-horizon-/commit/8148420600b93af464e318ca5d85995e118822e7) character forge: add compact SOUTH idle and walk cycle
+- 2026-09-24 [9c5c7ab](https://github.com/Softdown-prog/City-horizon-/commit/9c5c7abb5fe662ffcdbc66590c0f469f78b2ba16) Define hydroelectric plant Blender blueprint
+- 2026-09-24 [f7bbc0f](https://github.com/Softdown-prog/City-horizon-/commit/f7bbc0fbc3beee5140f6cc18c1901c6786fe5162) Add guarded Blender hydroelectric blockout
+- 2026-09-24 [67b5904](https://github.com/Softdown-prog/City-horizon-/commit/67b590419b9b8f65333f666a6ac1659ffd833d0c) fix: validate tile candidates and CH Blender outputs before promotion
+- 2026-09-24 [8095a8c](https://github.com/Softdown-prog/City-horizon-/commit/8095a8c38ec97d75d236ba4bf4e750d7e41b8652) character forge: add tycoon-styled SOUTH visitor gate
+- 2026-09-24 [d227f63](https://github.com/Softdown-prog/City-horizon-/commit/d227f6348ba9f80c2a03d2344a5fc6bf07195c7c) visitor forge 2d: add initial tool contract
+- 2026-09-24 [8780f97](https://github.com/Softdown-prog/City-horizon-/commit/8780f97805d4b5ff8df8d4b77324ac35c4dfef51) visitor forge 2d: add reusable procedural core
+- 2026-09-24 [fd3bbe8](https://github.com/Softdown-prog/City-horizon-/commit/fd3bbe88d3ec1150491d67736e29501ed32dbe11) visitor forge 2d: add procedural SOUTH art generator
+- 2026-09-24 [8f9aecf](https://github.com/Softdown-prog/City-horizon-/commit/8f9aecf24427fa5b3f109a8835177f00e161d954) visitor forge 2d: expose procedural art generator
+- 2026-09-24 [89e6a95](https://github.com/Softdown-prog/City-horizon-/commit/89e6a951e360cb4eb8309ce2207207f859a41046) visitor forge 2d: add asset and prototype commands
+- 2026-09-24 [7584f05](https://github.com/Softdown-prog/City-horizon-/commit/7584f05f1d0fca39912bff599690dbf04cc498e6) visitor forge 2d: tune SOUTH 3q layout and ground shadow
+- 2026-09-24 [544ad84](https://github.com/Softdown-prog/City-horizon-/commit/544ad8422caf412d11037f7c1cd4cb7be90aeb79) visitor forge 2d: test procedural SOUTH composition
+- 2026-09-24 [c415545](https://github.com/Softdown-prog/City-horizon-/commit/c415545001e6f989dd815991fc1ce38d38d6b49d) visitor forge 2d: document procedural visual pipeline
+- 2026-09-24 [e315efb](https://github.com/Softdown-prog/City-horizon-/commit/e315efbe9caf6fecc7cadffc5ff5c6248a95d351) visitor forge 2d: add mass and stronger SOUTH 3/4 read
+- 2026-09-24 [3a290e2](https://github.com/Softdown-prog/City-horizon-/commit/3a290e20a3b51fa328ba0b6f1e949ed616361eaa) visitor forge 2d: refine organic SOUTH shape v3
+- 2026-09-24 [a946c6b](https://github.com/Softdown-prog/City-horizon-/commit/a946c6be8e5866d4da610b78eedf9379a7292131) visitor forge 2d: refine organic pose and silhouette v4
+- 2026-09-24 [a1ecc1f](https://github.com/Softdown-prog/City-horizon-/commit/a1ecc1f3c8e7888d74a6230f352f0b9d662c7ad5) visitor forge 2d: soften limb joins in v4
+- 2026-09-24 [3ec9cd9](https://github.com/Softdown-prog/City-horizon-/commit/3ec9cd9b5ce9cd59eca3842aed54cb3283106bb7) feat(visitor forge): preserve authored parts and review V4 at gameplay scale
+- 2026-09-24 [4958c8e](https://github.com/Softdown-prog/City-horizon-/commit/4958c8e7102a9eebd7d4879abb30488201ac4da2) docs(visitor forge): clarify temporary versus versioned source art
+- 2026-09-24 [0c1cbf1](https://github.com/Softdown-prog/City-horizon-/commit/0c1cbf1400593997b31a0121794efa392b748f03) feat(visitor forge): support versioned 2D part art with export provenance
+- 2026-09-24 [850bedb](https://github.com/Softdown-prog/City-horizon-/commit/850bedb7b03aa1b7988601b4851aa83e2d32f018) feat(visitor forge): add SOUTH visual concept and native-scale comparison
+- 2026-09-24 [c952ac9](https://github.com/Softdown-prog/City-horizon-/commit/c952ac9b27d7ca2d1573700fc98b7173c5298c76) docs(visitor forge): preserve 128px SOUTH visual comparison
+- 2026-09-24 [462416f](https://github.com/Softdown-prog/City-horizon-/commit/462416f8c66423d00606d661037e000271a495a4) feat(visitor forge): derive animated SOUTH cutout from fixed character concept
+- 2026-09-24 [4a85051](https://github.com/Softdown-prog/City-horizon-/commit/4a850511043015d8f85f634c89f4cc656a4eb284) feat(visitor forge): add four-direction walk candidate for locked visitor identity
+- 2026-09-24 [3958222](https://github.com/Softdown-prog/City-horizon-/commit/3958222dad826622307f7ddeb5170ccd75808abf) feat(visitor forge): review character display scale against MapForge shop
+- 2026-09-24 [910c8b8](https://github.com/Softdown-prog/City-horizon-/commit/910c8b839afa5827aff89033b0abb55142109021) docs(visitor forge): verify display scale beside Ferris wheel capture
+- 2026-09-24 [c0ff835](https://github.com/Softdown-prog/City-horizon-/commit/c0ff83539a656ef912679173606a9cddc06cd54e) Add guarded Visitor Forge pedestrian preview in runtime debug
+- 2026-09-24 [96e0bcc](https://github.com/Softdown-prog/City-horizon-/commit/96e0bcc574ac40de0db1733d3b1c475b2f122702) visitor forge 2d: add structure module
+- 2026-09-24 [9b66e05](https://github.com/Softdown-prog/City-horizon-/commit/9b66e05d9e387f850801f276389647471e026186) visitor forge 2d: add procedural ticket booth structure
+- 2026-09-24 [225965f](https://github.com/Softdown-prog/City-horizon-/commit/225965fd15f8e5ebfc1a1521d0e6aecd130db686) ci: generate ticket booth with Visitor Forge 2D
+- 2026-09-24 [6e0a1be](https://github.com/Softdown-prog/City-horizon-/commit/6e0a1be6da8521f4a8b950d21a093b9291d25198) chore: remove obsolete Visitor Forge ticket booth prototype
+- 2026-09-24 [4aa2b44](https://github.com/Softdown-prog/City-horizon-/commit/4aa2b44f6a0dae629ddd7fcdd28938a4be04cb94) chore: remove obsolete Visitor Forge structure package
+- 2026-09-24 [fa2ae10](https://github.com/Softdown-prog/City-horizon-/commit/fa2ae10b24c682c55222534755c4ccd4b2858e3c) guide: document Visitor Forge 2D handoff and audit walking previews
+- 2026-09-24 [784d37a](https://github.com/Softdown-prog/City-horizon-/commit/784d37a0942de4b28fcd38e4343d2bdce735ec3a) art: add guarded procedural attraction entrance skeleton
+- 2026-09-24 [aaebf91](https://github.com/Softdown-prog/City-horizon-/commit/aaebf913d14539d71d836ffd40a785d10b137f98) Improve procedural 2D alpha transforms and 3D recipe preflight
+- 2026-09-24 [98fcdb2](https://github.com/Softdown-prog/City-horizon-/commit/98fcdb23b2daa7caf3c2cb4ca36bbdefd3ae68cb) feat: add 2D procedural ticket booth prototype
+- 2026-09-24 [70c0e22](https://github.com/Softdown-prog/City-horizon-/commit/70c0e227550dff008374fcb84a567bca2a438ccc) feat: add semantic procedural 2D primitive toolkit
+- 2026-09-24 [d487fdb](https://github.com/Softdown-prog/City-horizon-/commit/d487fdb3c674ba77bc6f3b249b53cd7ed7530fa1) feat: implement semantic procedural 2D primitive toolkit
+- 2026-09-24 [c386109](https://github.com/Softdown-prog/City-horizon-/commit/c386109b32e85cce671f7c369690cc88c9eea86e) docs: define procedural 2D drawing vocabulary
+- 2026-09-24 [7a58148](https://github.com/Softdown-prog/City-horizon-/commit/7a5814815176f2ba533eaf705accb5340b68c59c) build: register procedural 2D primitive toolkit
+- 2026-09-24 [caa17b9](https://github.com/Softdown-prog/City-horizon-/commit/caa17b97392a21aab695e15876f06883380323d3) feat: add layered 2D shape recipes for small procedural props
+- 2026-09-25 [9d7d5d2](https://github.com/Softdown-prog/City-horizon-/commit/9d7d5d292cc7739f34653574c3325cfa88859489) chore: remove Blender backup scenes
+- 2026-09-25 [98bf262](https://github.com/Softdown-prog/City-horizon-/commit/98bf262f5b78e048dd22d96322978505a5ecc0b5) chore: stop tracking generated Blender factory artifacts
+- 2026-09-25 [614695a](https://github.com/Softdown-prog/City-horizon-/commit/614695ae907dd5bac4d4d171bc7fb03568ced3cb) fix: restore grass and connected road art, wire loading audio and service cards
+- 2026-09-25 [097231e](https://github.com/Softdown-prog/City-horizon-/commit/097231e23339e37afb235581e31975045b793d48) feat: add procedural City Park fence renderer
+- 2026-09-25 [9e5c4a2](https://github.com/Softdown-prog/City-horizon-/commit/9e5c4a2089b5b5ba7df9dbe30bb819123f1e9e26) build: wire procedural park fence preview into MapForge2
+- 2026-09-26 [ee508f1](https://github.com/Softdown-prog/City-horizon-/commit/ee508f128dc3b10b4f4c7fc4b0191a9111fcfa5d) fix: occlude hidden ice cream activity effects in Blender proxy
+- 2026-09-26 [cc7f4ee](https://github.com/Softdown-prog/City-horizon-/commit/cc7f4eeef2e5cb53f6ad203204feb7c13ead40d1) art: add guarded Blender toolbar icon builder
+- 2026-09-26 [98cd149](https://github.com/Softdown-prog/City-horizon-/commit/98cd1499c53ed4d8dc981be9d4e87da30e321a17) ui: add guarded CH Blender selection card builder
+- 2026-09-26 [6c607c5](https://github.com/Softdown-prog/City-horizon-/commit/6c607c57f221098d481e93fe75932768a054572e) ui: define CH Blender selection card style
+- 2026-09-26 [038176e](https://github.com/Softdown-prog/City-horizon-/commit/038176e6ee90a815031f72ab4aec0d87631c7922) art: start guarded suburban cottage CH Blender pilot
+- 2026-09-26 [b9090cb](https://github.com/Softdown-prog/City-horizon-/commit/b9090cb3b0973a8d8db004efbd2001e05b7d4f76) art: add detailed suburban cottage CH Blender pass
+- 2026-09-26 [d274bbd](https://github.com/Softdown-prog/City-horizon-/commit/d274bbdd06bc93f652dcfb65900b3ee270dea7b6) docs: add CH Blender architecture module roadmap
+- 2026-09-26 [10d34a1](https://github.com/Softdown-prog/City-horizon-/commit/10d34a175fd9f22dabf3af46b051c502c7bd8159) art: author CH Blender topbar set
+- 2026-09-26 [250ae01](https://github.com/Softdown-prog/City-horizon-/commit/250ae01ff066f382aae7d70c6096a35e4fcfa476) art: render CH Blender topbar proxies
+- 2026-09-26 [2e3eee7](https://github.com/Softdown-prog/City-horizon-/commit/2e3eee714fdf9ac36caff124d3fd5b3d2e538265) art: refine CH Blender topbar readability
+- 2026-09-26 [3a87e81](https://github.com/Softdown-prog/City-horizon-/commit/3a87e818a5263256ad4d94d328fa33b77f4efe6d) art: render refined CH Blender topbar proxies
+- 2026-09-26 [3a96a19](https://github.com/Softdown-prog/City-horizon-/commit/3a96a19ac70011e33f17fc12ec2c4e6644c09502) art: brighten CH Blender topbar icons
+- 2026-09-26 [ca60b2e](https://github.com/Softdown-prog/City-horizon-/commit/ca60b2e963796af535bc84845260199981cf0aff) art: render vibrant CH Blender topbar proxies
+- 2026-09-26 [bc1307d](https://github.com/Softdown-prog/City-horizon-/commit/bc1307da7d2000a19ce5b08a003be9b9a17fca9f) art: start guarded mini market CH Blender build
+- 2026-09-26 [bbb43e2](https://github.com/Softdown-prog/City-horizon-/commit/bbb43e207386925ab11fcb5ca47139878c3ff425) fix(audio): use one canonical mouse click per press
+- 2026-09-26 [62b377c](https://github.com/Softdown-prog/City-horizon-/commit/62b377c20d6fb3db62833c839b1a426a814ee386) fix(audio): keep drag release within mouse click feedback
+- 2026-09-26 [1722274](https://github.com/Softdown-prog/City-horizon-/commit/172227407aa05da52069d9671ae704c9d22f1381) audio: prepare Ferris wheel source extraction
+- 2026-09-26 [0b615e5](https://github.com/Softdown-prog/City-horizon-/commit/0b615e5d2d5ec0508162adb8a2ffa25dc497ecaf) audio: extract Ferris wheel running loop
+- 2026-09-26 [d90101f](https://github.com/Softdown-prog/City-horizon-/commit/d90101f0f9f4ddfed053a3f2385da111a423c0b6) audio: sync Ferris wheel loop with activity
+- 2026-09-26 [30a8fc2](https://github.com/Softdown-prog/City-horizon-/commit/30a8fc2bbedc0162ee83e8b2cc4e71409b845152) audio: gate Ferris wheel loop by visible viewport
+- 2026-09-26 [d35699c](https://github.com/Softdown-prog/City-horizon-/commit/d35699c5235dcfa15657a02554e4a8cc6a858715) docs: align Ferris wheel audio visibility rule
+- 2026-09-26 [7d982e3](https://github.com/Softdown-prog/City-horizon-/commit/7d982e307a9053880dd2475c6995d4ae6e4bf06d) ci: render pine tree with Visitor Forge 2D
+- 2026-09-26 [cb8371f](https://github.com/Softdown-prog/City-horizon-/commit/cb8371f15b22345337db7e62d063855723aef1d1) ci: trigger Visitor Forge pine preview
+- 2026-09-26 [2e51f1f](https://github.com/Softdown-prog/City-horizon-/commit/2e51f1f3e091f32cc0c1a32e10cfbfc64aec9ec1) cleanup: keep pine study on Visitor Forge 2D
+- 2026-09-26 [0506b28](https://github.com/Softdown-prog/City-horizon-/commit/0506b28fab0569e9b451d2ade5bd22094f767187) docs: remove obsolete Map Forge architecture document
+- 2026-09-26 [48a24c6](https://github.com/Softdown-prog/City-horizon-/commit/48a24c67cc52154f9b00c5874a294e25744ef74c) feat(visitor_forge_2d): add broadleaf crown mode and pieslice shape primitive
+- 2026-09-26 [3d6af81](https://github.com/Softdown-prog/City-horizon-/commit/3d6af8118d2c4fe1ad2cdb3623dc539ea9bee8c6) ci: fix flower bed visitor forge test dependency
+- 2026-09-26 [00ed9b1](https://github.com/Softdown-prog/City-horizon-/commit/00ed9b1fae229a8a204c1a7d7d056f188f0363f0) visitor forge: add mechanical identity lock gate
+- 2026-09-26 [b8eb8e5](https://github.com/Softdown-prog/City-horizon-/commit/b8eb8e553d1b2284f7c4f601b56581c365e1b5bc) visitor forge: test identity lock behavior
+- 2026-09-26 [2db4c3f](https://github.com/Softdown-prog/City-horizon-/commit/2db4c3ff5defda5840b902ccdd1e9658cb22af89) visitor forge: enforce identity lock on directional gait
+- 2026-09-26 [a80170e](https://github.com/Softdown-prog/City-horizon-/commit/a80170e7c6eb02d3c71c6c6a52c80e49b5c6b930) docs: define Visitor Forge identity lock gate
+- 2026-09-26 [95bfcc8](https://github.com/Softdown-prog/City-horizon-/commit/95bfcc8f5d3ea66a049c5e918f9cfb02a11a8e10) visitor forge: preserve locked upper-body pixels during gait warp
+- 2026-09-26 [78281a7](https://github.com/Softdown-prog/City-horizon-/commit/78281a76ed1c8ea6a3e4f7038f3bb32dc452e290) visitor forge: test locked rows during gait warp
+- 2026-09-26 [8eb6f4c](https://github.com/Softdown-prog/City-horizon-/commit/8eb6f4c2486ac84d88ae99451ff56d1c0007b9e1) art: publish 2D runtime assets and three procedural pine variants
+- 2026-09-26 [86c9d9c](https://github.com/Softdown-prog/City-horizon-/commit/86c9d9cde79b830181be34edc1b1838f70922f0b) chore: prepare isolated Visitor Forge V2 patch artifact
+- 2026-09-26 [fd5fbff](https://github.com/Softdown-prog/City-horizon-/commit/fd5fbff2f8c82df2fa3e5bbfe5ad1000eeb2b9d1) fix: anchor Visitor Forge V2 patch preparation
+- 2026-09-26 [cbf7d67](https://github.com/Softdown-prog/City-horizon-/commit/cbf7d671a1d11d6acf18d9eddba4f4a88fe237ad) assets: register procedural pine family in runtime decoration catalog
+- 2026-09-26 [9253e22](https://github.com/Softdown-prog/City-horizon-/commit/9253e22ff4e501bc4ad8cef6382271273ee77d44) feat: add procedural 2D pine tree renderer contract
+- 2026-09-26 [476aaec](https://github.com/Softdown-prog/City-horizon-/commit/476aaec54e32789b3cc36a97c8c3abde620d4f9a) feat: draw stylized procedural pine tree in 2D
+- 2026-09-26 [601f3e5](https://github.com/Softdown-prog/City-horizon-/commit/601f3e5e42f8afaec4af8604db903fe1684e5e65) tools: add procedural pine tree preview exporter
+- 2026-09-26 [c0bca4a](https://github.com/Softdown-prog/City-horizon-/commit/c0bca4aef97fa16f5669e5a6e13146a9e5a67b60) ci: render procedural 2D pine tree preview
+- 2026-09-26 [be74906](https://github.com/Softdown-prog/City-horizon-/commit/be74906b038ebddf88784189d5ef412ad141a3ac) art: add procedural 2D pine tree recipe
+- 2026-09-26 [3db0848](https://github.com/Softdown-prog/City-horizon-/commit/3db0848ea6f621066eff928ceaff02ad52f380bb) art: add procedural 2d flower bed study
+- 2026-09-26 [33ede51](https://github.com/Softdown-prog/City-horizon-/commit/33ede51ee560754f7ef36c50546324efd2bd9df4) art: restyle procedural flower bed as dense raster scenery
+- 2026-09-26 [c7831b3](https://github.com/Softdown-prog/City-horizon-/commit/c7831b3a5d278d60b264d6b75024810e94f752ef) art: add procedural Viking ship ride recipe
+- 2026-09-26 [53d4cf8](https://github.com/Softdown-prog/City-horizon-/commit/53d4cf8a585af3badd1800abeeb294916a254b2f) tools: add guarded procedural Viking ship builder
+- 2026-09-26 [a3625c5](https://github.com/Softdown-prog/City-horizon-/commit/a3625c52275062a683e1f25cdf7f4b6bf7fccab8) art: render first procedural Viking ship proxy
+- 2026-09-27 [b852484](https://github.com/Softdown-prog/City-horizon-/commit/b852484ee37d1a678c0900bec76cc4f71f7d2a7a) tools(ch_blender): validate agent jobs before rendering and preserve proxy scene state
+- 2026-09-27 [83886bd](https://github.com/Softdown-prog/City-horizon-/commit/83886bdcae60c903b370e14bcdfdeec27e42242b) tools: add 1280px CH Blender review profile
+- 2026-09-27 [4fb5e4a](https://github.com/Softdown-prog/City-horizon-/commit/4fb5e4a1edac65ceed96bc9b8ba2a55aaa74d142) feat: add CH Blender camera rotation controls
+- 2026-09-27 [5b08c47](https://github.com/Softdown-prog/City-horizon-/commit/5b08c47d8cb2734d3bfbfaa674c82b26b3dbd136) art: clarify CH Blender camera rotation buttons
+- 2026-09-27 [7835497](https://github.com/Softdown-prog/City-horizon-/commit/78354975d116064d57f603e41342de1dce64a914) build: package animation preview GIFs from CH Blender jobs
+- 2026-09-27 [25650e1](https://github.com/Softdown-prog/City-horizon-/commit/25650e175cbb02de3dc177df31f9eee1b571594c) fix+refactor(pipeline): audit fixes B-1..B-3, BL-1..BL-2, VF-3..VF-4
+- 2026-09-27 [d02ae4b](https://github.com/Softdown-prog/City-horizon-/commit/d02ae4b052ff01749d45173447e3d420239bcabb) fix: let CH Blender own coffee proxy stage
+- 2026-09-27 [5ed8d86](https://github.com/Softdown-prog/City-horizon-/commit/5ed8d86fb5f78a0b1b248cebd8027384c3357f50) fix: let CH Blender own bakery proxy stage
+- 2026-09-27 [83c2e53](https://github.com/Softdown-prog/City-horizon-/commit/83c2e53a2c9c0fe213bd85c2c51a1381e8b81456) fix: accept CH Blender preflight profile in activity baker
+- 2026-09-27 [ce709c7](https://github.com/Softdown-prog/City-horizon-/commit/ce709c7108e07b61690e49e5bc447d7fa25ad4c9) feat: add parametric authoring contract to CH Blender
+- 2026-09-27 [87c9016](https://github.com/Softdown-prog/City-horizon-/commit/87c9016b1d8de3ef68f1be3285ec6dcabb4931e9) build: trigger Viking ship V6 CH Blender render
+- 2026-09-27 [45390de](https://github.com/Softdown-prog/City-horizon-/commit/45390de86f21d324da9b978465dcccc8f4f7fc71) build: retry Viking ship V6 CH Blender render after ground-contact fix
+- 2026-09-27 [3b6ff8f](https://github.com/Softdown-prog/City-horizon-/commit/3b6ff8f2e83c83f196256c79d62f59e6eea48f71) build: queue curved Viking ship V7 CH Blender proxy
+- 2026-09-27 [d5e41ca](https://github.com/Softdown-prog/City-horizon-/commit/d5e41ca976ff83eff4190159b46df170e14ebbf7) fix(ch_blender): store modifier-stage metadata on owning object
+- 2026-09-27 [6f46ca6](https://github.com/Softdown-prog/City-horizon-/commit/6f46ca6d8e98ddac5dd7ef48e0f98650b17ade86) Test 3D umbrella canopy through CH Blender proxy gate
+- 2026-09-27 [fea4717](https://github.com/Softdown-prog/City-horizon-/commit/fea47179561a62484de5ee5d11a74c88e4b7316e) feat(ch-blender): add guarded SUV proxy builder
+- 2026-09-27 [46442c3](https://github.com/Softdown-prog/City-horizon-/commit/46442c3a19c02b5e4231e38f3f1bb7e971761113) ch-blender: queue SUV preflight
+- 2026-09-27 [6dc9217](https://github.com/Softdown-prog/City-horizon-/commit/6dc9217d3894377c9c7f45c1d897f83492148a9b) audio: extract Ferris wheel running loop
+- 2026-09-27 [fd02a9d](https://github.com/Softdown-prog/City-horizon-/commit/fd02a9d2be6b3371a8866be8fb9897826c8052ad) audio: add calm rain conversion job
+- 2026-09-27 [665761b](https://github.com/Softdown-prog/City-horizon-/commit/665761b9b8004781ca4fcb79e4eb688bca80d6fc) audio: add thunder conversion job
+- 2026-09-27 [6421653](https://github.com/Softdown-prog/City-horizon-/commit/642165376f1aa310e47c723192203c562a35060f) audio: register rain and thunder events
+- 2026-09-27 [ee20339](https://github.com/Softdown-prog/City-horizon-/commit/ee203393af883d50b4d3b1026e0d9341a99506d6) audio: add weather events and ambience loop track
+- 2026-09-27 [35dfb00](https://github.com/Softdown-prog/City-horizon-/commit/35dfb00efa0263a3ef827f48281ebe3657663dbe) audio: extract Ferris wheel running loop
+- 2026-09-27 [74ce73f](https://github.com/Softdown-prog/City-horizon-/commit/74ce73f8599c598be042690b6a0a1450b4d854cb) chore: run weather audio conversion
+- 2026-09-27 [189083e](https://github.com/Softdown-prog/City-horizon-/commit/189083e810fe658072f722e6069f0422e650df8b) audio: extract Ferris wheel running loop
+- 2026-09-27 [1d487b8](https://github.com/Softdown-prog/City-horizon-/commit/1d487b820e8178f7f5110bafc9906df3010d8cc2) test(audio): cover rain ambience and thunder
+- 2026-09-27 [67d96c0](https://github.com/Softdown-prog/City-horizon-/commit/67d96c08418c57b610aa73c600bb335457675454) chore: run weather audio runtime integration
+- 2026-09-27 [a5939f2](https://github.com/Softdown-prog/City-horizon-/commit/a5939f25aea438c8cebcc0a37d6f00736a97edfb) feat(weather): sync rain ambience and thunder audio
+- 2026-09-27 [58243b1](https://github.com/Softdown-prog/City-horizon-/commit/58243b1dcb5b7219b2b0b79a547854d12c2429b6) audio: convert rain and thunder to OGG
+- 2026-09-27 [c10d552](https://github.com/Softdown-prog/City-horizon-/commit/c10d5525e49216de26b896598b291a286ec7a8ee) chore: remove one-shot weather audio conversion workflow
+- 2026-09-27 [2fe4b20](https://github.com/Softdown-prog/City-horizon-/commit/2fe4b20fbdedfe815cd177ed96b931b98f4ae95a) chore: run focused weather audio tests
+- 2026-09-27 [d0d68b6](https://github.com/Softdown-prog/City-horizon-/commit/d0d68b607aa2655ba9cfd36e0fd8c4ee2bd6bff6) chore: make weather audio focused tests headless
+- 2026-09-27 [b597c7f](https://github.com/Softdown-prog/City-horizon-/commit/b597c7faf4ed1ee1eb8a09799b8d941f891f39ac) chore: add SDL deps for focused weather audio tests
+- 2026-09-27 [418a8be](https://github.com/Softdown-prog/City-horizon-/commit/418a8be11faf5c0637014d9f9775307fec1adbff) chore: complete SDL deps for focused weather audio tests
+- 2026-09-27 [33d6365](https://github.com/Softdown-prog/City-horizon-/commit/33d6365f73ad3e6c40488687171166cdf35d73a5) audio: reserve priority track for thunder
+- 2026-09-27 [1d24df1](https://github.com/Softdown-prog/City-horizon-/commit/1d24df1554a91aea8c87dc2745cb06beea021acf) test(audio): require dedicated thunder priority track
+- 2026-09-27 [24c150a](https://github.com/Softdown-prog/City-horizon-/commit/24c150a4a6c3fcf37b0b42c9f5f2cac689b4fc81) chore: run thunder priority audio integration
+- 2026-09-27 [510d390](https://github.com/Softdown-prog/City-horizon-/commit/510d390f6d5918a9f865c3879a88592bf72a1b74) fix(weather): reserve priority audio track for thunder
+- 2026-09-27 [60af234](https://github.com/Softdown-prog/City-horizon-/commit/60af2344787e1b67cbfcd5268d6d2de7de34658e) chore: rerun focused weather audio tests after thunder fix
+- 2026-09-27 [acb5b85](https://github.com/Softdown-prog/City-horizon-/commit/acb5b85689f3ca92ce89ab168fd1f19617ed7aea) chore: remove one-shot weather audio focused test workflow
+- 2026-09-27 [e374558](https://github.com/Softdown-prog/City-horizon-/commit/e3745581ec237395a0f7f3c3ef97e58648f71d50) tools: add Visitor Forge 2D helper workers and parallel review jobs
+- 2026-09-27 [155f79b](https://github.com/Softdown-prog/City-horizon-/commit/155f79bb2d7df81cafa5f54941e03d34fdf33820) feat(visitor-forge): add Structural Gait V2 as F8 preview candidate
+- 2026-09-27 [cd51b91](https://github.com/Softdown-prog/City-horizon-/commit/cd51b91dc3a128a537105ead836a4d8ad90d3eca) feat(visitor-forge): add procedural 2D fence scenery generator
+- 2026-09-27 [789f928](https://github.com/Softdown-prog/City-horizon-/commit/789f928d212f504636a06ff0466434f8103e7528) art(visitor-forge): add reference-inspired iron fence recipe
+- 2026-09-27 [e6c181f](https://github.com/Softdown-prog/City-horizon-/commit/e6c181f58d2dfd37b6770c68c5b1546c0d5f743f) test(visitor-forge): cover modular fence scenery contract
+- 2026-09-27 [c83cf93](https://github.com/Softdown-prog/City-horizon-/commit/c83cf93bf49d97066b7a92855ceb1dce7c11b7ea) feat(visitor-forge): add fence study CLI entry module
+- 2026-09-27 [84ac4fd](https://github.com/Softdown-prog/City-horizon-/commit/84ac4fd9b41e51f1d15ccf4c8bf3b934d1b11d88) chore(visitor-forge): expose procedural fence command
+- 2026-09-27 [21471b8](https://github.com/Softdown-prog/City-horizon-/commit/21471b84e925ab22a08f5097693cf37daab2c953) docs(visitor-forge): document modular procedural fence study
+- 2026-09-27 [a0bc89e](https://github.com/Softdown-prog/City-horizon-/commit/a0bc89e8dfe048d62654804c9594a9fd3124332b) test(visitor-forge): allow contact shadow in fence gate opening
+- 2026-09-27 [0510257](https://github.com/Softdown-prog/City-horizon-/commit/0510257d6389fff5bdbd1b14bd0e3a050e478092) tools: expose Visitor Forge render finish CLI
+- 2026-09-27 [97c979d](https://github.com/Softdown-prog/City-horizon-/commit/97c979d4c0c7ce3001ef1b31cba87aa316369d00) feat(visitor-forge): add procedural chainlink fence family
+- 2026-09-27 [362b693](https://github.com/Softdown-prog/City-horizon-/commit/362b6930df3208f91f4df68de09e106f56b98214) art(visitor-forge): add chainlink fence recipe
+- 2026-09-27 [285a3bc](https://github.com/Softdown-prog/City-horizon-/commit/285a3bc5f662aba76560f2252a19d5c50f40e3c4) feat(visitor-forge): route chainlink fence recipes
+- 2026-09-27 [0a382a8](https://github.com/Softdown-prog/City-horizon-/commit/0a382a8027b8357111c412fecf08f3ce678b7da6) test(visitor-forge): cover chainlink fence family
+- 2026-09-27 [d0b6b4d](https://github.com/Softdown-prog/City-horizon-/commit/d0b6b4d08cd9bb57207f98b84c3f418159865dca) feat(procedural_2d): add multi-cluster cloud canopy generator and forked bough support
+- 2026-09-27 [e7ba729](https://github.com/Softdown-prog/City-horizon-/commit/e7ba7294e391f5837fe7cfab8e44fb0b9f0ccfc5) asset: promote procedural park iron fence
+- 2026-09-27 [61fa454](https://github.com/Softdown-prog/City-horizon-/commit/61fa4546a74f9fc4de2e8450072e7292b9bfc456) art: add Viking V8 procedural 2D finish recipe
+- 2026-09-27 [236b029](https://github.com/Softdown-prog/City-horizon-/commit/236b02954212846db4ebb0fb4a1ba854caa018fd) docs: document procedural 2D finishing for rendered assets
+- 2026-09-27 [a04a60a](https://github.com/Softdown-prog/City-horizon-/commit/a04a60a5afa142580f98eca15a8a1f935c1d129b) art: add Viking V9 procedural 2D finish recipe
+- 2026-09-27 [e8b0feb](https://github.com/Softdown-prog/City-horizon-/commit/e8b0febe1d2d2153cf21d83ab3752458fbb8c7ed) art: make Viking V5 hull fully original and procedural
+- 2026-09-27 [31ef8ac](https://github.com/Softdown-prog/City-horizon-/commit/31ef8aca9c173f1202de76b8f0a89a34547f41fb) feat: add procedural tutorial and game over overlays
+- 2026-09-27 [9cf61e1](https://github.com/Softdown-prog/City-horizon-/commit/9cf61e168b73d6e24525383bf6cbbfe08c96618f) coaster: add initial procedural track contract
+- 2026-09-28 [0b2568f](https://github.com/Softdown-prog/City-horizon-/commit/0b2568fc178cc5211ec70a95ab2e642bf1bff95a) feat: complete Visitor Forge organic broadleaf pipeline
+- 2026-09-28 [3c9c5ca](https://github.com/Softdown-prog/City-horizon-/commit/3c9c5ca5a9ece479ca2f22aba846a4adae788b3a) Delete tools/visitor_forge_2d/art/concepts/map_review directory
+- 2026-09-28 [c0fd4e4](https://github.com/Softdown-prog/City-horizon-/commit/c0fd4e4aa78666d92aa81a38a19353a5a2ffb20e) Delete tools/visitor_forge_2d/art/concepts/directional_gait_candidate_v2 directory
+- 2026-09-28 [7627cd5](https://github.com/Softdown-prog/City-horizon-/commit/7627cd5f2f89f246830e5127582ecb65539a9ac0) Delete tools/visitor_forge_2d/art/concepts/directional_gait_candidate_v1/east_walk_a.png
+- 2026-09-28 [07d03af](https://github.com/Softdown-prog/City-horizon-/commit/07d03af9d49b60c27af80a908acbe90fbf3f1808) Delete tools/visitor_forge_2d/art/concepts/directional_gait_candidate_v1 directory
+- 2026-09-28 [d9e999e](https://github.com/Softdown-prog/City-horizon-/commit/d9e999e30b2cc3f994d2704ba06ca28493c4a6fd) Delete tools/visitor_forge_2d/art/concepts/walk_map_comparison_v1/east_steps_on_map_56px.png
+- 2026-09-28 [a56b81f](https://github.com/Softdown-prog/City-horizon-/commit/a56b81f41b76ac622d6b936ca5cd40ab3e7095dc) Delete tools/visitor_forge_2d/art/concepts/walk_map_comparison_v1 directory
+- 2026-09-28 [69bb2a4](https://github.com/Softdown-prog/City-horizon-/commit/69bb2a46399999236e5affe46659ede3f446c85e) Delete tools/visitor_forge_2d/art/concepts/frames_preview directory
+- 2026-09-28 [ffdde7e](https://github.com/Softdown-prog/City-horizon-/commit/ffdde7ec50ae8673c8cb1d734c954c09d2bb59af) Delete tools/visitor_forge_2d/art/concepts/south_front_candidate_v1 directory
+- 2026-09-28 [8d835a1](https://github.com/Softdown-prog/City-horizon-/commit/8d835a1bb676652557628c8fc5060aa108898975) Delete tools/visitor_forge_2d/art/concepts/full_pose_east_candidate_v1 directory
+- 2026-09-28 [4ad4329](https://github.com/Softdown-prog/City-horizon-/commit/4ad432907417fd4d2515fcf6793fa85a81170e8b) Delete tools/visitor_forge_2d/art/concepts/visitor_male_01_west_master.png
+- 2026-09-28 [b9d060f](https://github.com/Softdown-prog/City-horizon-/commit/b9d060f80e153b90c71df071a4c30d0797b64e78) render: formalize isometric occlusion depth contract
+- 2026-09-28 [e4396d0](https://github.com/Softdown-prog/City-horizon-/commit/e4396d04dffeff073b9b8bc28792a34d3e3cbf38) docs: define isometric occlusion and pedestrian collision contract
+- 2026-09-28 [e546f76](https://github.com/Softdown-prog/City-horizon-/commit/e546f769b9e0b752fa970141606bf9f00af668b3) ci: add isolated isometric occlusion navigation check
+- 2026-09-29 [2d00669](https://github.com/Softdown-prog/City-horizon-/commit/2d006696b79aac6645ef3be3313344116556251f) Upgrade audio asset worker for CH Audio Lab mastering
+- 2026-09-29 [99ef59f](https://github.com/Softdown-prog/City-horizon-/commit/99ef59fd190ed01b15fb0481eb22e449e1d07382) audio: extract Ferris wheel running loop
+- 2026-09-29 [8dd9ac3](https://github.com/Softdown-prog/City-horizon-/commit/8dd9ac327dfc8067fdbe10b7b23b1828af5219b3) Add CH Audio Lab V1 generation orchestrator
+- 2026-09-29 [514484a](https://github.com/Softdown-prog/City-horizon-/commit/514484a600eaf3b1f7ba1211053528a5756c060e) Add CH Audio Lab steam hiss smoke job
+- 2026-09-29 [3f7b225](https://github.com/Softdown-prog/City-horizon-/commit/3f7b225bd34729fdfb39c364b39c355ed3237fbd) Document CH Audio Lab V1
+- 2026-09-29 [f6373f0](https://github.com/Softdown-prog/City-horizon-/commit/f6373f0deddd9a48a1004d879effa9b903604def) Add CH Audio Lab generation workflow
+- 2026-09-29 [7a9c744](https://github.com/Softdown-prog/City-horizon-/commit/7a9c744d921895b18bd7e515f7704af8a747a875) Fix dynamic CH Audio Lab job validation env lookup
+- 2026-09-29 [7691a49](https://github.com/Softdown-prog/City-horizon-/commit/7691a496be415aad7db73670848b13e99fb7f527) Run CH Audio Lab steam hiss smoke test
+- 2026-09-29 [a5fc871](https://github.com/Softdown-prog/City-horizon-/commit/a5fc8719ad0f107f1d4f710a7e031fb94194d070) Add CH Audio Lab music smoke job
+- 2026-09-29 [0b24a4a](https://github.com/Softdown-prog/City-horizon-/commit/0b24a4a876d1aba27c545c4f9edfd303479ebb87) Add Stable Audio production provider
+- 2026-09-29 [dd59279](https://github.com/Softdown-prog/City-horizon-/commit/dd59279ac980c4e95be909c7533bcf5f9ac8873f) Add Stable Audio steam whistle job
+- 2026-09-29 [53886d4](https://github.com/Softdown-prog/City-horizon-/commit/53886d41042ee53f269ce9174d5b7615d0facbfb) Add Stable Audio city-building music job
+- 2026-09-29 [7cfd794](https://github.com/Softdown-prog/City-horizon-/commit/7cfd794ccc1c61d8bb325afc0ba850cd77cfa31d) Wire Stable Audio secret into CH Audio Lab
+- 2026-09-29 [5faf62b](https://github.com/Softdown-prog/City-horizon-/commit/5faf62ba32ec33602e4e91dcb5a321afe27b8664) Document Stable Audio production provider
+- 2026-09-29 [abab1b9](https://github.com/Softdown-prog/City-horizon-/commit/abab1b93385a14906acc959f01f432b8f1e58cda) Validate CH Audio Lab provider scripts in CI
+- 2026-09-29 [7759b89](https://github.com/Softdown-prog/City-horizon-/commit/7759b8916a7269db51570cd3002d5701d993add5) Run CH Audio Lab smoke after provider integration
+- 2026-09-29 [340850c](https://github.com/Softdown-prog/City-horizon-/commit/340850ccdc1e8343d0887e45fcec14cd1b8bf7d8) Add local Stable Audio 3 CPU provider
+- 2026-09-29 [4f1f53c](https://github.com/Softdown-prog/City-horizon-/commit/4f1f53c8f3c0b554de3f1fcba802e72a1bc8d040) Add cached local Stable Audio CPU path to CH Audio Lab
+- 2026-09-29 [d4db1a1](https://github.com/Softdown-prog/City-horizon-/commit/d4db1a1941e6c2c8c7cb3af5174164e449712118) Document local Stable Audio 3 CPU provider
+- 2026-09-29 [df2cc2f](https://github.com/Softdown-prog/City-horizon-/commit/df2cc2fb473171b82f9d4ce3f5af1035f2a26e6f) Run local Stable Audio 3 SFX smoke on GitHub Actions
+- 2026-09-29 [bd0fa40](https://github.com/Softdown-prog/City-horizon-/commit/bd0fa4020fdc43852e65acf277e34fd85ecca98c) Reserve train steam whistle audio event
+- 2026-09-29 [6f899a5](https://github.com/Softdown-prog/City-horizon-/commit/6f899a57caf2841e15c2c9181f898066a41cf827) Allow approved Audio Lab assets to promote to runtime
+- 2026-09-29 [a7d5365](https://github.com/Softdown-prog/City-horizon-/commit/a7d5365ae6e8b7e75a13696bfc068b40d4797fe6) Promote approved local steam whistle to runtime audio
+- 2026-09-29 [0a6116f](https://github.com/Softdown-prog/City-horizon-/commit/0a6116fdbfcbf3aa2b6a54cbc4d35de3f8b57560) Promote approved audio: local_steam_whistle_approved
+- 2026-09-29 [d5e03d1](https://github.com/Softdown-prog/City-horizon-/commit/d5e03d1efa89cbc76ebec75857e96b1b5fc20f9b) Generate MoneyIncome audio review
+- 2026-09-29 [ed4e4f0](https://github.com/Softdown-prog/City-horizon-/commit/ed4e4f09ecf5a724486336e10103b59b74c645b2) Reserve dormant MoneyIncome audio event
+- 2026-09-29 [104ae9b](https://github.com/Softdown-prog/City-horizon-/commit/104ae9b07d9c90c71d5be4a9a1a409a0fa106717) Promote approved cash register MoneyIncome audio
+- 2026-09-29 [06f922c](https://github.com/Softdown-prog/City-horizon-/commit/06f922c582d3ac803e4f08c8f03484ef827ed037) Generate RoadPlace audio review
+- 2026-09-29 [f6ab51c](https://github.com/Softdown-prog/City-horizon-/commit/f6ab51cd82baf91cf593627d4fac2510ffa31639) forge2d: make pier grammar read as isometric dock decking
+- 2026-09-29 [c8475ee](https://github.com/Softdown-prog/City-horizon-/commit/c8475ee69da65f830014cb31112af937d9d4809d) feat(character-studio): add isometric 3/4 clown directional art V2
+- 2026-09-30 [d140791](https://github.com/Softdown-prog/City-horizon-/commit/d140791410b501cb185dfbaa7e335b7cc98c19d4) Promote approved audio: money_income_register_simple_approved
+- 2026-10-01 [5a5d9f3](https://github.com/Softdown-prog/City-horizon-/commit/5a5d9f38f2ff72d5568be46da5092aa3ac2a888c) Generate Viking ship wooden ride audio review
+- 2026-10-01 [ede50c6](https://github.com/Softdown-prog/City-horizon-/commit/ede50c630b64b05300f1db90d580f874d160e131) Refine Viking ship ride audio to rope creaks
+- 2026-10-01 [174d173](https://github.com/Softdown-prog/City-horizon-/commit/174d1735b1eae5a5d54ea75809f220e9cd831d5a) Promote Viking rope-creak ride audio at lower natural level
+- 2026-10-01 [81bbf29](https://github.com/Softdown-prog/City-horizon-/commit/81bbf2909121bf9e4b7bd909b3ef8b3430426c56) Audio: reserve Viking ship running event
+- 2026-10-01 [7d95a6d](https://github.com/Softdown-prog/City-horizon-/commit/7d95a6d9c56c55e0a38350a367fc45f2311aaaa7) Audio: map Viking ship runtime loop event
+- 2026-10-01 [47e5e91](https://github.com/Softdown-prog/City-horizon-/commit/47e5e91d0e5d341d51f9a5bc37be6bd77f9ab2dc) Audio: queue approved Viking rope creak runtime promotion
+- 2026-10-01 [bb9a399](https://github.com/Softdown-prog/City-horizon-/commit/bb9a3996712c6b96dc2fa495263771d3e4463ea6) Audio: reserve VikingShipRunning catalog event
+- 2026-10-01 [19dacf4](https://github.com/Softdown-prog/City-horizon-/commit/19dacf46ee6a061bd13791311e38cf94d1a3c931) Audio: retry Viking runtime promotion after catalog reservation
+- 2026-10-01 [e3b20f3](https://github.com/Softdown-prog/City-horizon-/commit/e3b20f33afe384c7a142ebe195101aba644c5a93) Promote approved audio: viking_ship_rope_creak_review
+- 2026-10-01 [bca042d](https://github.com/Softdown-prog/City-horizon-/commit/bca042da23bd987380d1311c7ead4937c24c4578) video: queue Viking MapForge passenger audio proof
+- 2026-10-03 [cbe78d4](https://github.com/Softdown-prog/City-horizon-/commit/cbe78d4b7adca27594826a685dbf1d5250affca2) test: bootstrap SDL audio explicitly in mixer harness
+- 2026-10-03 [4f85c16](https://github.com/Softdown-prog/City-horizon-/commit/4f85c16caccae119a71164ed9bf79752cc63dae9) test: align audio cache expectation with current runtime events
+- 2026-10-04 [3a0a27f](https://github.com/Softdown-prog/City-horizon-/commit/3a0a27f662e29eebe2c293cc85039664f20f4dbc) feat(rides): gate park ride audio by runtime state
+- 2026-10-07 [4905fee](https://github.com/Softdown-prog/City-horizon-/commit/4905feeab6ca9998bce5b81439474cd33d2fdc96) Add recorded SFX cleanup to CH Audio Lab
+- 2026-10-07 [612ea30](https://github.com/Softdown-prog/City-horizon-/commit/612ea3067dbdae5fea6cbf660d24d49f50b34a5d) audio: extract Ferris wheel running loop
+- 2026-10-09 [91f5c80](https://github.com/Softdown-prog/City-horizon-/commit/91f5c80d52c317878e48f73fecdd7640d5a6706d) Merge PR #62: integrate steam train and live railway into City Horizon
+- 2026-10-12 [ab63a72](https://github.com/Softdown-prog/City-horizon-/commit/ab63a72b7037b85b337a8c243839f7f0cc77a335) feat(rail): layer Blender fixed turntable base and 25 isometric bridge frames per camera view with geometric pivot alignment
+
+### Ch_blender
+
+Buscas por ch, sprite, fix, render, MCP, animation.
+
+- 2026-10-03 [adc8d42](https://github.com/Softdown-prog/Ch_blender/commit/adc8d426916060cde6f9fe9ff0bff783595a1b63) chore: add CH Blender migration workflow
+- 2026-10-03 [76172a8](https://github.com/Softdown-prog/Ch_blender/commit/76172a8c6afb9c39fc21e9961a5f9763e188507f) Migrate CH Blender from City Horizon
+- 2026-10-03 [564ec96](https://github.com/Softdown-prog/Ch_blender/commit/564ec96d490f8f065bb19db72e5bd81b68fbec1c) Migrate required CH Blender render dependencies
+- 2026-10-03 [e47d93a](https://github.com/Softdown-prog/Ch_blender/commit/e47d93a9d2dce463338031b0f3618150432c93b7) ci: configure CH Blender Windows self-hosted runner
+- 2026-10-03 [fbed0d4](https://github.com/Softdown-prog/Ch_blender/commit/fbed0d403257c3c3a22d9e730debf7e6aa834e2f) Add reproducible Blender 4.2.3 legacy CPU build and backend
+- 2026-10-03 [1f7536d](https://github.com/Softdown-prog/Ch_blender/commit/1f7536d9b3c1450276edced61dab7a719773fa0d) Merge branch 'ch-blender-423-legacy-cpu'
+- 2026-10-03 [b07159f](https://github.com/Softdown-prog/Ch_blender/commit/b07159fe52388a23339ee7ba82d9031bbb89089a) Sync CH Blender worker-pool improvements from City Horizon
+- 2026-10-03 [624f8b1](https://github.com/Softdown-prog/Ch_blender/commit/624f8b1253bc0d23fc190053c5177584374064a9) Merge CH Blender worker-pool improvements into main
+- 2026-10-03 [dd45d9d](https://github.com/Softdown-prog/Ch_blender/commit/dd45d9d5fbe83ef659f8a1327319d95c1842f8a2) test(ch-blender): queue first Phenom procedural tree render
+- 2026-10-03 [9de75de](https://github.com/Softdown-prog/Ch_blender/commit/9de75deb6506af079804b21edca836990066e42c) test(ch-blender): add lightweight procedural tree smoke builder
+- 2026-10-03 [b923861](https://github.com/Softdown-prog/Ch_blender/commit/b9238613995df649e7b0cb2970d516c2585d06c2) test(ch-blender): queue fast procedural tree smoke render
+- 2026-10-03 [362eff1](https://github.com/Softdown-prog/Ch_blender/commit/362eff133f2f3ae87b14a8494a4ea669b163c5b1) Fix native packaging and remove disabled OpenColorIO ISA units
+- 2026-10-03 [91aeac2](https://github.com/Softdown-prog/Ch_blender/commit/91aeac263891fb800349a6577a02e7dbeb0d29eb) Fix Windows build paths and Cycles chrono compatibility
+- 2026-10-04 [6bb5a19](https://github.com/Softdown-prog/Ch_blender/commit/6bb5a199d72e163df4eb35bbc4a3bdf345941f5e) fix(ci): do not cancel active CH Blender renders on new pushes
+- 2026-10-04 [1bcc091](https://github.com/Softdown-prog/Ch_blender/commit/1bcc091196a6cf8fb4267ba7a60316a430dbc54c) feat(texture): add procedural CH Texture Forge core
+- 2026-10-04 [504a940](https://github.com/Softdown-prog/Ch_blender/commit/504a940c8f957437525c4d1f5d1388173a9de72b) docs(texture): document CH Texture Forge v1
+- 2026-10-04 [17642de](https://github.com/Softdown-prog/Ch_blender/commit/17642de235c1e99c06dadb639e15c9c5e0f3dd18) feat(vegetation): test CH Texture Forge bark on pink tree
+- 2026-10-04 [384e3fa](https://github.com/Softdown-prog/Ch_blender/commit/384e3faa92fb62ef8ffeed1b3d0fe121e5443040) fix(carousel): let worker own proxy stage
+- 2026-10-04 [0483609](https://github.com/Softdown-prog/Ch_blender/commit/0483609c461fb8fbc57cb2acce54059e1abb0b8e) fix(carousel): declare canonical 7x7 footprint keys
+- 2026-10-04 [c5abe12](https://github.com/Softdown-prog/Ch_blender/commit/c5abe122709d5599e9934ba413f3cfdac457ebaa) ci(carousel): rerun proxy after footprint fix
+- 2026-10-04 [5eafdfe](https://github.com/Softdown-prog/Ch_blender/commit/5eafdfe331da7b33860b79dd6bd5f5183a00e593) fix(carousel): add camera headroom for 5x5 proxy
+- 2026-10-04 [2dff37d](https://github.com/Softdown-prog/Ch_blender/commit/2dff37d8a2b8849dd492e6976830cbf23048b936) fix(camera): add orthographic depth guard for large assets
+- 2026-10-04 [55d89ad](https://github.com/Softdown-prog/Ch_blender/commit/55d89ad2c9f39df31e4aed441e5e3672a58e2b86) fix(carousel): keep 5x5 proxy in front of camera
+- 2026-10-04 [536503c](https://github.com/Softdown-prog/Ch_blender/commit/536503c03de81592cf0207fb96b77aeef38f1ac6) fix(carousel): keep guarded south proxy contract for four-dir bake
+- 2026-10-04 [b024ba9](https://github.com/Softdown-prog/Ch_blender/commit/b024ba9715512c5aa0113c3abd6f98a567bc7beb) fix(carousel): add fast animation proxy wrapper
+- 2026-10-04 [2244577](https://github.com/Softdown-prog/Ch_blender/commit/224457785b00a46757b2a69f8331f1394c8938dd) fix(carousel): add guarded fast primary-mask proxy wrapper
+- 2026-10-04 [165481d](https://github.com/Softdown-prog/Ch_blender/commit/165481db164da55525d670d01d019432ffae95d7) ci(carousel): rerun primary canopy masks with drift fix
+- 2026-10-04 [d75a5ea](https://github.com/Softdown-prog/Ch_blender/commit/d75a5eaf5fd6cea27fde69139bedb7fcf646bc35) ci(carousel): render fresh carousel SOUTH proxy
+- 2026-10-04 [e589bfe](https://github.com/Softdown-prog/Ch_blender/commit/e589bfe053888fd5fc0eb3763547ede26f72d27c) ci(carousel): render 5x5 scale proxy
+- 2026-10-04 [176f792](https://github.com/Softdown-prog/Ch_blender/commit/176f7923471d31d3e25fdd50500415691e1aba9f) ci(carousel): render 5x5 proxy after depth guard
+- 2026-10-04 [2bcd009](https://github.com/Softdown-prog/Ch_blender/commit/2bcd009b07d1605b00626c25b7998618b3d92c52) ci(carousel): render refinement proxy 006
+- 2026-10-04 [c7831b6](https://github.com/Softdown-prog/Ch_blender/commit/c7831b64dbc3aa435e76d445e995528260c9e17f) ci(carousel): render compact 4x4 proxy
+- 2026-10-04 [06bf957](https://github.com/Softdown-prog/Ch_blender/commit/06bf957c73438b7c8ccdfada1b60893cb2dc4387) ci(carousel): render sculpted 4x4 refinement proxy 009
+- 2026-10-04 [be469bd](https://github.com/Softdown-prog/Ch_blender/commit/be469bd239d1243313da590e2ad00588a312b8ec) ci(carousel): render widened canopy refinement proxy 010
+- 2026-10-04 [acf0953](https://github.com/Softdown-prog/Ch_blender/commit/acf0953e3a3e8b3120792851e181eaf6e052ae1c) ci(carousel): render refinement proxy 011
+- 2026-10-04 [a0fb1cb](https://github.com/Softdown-prog/Ch_blender/commit/a0fb1cb7ff1fd2eb5f444db658007704bf7e37fe) ci(props): render soda machine 60px proxy 001
+- 2026-10-04 [f673724](https://github.com/Softdown-prog/Ch_blender/commit/f6737242a4eb5b9113dedbf4d1f992abc951a329) ci(carousel): render closed silhouette proxy 014
+- 2026-10-04 [f8d972a](https://github.com/Softdown-prog/Ch_blender/commit/f8d972a0a7d7074817521916d9efb1541762afc2) ci(carousel): render four canonical directions proxy 015
+- 2026-10-04 [b0f8a6a](https://github.com/Softdown-prog/Ch_blender/commit/b0f8a6a40715ca89f38b796352087a1d4a2946c8) ci(props): render soda machine v2 proxy 001
+- 2026-10-04 [96e9da0](https://github.com/Softdown-prog/Ch_blender/commit/96e9da024727a2e6e77af24b29dd1d22abc66774) ci(carousel): render 48-frame four-direction animation proxy
+- 2026-10-04 [71f8b63](https://github.com/Softdown-prog/Ch_blender/commit/71f8b6322d200d0ef70e543d0eaf62234d091ae5) ci(vegetation): render pink flowering tree proxy 001
+- 2026-10-04 [25f9d38](https://github.com/Softdown-prog/Ch_blender/commit/25f9d38574980e11a4a081813ba0b67bf525d2af) ci(vegetation): render smoother pink flowering tree proxy 002
+- 2026-10-04 [751ea9e](https://github.com/Softdown-prog/Ch_blender/commit/751ea9ee220f42e704729375851a582323178624) ci(vegetation): render pink defined-leaf tree proxy 003
+- 2026-10-04 [91ec065](https://github.com/Softdown-prog/Ch_blender/commit/91ec065a2aff32183da8d6e507aa4d12d4267667) ci(vegetation): render gameplay-scale pink tree proxy 004
+- 2026-10-04 [076734e](https://github.com/Softdown-prog/Ch_blender/commit/076734e5f31c9688920ef459f3779b38c6e0303f) ci(vegetation): render dense pink tree proxy 005
+- 2026-10-04 [a3f18f9](https://github.com/Softdown-prog/Ch_blender/commit/a3f18f9c4e70b6db2ddea9e6dbd8f7e3d7bd3dd9) ci(vegetation): render refined pink tree proxy 006
+- 2026-10-04 [59358d9](https://github.com/Softdown-prog/Ch_blender/commit/59358d94613ade1b8973f954bcd7bc23f868e6d3) ci(vegetation): render pink tree four canonical directions
+- 2026-10-04 [be53d9f](https://github.com/Softdown-prog/Ch_blender/commit/be53d9f83a71c67851126dafd152af3692c006bd) feat(carousel): enable 48-frame ride animation plan
+- 2026-10-04 [24aa33b](https://github.com/Softdown-prog/Ch_blender/commit/24aa33bce92cff37e7785de49a135ab8b7b09c7e) feat(carousel): add guarded 48-frame animation baker
+- 2026-10-04 [8ea90fb](https://github.com/Softdown-prog/Ch_blender/commit/8ea90fb588321c065644262455bc91bf80cd981a) ci(carousel): rerun animation with fast proxy frames
+- 2026-10-04 [116de40](https://github.com/Softdown-prog/Ch_blender/commit/116de40da23a4d5d2fd77cbbd260311b8356e538) ci(carousel): batch animation and primary-mask proxy 003
+- 2026-12-05 [a625397](https://github.com/Softdown-prog/Ch_blender/commit/a62539708d4d5c185b4de23618cc15c3431f657d) feat(mcp): add read-only CH Blender stdio server and protocol tests
+- 2026-12-05 [71ecab5](https://github.com/Softdown-prog/Ch_blender/commit/71ecab56ab68e22add628975b3e92c0bf3cb7bed) ci: prepare tested CH Blender image publication from main
+- 2026-12-05 [5db3ad8](https://github.com/Softdown-prog/Ch_blender/commit/5db3ad87b1a584d4b3945c9cf810173e2981048d) feat(vps): update only the stopped CH Blender worker from verified CI
+- 2026-12-05 [82a7e06](https://github.com/Softdown-prog/Ch_blender/commit/82a7e06b910ca8a242e419c0f3c8747158f7ef4e) feat(terrania): isolate sprite profile and atlas export contract
+- 2026-12-05 [f493c4a](https://github.com/Softdown-prog/Ch_blender/commit/f493c4a6cc279300269098ceba756826c2e60fff) ci(terrania): export verified crab sprite bytes for game handoff
+- 2026-12-05 [242456a](https://github.com/Softdown-prog/Ch_blender/commit/242456aaf9623cd04aee5f3ff1c62f46ddc4d8dd) feat(terrania): model and bake storm serpent directional sprites
+- 2026-12-05 [b901a24](https://github.com/Softdown-prog/Ch_blender/commit/b901a24dee720b0076b8b74d42c87e742198e916) refactor(terrania): unify canonical sprite bake behind explicit validated requests
+- 2026-12-05 [2b22ceb](https://github.com/Softdown-prog/Ch_blender/commit/2b22ceb74e08f2694159053fefea45ef6dd5bbc5) feat(terrania): read-only visual sprite diagnostics and real artifact audit
+- 2026-12-05 [29d76c9](https://github.com/Softdown-prog/Ch_blender/commit/29d76c94cc15cf76b2f41771e046fe675a523028) docs(terrania): require four independently rendered sprite directions in V2
+- 2026-12-05 [212b98d](https://github.com/Softdown-prog/Ch_blender/commit/212b98dabfdf1a823ab1aaa7ce2c3cf8c7b0ddc9) feat(terrania): validate and audit explicit four-view sprite candidates
+- 2026-12-05 [1bb2d11](https://github.com/Softdown-prog/Ch_blender/commit/1bb2d11d30d404751c5f0cec79c5d69d121b6e03) fix(mcp): audit explicit Terrania V2 sprite layouts and provisional budgets
+- 2026-12-05 [8495641](https://github.com/Softdown-prog/Ch_blender/commit/8495641f909c97bfd1288c9890ecd8de74511998) test(terrania): benchmark real V2 sprite loading and renderer in Chromium
+- 2026-12-05 [b82cefb](https://github.com/Softdown-prog/Ch_blender/commit/b82cefbe06c63afe0fb08d130de0a72d7537d6c6) fix(terrania): explicitly apply canonical AgX on preview
+- 2026-12-05 [92a61ec](https://github.com/Softdown-prog/Ch_blender/commit/92a61eca6e5b54ebf19483501bf4f02863af755a) fix(terrania): use one model path for serpent bake
+- 2026-12-05 [1a89f94](https://github.com/Softdown-prog/Ch_blender/commit/1a89f94874b89f0ebd41513f152092a27376a006) fix(queue): preserve 15 invalid historical jobs outside active execution
+- 2026-12-05 [5f1a17a](https://github.com/Softdown-prog/Ch_blender/commit/5f1a17a00edcc55b4b23e721410ba2dc2fce23cd) fix(terrania): measure evaluated instances in geometry preflight
+- 2026-12-05 [4f0a298](https://github.com/Softdown-prog/Ch_blender/commit/4f0a298505c3ccc1595f2f76146fe0873b285c5d) fix(terrania): preserve resolved V2 contract on executor failures
+- 2026-12-05 [049a0e5](https://github.com/Softdown-prog/Ch_blender/commit/049a0e513aba9664b0994fee292039a2c61d04bc) fix(terrania): validate V2 candidate resource evidence before transfer
+- 2026-12-05 [e2b2db1](https://github.com/Softdown-prog/Ch_blender/commit/e2b2db10059eee23f44656e13e8f69daa44c8afe) fix(ci): stop entire isolated Angular capture process group before Playwright
+- 2026-12-05 [63ad52c](https://github.com/Softdown-prog/Ch_blender/commit/63ad52cd03be156d4033e71eed6a54013aaae6e6) feat(terrania): prepare isolated VPS CPU render capacity probe
+- 2026-12-05 [a5c4ee8](https://github.com/Softdown-prog/Ch_blender/commit/a5c4ee8a3ac1ec3427eda401ce689b48aa4e1cf0) ci(terrania): validate bounded CPU render on hosted runner
+- 2026-12-05 [2e271ce](https://github.com/Softdown-prog/Ch_blender/commit/2e271ce31b8fc676ab4de7f2fa6cc36b65fa3244) ci(terrania): render actual coral crab preview with canonical kit
+- 2026-12-05 [59d3cde](https://github.com/Softdown-prog/Ch_blender/commit/59d3cde668bce7274faeabb310db3567bde5c775) ci(terrania): render full coral crab directional candidate sheet
+- 2026-12-05 [f329adc](https://github.com/Softdown-prog/Ch_blender/commit/f329adcec1789e58acf01a1055943c201fffbc34) refactor(queue): categorize 351 jobs and skip relocation-only renders
+- 2026-12-05 [0773b00](https://github.com/Softdown-prog/Ch_blender/commit/0773b0064f169654c02ac774ebd1488aac24c270) feat(terrania): validate geometry and every sampled animation pose
+- 2026-12-06 [2f2d485](https://github.com/Softdown-prog/Ch_blender/commit/2f2d4859d675b8710fa2c723a9d01317d2e5fd70) feat: compare new hero sprites in original and Blender terrain context
+- 2026-12-06 [4b32457](https://github.com/Softdown-prog/Ch_blender/commit/4b324575db29ac22412f847ae9fb756a32a0aa5d) fix:calibrate-west-silhouettes-against-game
+- 2026-12-06 [b90dca8](https://github.com/Softdown-prog/Ch_blender/commit/b90dca894a6d154e1de6c8098a4e39b480bdd63e) fix:guard-west-walk-variation-and-golem-framing
+- 2026-12-06 [c43df6d](https://github.com/Softdown-prog/Ch_blender/commit/c43df6dd412fa882f827560e8f966e9306fe1dbf) fix:match-west-proxy-widths-to-procedural-measurements
+- 2026-12-06 [ad6d0dc](https://github.com/Softdown-prog/Ch_blender/commit/ad6d0dc5c56e42ab66f2e44e06bdce96ba2d7c70) fix:keep-luminous-fissures-visible-and-weather-rock-materials
+- 2026-12-06 [f67d6e6](https://github.com/Softdown-prog/Ch_blender/commit/f67d6e6b9e778abfef5d4c08cd80bb8111d79bc6) fix:give-griffin-feathers-curved-volume
+- 2026-12-06 [b6362c4](https://github.com/Softdown-prog/Ch_blender/commit/b6362c4a98904136d3c11fb93bacfefe080f7b7e) fix:embed-magma-fissures-in-the-crust-surface
+- 2026-12-06 [7c924b2](https://github.com/Softdown-prog/Ch_blender/commit/7c924b253e2506803a6e748f435972c02855f042) fix:keep-surface-cracks-within-tapered-crust
+- 2026-12-06 [37687bc](https://github.com/Softdown-prog/Ch_blender/commit/37687bc2f00702c2951ff13a23e9f092349c7c69) fix(qa): verify exact regional defeat instead of slime counter; isolate giant bake
+- 2026-12-06 [76fe6ed](https://github.com/Softdown-prog/Ch_blender/commit/76fe6ed04e53627e29a19825abc221fcfff8df73) fix: ancora joelhos equinos sem duplicar a origem aplicada
+- 2026-12-06 [0e88902](https://github.com/Softdown-prog/Ch_blender/commit/0e88902f50aee2d1a0591ac89e51aa350640d0e3) fix: seleciona aprovacoes do Oeste apos rebase sem repetir renders
+- 2026-12-06 [2368064](https://github.com/Softdown-prog/Ch_blender/commit/2368064399ad5998b937f6a85e4d37a822862f9f) fix: divide final equino em quatro partes completas e auditadas
+- 2026-12-06 [d82c6e3](https://github.com/Softdown-prog/Ch_blender/commit/d82c6e3a2be7cc05cdf4ef7026d52fd353f66c7b) fix: initialize Blender world explicitly for empty procedural preview scenes
+- 2026-12-06 [263c015](https://github.com/Softdown-prog/Ch_blender/commit/263c015235dd9d93f8e06c357da4874dd92b8c60) fix(terrania): preserve reference sword handedness in all four views
+- 2026-12-06 [e1284a3](https://github.com/Softdown-prog/Ch_blender/commit/e1284a3ae5e7a22d1e8dc963b57688e056a9becd) Fix native terrain export and validate the eight-chunk pilot
+- 2026-12-06 [8a7637c](https://github.com/Softdown-prog/Ch_blender/commit/8a7637c6a01c0247517d7359845b23778b21cad9) feat: capture real terrain painter and render bounded Blender review proxies
+- 2026-12-06 [40e3341](https://github.com/Softdown-prog/Ch_blender/commit/40e33414cb883085b0c56be1c7db74c3bb00dd9d) feat(terrania): paleta viva opcional por material
+- 2026-12-07 [c7f0a97](https://github.com/Softdown-prog/Ch_blender/commit/c7f0a97b835b63929ef21efc649d132d25069d85) terrania: 33 moradores no CH Blender — invólucros, receitas, pedidos V2, lote sequencial e publicação da folha verificada em branch
+- 2026-12-07 [0a28521](https://github.com/Softdown-prog/Ch_blender/commit/0a285214f64d6e9b6dce521d05974f4f8d7975f3) Terrania: piloto de fidelidade 160/256 cores vs RGBA em três sprites reais
+- 2026-12-07 [e1b9935](https://github.com/Softdown-prog/Ch_blender/commit/e1b9935008b1e88ec6ddb4928151b7ff305c8673) fix(test): report missing artifact PNG as invalid source
+
+### A7-forge-2D-
+
+Buscas por forge, audio, operator, procedural, geometry, training, recipe, blender.
+
+- 2026-10-01 [6dde850](https://github.com/Softdown-prog/A7-forge-2D-/commit/6dde8506c993bd4857907492a0c76a8ad45a27a9) Bootstrap one-shot Forge 2D clone
+- 2026-10-01 [ecd77b1](https://github.com/Softdown-prog/A7-forge-2D-/commit/ecd77b12945c9490695c13a7b3c915a3c44f5836) Clone Forge 2D from City Horizon
+- 2026-10-01 [87c77eb](https://github.com/Softdown-prog/A7-forge-2D-/commit/87c77eb4742173ae0de4bed70b8185b1739bbe4a) feat(draw-engine): add continuous geometry and spaced distribution
+- 2026-10-01 [cdd6717](https://github.com/Softdown-prog/A7-forge-2D-/commit/cdd6717b48e34c1cf25547286f9dae8b33523470) art: add deterministic green broadleaf tree recipe
+- 2026-10-01 [911c84a](https://github.com/Softdown-prog/A7-forge-2D-/commit/911c84afc0f8bcbab52b67aea6394bb9e66ce8b5) art: add second structured broadleaf tree recipe
+- 2026-10-01 [511f587](https://github.com/Softdown-prog/A7-forge-2D-/commit/511f587184f02cfa2b058718673b026d4b61cdf1) art: bump green canopy recipe for volumetric broadleaf v4
+- 2026-10-01 [7657557](https://github.com/Softdown-prog/A7-forge-2D-/commit/7657557480c1fc824d269aaf42a191bf1c56d5e0) art: tune green canopy recipe for crisp broadleaf v5
+- 2026-10-02 [cd3ec39](https://github.com/Softdown-prog/A7-forge-2D-/commit/cd3ec398d48ac2f530bb4f5ac5ad435dc5dd5085) feat(draw-engine): add vector path geometry core
+- 2026-10-02 [34122d6](https://github.com/Softdown-prog/A7-forge-2D-/commit/34122d6a53278a546b4bb1e2133b6418a3dd3c74) test(draw-engine): validate vector path geometry
+- 2026-10-02 [d6e5cb5](https://github.com/Softdown-prog/A7-forge-2D-/commit/d6e5cb555d2468b32fd5241ba3b5677f6ebe8de0) ci(draw-engine): validate vector path geometry
+- 2026-10-02 [1762dc4](https://github.com/Softdown-prog/A7-forge-2D-/commit/1762dc44b6ca26eeeeacf3deeb89c2854892ada3) feat(draw-engine): add organic branch geometry v2
+- 2026-10-02 [1dfd51b](https://github.com/Softdown-prog/A7-forge-2D-/commit/1dfd51bd5c4d19a208025c3a811cd03fc8a8e172) feat(draw-engine): integrate branch geometry v2 into plant planner
+- 2026-10-02 [413d71d](https://github.com/Softdown-prog/A7-forge-2D-/commit/413d71d213a851a3fa4b31dec909bf9d837e3a45) test(draw-engine): gate organic branch geometry v2
+- 2026-10-02 [e6f2c46](https://github.com/Softdown-prog/A7-forge-2D-/commit/e6f2c465c5eb3c82654ea4ab40baaf9d96131989) ci(draw-engine): validate branch geometry v2
+- 2026-10-02 [e436453](https://github.com/Softdown-prog/A7-forge-2D-/commit/e4364538b7a99437c310b7e6a6923976ecdcf2fa) feat(draw-engine): dispatch graph v2 field recipes
+- 2026-10-02 [01574c1](https://github.com/Softdown-prog/A7-forge-2D-/commit/01574c1abc92aa2b8f1738289b54208dafa0b3fc) feat(draw-engine): add field-aware tree benchmark recipe
+- 2026-10-03 [af2438d](https://github.com/Softdown-prog/A7-forge-2D-/commit/af2438d2bcd6e9592cb734aa0e69cf703d7df9f2) ci: add Windows self-hosted A7 Forge workflow
+- 2026-10-03 [11adf5b](https://github.com/Softdown-prog/A7-forge-2D-/commit/11adf5b116c6d0cf067acf8f6047213758376871) fix(forge): preserve alpha edges and enforce per-view quality gates
+- 2026-10-03 [6266aea](https://github.com/Softdown-prog/A7-forge-2D-/commit/6266aea4412ce01ceba712b9f128d1e20a38ec37) Improve flowering plant composition against approved yellow ipe reference
+- 2026-10-03 [216de5e](https://github.com/Softdown-prog/A7-forge-2D-/commit/216de5e6f5f4f054bb5b9f70b6ebf0b13bfd95ce) Refine tree bark and canonical roots while preserving graph randomness
+- 2026-10-03 [93ca933](https://github.com/Softdown-prog/A7-forge-2D-/commit/93ca9337bb028c2bc0724359dac7e4458e88105a) Give all 44 gallery families semantic drawings and fix shared scene geometry
+- 2026-10-06 [601ee80](https://github.com/Softdown-prog/A7-forge-2D-/commit/601ee809288c8389de10b6821f126237a7275799) feat: add generic Forge 2D animation packager
+- 2026-10-06 [a1c91b1](https://github.com/Softdown-prog/A7-forge-2D-/commit/a1c91b1ea78c7c3928d0883a5f35c95647004726) docs: explain native Forge 2D animation flow
+- 2026-10-06 [f0cf2dd](https://github.com/Softdown-prog/A7-forge-2D-/commit/f0cf2dd5e566f3f83c2309c8c426c2a8645f983f) Configure A7 Forge 2D Windows self-hosted Actions
+- 2026-10-06 [1b2cd0e](https://github.com/Softdown-prog/A7-forge-2D-/commit/1b2cd0e339828a32b9d04a04a79a50abf1458942) feat: add dense street tree procedural reference recipe
+- 2026-10-06 [8414f83](https://github.com/Softdown-prog/A7-forge-2D-/commit/8414f83b0f1056d976bb5b9356ee4acc24835bf5) examples: add pixel character recipe
+- 2026-10-06 [a131bcc](https://github.com/Softdown-prog/A7-forge-2D-/commit/a131bccdf7a93a654a05418c9c4068d38817ea10) art: add miniature wizard pixel character recipe
+- 2026-10-07 [a574865](https://github.com/Softdown-prog/A7-forge-2D-/commit/a5748653cb5f8404d394258545461ce183f10a60) Add wizard reference pixel character recipe
+- 2026-10-12 [d98503b](https://github.com/Softdown-prog/A7-forge-2D-/commit/d98503bc7679a2826be993970feadf33b037d669) Forge: acabamento localizado guiado por máscara
+- 2026-10-12 [512e375](https://github.com/Softdown-prog/A7-forge-2D-/commit/512e375bf0452dfb497bb51e68e3235a3a60fb78) feat(a7-audio): port CH Audio Lab core and providers from City Horizon
+- 2026-10-12 [2b49b6a](https://github.com/Softdown-prog/A7-forge-2D-/commit/2b49b6a3a1c2d364d0c2f757abd65969edba43d9) feat(a7-audio): port CH Audio Lab core and providers from City Horizon
+- 2026-10-12 [cab08a5](https://github.com/Softdown-prog/A7-forge-2D-/commit/cab08a59356d8d38b64a9b59145f46474a02def8) feat(a7-audio): port CH Audio Lab core and providers from City Horizon
+- 2026-10-12 [d2debe2](https://github.com/Softdown-prog/A7-forge-2D-/commit/d2debe2d6ed6bb5f09c0711fa6ea908a1e5b435e) feat(a7-audio): port CH Audio Lab core and providers from City Horizon
+- 2026-10-12 [152abcc](https://github.com/Softdown-prog/A7-forge-2D-/commit/152abccaf5861158fa61c4b569f234170af6fec3) feat(a7-audio): document isolated pipeline and add automated smoke validation
+- 2026-10-12 [8e5d502](https://github.com/Softdown-prog/A7-forge-2D-/commit/8e5d50224d23cd4391b0157372c47d9386b21542) feat(a7-audio): document isolated pipeline and add automated smoke validation
+- 2026-10-12 [d9a9ca6](https://github.com/Softdown-prog/A7-forge-2D-/commit/d9a9ca691c6c2d6f780bbbecbaca3e581eb8cdfc) feat(a7-audio): document isolated pipeline and add automated smoke validation
+- 2026-10-12 [8551f9b](https://github.com/Softdown-prog/A7-forge-2D-/commit/8551f9b955213ae63967534fcedd4b2ec4b967d0) build(magic-castle): render from game-owned wizard recipe
+- 2026-10-13 [88837d8](https://github.com/Softdown-prog/A7-forge-2D-/commit/88837d8e20e16980b40bd9d124d328cfffe31376) fix(lhs): disable unapproved soda can sound while retaining payment audio
+- 2026-10-13 [167940d](https://github.com/Softdown-prog/A7-forge-2D-/commit/167940d3b91e24e58365d99719799d2be75e98b4) feat(lhs): integrate approved CH Audio Lab mouse click in UI controls
+- 2026-10-13 [637070e](https://github.com/Softdown-prog/A7-forge-2D-/commit/637070e71066e06b0f36d86c88df70d36f8aa359) feat(lhs): central Web Audio mixer for approved clicks, money and soft procedural keyboard
+- 2026-10-13 [5ca79c1](https://github.com/Softdown-prog/A7-forge-2D-/commit/5ca79c1ce0baedbc068f6c96784b8afd37c329f2) test(lhs): validate quieter audio hierarchy and single PC keyboard event
+- 2026-10-13 [9f60f16](https://github.com/Softdown-prog/A7-forge-2D-/commit/9f60f161c2bacd79431f2b28c2ba2f76d606f456) fix(lhs): close relocation result block after audio click refactor
+- 2026-10-13 [943d71f](https://github.com/Softdown-prog/A7-forge-2D-/commit/943d71f092f3f5124c3aa1d5ee465a506e41b992) Create Áudios
+- 2026-10-13 [b712550](https://github.com/Softdown-prog/A7-forge-2D-/commit/b712550b2e6469cd57881c0e76021436cd0e38e9) feat(audio): review clean real keyboard recordings using A7 Audio Lab
+- 2026-10-13 [e69e076](https://github.com/Softdown-prog/A7-forge-2D-/commit/e69e076afcee54d09d54917693cb0e3ff5af4e61) fix(audio): install FFmpeg in recorded keyboard cleanup worker
+- 2026-10-13 [ec5d173](https://github.com/Softdown-prog/A7-forge-2D-/commit/ec5d17351f54faed969fd91171da0180f151c0bd) docs(audio): documentar avaliação e candidatos de teclado tratado
+- 2026-10-13 [b66a198](https://github.com/Softdown-prog/A7-forge-2D-/commit/b66a1989e84ec27fd68c876e1fef772d71c4c1db) feat(lhs): alternate three real keyboard recordings in quiet Tycoon audio mix
+- 2026-10-13 [c9513c4](https://github.com/Softdown-prog/A7-forge-2D-/commit/c9513c4c259c25c8066e834a36a9c32c11aa6555) feat(audio): tratar gravações reais de refrigerante com A7 Audio Lab
+- 2026-10-13 [b788644](https://github.com/Softdown-prog/A7-forge-2D-/commit/b7886440646dd4ce21a34fb3eb6b13f4d19942dc) feat(audio): isolate percussive vending transients for stronger review
+- 2026-10-13 [6b8b442](https://github.com/Softdown-prog/A7-forge-2D-/commit/6b8b4426ecbfb5d9974a5452abac7752a2d91b1f) ci(audio): validate and publish impact-only vending cleanup previews
+- 2026-10-13 [b5cd35b](https://github.com/Softdown-prog/A7-forge-2D-/commit/b5cd35b26a3626bba73bfe78a0832fc05b270c47) test(lhs): model master gain correctly when toggling audio
+- 2026-10-13 [8a6760f](https://github.com/Softdown-prog/A7-forge-2D-/commit/8a6760f9cc307eba58670f8f92dbdb7164c0a7c9) feat(lhs): replace blocky cabinet with procedural snack display and owner tray
+- 2026-10-13 [6df141b](https://github.com/Softdown-prog/A7-forge-2D-/commit/6df141bc1c71f86ba144bef0acd54c2b84111ffe) feat(lhs): shopping panel for expansion, purchased PCs and procedural furnishings
+- 2026-10-13 [d2ea207](https://github.com/Softdown-prog/A7-forge-2D-/commit/d2ea20767991db26a4e5bd91ccf4449705f6ae30) feat(lhs): playable wall construction/demolition, procedural partitions and mobile UI
+- 2026-10-13 [5d6d469](https://github.com/Softdown-prog/A7-forge-2D-/commit/5d6d46924b2963c92c5dec1022d8df54d956b6fa) test(lhs): capture maximum north/east/west build with procedural walls and update construction contract
+- 2026-10-14 [6119311](https://github.com/Softdown-prog/A7-forge-2D-/commit/61193119ce407d3e56e0c46cf8661d5cad4bb6fb) Merge branch 'feat/lhs-cloud-backend' of https://github.com/Softdown-prog/A7-forge-2D- into feat/lhs-cloud-backend
+- 2026-10-15 [f39106b](https://github.com/Softdown-prog/A7-forge-2D-/commit/f39106b0dba7b6ceee8eebd06d55968ccdb99c21) test(lhs): cobrir audio de impressora, chance, mixer, save e vendas reais
+- 2026-10-15 [7987fe8](https://github.com/Softdown-prog/A7-forge-2D-/commit/7987fe8bf35b0419b91fc3f4b248e76a2afdcf7c) fix(lhs): preserve concurrent printer audio and save changes with staff payroll update
+- 2026-10-15 [2b928d2](https://github.com/Softdown-prog/A7-forge-2D-/commit/2b928d2bf4a780ec0182e3a3e8e4b5ff41889895) feat(lhs): adicionar receita V2 suave de impressora procedural
+- 2026-10-16 [897bd2e](https://github.com/Softdown-prog/A7-forge-2D-/commit/897bd2ea2a8048ad4807f103776d00253f1ebcc5) asset(lhs): promover melhor poc tratado do correio via A7 Audio Lab
+- 2026-10-17 [e677590](https://github.com/Softdown-prog/A7-forge-2D-/commit/e677590f0f051f587c528738b2c0923aac149769) feat(lhs): add focused PS1 scene forge video capture using game rendering
+- 2026-10-17 [ffdd481](https://github.com/Softdown-prog/A7-forge-2D-/commit/ffdd48190f7de904cb9e3c503fc884c0ba5c24f3) chore(lhs): expose Scene Forge PS1 video capture command
+- 2026-10-17 [3a06eee](https://github.com/Softdown-prog/A7-forge-2D-/commit/3a06eee6c720bc6afb76134c65a9adba068f3764) feat(lhs): Scene Forge saves seated-controller visual checkpoint alongside MP4
+- 2026-10-17 [77bf1bf](https://github.com/Softdown-prog/A7-forge-2D-/commit/77bf1bfd97fa2048647d62a7ddaaecd9b9604485) ci(lhs): include PS1 controller checkpoint in Scene Forge validation artifact
+- 2026-10-17 [8de0e9c](https://github.com/Softdown-prog/A7-forge-2D-/commit/8de0e9c2b97447f2811f310757d95292d91fa8dd) ci(lhs): regenerate PS1 Scene Forge video when console art changes
+- 2026-10-17 [a5a0b3f](https://github.com/Softdown-prog/A7-forge-2D-/commit/a5a0b3f50e34b79cd08dc8aacdd0633678cb0b58) test(lhs): capture PS1 sitting, gameplay and standing moments with scene forge
+- 2026-10-17 [298b1a0](https://github.com/Softdown-prog/A7-forge-2D-/commit/298b1a0589f7fccf0e90c3067d5fd66ad9d8fbdc) refine(lhs): preview true PS1 chair transitions in Scene Forge
+- 2026-10-17 [4574415](https://github.com/Softdown-prog/A7-forge-2D-/commit/45744159b7caea5826c23d58e36d6b316b76c264) feat(lhs): film actual NPC navigation and session through PS1 Scene Forge
+- 2026-10-17 [1bcd3ef](https://github.com/Softdown-prog/A7-forge-2D-/commit/1bcd3ef7263ffa5d383193e7d35e62400b75b8b5) ci(lhs): gate PS1 Scene Forge videos on actual console lifecycle tests
+- 2026-10-17 [548f69d](https://github.com/Softdown-prog/A7-forge-2D-/commit/548f69d957dd84e898b8317945b686fb12b8ba96) feat(lhs): show corridor partition in two-client Scene Forge video
+- 2026-10-18 [fb90eef](https://github.com/Softdown-prog/A7-forge-2D-/commit/fb90eef3e56a922e592383dccd365df60c4f6435) test(lhs): Scene Forge displays purchased CD visuals during authentic console sessions
+- 2026-10-18 [cf466dc](https://github.com/Softdown-prog/A7-forge-2D-/commit/cf466dcf4fba9c8844589e075750453930b1bf53) test(lhs): Scene Forge displays purchased CD visuals during authentic console sessions
+- 2026-10-18 [2c053ba](https://github.com/Softdown-prog/A7-forge-2D-/commit/2c053ba213586fc6b4409235139a06aa30ec31ea) test(lhs): Scene Forge displays purchased CD visuals during authentic console sessions
+- 2026-10-18 [187b81d](https://github.com/Softdown-prog/A7-forge-2D-/commit/187b81d265320914dbe15ff6620dddfaae390ff0) art(lhs): procedural neon headset with reflective cups, dual headband, animated RGB and articulated mic
+- 2026-10-18 [a6c30f3](https://github.com/Softdown-prog/A7-forge-2D-/commit/a6c30f399eeae55f65677d9105947d662d02b81c) test(lhs): produce no-payment in-game comparison and 6s video of two procedural Cookies items
+- 2026-10-18 [12be531](https://github.com/Softdown-prog/A7-forge-2D-/commit/12be5312139cec9bb1490a09beb886970548413e) ci(lhs): showcase and verify paid-cosmetic procedural artwork without enabling Cookie purchases
+- 2026-10-18 [c3ea5b9](https://github.com/Softdown-prog/A7-forge-2D-/commit/c3ea5b9aa57d40c23ec8bd4ea0b6014c2740df2d) art(lhs): create procedural wall-mounted VIP aquarium with layered glass, animated fish, bubbles and low-cost RGB illumination
+- 2026-10-18 [1324805](https://github.com/Softdown-prog/A7-forge-2D-/commit/1324805cf924962dd3e691e615d2b4fb15bf917e) feat(lhs): create six deterministic procedural PC display animations for game, video, browser, chat, music and editor
+- 2026-10-18 [59439e9](https://github.com/Softdown-prog/A7-forge-2D-/commit/59439e99f9ad9220e69204ae3799d93febbe1d87) ci(lhs): compile, test and film six procedural PC screen activities in CRT and LCD monitors
+- 2026-10-18 [e55d4bc](https://github.com/Softdown-prog/A7-forge-2D-/commit/e55d4bc39c86ebcc0ceeab3b14e637c27142e5b6) test(lhs): protect premium floor and poster entitlements, confirm prices and immutable floor geometry
+- 2026-10-27 [f06595a](https://github.com/Softdown-prog/A7-forge-2D-/commit/f06595abcd223469b1ae5406d69be26735975562) test(lhs): adaptar verificacao de audio ao modulo de feedback
+- 2026-10-27 [4cce3b9](https://github.com/Softdown-prog/A7-forge-2D-/commit/4cce3b96f3dc9ddc8373d9709eb0e63fe308a204) test(lhs): adaptar verificacao de audio ao modulo de feedback
+- 2026-10-27 [695e6c6](https://github.com/Softdown-prog/A7-forge-2D-/commit/695e6c6796f3bf316379dc5d96c7f5fa22b9cfd3) test(lhs): corrigir assercoes de audio do worker pool apos extracao para frameFeedbackPort
+- 2026-10-29 [5e7f11b](https://github.com/Softdown-prog/A7-forge-2D-/commit/5e7f11b656497082fbc60e7599df978f10992334) test(lhs): alinhar testes de audio com coordenador de eventos do frame
+- 2026-10-29 [99fed0f](https://github.com/Softdown-prog/A7-forge-2D-/commit/99fed0fea932c4dcc318c4b67d6a72f24614ccd2) refactor(lhs): separar eventos de audio da inicializacao do jogo
+- 2026-10-29 [58dcdca](https://github.com/Softdown-prog/A7-forge-2D-/commit/58dcdca9ee681f1bb96cbbdb0a424b2fe6ffb08c) refactor(lhs): isolate simulation geometry and remove runtime dependency cycles
+- 2026-10-30 [4193d98](https://github.com/Softdown-prog/A7-forge-2D-/commit/4193d98a417cacb4f0227ae8be08442388cc330b) feat(lhs): base procedural PS2 2006 com cinco cenas próprias
+- 2026-10-30 [18f60e8](https://github.com/Softdown-prog/A7-forge-2D-/commit/18f60e8e4f4fc19282e792efcc18ddaf0bf3255d) test/docs(lhs): validar e capturar protótipo procedural PS2
+- 2026-10-30 [898c488](https://github.com/Softdown-prog/A7-forge-2D-/commit/898c4880864792e955adce96558736493bc5e893) feat(lhs): iniciar PlayStation 2 procedural em 2006 — base e protótipo
+- 2026-10-30 [8ad41e7](https://github.com/Softdown-prog/A7-forge-2D-/commit/8ad41e7e656c4ef61f1ae47d3e2426d8439a1160) feat(lhs): conectar PS2 à loja, administração e cena procedural com dois jogadores
+- 2026-10-30 [4e8fdc1](https://github.com/Softdown-prog/A7-forge-2D-/commit/4e8fdc12dd4b984b989f78bdf0cfe4b5498f7263) feat(lhs): tela Linux procedural e programação offline nas estações
+- 2026-11-01 [566e488](https://github.com/Softdown-prog/A7-forge-2D-/commit/566e4885e4a907229f29222ca877c19a5157f96c) test(lhs-rewrite): diagnose legal-anchor geometry and layout in Chromium
+- 2026-11-05 [626fd6d](https://github.com/Softdown-prog/A7-forge-2D-/commit/626fd6de3c665081f1ecce70462a69d721d59f8e) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [cfd0fb0](https://github.com/Softdown-prog/A7-forge-2D-/commit/cfd0fb082b18d67a47c9c118e70872b1d45f0467) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [10d68d1](https://github.com/Softdown-prog/A7-forge-2D-/commit/10d68d1a99841b29c17d1f8f711bf1febe606dca) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [7905fca](https://github.com/Softdown-prog/A7-forge-2D-/commit/7905fca1ebdf8a2bd67eceb583429a32603832e9) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [f220412](https://github.com/Softdown-prog/A7-forge-2D-/commit/f22041295a12cbd9241f69ba27c6ad9ccb450211) test(ps1): assert all five procedural covers decode in integrated Angular browser
+- 2026-11-05 [a5729a0](https://github.com/Softdown-prog/A7-forge-2D-/commit/a5729a087ca058bdeb0049890ab1b873b6b0c7e8) feat(ps1): gerar capas procedurais originais para os cinco jogos
+- 2026-11-05 [8a18fd5](https://github.com/Softdown-prog/A7-forge-2D-/commit/8a18fd5b1b94bd1eaf3e1743a4324edc99b9bbeb) feat(ps1): paint eight original procedural covers with yearly labels
+- 2026-11-05 [2c939db](https://github.com/Softdown-prog/A7-forge-2D-/commit/2c939db87ab8ea198395facb249a19d25bdb4aa5) fix(test,ps2): accept cached procedural PNG or SVG fallback across test cases
+- 2026-11-05 [afd260a](https://github.com/Softdown-prog/A7-forge-2D-/commit/afd260a888ce3420edd40c20886fcf1afbfd5b90) art(ps2): procedural original 420x560 artwork for ten annual releases from 2006 through 2010
+- 2026-11-07 [64ea220](https://github.com/Softdown-prog/A7-forge-2D-/commit/64ea2208497fd746725d785b94dc93709e3956ed) fix(lhs): validar jogabilidade e preservar reservas LAN de estações
+- 2026-11-08 [bb635cd](https://github.com/Softdown-prog/A7-forge-2D-/commit/bb635cd20d78cde90fbb8d07e4e2331f71cc1506) ci: route LHS audio and historical audits VPS-first [skip ci]
+- 2026-11-08 [7e8d246](https://github.com/Softdown-prog/A7-forge-2D-/commit/7e8d2464c355836f2d6ccb84a2c46e5ba360fbe3) ci: 3 hour job limit, and keep the Pages publish off the VPS runner
+- 2026-11-08 [5b8e8d9](https://github.com/Softdown-prog/A7-forge-2D-/commit/5b8e8d90e9676bc3153ae9c404c7cbeca96cb4fc) feat(lhs): refatoração gráfica do salão e dos personagens
+- 2026-11-08 [be5eb1c](https://github.com/Softdown-prog/A7-forge-2D-/commit/be5eb1cf0008ac8bbe517b2218d38e517c93b3d5) feat(lhs): richer counter for Tony - counter, cashier PC, printer and disc copier
+- 2026-11-10 [1033188](https://github.com/Softdown-prog/A7-forge-2D-/commit/1033188d6ea63177a9fe113269725c01184edd45) fix(lhs): use extracted background painter in real PS1 scene forge
+- 2026-11-10 [51313c8](https://github.com/Softdown-prog/A7-forge-2D-/commit/51313c83f6038dc96abad196549659f2a093f323) fix(lhs): migrate PS1 and PS2 forge scripts to modular room painter
+- 2026-11-10 [bc2e4ef](https://github.com/Softdown-prog/A7-forge-2D-/commit/bc2e4efbfb4f02522ef6ea98980b268ecadec1fa) refactor(lhs): separate rig geometry face details and torso primitives
+- 2026-11-11 [7826151](https://github.com/Softdown-prog/A7-forge-2D-/commit/7826151d1caee02071e4ac0c530a0b617be89e4e) fix(lhs): render extracted counter geometry in real scene capture scripts
+- 2026-11-26 [0bb6fed](https://github.com/Softdown-prog/A7-forge-2D-/commit/0bb6fedad427e7302119a3b8ebb510dd37f1ae6c) fix(lhs): complete Angular cutover and unblock pending validation
+- 2026-12-06 [736b077](https://github.com/Softdown-prog/A7-forge-2D-/commit/736b07794685ca99dd1b6f81fea51bd99d0c2594) docs(lab): auditoria do A7 Forge 2D e arquitetura proposta do Procedural Lab
+- 2026-12-06 [6d5f196](https://github.com/Softdown-prog/A7-forge-2D-/commit/6d5f19653cdb5e41ae5229bab8d975b804728fe2) docs: expand Asset Forge scope using concrete Terrania asset families
+- 2026-12-06 [f6e9ad9](https://github.com/Softdown-prog/A7-forge-2D-/commit/f6e9ad9f4ee22bbbb59917f671f0d3a5303e68c0) docs(lab): auditoria do A7 Forge 2D e arquitetura do Procedural Lab (E0)
+- 2026-12-06 [620c9a9](https://github.com/Softdown-prog/A7-forge-2D-/commit/620c9a9d630c1dfd2fce74e72d880c424c83211c) feat(volume): deterministic procedural materials and soft shadow map
+- 2026-12-06 [2459846](https://github.com/Softdown-prog/A7-forge-2D-/commit/2459846491576f7e9d3a150b42ae3cac685b9b9a) test(volume): cover procedural texture, emission, shadow occlusion and validation
+- 2026-12-06 [39c24a1](https://github.com/Softdown-prog/A7-forge-2D-/commit/39c24a19599c048a53f6191d063b0aaf27ca9209) feat(volume): bind pirate parts and animate procedural walk pilot
+- 2026-12-06 [a3bedd8](https://github.com/Softdown-prog/A7-forge-2D-/commit/a3bedd8259bfef0a57893bf3e919817c896fb7c3) feat(a7): add structured procedural humanoid authoring form and pirate roundtrip tests
+- 2026-12-06 [d7d64e1](https://github.com/Softdown-prog/A7-forge-2D-/commit/d7d64e1281045e3e64b55301371c34753bec29a7) feat(volume): add XYZ rotation and closed tapered tube geometry
+- 2026-12-06 [40bd0f7](https://github.com/Softdown-prog/A7-forge-2D-/commit/40bd0f72eed84b232aa9fced4149315ea64e94a4) feat(pirate): replace flat rib blockouts with curved 3D geometry
+- 2026-12-06 [042e2db](https://github.com/Softdown-prog/A7-forge-2D-/commit/042e2db0e8f953e4a153284786e9cddf09b67647) docs(volume): document new geometry and CPU quality controls
+- 2026-12-06 [c79b558](https://github.com/Softdown-prog/A7-forge-2D-/commit/c79b55802f9ed46d41eac8ebef8e0e10f3464f56) feat(volume): add immutable searchable recipe catalog for real assets
+- 2026-12-06 [882ad8f](https://github.com/Softdown-prog/A7-forge-2D-/commit/882ad8f60dfafa6984b75aedc660045c29f8fa9b) test(volume): cover recipe versions, search, integrity and worker reuse
+- 2026-12-06 [1215ec4](https://github.com/Softdown-prog/A7-forge-2D-/commit/1215ec46d643193aac836a4cfebdc7ab7e116d98) docs: prioritize real asset recipe history over speculative components
+- 2026-12-06 [d2a3a48](https://github.com/Softdown-prog/A7-forge-2D-/commit/d2a3a48a32d7321eb92cb498ddcd9da3204579b1) feat(worker): advertise recipe catalog discovery to agents
+- 2026-12-06 [437a585](https://github.com/Softdown-prog/A7-forge-2D-/commit/437a585ad08cf86fb92838d69a714429d997204c) feat(a7): type volumetric recipe contracts and validate agent JSON at the boundary
+- 2026-12-06 [100fd49](https://github.com/Softdown-prog/A7-forge-2D-/commit/100fd492760b1e67c51c433881bb549af88a2e41) feat(a7): refine pirate recipe with articulated knees, ground support and surface details
+- 2026-12-07 [90fb0b7](https://github.com/Softdown-prog/A7-forge-2D-/commit/90fb0b7941641a74d8c4b2faaef2c4072d6d7ca9) feat(forge): support generic semantic region authoring [skip ci]
+- 2026-12-07 [9b75e2e](https://github.com/Softdown-prog/A7-forge-2D-/commit/9b75e2e93ceaabd8de09482766e6e77a185c309a) test(forge): cover independent multi-head creature rigs [skip ci]
+- 2026-12-07 [0b03eec](https://github.com/Softdown-prog/A7-forge-2D-/commit/0b03eec128dcfc49dd0eaf53d6b98173842c21fa) feat(forge): discover generic authoring and draft articulated Hydra [skip ci]
+- 2026-12-07 [fabf66f](https://github.com/Softdown-prog/A7-forge-2D-/commit/fabf66f124aebc9e44d2ab82f9cc0ab987bfb638) feat(forge): refine Hydra anatomy and generic mesh grounding [skip ci]
+- 2026-12-07 [d117b39](https://github.com/Softdown-prog/A7-forge-2D-/commit/d117b397f812e6168d93b1505ffe91aebda8abac) feat(forge): extract deterministic image reference masks and metrics [skip ci]
+- 2026-12-07 [5a4e5e1](https://github.com/Softdown-prog/A7-forge-2D-/commit/5a4e5e1907bf2fcb72861aab83b6641e5c93a2f6) feat(forge): derive 2D skeletons and persist all Hydra signatures [skip ci]
+- 2026-12-07 [46da434](https://github.com/Softdown-prog/A7-forge-2D-/commit/46da43460ecec893089f010a48dc8e707d77561b) feat(forge): persist detailed reference masks and track explicit landmarks [skip ci]
+- 2026-12-07 [9f2f5da](https://github.com/Softdown-prog/A7-forge-2D-/commit/9f2f5da8d6866e8444ff721188d43fd46bf221ba) feat(forge): track reference landmarks using color and texture [skip ci]
+- 2026-12-07 [5af2b2b](https://github.com/Softdown-prog/A7-forge-2D-/commit/5af2b2b7f8fe192e6336985b634abc1e2900f9da) feat(forge): track all reference actions with bounded recovery; sync main [skip ci]
+- 2026-12-07 [8afc063](https://github.com/Softdown-prog/A7-forge-2D-/commit/8afc063cf87565a00c3a6d75a4a165a5e7f2439d) feat(forge): add bounded similarity matching and explicit reference anchors [skip ci]
+- 2026-12-07 [10fdbc9](https://github.com/Softdown-prog/A7-forge-2D-/commit/10fdbc94047501f602004d89b16f874bad138708) feat(forge): audit explicit anatomical reference graph constraints [skip ci]
+- 2026-12-07 [956c71d](https://github.com/Softdown-prog/A7-forge-2D-/commit/956c71d07d18fd6d2c7e9b492a1a0ef0df1b2a95) feat(forge): refine landmark hypotheses using anatomical graph constraints [skip ci]
+- 2026-12-07 [b98596f](https://github.com/Softdown-prog/A7-forge-2D-/commit/b98596ffd1864fd47e1eb77d4032591ed290e6fc) ci(forge): validate reference extraction workspace
+- 2026-12-07 [dc01bb4](https://github.com/Softdown-prog/A7-forge-2D-/commit/dc01bb4dd1d2246442525de9f4a003ff66a52bbb) test(forge): automate Terrania South reference diagnostic batch
+- 2026-12-07 [4034075](https://github.com/Softdown-prog/A7-forge-2D-/commit/4034075468481fe9c7666776806ef9952d9baf38) CI independente na VPS para A7 Forge (#154)
+- 2026-12-07 [576be02](https://github.com/Softdown-prog/A7-forge-2D-/commit/576be020ea9bde98d9cf145769be2513afd5373c) feat(a7): export depth-resolved procedural slot and material masks
+- 2026-12-07 [7441253](https://github.com/Softdown-prog/A7-forge-2D-/commit/7441253e5ea0e3d12ddb3e9db8d14ede68c45105) feat(a7): export depth-aware procedural region, slot and material masks
+- 2026-12-07 [361f10f](https://github.com/Softdown-prog/A7-forge-2D-/commit/361f10fe45883c7e2f96c8eb486d4e6123895a3f) A7: máscaras procedurais por slot e material
+- 2026-12-07 [f3f1454](https://github.com/Softdown-prog/A7-forge-2D-/commit/f3f1454e56a30658adc07a9c3565bcdc6e8b1b41) A7: máscaras procedurais por região, equipamento e material
+- 2026-12-07 [7a93dbb](https://github.com/Softdown-prog/A7-forge-2D-/commit/7a93dbb4c4e632965d60daf3c5aed4d3481623c3) feat(a7): add independent procedural projectile drawing module and review tests
+- 2026-12-07 [b858a06](https://github.com/Softdown-prog/A7-forge-2D-/commit/b858a06e78a1a4c24a86b90a0bd6a77001449720) feat(a7): add independent procedural area spell drawing module
+- 2026-12-07 [2961295](https://github.com/Softdown-prog/A7-forge-2D-/commit/29612957f3ef4cdfc3defa8b7661f2993ca694a1) feat(a7): add independent procedural sword trail drawing module
+- 2026-12-07 [5c90ec5](https://github.com/Softdown-prog/A7-forge-2D-/commit/5c90ec559c00b59ef8dc76a8bbadbf2ebc142943) Terrania knight: procedural static blockout and six-frame fitting pilot
+- 2026-12-07 [26246b8](https://github.com/Softdown-prog/A7-forge-2D-/commit/26246b80346aa0329cef17227a8163fe92fc6baa) feat(a7): optional weighted skin chains for flexible geometry (#151)
+- 2026-12-07 [d804813](https://github.com/Softdown-prog/A7-forge-2D-/commit/d804813dfc5d111b612af3602d0b07311da9515e) A7: bounded automatic silhouette comparison and geometry proposals
+- 2026-12-07 [be7d097](https://github.com/Softdown-prog/A7-forge-2D-/commit/be7d097cbac48bdd55ba57a476d5fdf850936be4) A7: chained reference fitting with bounded geometry changes
+- 2026-12-07 [b0b329d](https://github.com/Softdown-prog/A7-forge-2D-/commit/b0b329de6bbc5332cc2abafa1761bac0763637bf) feat(reference): audit appearance-based terminal recovery without overriding geometry
+- 2026-12-07 [179abc6](https://github.com/Softdown-prog/A7-forge-2D-/commit/179abc62594035faec4742c017367d35dea96160) feat(a7): declare validated recipe rigs with legacy parity (#151)
+- 2026-12-07 [43b4be3](https://github.com/Softdown-prog/A7-forge-2D-/commit/43b4be3642499e48d69bec28accbc87b0e4d9e70) Terrania wizard: extracted reference, recipe blockout and color masks
+- 2026-12-07 [8e2702d](https://github.com/Softdown-prog/A7-forge-2D-/commit/8e2702d7cc6c2fc45af9871734b744c7421c8656) feat(a7): bounded silhouette comparison and static recipe fitting
+- 2026-12-07 [6f63c93](https://github.com/Softdown-prog/A7-forge-2D-/commit/6f63c93478bfef044c03896ad4f804049c00129a) CH Blender-style asset delivery packages
+- 2026-12-08 [866ddbe](https://github.com/Softdown-prog/A7-forge-2D-/commit/866ddbec1ee63b2a6093270c026cda13620d9bf9) Piloto: primeira sprite do Asset Forge na VPS
+- 2026-12-08 [482f6d1](https://github.com/Softdown-prog/A7-forge-2D-/commit/482f6d17eb0945ca2af6cca53244ca8a89090626) refactor: group Forge tools by responsibility and add agent navigation
+- 2026-12-08 [e7620b7](https://github.com/Softdown-prog/A7-forge-2D-/commit/e7620b767d161ef16caaa41fa69a13a9c0782153) refactor: organizar ferramentas do Asset Forge e criar índice para agentes
+- 2026-12-08 [07f8b83](https://github.com/Softdown-prog/A7-forge-2D-/commit/07f8b8334afe0e38ac8541c14357c4ecd01f2f8b) Add permanent Asset Forge runtime and approved release workflow
+- 2026-12-08 [0a52792](https://github.com/Softdown-prog/A7-forge-2D-/commit/0a5279200f2430b6437d55ed1be7d19f3bde0863) Align disposable service smoke with the Forge probe
+- 2026-12-08 [ea42513](https://github.com/Softdown-prog/A7-forge-2D-/commit/ea425137a933e536e06519ad3a0c4ea94a5ea9e0) Merge PR #199: permanent Asset Forge runtime
+- 2026-12-08 [e85f7bc](https://github.com/Softdown-prog/A7-forge-2D-/commit/e85f7bce187bcae43635a887ccbd71ad5e1b9862) feat(volume): add procedural mineral seams and optional moss shading
+- 2026-12-08 [c6e1290](https://github.com/Softdown-prog/A7-forge-2D-/commit/c6e1290feda84ee28723dc3557f843e88bbd5047) feat(a7): knowledge-guided procedural 2D composition phase 5A
+- 2026-12-08 [bdd8fc2](https://github.com/Softdown-prog/A7-forge-2D-/commit/bdd8fc255bc275e6db29c1a63e8f19a0bb1e8674) feat(a7): refine wizard geometry and add fixed-scale revision review
+- 2026-12-08 [b885717](https://github.com/Softdown-prog/A7-forge-2D-/commit/b8857177db54b147755f29157b92f4f7aeccc4bb) Terrania wizard V02: refined geometry and reusable fixed-scale review
+- 2026-12-08 [7924530](https://github.com/Softdown-prog/A7-forge-2D-/commit/7924530d374167e72fa6b5c4d51b1204f7b7ae0a) feat(geometry): native cylinders and frusta with exact tips, scale and segments (#177)
+- 2026-12-08 [06b3cbd](https://github.com/Softdown-prog/A7-forge-2D-/commit/06b3cbd0f5bec3b55a9d37cfa0754fe2125b2513) feat(geometry): native icospheres and cubic Bezier sweeps with source probes (#177)
+- 2026-12-08 [a927798](https://github.com/Softdown-prog/A7-forge-2D-/commit/a927798f430b65ec211ba10a52b31c72b9c9c889) feat(geometry): native concave planar polygon solidification (#177)
+- 2026-12-08 [817871c](https://github.com/Softdown-prog/A7-forge-2D-/commit/817871cc92aadc6ca63abe7bb4aa359659eb7232) Static decor: reference ingestion, faceted rock geometry and coastal material studies
+- 2026-12-08 [24905dc](https://github.com/Softdown-prog/A7-forge-2D-/commit/24905dc0786660d2a94f0a6aedd31b83820411e6) Merge main into PR #196: retain geometry and R2 documentation
+- 2026-12-09 [d0be933](https://github.com/Softdown-prog/A7-forge-2D-/commit/d0be93376a789437763bb66f80da8226c3ac1834) feat(a7): V4.0 lossless Dataset Forge command bridge with pinned analytic renderer
+- 2026-12-09 [0f7f6ec](https://github.com/Softdown-prog/A7-forge-2D-/commit/0f7f6ecca56523e93855250d28b5be7f514bd38e) feat(a7): V4.1 hash-bound offline primitive inference handoff to Dataset Forge
+- 2026-12-09 [67038bc](https://github.com/Softdown-prog/A7-forge-2D-/commit/67038bc2de28ea19094429ff9cbea6edffb5bd09) feat(a7): V4.2 controlled Portuguese semantic planning for Dataset Forge inference
+- 2026-12-09 [debba28](https://github.com/Softdown-prog/A7-forge-2D-/commit/debba283e09140c1c58efe1a0b838d9337b39df0) feat(a7): V4.3 experimental neural object graph generation through pinned Dataset Forge backend
+- 2026-12-09 [32f7784](https://github.com/Softdown-prog/A7-forge-2D-/commit/32f77840d803d7574086a0fce57f234c92871fba) fix(a7): verify selected Dataset Forge revision after object rendering
+- 2026-12-09 [b7f48f9](https://github.com/Softdown-prog/A7-forge-2D-/commit/b7f48f9677cd4f2ff0859e4ab492ff44fbed6540) feat(a7): semantic-guided procedural composition and installed classifier CI fix
+- 2026-12-09 [9a0e4a9](https://github.com/Softdown-prog/A7-forge-2D-/commit/9a0e4a9502de026ab4ff258fc3ecff7ccfb58e17) feat(a7): native-mask guided procedural primitive authoring with fidelity gates
+- 2026-12-10 [c84efd2](https://github.com/Softdown-prog/A7-forge-2D-/commit/c84efd259391c1a2a52b822c3f4739633e563521) feat(a7): V6.0 canonical Dataset Forge anatomy and appearance inference with raster parity workflow
+- 2026-12-10 [7a7b3ae](https://github.com/Softdown-prog/A7-forge-2D-/commit/7a7b3ae0bfcd7c8d66e72bb887b69d9765217dc5) build(a7): align Pillow 13.0.0 with Dataset Forge and verify shared dependencies
+- 2026-12-10 [00c6be0](https://github.com/Softdown-prog/A7-forge-2D-/commit/00c6be072f7e9ca68a7494a13452a4559a67267d) ci(a7): temporarily switch Asset Forge validation workflows to manual execution
+- 2026-12-10 [f854a1f](https://github.com/Softdown-prog/A7-forge-2D-/commit/f854a1f08a03b43c4f26839aa8bdfe25d03805cf) feat(a7): V5.1 explicit wardrobe and bone-local procedural equipment with raster validation
+- 2026-12-10 [2efda19](https://github.com/Softdown-prog/A7-forge-2D-/commit/2efda19fa0de5d8076442163ec1a18ce88d5803e) feat(a7): V5.3 procedural four-direction skeletal animation with temporal gates
+- 2026-12-10 [55323f1](https://github.com/Softdown-prog/A7-forge-2D-/commit/55323f14e0d823c403bb8f7654aa7d09ef9e719a) feat(terrania): batch archive pixel evidence and candidate comparison with verified procedural baseline
+- 2026-12-10 [5d3a802](https://github.com/Softdown-prog/A7-forge-2D-/commit/5d3a80288f8135d565eae390b1577a4ca32a54f6) feat(a7): V6.4 bounded geometry refinement with unchanged valid baseline
+- 2026-12-10 [5b49016](https://github.com/Softdown-prog/A7-forge-2D-/commit/5b490161122ba10c4bc34c85396c8215b261747c) feat(a7): add CPU silhouette geometry trainers for Dataset V0.8.0
+- 2026-12-10 [2c86111](https://github.com/Softdown-prog/A7-forge-2D-/commit/2c86111e6105311177656b7c1eea856675e7b5f6) feat(a7): compose organic recipes from geometry and surface models with silhouette baseline
+- 2026-12-10 [a1b47f2](https://github.com/Softdown-prog/A7-forge-2D-/commit/a1b47f2281291e05b17333eb0affc635b109f9ba) feat(a7): add CPU primitive silhouette trainer for geometry-first Dataset V0.8.8
+- 2026-12-10 [d31ad9d](https://github.com/Softdown-prog/A7-forge-2D-/commit/d31ad9d86694b600cea244dccb1b33ebf7560730) feat(a7): learn bounded foundation Canvas geometry distributions [skip ci]
+- 2026-12-10 [4848e46](https://github.com/Softdown-prog/A7-forge-2D-/commit/4848e464fab2b0a93d24b7d6c85183cc718e4148) A7: treinador CPU de distribuições de fundamentos geométricos V1
+- 2026-12-10 [d6f3d8e](https://github.com/Softdown-prog/A7-forge-2D-/commit/d6f3d8e94bd76dce2b323f24812fc4af55d8ed8a) feat(geometry): verify official Lote 002 with deterministic Canvas core
+- 2026-12-10 [72d9fab](https://github.com/Softdown-prog/A7-forge-2D-/commit/72d9fab9b746425457bcf55b31cbf4ac8dac6d5a) A7: consolidar verificador Lote 002 e auditoria opcional do treino
+- 2026-12-10 [93922c4](https://github.com/Softdown-prog/A7-forge-2D-/commit/93922c461a36dfaaa1fb0aaba85f4070252cdcf5) feat(a7): verify Lote 004 convex orthographic geometry [skip ci]
+- 2026-12-10 [a43c079](https://github.com/Softdown-prog/A7-forge-2D-/commit/a43c07956e750fdf19a25d888f3f8569ec6e481e) feat(a7): synchronize hierarchical foliage and weathered rock training with Dataset V0.7.8
+- 2026-12-10 [02b0cff](https://github.com/Softdown-prog/A7-forge-2D-/commit/02b0cffb9e88b107babdd7e3a015ef987e005fe9) feat(a7): add resumable CPU organic training campaign with stage receipts [skip ci]
+- 2026-12-10 [395fdfb](https://github.com/Softdown-prog/A7-forge-2D-/commit/395fdfb8bc2d5bd720b108b2b759186002889161) feat(a7): verify official affine and Bezier relation corpus without training [skip ci]
+- 2026-12-10 [bfd0768](https://github.com/Softdown-prog/A7-forge-2D-/commit/bfd07684da7e72ebfa36f345a5be782aef24460c) feat(a7): V7.1 project actual inferred frontal body recipes into four independent views
+- 2026-12-11 [db4defd](https://github.com/Softdown-prog/A7-forge-2D-/commit/db4defdd0508f9dbd7b0c514bc7d5f83463b74ad) feat(ai): introduce explicit Dataset Forge operator and verified authoring receipts
+- 2026-12-11 [c1e6fb1](https://github.com/Softdown-prog/A7-forge-2D-/commit/c1e6fb11c533ba95aed9f89d09307c782fbaae72) A7 Operator V1 — integração de autoria com Dataset Forge
+- 2026-12-11 [0196ac7](https://github.com/Softdown-prog/A7-forge-2D-/commit/0196ac73f53dbccf1379b33c3dbf434f49995297) feat(ai): inspect isolated layer masks through Dataset Forge composition API
+- 2026-12-11 [ec9315f](https://github.com/Softdown-prog/A7-forge-2D-/commit/ec9315f478f39dfc91d78fa643025c42b0267573) feat(ai): prepare operator geometry using existing foundation model
+- 2026-12-11 [76f6d7c](https://github.com/Softdown-prog/A7-forge-2D-/commit/76f6d7ce049443406de6d4d3df6d9fef9dc0eb15) feat(ai): persist bounded operator execution trajectories and failures
+- 2026-12-11 [25370cb](https://github.com/Softdown-prog/A7-forge-2D-/commit/25370cbaf771598cf402b3d94cd85e460f29dc44) feat(ai): audit operator trajectories and candidate artifacts offline
+- 2026-12-11 [7f78e11](https://github.com/Softdown-prog/A7-forge-2D-/commit/7f78e114db67b9446a5462da4b30404015775b56) feat(ai): bind operator review feedback and correction pairs to audited attempts
+- 2026-12-11 [520f80d](https://github.com/Softdown-prog/A7-forge-2D-/commit/520f80df0a245aedce6d18ee734d22f1d2dd8630) feat(ai): compare audited operator corrections against explicit metrics
+- 2026-12-11 [ed9c04d](https://github.com/Softdown-prog/A7-forge-2D-/commit/ed9c04d5b2abee8f89091ab069129eabb1e60f9d) feat(ai): run controlled operator campaign and reviewed training on existing VPS runner
+- 2026-12-11 [2f56df5](https://github.com/Softdown-prog/A7-forge-2D-/commit/2f56df56767563cd519ffeccf07a27df9ff6fa64) feat(ai): add bounded VPS preflight for operator renderer contracts
+- 2026-12-11 [718b5a4](https://github.com/Softdown-prog/A7-forge-2D-/commit/718b5a4ca05961db023fb39ac186c0cd803b9bba) feat(ai): evaluate frozen operator decisions on reserved holdout against baselines
+- 2026-12-11 [f71c013](https://github.com/Softdown-prog/A7-forge-2D-/commit/f71c013f66314308ced65836e6cec6967e8fffa6) fix(ai): align geometry goal contracts and cover full synthetic operator campaign
+- 2026-12-11 [f41fa2c](https://github.com/Softdown-prog/A7-forge-2D-/commit/f41fa2c7340b8a8867674054bee6748451e70802) feat(ai): extend operator relation solver with containment and rectangular edge fitting
+- 2026-12-11 [821320e](https://github.com/Softdown-prog/A7-forge-2D-/commit/821320e3fa395317d18ce8c248d3b22b0d729232) feat(ai): route structured geometry goals to exact or learned authoring
+- 2026-12-11 [3744014](https://github.com/Softdown-prog/A7-forge-2D-/commit/3744014fe06a50fc016c00533f278bdfdb01381d) feat(ai): propose bounded analytic geometry corrections from audited candidate metrics
+- 2026-12-11 [c06cf16](https://github.com/Softdown-prog/A7-forge-2D-/commit/c06cf16dd0fe909402d7266f827f78045683b0a0) feat(ai): add review-gated CPU correction decision training pilot
+- 2026-12-12 [871b907](https://github.com/Softdown-prog/A7-forge-2D-/commit/871b907bf95387550efb633d0a805b4819ba3aea) feat(ai): route operator through graphics studio
+- 2026-12-12 [d9c0f11](https://github.com/Softdown-prog/A7-forge-2D-/commit/d9c0f11b5f8bfedb31be435e79cc12a12b06901f) feat(operator): add read-only toolbox capability discovery with tested contract
+- 2026-12-12 [71bab42](https://github.com/Softdown-prog/A7-forge-2D-/commit/71bab42ece8fffd8f43e11474479c0f4c696aee8) feat(operator): add hash-bound private task workspaces
+- 2026-12-12 [4962604](https://github.com/Softdown-prog/A7-forge-2D-/commit/4962604e60d00dd71d6a2763728f15d41ec480f0) feat(operator): add typed syntax and revision tool adapters
+- 2026-12-12 [d1e2bfe](https://github.com/Softdown-prog/A7-forge-2D-/commit/d1e2bfe26215e5a8bc763aedbc567199bfb54d33) feat(operator): add opt-in Docker supervisor with bounded capture and attempt evidence
+- 2026-12-12 [bc9cdf4](https://github.com/Softdown-prog/A7-forge-2D-/commit/bc9cdf41100ce43703f881a5a85fb2af014f8e5f) feat(operator): serialize task execution and block uncertain attempt history
+- 2026-12-12 [9a5a08a](https://github.com/Softdown-prog/A7-forge-2D-/commit/9a5a08a4eac02c1488b6cb841e1b75f03366f1ed) test(operator): consolidate integrated regression and Codex handoff
+- 2026-12-12 [818c636](https://github.com/Softdown-prog/A7-forge-2D-/commit/818c636ddf500cbd2e585a7983c2106e23bbe5d0) feat(operator): persist authorized task plans and recover verified checks
+- 2026-12-12 [6791935](https://github.com/Softdown-prog/A7-forge-2D-/commit/6791935988c1bdc748de1aee3529998af340b2a1) feat(operator): bind private Python and TypeScript diagnostics to tool receipts
+- 2026-12-12 [2269017](https://github.com/Softdown-prog/A7-forge-2D-/commit/2269017b665a55e84900c92bd4fd9e65251d025f) fix(operator): scope Python diagnostic locations and track language trainers
+- 2026-12-12 [5fa7548](https://github.com/Softdown-prog/A7-forge-2D-/commit/5fa75482141bda22d84f971664f8bc48b10626c7) feat(operator): expose authorized read-only diagnostic context for correction
+- 2026-12-12 [ccddf09](https://github.com/Softdown-prog/A7-forge-2D-/commit/ccddf091fd2e3a0817ee8cc72867aecf00a2ed7c) feat(operator): add conservative Python and TypeScript repair proposal baseline
+- 2026-12-12 [fa112d4](https://github.com/Softdown-prog/A7-forge-2D-/commit/fa112d4d46b5c45edf9d79a7c91fb19539bdb750) feat(operator): stage hash-bound repair candidates with separate authorization
+- 2026-12-12 [f671afd](https://github.com/Softdown-prog/A7-forge-2D-/commit/f671afd86e8cb6b4f4f9e4cfbc448c0e8a886891) feat(operator): materialize authorized repair tree and verify exact content delta
+- 2026-12-13 [633ce7e](https://github.com/Softdown-prog/A7-forge-2D-/commit/633ce7e4b4d36c6b8b3ce54abe823128ffe4ce7b) feat(operator): compare audited repair outcomes with explicit coverage and regression states
+- 2026-12-13 [3c4d543](https://github.com/Softdown-prog/A7-forge-2D-/commit/3c4d543dd2e5324d375606f096159543ca208abb) feat(operator): archive paired repair experiences and independent review statements
+- 2026-12-13 [3bebf8e](https://github.com/Softdown-prog/A7-forge-2D-/commit/3bebf8efbef3c38be43523f7d868bbfaa42da41e) feat(operator): retrieve re-audited repair experiences with conservative review veto
+- 2026-12-13 [a8ef0be](https://github.com/Softdown-prog/A7-forge-2D-/commit/a8ef0be7466d0d4854b3a4549b7071577abbf172) fix(operator): bind repair integration fixture to the correct task workspace
+- 2026-12-13 [1e9afff](https://github.com/Softdown-prog/A7-forge-2D-/commit/1e9afffe302b01f91db3b9ec1707e0e4797a7d30) A7 Operator — ciclo 2.1–2.10: reparo, memória e consolidação
+- 2026-12-13 [97abc5c](https://github.com/Softdown-prog/A7-forge-2D-/commit/97abc5cc0996962b691210775c1f96a015a0722d) fix(operator): require explicit OOM evidence and integrate compiler receipt regressions
+- 2026-12-13 [8611c86](https://github.com/Softdown-prog/A7-forge-2D-/commit/8611c869e3f2a1b8d84ae3057a1a83919064269b) A7 Operator — ciclo 2.11: evidência explícita de OOM e integração de recibos
+- 2026-12-13 [e2455b2](https://github.com/Softdown-prog/A7-forge-2D-/commit/e2455b2f6691dc881fbb186072877d3b3659de84) test(operator): stabilize integrated fixtures and record rootless Docker checks
+- 2026-12-13 [8a2ca07](https://github.com/Softdown-prog/A7-forge-2D-/commit/8a2ca075e75d98e31952f067244028c442c7e5e7) feat(operator): compare repair hypotheses with independent Docker checks and neural baselines
+- 2026-12-13 [2eabe05](https://github.com/Softdown-prog/A7-forge-2D-/commit/2eabe050508cf5ec2e41851e0b55cdb2b90a1411) feat(code-learning): add verified procedural Python/TypeScript dataset pilot and CPU smoke tests
+- 2026-12-13 [e0ddffc](https://github.com/Softdown-prog/A7-forge-2D-/commit/e0ddffc9473e6ac6bb7d4644752290f66a8f6ee0) feat(code-learning): expand procedural dataset with six structural families per language
+- 2026-12-13 [125d69a](https://github.com/Softdown-prog/A7-forge-2D-/commit/125d69af4362c46cd10b623dc41010c4608deba2) feat(code-learning): generate and validate two-file project training samples
+- 2026-12-15 [bb8b6fc](https://github.com/Softdown-prog/A7-forge-2D-/commit/bb8b6fc274d400563ca364afefa3cfe8751dafe8) Adiciona piloto CPU do operador A7 para propostas e revisão de NPCs do CH Blender
+- 2026-12-15 [6d2dff7](https://github.com/Softdown-prog/A7-forge-2D-/commit/6d2dff7c7e056658b57a5ca34cf1951bcb87bebf) A7 em CPU prepara pedidos de NPC e confere resultados do CH Blender
+- 2026-12-16 [b591833](https://github.com/Softdown-prog/A7-forge-2D-/commit/b59183382728676f730a2ae806389d54b6486e18) A7 Code Forge: gerador sintético de datasets JavaScript com validação Node
+- 2026-12-16 [cf04510](https://github.com/Softdown-prog/A7-forge-2D-/commit/cf04510963eb0112d6735a575749af3d4c7f0eb7) A7 Code Forge: gerador de datasets C17 com GCC e oráculos de comportamento
+- 2026-12-16 [89ea88b](https://github.com/Softdown-prog/A7-forge-2D-/commit/89ea88b050c3686c3ce293ce671be6336cfc6cf0) Integra Pascal e Object Pascal ao A7 Code Forge com validação FPC [skip ci]
+- 2026-12-16 [2af3de2](https://github.com/Softdown-prog/A7-forge-2D-/commit/2af3de24b1855f7b4b7fe9d49dc03018ef6ec33e) Adiciona geradores Bash e PowerShell ao A7 Code Forge [skip ci]
+- 2026-12-16 [6a8c123](https://github.com/Softdown-prog/A7-forge-2D-/commit/6a8c123ca7cca87070879e8ee1cc19c4db13f2f9) feat(dataset-forge): add Lua 5.4 synthetic profile [skip ci]
+- 2026-12-16 [e4cc9af](https://github.com/Softdown-prog/A7-forge-2D-/commit/e4cc9af094510d387cf8b28740ef952e08dbb6b2) feat(dataset-forge): add HTML and CSS synthetic profiles [skip ci]
+- 2026-12-16 [5640ec6](https://github.com/Softdown-prog/A7-forge-2D-/commit/5640ec646bc6d1330429af9c0c345870ebceb23e) feat(dataset-forge): add Swift and x86-64 Assembly profiles [skip ci]
+- 2026-12-16 [bdac97e](https://github.com/Softdown-prog/A7-forge-2D-/commit/bdac97ef64d10b7bd82ccf0da6751c807e10d459) feat(a7): integrate pinned Forge batches with NumPy trainer [skip ci]
+- 2026-12-16 [368794b](https://github.com/Softdown-prog/A7-forge-2D-/commit/368794bfb66a900757b91879e72efb6f425136e3) feat(a7): train causal NumPy LM on pinned Forge batches [skip ci]
+- 2026-12-16 [708d9a7](https://github.com/Softdown-prog/A7-forge-2D-/commit/708d9a7dd82c409f3ebd437c082cbe7148bd6d41) A7 fase 8 — treino generativo NumPy com Dataset Forge [skip ci]
+- 2026-12-16 [a7c92cf](https://github.com/Softdown-prog/A7-forge-2D-/commit/a7c92cf4285d505831d7c17a58a2e366910b9789) A7 fase 9 — inferência generativa NumPy e diálogo experimental [skip ci]
+- 2026-12-16 [a5c38fd](https://github.com/Softdown-prog/A7-forge-2D-/commit/a5c38fd06ec99f48337ded20b89e9a72fb0edc76) feat(a7): expand STEM curriculum with calculus, physics and procedural geometry [skip ci]
+- 2026-12-16 [8572cfa](https://github.com/Softdown-prog/A7-forge-2D-/commit/8572cfacae605d55264af4f80905936ebe2cb834) feat(a7): phase 13A learning absorption probe and training readiness [skip ci]
+- 2026-12-17 [594966f](https://github.com/Softdown-prog/A7-forge-2D-/commit/594966f0db3ca58c0f8b371bd60065e33315999a) feat(a7): widen Transformer to 2M parameters and resume training in one command [skip ci]
+- 2026-12-18 [7bbb881](https://github.com/Softdown-prog/A7-forge-2D-/commit/7bbb88132024940fab8419b4095732b8dc10ba23) feat: persist bounded A7 training pilots with systemd queue and recovery
+
+### a7-forge-2d
+
+Buscas por forge, recipe, draw, animation, plant e registro de sincronização.
+
+- 2026-10-14 [c0bcc15](https://github.com/Softdown-prog/a7-forge-2d/commit/c0bcc15aa96ccd770d061388aaf84b503f383c94) ci(lhs): sincronizar automaticamente site do A7 Forge para repositório Pages
+- 2026-12-04 [c31496c](https://github.com/Softdown-prog/a7-forge-2d/commit/c31496c708f90e1445da271ba77bfc9cb8ea5d70) sync(lhs): publicar main 107c5b30354e
+
+### Lan-House-Simulator
+
+Buscas por audio, sound, procedural.
+
+- 2026-10-12 [587b926](https://github.com/Softdown-prog/Lan-House-Simulator/commit/587b926ec39124f55019e5a6e79897f6655b6a2e) feat(lhs): reuse approved City Horizon cash register sound on confirmed payments
+- 2026-10-13 [2069132](https://github.com/Softdown-prog/Lan-House-Simulator/commit/2069132a42dbb01bc750dd4a2973ada392a4d71e) fix(lhs): disable unapproved soda can sound while retaining payment audio
+- 2026-10-13 [10816d2](https://github.com/Softdown-prog/Lan-House-Simulator/commit/10816d223111253081c25fff620bfba1e8ee344c) feat(lhs): integrate approved CH Audio Lab mouse click in UI controls
+- 2026-10-13 [6bf07ef](https://github.com/Softdown-prog/Lan-House-Simulator/commit/6bf07ef3deddb8c9a6940efee0f7ff602fcfbed0) feat(lhs): central Web Audio mixer for approved clicks, money and soft procedural keyboard
+- 2026-10-13 [789486c](https://github.com/Softdown-prog/Lan-House-Simulator/commit/789486c7eaee60613b3af9521dfb4c8c34c51d59) test(lhs): validate quieter audio hierarchy and single PC keyboard event
+- 2026-10-13 [007e734](https://github.com/Softdown-prog/Lan-House-Simulator/commit/007e7344d60ea09afedc515e364cfbe9285336b4) fix(lhs): close relocation result block after audio click refactor
+- 2026-10-13 [2163927](https://github.com/Softdown-prog/Lan-House-Simulator/commit/21639271fff04482b8d3391667c0b1824b3be43f) Create Áudios
+- 2026-10-13 [3e6dcd1](https://github.com/Softdown-prog/Lan-House-Simulator/commit/3e6dcd1aea1299a9cd03d6fddf1087dd9a79f6d7) docs(audio): documentar avaliação e candidatos de teclado tratado
+- 2026-10-13 [2753ecb](https://github.com/Softdown-prog/Lan-House-Simulator/commit/2753ecba0b4a05210552d755cd2648e1f490b62b) feat(lhs): alternate three real keyboard recordings in quiet Tycoon audio mix
+- 2026-10-13 [afdf8db](https://github.com/Softdown-prog/Lan-House-Simulator/commit/afdf8dbe479dbbe2c8b188238b4f41e31f0c82d6) feat(audio): tratar gravações reais de refrigerante com A7 Audio Lab
+- 2026-10-13 [c8b0288](https://github.com/Softdown-prog/Lan-House-Simulator/commit/c8b02886ea4a1bfa3ba5ecbdb6c58f7e5cdfd3ca) test(lhs): model master gain correctly when toggling audio
+- 2026-10-13 [91396e0](https://github.com/Softdown-prog/Lan-House-Simulator/commit/91396e0d2aaa596a9f5d7d7e7901e2c458047edf) feat(lhs): precise unified UI/payment sound triggers and session-keyboard playback
+- 2026-10-13 [6d2f791](https://github.com/Softdown-prog/Lan-House-Simulator/commit/6d2f7914d60bddec27428f604c795404dfac3dcb) refactor(lhs): preload original sound assets, unify Canvas taps and document SFX mix
+- 2026-10-13 [1a1fd1d](https://github.com/Softdown-prog/Lan-House-Simulator/commit/1a1fd1d36a503858c3e07056624afd50982cebf4) feat(lhs): trigger occasional soda sound only on actual soda sales
+- 2026-10-13 [06b00c6](https://github.com/Softdown-prog/Lan-House-Simulator/commit/06b00c6d186425deb1b33f6c2d28cfadf8b40e89) test(lhs): occasional soda sound cadence and ducked volume
+- 2026-10-13 [39f8a7a](https://github.com/Softdown-prog/Lan-House-Simulator/commit/39f8a7abaa43eae5ba224ba95092bbcab4edee09) feat(lhs): replace blocky cabinet with procedural snack display and owner tray
+- 2026-10-13 [0ce821c](https://github.com/Softdown-prog/Lan-House-Simulator/commit/0ce821c90d7a6dbcd13467ae6fa82f8769f8b0a4) feat(lhs): shopping panel for expansion, purchased PCs and procedural furnishings
+- 2026-10-13 [d2ef25a](https://github.com/Softdown-prog/Lan-House-Simulator/commit/d2ef25a6718fef1a6b102315ae8d3925668f5eee) feat(lhs): playable wall construction/demolition, procedural partitions and mobile UI
+- 2026-10-13 [fe9624f](https://github.com/Softdown-prog/Lan-House-Simulator/commit/fe9624fa143cbc3ab4f2de831c7422ede84ed8b1) test(lhs): capture maximum north/east/west build with procedural walls and update construction contract
+- 2026-10-14 [d9dc52a](https://github.com/Softdown-prog/Lan-House-Simulator/commit/d9dc52a3b25e73e21efa75eacf7f25ecdb33775b) assets(lhs): publish occasional cleaned soda sounds
+- 2026-10-15 [14b7799](https://github.com/Softdown-prog/Lan-House-Simulator/commit/14b7799e37f4650e92ef1e29a6e58992bb50166b) test(lhs): cobrir audio de impressora, chance, mixer, save e vendas reais
+- 2026-10-15 [6e2e43f](https://github.com/Softdown-prog/Lan-House-Simulator/commit/6e2e43f31fcc790553dde644e9418f3772c4a27b) fix(lhs): preserve concurrent printer audio and save changes with staff payroll update
+- 2026-10-15 [5c52195](https://github.com/Softdown-prog/Lan-House-Simulator/commit/5c52195b4fd3e69ea0854414a62a648a710465d8) feat(lhs): adicionar receita V2 suave de impressora procedural
+- 2026-10-16 [35e8557](https://github.com/Softdown-prog/Lan-House-Simulator/commit/35e8557d6bed951a8707cce6dc6272676798ed39) asset(lhs): promover melhor poc tratado do correio via A7 Audio Lab
+- 2026-10-16 [f59afa4](https://github.com/Softdown-prog/Lan-House-Simulator/commit/f59afa4c7955febaec5b64438726d808aa0f0365) fix(lhs): preserve concurrent original mail notification sound integration
+- 2026-10-18 [bfebf75](https://github.com/Softdown-prog/Lan-House-Simulator/commit/bfebf75bdf21175bd2d7072e71c44d871a551b64) art(lhs): procedural neon headset with reflective cups, dual headband, animated RGB and articulated mic
+- 2026-10-18 [ead1af0](https://github.com/Softdown-prog/Lan-House-Simulator/commit/ead1af0d6f909e18ae0cfd0fc036d7c57c05b6b4) test(lhs): produce no-payment in-game comparison and 6s video of two procedural Cookies items
+- 2026-10-18 [95d812e](https://github.com/Softdown-prog/Lan-House-Simulator/commit/95d812e50fd69dd5a10c6e0b2b45a6eb6edeed19) art(lhs): create procedural wall-mounted VIP aquarium with layered glass, animated fish, bubbles and low-cost RGB illumination
+- 2026-10-18 [b973f4c](https://github.com/Softdown-prog/Lan-House-Simulator/commit/b973f4c7aef1ee2deb1503e47b3a796f231f413d) feat(lhs): create six deterministic procedural PC display animations for game, video, browser, chat, music and editor
+- 2026-10-27 [87d8bfe](https://github.com/Softdown-prog/Lan-House-Simulator/commit/87d8bfec652872bd8027fc119248c4bc517ac1c1) test(lhs): adaptar verificacao de audio ao modulo de feedback
+- 2026-10-27 [90a04cd](https://github.com/Softdown-prog/Lan-House-Simulator/commit/90a04cd2498f40e6bde2cd76238387cd4649b5f8) test(lhs): adaptar verificacao de audio ao modulo de feedback
+- 2026-10-27 [16a0fdc](https://github.com/Softdown-prog/Lan-House-Simulator/commit/16a0fdc9be8d8b4ccd9cf7313f087c5d5afe6f11) test(lhs): corrigir assercoes de audio do worker pool apos extracao para frameFeedbackPort
+- 2026-10-29 [e73bd2b](https://github.com/Softdown-prog/Lan-House-Simulator/commit/e73bd2b64de2e596ce569e2ecb49f3f1916c59cc) test(lhs): alinhar testes de audio com coordenador de eventos do frame
+- 2026-10-29 [776b6be](https://github.com/Softdown-prog/Lan-House-Simulator/commit/776b6be90900c1f7e63004327e9fb268f11613ff) refactor(lhs): separar eventos de audio da inicializacao do jogo
+- 2026-10-30 [a3e0a7b](https://github.com/Softdown-prog/Lan-House-Simulator/commit/a3e0a7be2bc36d0e36ddb88d72a9dd918c742dee) feat(lhs): base procedural PS2 2006 com cinco cenas próprias
+- 2026-10-30 [c6b03f6](https://github.com/Softdown-prog/Lan-House-Simulator/commit/c6b03f673c7cbea19465ec8dafcab7181262f0f9) test/docs(lhs): validar e capturar protótipo procedural PS2
+- 2026-10-30 [80ec194](https://github.com/Softdown-prog/Lan-House-Simulator/commit/80ec1948f58732f1e96b9a323ff9a30b04ed1db6) feat(lhs): iniciar PlayStation 2 procedural em 2006 — base e protótipo
+- 2026-10-30 [baeab8a](https://github.com/Softdown-prog/Lan-House-Simulator/commit/baeab8a198ff19ba415be6022677f7edd4966fe1) feat(lhs): conectar PS2 à loja, administração e cena procedural com dois jogadores
+- 2026-10-30 [b1e7983](https://github.com/Softdown-prog/Lan-House-Simulator/commit/b1e798303e64f17cb03e4c1cd5e6939deaeeb715) feat(lhs): tela Linux procedural e programação offline nas estações
+- 2026-10-31 [12791fa](https://github.com/Softdown-prog/Lan-House-Simulator/commit/12791fa6572ff95b523f1fdcae56d862b801c0d6) test(lhs-angular): exercise native admin, sound and save-file roundtrip in real game
+- 2026-11-01 [4905324](https://github.com/Softdown-prog/Lan-House-Simulator/commit/49053243c004a355a5d9ab1260b6bf47b1112409) feat(lhs-angular): build native Angular local save and sound data controls
+- 2026-11-01 [b51b2a0](https://github.com/Softdown-prog/Lan-House-Simulator/commit/b51b2a0994312cb0b660fc30ac4db7e0a7084f57) test(lhs-angular): wait for native dialog close handler before checking sound deletion
+- 2026-11-05 [04f4c9b](https://github.com/Softdown-prog/Lan-House-Simulator/commit/04f4c9bf9bb1c19664aece05a875a69f8e027444) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [fd35753](https://github.com/Softdown-prog/Lan-House-Simulator/commit/fd35753a721f2cf058548756ba2d036b16e7f84b) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [05d2c1b](https://github.com/Softdown-prog/Lan-House-Simulator/commit/05d2c1b56d735cf20cf7a22f8c22f645cfd33520) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [d7dde72](https://github.com/Softdown-prog/Lan-House-Simulator/commit/d7dde72bee8a5d40c7b46f1fa15d18ecb17b8d8e) feat(ps1): show procedural covers in Angular and native CD cards
+- 2026-11-05 [276a97c](https://github.com/Softdown-prog/Lan-House-Simulator/commit/276a97cc3885cecde2ffc27cb302215afbac395e) test(ps1): assert all five procedural covers decode in integrated Angular browser
+- 2026-11-05 [f5fe702](https://github.com/Softdown-prog/Lan-House-Simulator/commit/f5fe702faf71a964c56df2e41b802737fab54aa2) feat(ps1): gerar capas procedurais originais para os cinco jogos
+- 2026-11-05 [d4297e1](https://github.com/Softdown-prog/Lan-House-Simulator/commit/d4297e1324755136d376803d7f2ae1a08fcae127) feat(ps1): paint eight original procedural covers with yearly labels
+- 2026-11-05 [eb7f84d](https://github.com/Softdown-prog/Lan-House-Simulator/commit/eb7f84d9c8e3b5b70ad8815587bf325caf9b857b) fix(test,ps2): accept cached procedural PNG or SVG fallback across test cases
+- 2026-11-05 [7ae3579](https://github.com/Softdown-prog/Lan-House-Simulator/commit/7ae35798b4c8e3b88f505cd417ee1601f9117067) art(ps2): procedural original 420x560 artwork for ten annual releases from 2006 through 2010
+- 2026-11-07 [2e31ca1](https://github.com/Softdown-prog/Lan-House-Simulator/commit/2e31ca16646b56dc618bf7740bde1f484560f053) fix(lhs): validar jogabilidade e preservar reservas LAN de estações
+- 2026-11-08 [63300cc](https://github.com/Softdown-prog/Lan-House-Simulator/commit/63300cc13d9a127d1d0899b0f119a885f3264423) feat(lhs): refatoração gráfica do salão e dos personagens
+- 2026-11-08 [988418b](https://github.com/Softdown-prog/Lan-House-Simulator/commit/988418bd4265db1f3935fb7aa93f39c721bf020c) feat(lhs): richer counter for Tony - counter, cashier PC, printer and disc copier
+- 2026-11-26 [e3fec55](https://github.com/Softdown-prog/Lan-House-Simulator/commit/e3fec552e98c1533efadfbf8a911f47ea4ec35b0) fix(lhs): complete Angular cutover and unblock pending validation
+
+### Terrania
+
+Buscas por blender, sprite, procedural.
+
+- 2026-10-29 [7aedc09](https://github.com/Softdown-prog/Terrania/commit/7aedc099cb1debadb0d730bf8b1c0998bfa80924) feat: iniciar Terrania Origins com Canvas 2D procedural e multiplayer experimental
+- 2026-10-29 [d69dbd9](https://github.com/Softdown-prog/Terrania/commit/d69dbd9839f8569937f9a63321cdd85418e1f826) feat: Terrania alfa 0.3 — site, mundo, movimento, combate e câmera
+- 2026-10-29 [912d215](https://github.com/Softdown-prog/Terrania/commit/912d215f4726db41d6c3be9c661ce083c21b4e5b) feat(game): add first interactive NPC Aela and mission dialogue
+- 2026-10-30 [1c6dd59](https://github.com/Softdown-prog/Terrania/commit/1c6dd59a8ff7433d1fb54a6dd962be3b4b53f5f8) feat(rpg): bolsa offline, loot coletável e poções de cura da Aela (#13)
+- 2026-10-30 [686d00a](https://github.com/Softdown-prog/Terrania/commit/686d00adb9b732bc2fef42deff81154cc7405922) feat(phaser): instalar Phaser 4 e laboratório procedural isolado (#14)
+- 2026-11-07 [fc4d579](https://github.com/Softdown-prog/Terrania/commit/fc4d579df6c0e856d0059a36609986cb46ff90f5) wip(render): procedural graphics and character animation improvements
+- 2026-11-07 [50d42e9](https://github.com/Softdown-prog/Terrania/commit/50d42e98d6471445e4a6296cba032f0626a2f450) wip(render): procedural graphics and character animation improvements
+- 2026-11-07 [099975e](https://github.com/Softdown-prog/Terrania/commit/099975ef63d48b6872b3994e86a822199c81172c) WIP: integrar gráficos procedurais e animações recuperados
+- 2026-11-07 [6b12595](https://github.com/Softdown-prog/Terrania/commit/6b125951f31caff24d94348f495f53d56f52666a) feat(inventory): derive item grid from live inventory and reuse procedural hero renderer
+- 2026-11-07 [62f7157](https://github.com/Softdown-prog/Terrania/commit/62f715781f05d0aad61c9375944e98eaf76a8196) test(inventory): browser covers touch gear comparison, equip, procedural avatar and food selection
+- 2026-11-07 [0bfef2d](https://github.com/Softdown-prog/Terrania/commit/0bfef2d10b0e683fae8691bafe77f1263b344762) test(render): track animated boots of the current procedural knight
+- 2026-11-07 [e069fb9](https://github.com/Softdown-prog/Terrania/commit/e069fb92eb22d22dbb822b576767429c1b21498b) test(render): track animated boots of the current procedural knight
+- 2026-11-07 [9b18703](https://github.com/Softdown-prog/Terrania/commit/9b187038b739ca516ec6d7583151778767f717fa) feat(inventory): mochila mobile e armaria do Cavaleiro com prévia procedural
+- 2026-11-07 [b84e7b0](https://github.com/Softdown-prog/Terrania/commit/b84e7b00540d5526a28158648fb2008e5362b02b) feat(knight): equipamento visível no herói procedural e no multiplayer
+- 2026-11-08 [4719516](https://github.com/Softdown-prog/Terrania/commit/47195165dbeef3ae98eedb9a94c24bc8220a94ca) fix(art): ampliar sprite para evitar corte do topo do farol
+- 2026-11-08 [6a55021](https://github.com/Softdown-prog/Terrania/commit/6a5502122e848be0d7d64b85a6697705141a4ecb) feat(art): renderizar dez montarias, cavalo fugitivo e cercado sem sprites externos
+- 2026-11-08 [271f7ff](https://github.com/Softdown-prog/Terrania/commit/271f7ff17c078a356c5d3614e19c0084a3ff5f09) feat(minimap): show authoritative world position on compact procedural map
+- 2026-11-08 [53279c9](https://github.com/Softdown-prog/Terrania/commit/53279c9a096c6456e8cfb949f20723a1754a5d56) feat(online): patrulha QA-BOT-001 em regiões reais e minimapa procedural
+- 2026-11-08 [4f02a77](https://github.com/Softdown-prog/Terrania/commit/4f02a7747c5a2feb97b06c1956d8e5a5f0501455) test(knight): restore procedural sword visual regression in inventory preview
+- 2026-11-08 [4577d2e](https://github.com/Softdown-prog/Terrania/commit/4577d2e7e9b8ac85aeca0c66c1b557e6f3296d8c) feat(world): survey true procedural sectors and atlas scales
+- 2026-11-08 [c8c0e5d](https://github.com/Softdown-prog/Terrania/commit/c8c0e5dd9e79d112509ed74c8dae41e972ca7bc7) feat(atlas): use world palette and procedural cartography with cached terrain
+- 2026-11-08 [3ff8189](https://github.com/Softdown-prog/Terrania/commit/3ff8189688b73b25fca1f14be89fad954fb7d894) feat(art): elevar marcos regionais ao acabamento procedural do cenário
+- 2026-11-08 [9cb37b5](https://github.com/Softdown-prog/Terrania/commit/9cb37b50130ccea50a39ce0edb4edd880bfad1b5) feat(art): equalizar acabamento procedural dos marcos com o padrão do Terrania
+- 2026-11-08 [a6b0e4a](https://github.com/Softdown-prog/Terrania/commit/a6b0e4aeb50e8ca748b5611b2ea72fa3e74448d8) feat(qualidade): contrato de arte procedural com portão automático; corrige barra de vida do slime
+- 2026-11-08 [85eabf5](https://github.com/Softdown-prog/Terrania/commit/85eabf59a507d5dedabcb9842a7c4b8365d61640) merge(main): adaptar cavernas ao novo contrato de arte procedural e registrar entradas
+- 2026-11-08 [b05f939](https://github.com/Softdown-prog/Terrania/commit/b05f93930cc07f8c279b6f88a58fa43f7b4f2ee2) feat(art): draw ten distinct monsters procedurally with animated materials and silhouettes
+- 2026-11-08 [4cf4636](https://github.com/Softdown-prog/Terrania/commit/4cf4636b1a92986af1e41b99b3d4a7a1117675dc) feat(art): replace the slime silhouette with actual procedural regional monsters outdoors
+- 2026-11-08 [f8d5aa2](https://github.com/Softdown-prog/Terrania/commit/f8d5aa24098eed234e90fe6dbd817efd87b7b75b) test(art): audit all ten procedural monsters through existing artwork contract
+- 2026-11-08 [0bbbf1f](https://github.com/Softdown-prog/Terrania/commit/0bbbf1f8f7e5992c222702f43f4b8a3125af731a) Feat/procedural regional bestiary 20261108
+- 2026-11-08 [8e9e489](https://github.com/Softdown-prog/Terrania/commit/8e9e489adaf840f5b6430218b6c67cf4b06fea80) docs: catalog procedural species and their corresponding regions
+- 2026-11-08 [777db46](https://github.com/Softdown-prog/Terrania/commit/777db462cae28e5b55cae04dcb699dafba068efd) feat(art): paint second wave of ten monsters procedurally using layered Canvas geometry
+- 2026-11-08 [24f7ccf](https://github.com/Softdown-prog/Terrania/commit/24f7ccf0700f02932541980b748506a45912c699) feat(art): add reusable procedural mineral/material backpack icon
+- 2026-11-08 [75b8f9a](https://github.com/Softdown-prog/Terrania/commit/75b8f9a94b3e7fc1230598e2006be110332a60ce) feat(art): procedural silhouettes for ten small Southern desert enemies
+- 2026-11-08 [c699870](https://github.com/Softdown-prog/Terrania/commit/c699870865d83d3e4268b86a7c79ffe600837480) feat(art): route new South-tier actors through canonical procedural creature renderer
+- 2026-11-08 [31151a9](https://github.com/Softdown-prog/Terrania/commit/31151a9cca930f7bdf4806b1437e065eb2a33c8c) test(art): register all ten Southern common drawings in procedural quality contract
+- 2026-11-08 [d21e150](https://github.com/Softdown-prog/Terrania/commit/d21e150300e98638ac27f716a4f854918be955c3) docs(architecture): include third procedural renderer
+- 2026-11-08 [2e0782d](https://github.com/Softdown-prog/Terrania/commit/2e0782da92776dab7472a13e4465b453939048a2) feat(art): draw ten unique knight blades and elemental attack arcs procedurally
+- 2026-11-08 [23bf680](https://github.com/Softdown-prog/Terrania/commit/23bf6801e6779defc174009d8d9eb7cd74a4b80c) feat(hero): replace legacy two-sword painter with ten-tier procedural sword meshes and attack trails
+- 2026-11-08 [590e7cd](https://github.com/Softdown-prog/Terrania/commit/590e7cd6ce90812e08e24661a0d6c734c01edb66) test(knight): assert ten level gates, all combat statuses, chained lightning and ten procedural meshes
+- 2026-11-08 [9dec630](https://github.com/Softdown-prog/Terrania/commit/9dec630d328d4bc3a476a2a1244572c283f2746a) test(browser): verify new level-10 iron purchase, ten-tier inventory and real procedural sword preview
+- 2026-11-08 [fb14996](https://github.com/Softdown-prog/Terrania/commit/fb1499649748933cc0c6e14df1ac4fd185c6972a) test(browser): verify new level-10 iron purchase, ten-tier inventory and real procedural sword preview
+- 2026-11-08 [08c929b](https://github.com/Softdown-prog/Terrania/commit/08c929b673332b3a6605b7b332d08467171eeea7) feat: bestiário procedural com 10 criaturas regionais e encontros em cavernas
+- 2026-11-08 [bc56677](https://github.com/Softdown-prog/Terrania/commit/bc566778703033b0e3ae8f7cc9e05dc87963a5db) feat: dez novos monstros procedurais (bestiário regional 11–20)
+- 2026-11-08 [6590d6c](https://github.com/Softdown-prog/Terrania/commit/6590d6cd71e30060b5a1756df886d8611bfd115b) feat: bestiário do Sul 21–30, fauna comum procedural e spawn frequente
+- 2026-11-08 [8c84ec7](https://github.com/Softdown-prog/Terrania/commit/8c84ec7cbf6c5c6d193481b326e60f1e4dc374f4) merge(main): reconcile Knight sword progression with cave procedural art and visual contract
+- 2026-11-10 [8e3baa0](https://github.com/Softdown-prog/Terrania/commit/8e3baa0201c7859802dad14a72efb18f6279a0ce) feat(ui): procedural rare-loot icons and rarity in inventory and catalog
+- 2026-11-10 [2a1e286](https://github.com/Softdown-prog/Terrania/commit/2a1e286657583c3396b3005cc8a5ee0740099c38) feat(art): muralhas, portões, poço escuro, mercado e bairros em Canvas 2D procedural
+- 2026-11-10 [37601e1](https://github.com/Softdown-prog/Terrania/commit/37601e108ba2cdf697c908a2538d188a978bbd25) feat(consolidated): wire procedural rare loot icons into Angular market and monster rewards (#127)
+- 2026-11-10 [6c6cad9](https://github.com/Softdown-prog/Terrania/commit/6c6cad9298f8b94da4a9af04a2472a479757e84b) test(art): cinco desenhos específicos no contrato procedural, regressões de poses e índices
+- 2026-11-10 [59656a1](https://github.com/Softdown-prog/Terrania/commit/59656a1f4037592e45b0cac6b15cc410fc75d5a3) refactor(swords): own each procedural blade profile in its individual weapon definition
+- 2026-11-10 [5acbe5f](https://github.com/Softdown-prog/Terrania/commit/5acbe5f45a3e49fafafc95aec8f2470417cb7e48) feat(art): add layered procedural materials, blade silhouettes and ornamentation to ten sword motifs
+- 2026-11-10 [9ae3755](https://github.com/Softdown-prog/Terrania/commit/9ae375544779d5772be3694ab4a3567c04063777) refactor(swords): dez espadas com arte procedural e fichas individuais
+- 2026-11-11 [9aa9182](https://github.com/Softdown-prog/Terrania/commit/9aa918275ea5c91e24ad2e79a8b094f7bc38d03c) Acabamento visual, fatia 2: estradas e marcas de roda que seguem a direção real (ADR 0034)
+- 2026-11-12 [3284751](https://github.com/Softdown-prog/Terrania/commit/3284751dfe38e5dde07b77df6ac85e244d815549) Cidade do Poço Negro, parte 2: seis prédios de comércio e serviços com kit próprio (ADR 0043)
+- 2026-11-12 [99bb200](https://github.com/Softdown-prog/Terrania/commit/99bb200404663cf4183231c98407bb38fc2905f1) Cidade do Poço Negro, parte 3: ossuário, estábulo e as quatro moradias com pintor próprio (ADR 0044)
+- 2026-11-12 [660d733](https://github.com/Softdown-prog/Terrania/commit/660d733cb3cc018e67455341ca92c3796100e981) Proteção do crescimento, parte 4: cadastro de cenário por região (ADR 0048)
+- 2026-11-13 [44fbdca](https://github.com/Softdown-prog/Terrania/commit/44fbdcac18897e6346264c3627b49d755c584637) Cidade do Poço Negro, parte 4a: muralha, portões, torres de guarda e poço com pintor próprio (ADR 0049)
+- 2026-11-14 [1907454](https://github.com/Softdown-prog/Terrania/commit/190745482c6c6fb674848a33659242bac4fbec03) Capital do Centro, parte 2: muralha, Grandes Portões e torres (ADR 0056)
+- 2026-11-14 [534b923](https://github.com/Softdown-prog/Terrania/commit/534b923d7980a558b414e9d0a1cb77c32035acfc) Capital do Centro, parte 4: Cidadela dos Povos, os quatro primeiros edifícios (ADR 0058)
+- 2026-11-19 [74f5d53](https://github.com/Softdown-prog/Terrania/commit/74f5d53ad7230477b927835fdcdb50a6564375a8) Capital do Centro, parte 5: Alameda das Guildas, os quatro edifícios do segundo bairro (ADR 0060)
+- 2026-11-20 [f56f985](https://github.com/Softdown-prog/Terrania/commit/f56f98595fee29c30eb09d828e40120acedc3863) Soltar da memória os sprites dos edifícios quando a câmera se afasta da capital (ADR 0061)
+- 2026-12-04 [5959ecb](https://github.com/Softdown-prog/Terrania/commit/5959ecbe75995d05028f3f630ce8ece0059e4a28) Norte: Morsa Brutal e nascimento na margem do lago (ADR 0192)
+- 2026-12-04 [ccab146](https://github.com/Softdown-prog/Terrania/commit/ccab146490b4d51ad0cbb216f6ff84d1f01d6237) Norte: Foca-Leopardo, fecha o lote 1 do bestiário (ADR 0193)
+- 2026-12-04 [29c6be9](https://github.com/Softdown-prog/Terrania/commit/29c6be973c86779f958ffbf803b8e1c53c64013a) Norte: acampamentos de gelo, fatia 1 (lugar, colisão e arte) — ADR 0211
+- 2026-12-05 [3ac89ce](https://github.com/Softdown-prog/Terrania/commit/3ac89ce9edd355942878ea29e7a9dae128463d01) Piloto 3D: Gigante de Gelo como sprite pré-renderizado (ADR 0224)
+- 2026-12-05 [2975f80](https://github.com/Softdown-prog/Terrania/commit/2975f80bcb02ff4edf2d8675cdbc136d286fdb81) Lote 1 do Norte em 3D (lebre, raposa, corvo), kit e receitas por criatura (ADR 0226)
+- 2026-12-05 [9c8e409](https://github.com/Softdown-prog/Terrania/commit/9c8e409acfb8b66e91404050f1291b0f34aaa719) Lote 2 do Norte em 3D: Yeti Boreal, Mamute Blindado, Urso Polar Rúnico e Lobo de Cristal Glacial (ADR 0227)
+- 2026-12-05 [4b95872](https://github.com/Softdown-prog/Terrania/commit/4b95872d203aeba2a7060f055ebad3b119feacd7) Ignora __pycache__ (gerado ao rodar os scripts do Blender)
+- 2026-12-05 [a08ce37](https://github.com/Softdown-prog/Terrania/commit/a08ce379a64448d2133001b542953777390f25aa) Yeti sem corte no preparo do golpe e conferência de folha pelo contrato do CH Blender (ADR 0228)
+- 2026-12-05 [301547d](https://github.com/Softdown-prog/Terrania/commit/301547df8d1b82d53d3b9525c6aac90e60875479) Lote 7 do Norte em 3D: Banshee da Geada e Espírito da Geada (ADR 0234)
+- 2026-12-05 [fdcaca5](https://github.com/Softdown-prog/Terrania/commit/fdcaca5b5f9c49c500ce16ee97c6372c9382f993) 3D: Centro lote 1 (ADR 0235) e direção oeste de verdade nas 28 criaturas (ADR 0236) (#155)
+- 2026-12-05 [93db90c](https://github.com/Softdown-prog/Terrania/commit/93db90c8540d03cc3de6ac64a94676cff78a26dd) Monstros em 3D pré-renderizado: registro genérico de folhas e gigante na escala certa (ADR 0225)
+- 2026-12-05 [2140e99](https://github.com/Softdown-prog/Terrania/commit/2140e99a05e6e4fa91ba907c9366908c0cbd678d) Sprites 3D do Norte: lote 3 (Morsa, Foca-Leopardo, Troll do Gelo) + Yeti corrigido e conferência de folha
+- 2026-12-05 [082309c](https://github.com/Softdown-prog/Terrania/commit/082309c9744a65ba233897a9714a10b3c66dda38) feat(sprites): prepare explicit four-direction V2 runtime without west mirroring
+- 2026-12-05 [53b59be](https://github.com/Softdown-prog/Terrania/commit/53b59bea60a841f7e2d9aa28e9d2c4fbdfd89106) Cavaleiro Congelado (ADR 0219): elite de armadura do Norte com escudo
+- 2026-12-05 [fc03057](https://github.com/Softdown-prog/Terrania/commit/fc03057c6077b2555fa945c8f8b5f4d69eaea8e2) docs: guia das criaturas em 3D pré-renderizado e ferramentas de captura
+- 2026-12-06 [9d36bd7](https://github.com/Softdown-prog/Terrania/commit/9d36bd76a59515f728f845e4d8a5cc4c52544c06) 3D: Centro lote 2 — Morcego, Aranha das Raízes, Cobra-Cipó e Besouro de Raiz (ADR 0238) (#156)
+- 2026-12-06 [839e091](https://github.com/Softdown-prog/Terrania/commit/839e0916a1c17dc41a1fd71b6f60bfd4b1b936d7) feat: integra os quatro monstros 3D do Oeste aprovados
+- 2026-12-06 [8a4a15e](https://github.com/Softdown-prog/Terrania/commit/8a4a15ea6f36364e7157799d6ba4cf6f697a37b2) docs: compara piloto equino Blender com o cavaleiro real
+- 2026-12-06 [675b3f4](https://github.com/Softdown-prog/Terrania/commit/675b3f4cb85ecb6e2e1c5e21ff41d5aa9722fb2a) feat(render): integrar árvore verde Blender 3D aprovada ao jogo (#162)
+- 2026-12-06 [cc6f325](https://github.com/Softdown-prog/Terrania/commit/cc6f325bd0378d16d43b410d08b9b4ac5b91cd5d) art(north): adicionar PNG real do ipê-amarelo renderizado pelo CH Blender
+- 2026-12-06 [265f5b2](https://github.com/Softdown-prog/Terrania/commit/265f5b24723a503ecf3e17fdc0d2988589423d46) Cenário: ipê-amarelo Blender 3D na transição Centro–Norte
+- 2026-12-06 [f8bc2dd](https://github.com/Softdown-prog/Terrania/commit/f8bc2dd98574be069376a8c1fa7b0be415359330) test:prepare-west-sprite-integration-audit
+- 2026-12-06 [946a131](https://github.com/Softdown-prog/Terrania/commit/946a1319afb3ff0b8d12fcebf8a6e9fb2a178521) Merge remote-tracking branch 'origin/main' into review/hero-sprites-mage-druid-knight
+- 2026-12-06 [0decb43](https://github.com/Softdown-prog/Terrania/commit/0decb43f1f7113e412a020f61f306f3455ea1951) Monstros do Oeste: sprites 3D V2 aprovados e integrados
+- 2026-12-07 [5c323be](https://github.com/Softdown-prog/Terrania/commit/5c323bef0503a026aa72ae4f89a3cfdbf95f77bb) art(npcs): silhuetas variadas (altura, corpo, cabeça, curvatura, saia longa, chapéu, capa, ombreiras) e ganchos para o CH Blender
+- 2026-12-07 [c145144](https://github.com/Softdown-prog/Terrania/commit/c145144002e361040f4d4f72b8de2476f6af28b6) art(npcs): cajado limitado ao quadro da câmera (o CH Blender recusa corte no topo)
+- 2026-12-07 [7472a54](https://github.com/Softdown-prog/Terrania/commit/7472a54bc9f760900c67c25ed6bf35764e8ba766) art(npcs): script que instala no jogo as folhas do CH Blender (confere pedido, kit e SHA-256; reduz a 80 cores)
+- 2026-12-07 [d0c8985](https://github.com/Softdown-prog/Terrania/commit/d0c898565262b312e3f97fbcb234ce8432072ced) art(npcs): 33 moradores com silhuetas variadas, renderizados no CH Blender do GitHub (ADR 0256)
+- 2026-12-07 [0b97f46](https://github.com/Softdown-prog/Terrania/commit/0b97f4620df0ac366425415f469f3a07f7c49f31) art(npcs): 33 moradores com silhuetas variadas, renderizados no CH Blender (ADR 0256)
+- 2026-12-07 [fe3b6a4](https://github.com/Softdown-prog/Terrania/commit/fe3b6a4e49e869c1bf56b7a494e93dddac275de0) merge: reconciliar política RGBA com NPCs do CH Blender
+- 2026-12-07 [1b3d237](https://github.com/Softdown-prog/Terrania/commit/1b3d237ff166408b3f6588b5400677d88ebdbd02) feat(sprites3d): PNG RGBA completo e teto de 1 MiB (ADR 0261)
+- 2026-12-07 [65089cb](https://github.com/Softdown-prog/Terrania/commit/65089cb36e38c437729a035d37ef2c04e951acdf) Terrania: PNG RGBA completo e teto de 1 MiB por spritesheet (ADR 0261)
+- 2026-12-11 [f2c0ce1](https://github.com/Softdown-prog/Terrania/commit/f2c0ce112b21b8e15eda37c445dd0333a49f7171) Renderiza o Slime comum do Terrania com CH Blender
+- 2026-12-15 [4aa8ef2](https://github.com/Softdown-prog/Terrania/commit/4aa8ef241791686b582c9bf80e1daf8d0d2737f5) Integra o Leão do Fogo pré-renderizado em oito direções
+
+### A7-dataset-
+
+Buscas por dataset, geometry, pilot, fix, skia.
+
+- 2026-12-09 [922f263](https://github.com/Softdown-prog/A7-dataset-/commit/922f26380e591cb401c2b512bd16b40f752e2ee1) feat: bootstrap original procedural dataset generator with shaded geometry
+- 2026-12-09 [9c994dc](https://github.com/Softdown-prog/A7-dataset-/commit/9c994dcbc0976873ca62340cc4294855626850f9) A7 Dataset Forge v0.1: geometria procedural com relevo
+- 2026-12-09 [8730711](https://github.com/Softdown-prog/A7-dataset-/commit/873071134de8c925ec022cccc8878f48a9fba522) feat(dataset): export original geometry supervision maps with per-file hashes
+- 2026-12-09 [3618028](https://github.com/Softdown-prog/A7-dataset-/commit/361802896a34b00c22cf228dd9324c6893c0be5f) feat(dataset): add extended profile with five original relief formulas
+- 2026-12-09 [473551c](https://github.com/Softdown-prog/A7-dataset-/commit/473551c0d1f5ad19d915b2db5923474a9f0c0cae) feat(dataset): audit batches, flag duplicate samples and export review sheets
+- 2026-12-09 [bd0d30c](https://github.com/Softdown-prog/A7-dataset-/commit/bd0d30c3b8176f7f04f022fc0793449a13951dcc) feat(dataset): add five original procedural material appearance models
+- 2026-12-09 [8141352](https://github.com/Softdown-prog/A7-dataset-/commit/814135246d4f91e52375857b3e9465fa0f890e66) feat(dataset): add compositional object recipes and visible part supervision
+- 2026-12-09 [a582c8d](https://github.com/Softdown-prog/A7-dataset-/commit/a582c8dd43a6d965a778ca9be7a7bc677d53cf2d) feat(dataset): versioned structural variants with verified contact landmarks
+- 2026-12-09 [da583d9](https://github.com/Softdown-prog/A7-dataset-/commit/da583d91eb4eaa5aba79a0f540d30b192de12821) feat(dataset): export verified Portuguese text-to-recipe supervised corpus
+- 2026-12-09 [68dfc4a](https://github.com/Softdown-prog/A7-dataset-/commit/68dfc4af99927dc131caba53d3d0921bba2a7c94) feat(dataset): reversible drawing commands and train-only retrieval baseline
+- 2026-12-09 [7f8602d](https://github.com/Softdown-prog/A7-dataset-/commit/7f8602d9628cd3658f7d877a720524393b11f8c0) feat(dataset): lossless typed tokens and split-isolated numerical export
+- 2026-12-09 [cfc750f](https://github.com/Softdown-prog/A7-dataset-/commit/cfc750f55d70714c4d54c46b5d9b5630ced1b687) feat(dataset): independent seed-group benchmark for known training categories
+- 2026-12-09 [8f3c9e1](https://github.com/Softdown-prog/A7-dataset-/commit/8f3c9e16c1551137298dc22b1a2714ceb219d3c4) feat(dataset): bounded primitive targets and strict conditional decoder
+- 2026-12-09 [d7c3c77](https://github.com/Softdown-prog/A7-dataset-/commit/d7c3c773793e11544a5a02f97c06ce45b6488c62) feat: V0.6.0 independent procedural humanoid anatomy dataset
+- 2026-12-09 [5af9b3b](https://github.com/Softdown-prog/A7-dataset-/commit/5af9b3bd97a1479d9cb0484b597bab81e1256dcd) feat(experiment): optional PyTorch primitive regression pilot with strict evaluation
+- 2026-12-09 [cfa17b5](https://github.com/Softdown-prog/A7-dataset-/commit/cfa17b55103d8a10c292c0b053b8a05c0d2697c7) ci: add manually triggered VPS Docker pilot with configurable runner and local outputs
+- 2026-12-09 [2f0531e](https://github.com/Softdown-prog/A7-dataset-/commit/2f0531ee503ffabda7d0dd1b8e30ebb3b605ba24) feat: report pilot wall time, CPU time and Linux process peak RAM without quotas
+- 2026-12-09 [9f27cd7](https://github.com/Softdown-prog/A7-dataset-/commit/9f27cd70ac0d74fd352592f4e7908f6cc927b2bc) feat: V0.6.2 anatomy skeleton regression pilot and held-out proportion evaluation
+- 2026-12-10 [ff9182e](https://github.com/Softdown-prog/A7-dataset-/commit/ff9182e9e474f6470d9d960188566d8d41d239b5) feat: V0.6.3 independent dataset manager and explicit training catalog
+- 2026-12-10 [19b8e98](https://github.com/Softdown-prog/A7-dataset-/commit/19b8e98bd5f65c24e0c20855e5fe85764da66fb3) feat: V0.6.4 manual VPS dataset generation, training and catalog workflows
+- 2026-12-10 [42474da](https://github.com/Softdown-prog/A7-dataset-/commit/42474dac1acdaf92342b33b0e270ef1dc72069f7) docs: preserve existing Dataset Forge MCP integration and cross-session handoff
+- 2026-12-10 [f2e6dbd](https://github.com/Softdown-prog/A7-dataset-/commit/f2e6dbd16408cbb1065486957ce342ca1bdb35c7) docs: propor dataset unificado e versionado do A7
+- 2026-12-10 [fd321b2](https://github.com/Softdown-prog/A7-dataset-/commit/fd321b252f074e3347b49b054f7b7365555e2829) docs: propor dataset unificado e versionado
+- 2026-12-10 [47def8b](https://github.com/Softdown-prog/A7-dataset-/commit/47def8bd88581cc68616ea371b74d3767042c1f2) feat: V0.8.8 geometry-first declarative corpus without RGB rendering
+- 2026-12-10 [5044e88](https://github.com/Softdown-prog/A7-dataset-/commit/5044e8827dbe9de52a8a2e87367fb5bb2357cb64) feat: V0.8.9 original Canvas geometry foundations and explicit 1000-example batch
+- 2026-12-10 [6f94c53](https://github.com/Softdown-prog/A7-dataset-/commit/6f94c533807ecf83c727e70a793a1dcdf5b828eb) feat: V0.9.3 convex volume and orthographic projection geometry curriculum
+- 2026-12-10 [9daf408](https://github.com/Softdown-prog/A7-dataset-/commit/9daf40889c006027e568313bd3509e8020cb554e) Add curriculum 008 hierarchical vegetation geometry (v0.9.7) [skip ci]
+- 2026-12-10 [1df659b](https://github.com/Softdown-prog/A7-dataset-/commit/1df659ba89169d81c70398bbe72b264bbe435746) Add curriculum 009 terrain and rock relief geometry (v0.9.8) [skip ci]
+- 2026-12-10 [2705c83](https://github.com/Softdown-prog/A7-dataset-/commit/2705c8380d9afb8cbf41ca6bd4b87f119787c481) feat: V0.6.9 verified appearance vectors and fourth CPU neural pilot
+- 2026-12-10 [e0cfe28](https://github.com/Softdown-prog/A7-dataset-/commit/e0cfe281ee6cfc454ef8fcc9810978979ccf7da4) fix: isolate correlated organic refinements in supervision exports
+- 2026-12-11 [830dadb](https://github.com/Softdown-prog/A7-dataset-/commit/830dadb9f2249a58dafeb3ebea6443ab0fcd4e8a) Add curriculum 016 decorative fantasy bow geometry (v0.9.15) [skip ci]
+- 2026-12-11 [d321318](https://github.com/Softdown-prog/A7-dataset-/commit/d3213183348da9d7a30b966c018cebed686c5693) Add resumable geometry shard generator and inventory pictograms v0.9.16 [skip ci]
+- 2026-12-11 [d77f129](https://github.com/Softdown-prog/A7-dataset-/commit/d77f129b13f30348c1d449b44f9a6e1bc6e03d6a) Expand geometry catalog and on-demand samples; add curriculum 018 [skip ci]
+- 2026-12-11 [4808c80](https://github.com/Softdown-prog/A7-dataset-/commit/4808c80f46ec5a7a996b4c46f398a6d7d7ca77f4) Review recent geometry lots; exact area oracles and strict shard audit [skip ci]
+- 2026-12-11 [0ac8b9f](https://github.com/Softdown-prog/A7-dataset-/commit/0ac8b9f66d7c40c25594302326f8aa908090f625) Refine lot 018 staff geometry with curved crowns and validated overlays [skip ci]
+- 2026-12-11 [bf41512](https://github.com/Softdown-prog/A7-dataset-/commit/bf41512bcce27ac1a2baf5c40cbf8a8e334256e2) feat: migrate standalone geometry authoring kernels [skip ci]
+- 2026-12-11 [5422c33](https://github.com/Softdown-prog/A7-dataset-/commit/5422c33bc5661a5da8adee31a67c266286e3a36b) Migrate volumetric geometry and inverse kinematics core [skip ci]
+- 2026-12-11 [c6c2c9f](https://github.com/Softdown-prog/A7-dataset-/commit/c6c2c9f6b435a7f24ccbb108a80a4117685f60e8) Expose explicit foundation geometry authoring through Flask API [skip ci]
+- 2026-12-11 [3d31672](https://github.com/Softdown-prog/A7-dataset-/commit/3d31672c05718b1046956483f3468d398a0dc3b4) Add sampled closed-shape boolean composition for curved geometry [skip ci]
+- 2026-12-11 [a18d3fa](https://github.com/Softdown-prog/A7-dataset-/commit/a18d3fa33e02ac624a836fe7705b3643c01c140c) Bridge closed foundation geometry to native volumetric extrusion [skip ci]
+- 2026-12-11 [a617fa2](https://github.com/Softdown-prog/A7-dataset-/commit/a617fa265e0043fc824dc9d94ecff7c1209c0c4c) Compare native assembly appearance against shared-geometry baseline [skip ci]
+- 2026-12-12 [e1f9e6f](https://github.com/Softdown-prog/A7-dataset-/commit/e1f9e6f6acae9a1fa26faac83a32cdf12be1abf6) fix(panel): quote Drawing Lab static route arguments [skip ci]
+- 2026-12-12 [20858aa](https://github.com/Softdown-prog/A7-dataset-/commit/20858aa4ac007a3ce7d12155db835c8c110e1ed0) fix(render): unify bundle verification and reuse material samples [skip ci]
+- 2026-12-12 [ca3bceb](https://github.com/Softdown-prog/A7-dataset-/commit/ca3bcebcdb991e81445c2a53faafa9b0091926a5) fix(graphics): skip unresolved texture sampling and validate native light maps [skip ci]
+- 2026-12-13 [cbd560b](https://github.com/Softdown-prog/A7-dataset-/commit/cbd560bfbd2b5efc43e23a81a9dfcc28d4ff5f48) fix(graphics): validate semantic integrity of native surface passes [skip ci]
+- 2026-12-13 [405cdca](https://github.com/Softdown-prog/A7-dataset-/commit/405cdca26d0f103b8e7cc2728db939166e8c84de) fix(graphics): preserve default order for transparent pixels [skip ci]
+- 2026-12-13 [35b5a23](https://github.com/Softdown-prog/A7-dataset-/commit/35b5a23debbd9a346de159556e4f24cf4711cfc8) fix(drawing): preserve orb layer topology across temporal tracks [skip ci]
+- 2026-12-13 [7574d7a](https://github.com/Softdown-prog/A7-dataset-/commit/7574d7a7fe2510e66b7e75e1d12ad0f5d4e3e544) fix(panel): permit local PNG playback and adapt batch size [skip ci]
+- 2026-12-13 [0c0f388](https://github.com/Softdown-prog/A7-dataset-/commit/0c0f3884720c97fa6a2ac97fd835e98830eb5111) fix(drawing): stagger temporal presets and verify native frame continuity [skip ci]
+- 2026-12-17 [ea1eba9](https://github.com/Softdown-prog/A7-dataset-/commit/ea1eba9af3de2e62cb556b7ef253f5a9a95956ea) fix(panel): render configured chat under a URL prefix [skip ci]
+- 2026-12-17 [097f01f](https://github.com/Softdown-prog/A7-dataset-/commit/097f01f5e93ac635e9a84d208266f35fcfcda07e) build(deps): bump skia-python from 138.0 to 144.0.post1 (#7)
