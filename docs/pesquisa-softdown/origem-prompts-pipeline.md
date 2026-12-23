@@ -1,0 +1,97 @@
+# Origem dos requisitos e decisões de arquitetura · Terranium, CH Blender e A7
+
+[Índice](README.md) · [Linha do tempo](linha-do-tempo.md) · [Diário Dot](diario-dot.md) · [CH Blender](13-ch-blender.md) · [Asset Forge](14-asset-forge.md)
+
+**Pesquisa e direção: Softdown.** Complemento histórico elaborado a partir de sessões antigas de ChatGPT e referências ao GitHub. Horários de Brasília (UTC−3). Os prompts abaixo são sínteses técnicas de instruções recuperadas, não transcrições integrais. Propostas, resultados relatados e código versionado são distinguíveis. Nenhuma conversa pessoal ou link privado é republicado.
+
+## 1. Agosto: o problema original do Terranium
+
+**30/08/2026, 16h56 — sessão “Separar Frames Sul”.** O autor pediu uma instrução para o Codex construir uma ferramenta de animação que importasse PNGs 2D, usasse uma representação intermediária manipulável de profundidade/volume somente para dar movimentos e controlar câmera, e voltasse a renderizar PNGs. O objetivo não era reconstruir o Blender nem migrar o jogo para 3D. O problema observado era a dificuldade de manter pernas, braços, proporções e ângulo constantes entre quadros.
+
+### Prompt de desenvolvimento recuperado (síntese)
+
+- Importar PNG RGBA, preservar a referência e criar projeto próprio.
+- Marcar cabeça, pescoço, ombros, cotovelos, mãos, quadril, joelhos e pés; montar rig simples editável com pivôs.
+- Usar bibliotecas existentes em vez de escrever um renderizador, skinning ou modelador completo; isolar backend da engine SDL3.
+- Experimentar planos, camadas, profundidade e malhas simples como representação 2.5D/3D; primeiro obter forma manipulável, não exigir reconstrução volumétrica perfeita.
+- Biblioteca pequena de poses paramétricas de braços e pernas, com cerca de dez movimentos básicos por grupo; primeira caminhada de oito fases, contatos alternados, passagem e transferência de peso.
+- Controlar amplitude da passada, balanço dos braços, rotação do corpo, elevação e velocidade. Deslocamento vertical pequeno para não parecer que o corpo muda de tamanho.
+- Quatro direções reais (norte, sul, leste, oeste). Orientação do personagem independente da câmera ortográfica; testar a visão superior entre 80° e 90°, com geometria e escala fixas.
+- Interface de preparação, rig, timeline e comparação da referência com a saída; exportar PNG transparente com canvas, pivô, câmera, luz e enquadramento idênticos em todos os quadros.
+- Encaminhar os quadros ao Sprite Tool existente, gerar spritesheet/JSON e manter o jogo em C++/SDL3 2D.
+
+Esse é um requisito explícito de agosto para autoria intermediária, não a implementação final do CH Blender naquela data. A árvore preservada do [Worldgame](https://github.com/Softdown-prog/2d2/tree/a2ad28e6acec3e905d36a331c7b7a47dde54464c) e a [auditoria de ciclos](07-animacoes.md) mostram os PNG e manifestos existentes. As limitações da tentativa online continuam descritas em [10-terranium-online.md](10-terranium-online.md).
+
+## 2. Setembro: do teste de personagem à fábrica de sprites
+
+**05/09, 10h32 — “Definir contrato do projeto”.** A proposta para o Terranium usa personagem 3D, esqueleto, caminhada animada no Blender, câmera fixa, render de cada pose e spritesheet PNG, mantendo o jogo em SDL/C++. A técnica atacava inconsistências de escala, pernas e perspectiva.
+
+**12/09, 11h27 — mesma sessão.** O prompt para o Codex agora restringe o primeiro piloto do City Horizon a um humano genérico, andamento neutro in place, uma única direção SE, quatro quadros e câmera ortográfica. A folha final seria transparente e o ponto de contato dos pés permaneceria fixo. O movimento no mundo continuaria em NavigationNetwork/MobileEntity, não no rig; a animação visual precisaria ser calibrada à velocidade real para evitar patinação. Critérios de reprovação: corpo flutuando/pulando, deslizamento e alteração de escala.
+
+**12/09, 13h11 — tentativa Unity encerrada.** O autor relatou que o Unity Hub encontrou o instalador 2021.3.45f1, mas o download travou com EPIPE e a tentativa direta falhou em TLS (SEC_E_NO_CREDENTIALS). Não houve instalação concluída nem criação do projeto Sprite Factory. O plano de fallback orientou testar Blender 2.90 portátil, compatibilidade/headless, render mínimo RGBA e só então um FBX animado. O jogo SDL3 permaneceu separado. O prompt propunha automação futura por scripts em modo sem interface, sem gastar mais rodadas com o instalador Unity.
+
+**12/09, 13h53 — análise de FBX.** O registro de sessão explica que os seis arquivos Mixamo continham esqueleto e movimento, mas não malha nem materiais. A necessidade de uma base com skin trouxe uma hipótese distinta de simplesmente aplicar mais quadros.
+
+**12/09, 17h39 — impedimento Ch22.** Uma personagem visualmente adequada foi reprovada tecnicamente: os braços ficavam em T ao copiar a Action do rig canônico. O autor relatou três sessões do Codex esgotadas sem o personagem animado pretendido. O diagnóstico na conversa distingue nomes/número de ossos de orientação local e rest pose. A proposta de mudança restringia o novo teste a quatro quadros SE, permitindo retarget ou reutilizar o rig que já funcionava, sem redesenhar o jogo ou a caminhada.
+
+**12/09, 18h17 — revisão de estratégia.** O relatório da sessão descreve Ch22 como skin sobre rig e Action já funcionais; roupa acompanha as articulações, sem o braço preso em T. É um resultado relatado na conversa, não uma reexecução aqui.
+
+**13/09, 08h02 — estratégia própria.** A sessão propõe modelar corpo, malha, esqueleto, roupa, pesos, caminhada, câmera e paleta no mesmo processo Blender, para reduzir incompatibilidade de rigs externos. Em vez de alterar todos os personagens, validar uma base e reutilizar os contratos. 
+
+**19/09, 08h56 — fábrica de asset em quatro rotações.** O relato contemporâneo registra resultado de um quiosque a partir de uma fonte Blender: gira o AssetRoot, preserva câmera/luz globais, fixa pivot (128,177), gera quatro PNGs, atlas, manifesto de footprint e pranchas de revisão. A execução de referência é [35441167022](https://github.com/Softdown-prog/City-horizon-/actions/runs/35441167022); a [revisão f8b89d8](https://github.com/Softdown-prog/City-horizon-/commit/f8b89d81eb4e987a5e25cbeb368b54c3157fc501) ajustou filtros do workflow. No mesmo dia, [d1c3c8a](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997) cria o orquestrador genérico de bake em Python, com contrato JSON, etapas de validação e relatório. Esse é o marco versionado de abstrair a execução do Blender para produção.
+
+**29–30/09 — Character Studio.** A [revisão de turntable relatada](15-oficinas.md) passou em quatro orientações, mas continuar com microgeometria de rosto não resolvia todos os problemas. Em 29/09 22h40 a preocupação era o volume de infraestrutura produzindo ainda visual de protótipo. Em 30/09 00h07 a V16 foi relatada com cabelo e expressões melhores em 192 × 256, mas detalhes finos desapareciam no tamanho real 48 × 64. A decisão foi separar aparência e acabamento 2D da pose já aprovada. Ver [código do CH Character Studio](https://github.com/Softdown-prog/City-horizon-/blob/00d54ab69dec79f7c6d4ac00e66ec7a52396ebee/tools/ch_character_studio/README.md).
+
+## 3. Outubro: especificação do CH Blender como ferramenta para agentes
+
+**03/10 — migração para repositório independente.** O [commit 76172a8](https://github.com/Softdown-prog/Ch_blender/commit/76172a8c6afb9c39fc21e9961a5f9763e188507f) registra a transferência do núcleo de produção, CLI, workers, contratos, receitas, testes e documentos a partir do City Horizon. O relato da sessão “Configurar Runner Local” registra a necessidade de transferir dependências além da primeira migração; não bastava copiar os scripts. O mesmo dia contém a tentativa de runner Windows que clona o projeto mas encontra política de execução PowerShell bloqueando o job. Outra tarefa pede compatibilidade com CPU antiga, preservando a versão usada pelo perfil gráfico.
+
+**03/10, 22h48 — “Configurar Runner Local”, prompt mestre recuperado.** A solicitação evolui para fábrica de assets especializada, com Blender 4.2.3 como dependência/renderizador. Não se pede reimplementar o Blender. O modelo de autoria proposto é:
+
+```text
+Pedido humano ou de agente
+→ contrato de intenção
+→ compilador de receita
+→ biblioteca de componentes
+→ geração geométrica/animação
+→ preflight da cena
+→ render proxy
+→ revisão visual
+→ correção localizada
+→ bake final
+→ validação de pacote
+→ entrega ao motor do jogo
+```
+
+Pontos inéditos desse prompt, em relação ao resumo da migração:
+
+- **CH_ASSET_INTENT_V1:** descrição, família, footprint, altura, paleta e materiais, partes semânticas, intenção de silhueta/movimento, direções, quadros, política de referência e orçamento de processamento como dados estruturados. O agente converte texto em contrato; o Blender não interpreta prosa.
+- **CH_ASSET_RECIPE_V2:** DSL proposta com primitivas, curvas, extrusão, transformações e modificadores para reduzir scripts Python específicos por asset, utilizando componentes reutilizáveis.
+- **CH_ASSET_LINEAGE_V1:** revisão, origem, componentes usados, dependências particulares e fingerprints. Diferenciar asset novo, revisão, variante e derivação.
+- **freshBuild:** evitar que uma geração originalmente nova importe um builder de uma atração antiga ou preserve a identidade específica por engano. Reutilizar matemática, materiais e componentes genéricos é aceitável; registrar derivação quando houver.
+- **Preflight e proxy antes do final:** validar geometria, escala, enquadramento, espaço e materiais sem render custoso; aprovar pranchas por hash; modificar apenas a parte rejeitada; preservar resultados aprovados.
+- **Um contrato visual compartilhado:** câmera, perspectiva, luz global e RGBA; quatro orientações canônicas; atlas, máscaras e pacote auditado. Separar camadas estáticas e móveis e controlar worker pool.
+- **Backend substituível:** manter a inteligência do pipeline no adaptador/compiler; não duplicar regras em builders de cada objeto. Usar Blender como backend escolhido.
+
+O prompt chama expressamente o CH Blender de fábrica de assets/compilador especializado. Ele detalha uma arquitetura pretendida. Para distinguir o que foi efetivamente implementado, o [capítulo 13](13-ch-blender.md) liga as rotinas existentes aos commits do projeto. O [BAKE.md de dezembro](https://github.com/Softdown-prog/Ch_blender/blob/499f1031f34482027db1c598c24830302a766dc1/tools/terrania/BAKE.md) documenta pedidos versionados, worker isolado, validação de geometria, cache e auditoria visual reais. Não atribuir todos os contratos propostos a uma versão integralmente pronta em outubro.
+
+## 4. Dezembro: desenho procedural, Flask e composição de efeitos
+
+Decisões recuperadas de “Criar personagem pirata” (06–07/12) e das sessões de consolidação gráfica de 13/12:
+
+- O Asset Forge deve produzir geometria, materiais, roupas, articulações e movimento como receitas e prévias CPU. Blender entra como backend de acabamento posterior à aprovação. Ficha de autoria por regiões, máscaras e variações devem manter identidade do personagem sem redesenhar cada cor.
+- O Dataset Forge agrega exemplos, desenho procedural, Drawing Lab e um núcleo gráfico para superfícies e efeitos. O Flask é interface de autoria/controle e não o próprio motor físico de renderização. Os estudos de exportação separam geometria, composição RGBA, máscaras, mapas e validação.
+- Registro de 13/12 09h39: [515ee71](https://github.com/Softdown-prog/A7-dataset-/commit/515ee711ab4ea3a0db671a6ef94ecd005e419b86) cria ponte Graphics Core/Drawing Lab e arquivos separados para base, efeitos, composição e cobertura. Oito verificações isoladas relatadas. Não fabricar mapas físicos para fumaça translúcida.
+- Registro 13/12 18h38: [0c0f388](https://github.com/Softdown-prog/A7-dataset-/commit/0c0f3884720c97fa6a2ac97fd835e98830eb5111) modifica parâmetros temporais dos cinco efeitos reais. 120 quadros antes/depois; quadros únicos de 40 para 60, sem aumentar a diferença no fechamento do ciclo. GIF de 1,2 s e prancha de 60 quadros apresentados. Movimento orgânico visual ainda podia melhorar.
+- Registro 13/12 18h42: [78bec68](https://github.com/Softdown-prog/A7-dataset-/commit/78bec689f27d2976230f87b76cedd6af753fe0cd) otimiza composição de gradientes na região realmente ocupada e reaproveita máscaras consecutivas. 140 comparações relatadas (100 cenas e 40 adversariais), sem alteração de pixels; quatro testes locais. Não houve medição de pico de RAM na VPS.
+- Registro 13/12 18h56: [35b0bf6](https://github.com/Softdown-prog/A7-dataset-/commit/35b0bf65d40346f7de843d78929c84ae00bba0dc) audita semanticamente dez canais, mesmo se o hash de um arquivo alterado for recalculado. Relato: 40/40 composições, 36/36 corrupções detectadas, 5/5 metadados inválidos rejeitados; 32/96/256/512 px. Homologação completa do Skia, Flask e iluminação ainda pendente na ocasião.
+
+Os quatro commits de dezembro foram abertos diretamente e apresentam os módulos e testes correspondentes. Os números vêm dos relatos contemporâneos; esta revisão não reexecutou os testes. O [diário Dot](diario-dot.md) complementa o capítulo com Mago, Golem, Pirata, montarias e a produção de vídeos.
+
+## 5. Registro público anterior ao primeiro commit encontrado
+
+A busca do domínio antigo do StartPCGame encontrou uma discussão na [comunidade oficial do Blogger, 15/03/2024](https://support.google.com/blogger/thread/264141879/estou-enfrentando-o-seguinte-problema-na-p%C3%A1gina-inicial-do-meu-bloggererr-too-many-accept-ch-restar?hl=en). O tópico menciona o domínio www.startpcgame.com. Isso situa a presença do antigo site naquela data; o conteúdo editorial e a data inicial de criação ainda dependem de arquivos contemporâneos ou captura arquivada. Não foi recuperada a página original nesta consulta. O [commit de novembro de 2024](https://github.com/Softdown-prog/StartPCGame-Scripts/commit/411c08733500f130f01def6c872c0c784e0bc988) registra separadamente um ajuste gráfico de jogo.
+
+## Nota de cobertura
+
+Este complemento registra os requisitos e a evolução técnica de ferramentas da Softdown. A cobertura histórica depende das conversas recuperáveis e das revisões preservadas. Um prompt de desenvolvimento é evidência de uma decisão/proposta anterior; uma revisão, de implementação registrada; um teste, do comportamento medido sob certas condições. Preservar essas diferenças é o que permite utilizar o caderno como portfólio técnico e registro histórico.
