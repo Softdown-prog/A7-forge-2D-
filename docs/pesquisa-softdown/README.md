@@ -87,3 +87,4 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 
 - [26 — Histórico local do Codex](26-codex-historico-local.md): sete sessões, 555 turnos, Sprite Tool desde 26/08, protótipo 2.5D e proposta Blender headless em 30/08, renders de 05/09, evolução City Horizon, CH Blender Legacy, Terrania e IK A7. Dez commits e oito PRs conferidos.
 - [27 — Inventário cronológico de 555 turnos (CSV)](27-codex-inventario-local.csv): horários BRT/UTC e marcadores técnicos; sem transcrição privada, anexos ou credenciais.
+- [28 — CH Blender Legacy: adaptação de SSE4.2 a SSE2](28-ch-blender-legacy-sse2.md): especificação de 03/10; 18 patches, 22 arquivos upstream, oito commits verificados, 6.243 comandos, 159 binários revisados, 32 testes registrados e render real de quatro vistas; distinção entre validação técnica e produção.
