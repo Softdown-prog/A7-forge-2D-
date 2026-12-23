@@ -68,3 +68,34 @@ Os seis commits da migração, clique e refrigerante foram abertos diretamente; 
 | [jobs/smoke_ui_click.json](https://github.com/Softdown-prog/A7-forge-2D-/blob/629b3cf9ac61cc7263db211748377a2d47cdcb8f/tools/a7_audio_lab/jobs/smoke_ui_click.json) | Fixture de 0,45 s, seed 1234, canal mono, sem registro automático; valida funcionamento, não qualidade artística. |
 
 **Decisão central:** preservar a fonte e o contrato, permitir trocar o gerador sem reimplementar masterização, validar o resultado e só registrar asset aprovado no jogo. As dependências/modelos externos e seus termos permanecem distintos dos scripts e contratos do projeto. Nenhum download, chamada de API, geração de áudio ou novo teste foi realizado nesta revisão.
+
+## Dataset Forge · currículo de geometria, projeções, auditoria e painel
+
+**Recorte indicado pelo desenvolvedor em 23/12/2026:** [a7_dataset](https://github.com/Softdown-prog/A7-dataset-/tree/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/a7_dataset). O inventário de módulos reúne 194 caminhos desse pacote. O [README](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/README.md) distingue o gerador de dados sintéticos originais, o renderer, pilotos de aprendizado e o painel de autoria. O gerador não é, por si só, um treinador neural.
+
+### Cronologia de decisões recuperadas
+
+| Data (Brasília) | Revisão | Decisão ou mudança |
+|---|---|---|
+| 09/12/2026 19h07 | [922f263](https://github.com/Softdown-prog/A7-dataset-/commit/922f26380e591cb401c2b512bd16b40f752e2ee1) | Fundação independente do gerador Python, geometria analítica sombreada, batch, render e contrato de receitas. |
+| 09/12/2026 20h03 | [8730711](https://github.com/Softdown-prog/A7-dataset-/commit/873071134de8c925ec022cccc8878f48a9fba522) | Mapas de supervisão geométrica com hash por arquivo, separados da imagem de aparência. |
+| 10/12/2026 20h51 | [47def8b](https://github.com/Softdown-prog/A7-dataset-/commit/47def8bd88581cc68616ea371b74d3767042c1f2) | Geometry-first V0.8.8: programas declarativos JSON sem RGB, campos de replay separados da entrada e partições por seed. |
+| 10/12/2026 21h11 | [5044e88](https://github.com/Softdown-prog/A7-dataset-/commit/5044e8827dbe9de52a8a2e87367fb5bb2357cb64) | Fundamentos Canvas e solicitação explícita de lote de mil exemplos, em dez famílias. |
+| 10/12/2026 22h09 | [6f94c53](https://github.com/Softdown-prog/A7-dataset-/commit/6f94c533807ecf83c727e70a793a1dcdf5b828eb) | Lote 004: sólidos convexos, faces, normais e projeção ortográfica 2.5D, com validador e plano de worker. |
+| 11/12/2026 12h30 | [5422c33](https://github.com/Softdown-prog/A7-dataset-/commit/5422c33bc5661a5da8adee31a67c266286e3a36b) | Migração para `a7_dataset/volume_engine/` do núcleo volumétrico, movimento, cinemática inversa, contato dos pés e materiais. |
+| 11/12/2026 18h33 | [c6c2c9f](https://github.com/Softdown-prog/A7-dataset-/commit/c6c2c9f6b435a7f24ccbb108a80a4117685f60e8) | Autoria geométrica de fundamentos através de API Flask, com validação e testes específicos. |
+| 11/12/2026 19h56 | [a18d3fa](https://github.com/Softdown-prog/A7-dataset-/commit/a18d3fa33e02ac624a836fe7705b3643c01c140c) | Ponte de contorno fechado à extrusão volumétrica; preservar geometria entre ferramentas. |
+
+Os oito commits foram abertos e seus arquivos modificados conferidos.
+
+### O raciocínio técnico que levou ao Dataset Forge
+
+- **Receitas reproduzíveis em vez de imagens soltas.** Sintetizar primitivas com parâmetros, sementes, famílias, PNG RGBA e mapas derivados de origem matemática. Usar divisões por famílias inéditas (OOD) separadas da avaliação intra-domínio por grupos de seed. Preservar a fórmula e os parâmetros materiais.
+- **Primeiro geometria, depois aparência.** [GEOMETRY_FIRST](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/docs/GEOMETRY_FIRST.md): 19 famílias, representação declarativa, separação de entrada, alvo e replay, sem render RGB. A geometria orgânica ainda pode depender de parâmetros e sementes; o programa não representa automaticamente a aparência.
+- **Currículo original.** [GEOMETRY_CURRICULUM](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/docs/GEOMETRY_CURRICULUM.md): construir fundamentos, operações, composição, profundidade e articulação progressivamente. Documentação registra confirmação dos lotes 001 (run 48679292743), 002 (48683633438) e 003 (48686377570); lote 004 é descrito como solicitação. Não contabilizar metas como amostras já geradas ou como aprendizado comprovado.
+- **Projeções analíticas.** [DIRECTIONAL_PROJECTION](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/docs/DIRECTIONAL_PROJECTION.md): quatro direções ortográficas independentes, preservação de identidade e teste de clipping, contatos e duplicatas. Rejeitar personagem incompleto em vez de espelhar, substituir vista ou reamostrar silenciosamente. Aproximação de elipsoides/cápsulas, não reconstrução 3D oculta de uma imagem.
+- **Volume e geometria exata.** [GEOMETRY_VOLUME](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/docs/GEOMETRY_VOLUME.md): validar sólidos convexos, orientação de faces, incidência de arestas, Euler, volume e áreas projetadas; não alegar oclusão geral ou qualidade final de sprite com esse teste.
+- **Flask/Jinja2 como interface de autoria.** [PANEL](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/docs/PANEL.md): agente e operador usam a mesma receita/API para preset, preview, edição e exportação. Fila de geração e treino explícita, catálogo e diagnóstico; não executar no boot nem inserir prévias automaticamente no corpus.
+- **Auditoria antes do aprendizado.** [AUDIT](https://github.com/Softdown-prog/A7-dataset-/blob/d54d10c89fa156f969a5225e0bb08aa3cf60b4c6/docs/AUDIT.md): validar manifestos, hashes, resolução, transparência, splits e duplicatas exatas; sinalizar colisões aproximadas para revisão humana, sem exclusão automática. Uma folha de revisão não basta para aceitar um conjunto.
+
+As fronteiras de arquitetura explicam a coexistência dos renderizadores gráficos, módulos de geometria, anatomia/roupas, projeções, corpus, observabilidade e editores Flask. O [inventário de 194 caminhos](16-modulos.csv) permanece como índice de implementação. Esta revisão não executou novos testes, geração de corpus, treino, CI ou serviços.
