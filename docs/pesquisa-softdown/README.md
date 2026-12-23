@@ -1,12 +1,20 @@
-# Como a Softdown desenvolveu as ferramentas de autoria para jogos
+# Softdown · ferramentas de desenvolvimento de jogos
 
-**Caderno de pesquisa · 22 de dezembro de 2026 · Softdown**
+**22 de dezembro de 2026** · Caderno técnico e histórico
 
-Como manter o mesmo personagem reconhecível quando mudam a câmera, a pose e o tamanho na tela? A pesquisa passou por três decisões que podem ser examinadas separadamente. O autor descreve partes e poses. O motor reproduz a receita em vistas comparáveis. A revisão verifica se o resultado funciona na escala do jogo.
+| O que quero investigar | Onde começar |
+|---|---|
+| Como transformar uma receita em sprites para o jogo? | [CH Blender, materiais, câmera e produção do Urso das Cavernas](13-ch-blender.md) |
+| Como criar e editar um personagem por partes? | [A7 Asset Forge 2D, Draw Engine e pirata abissal](14-asset-forge.md) |
+| Como montar cenários, animar pedestres, criar efeitos e som? | [Map Forge, CH Actor, Character Studio, Dataset Forge, Drawing Lab e Audio Lab](15-oficinas.md) |
+| Como conferir o código de uma ferramenta? | [Inventário de 1384 arquivos de implementação em nove repositórios](16-modulos.csv) |
+| Como o operador escolhe e revisa uma correção? | [Geometria, decisões e avaliação](04-operador.md) |
+
+O inventário fixa cada revisão e caminho para pesquisa. Cobre os diretórios de ferramentas de City Horizon e CH Blender, o núcleo do Visitor Forge e ferramentas auxiliares do A7, o pacote Dataset, os scripts gráficos e de QA selecionados dos jogos, SAC Terrania, tools_python e o editor de 2d2. Inclui fontes e scripts históricos. Exclui mídia, receitas, documentação e caminhos de testes identificados pelo prefixo. Um arquivo listado não equivale a uma ferramenta de produção aprovada.
 
 ## Primeiros registros e tentativa online
 
-O [levantamento anterior a agosto](11-antes-de-agosto.md) começa em novembro de 2024 e inclui [51 revisões com links](12-revisoes-ate-julho.csv). A [pesquisa sobre Terranium Online](10-terranium-online.md) situa a tentativa de navegador entre o RPG nativo e City Horizon e distingue o que veio do chat do que está demonstrado no código.
+O [levantamento anterior a agosto](11-antes-de-agosto.md) começa em novembro de 2024 e inclui [oito revisões ligadas a jogos](12-revisoes-ate-julho.csv). A [pesquisa sobre Terranium Online](10-terranium-online.md) situa a tentativa de navegador entre o RPG nativo e City Horizon e distingue o que veio do chat do que está demonstrado no código.
 
 ## Antes do Forge · Terranium (2d2)
 
