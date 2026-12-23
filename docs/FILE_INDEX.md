@@ -1753,3 +1753,7 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [16-modulos.csv](pesquisa-softdown/16-modulos.csv)
 - [A7-PESQUISA-SOFTDOWN.md](pesquisa-softdown/A7-PESQUISA-SOFTDOWN.md)
 - [README.md](pesquisa-softdown/README.md)
+- [17-comparacao-openai-2026.md](pesquisa-softdown/17-comparacao-openai-2026.md)
+- [18-acesso-dados-treinamento-reconhecimento.md](pesquisa-softdown/18-acesso-dados-treinamento-reconhecimento.md)
+- [19-auditoria-modular-gpt-ada.md](pesquisa-softdown/19-auditoria-modular-gpt-ada.md)
+- [20-inventario-operador-gpt-ada.csv](pesquisa-softdown/20-inventario-operador-gpt-ada.csv)

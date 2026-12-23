@@ -53,3 +53,10 @@ As datas dos estudos seguem Brasília (UTC−3), pela data de autoria no Git. Um
 As notas de conversa são sínteses técnicas dos registros recuperados. Registram objetivos, rejeições e critérios. Uma alteração de código comprova o que mudou naquela revisão. Para afirmar que um teste passou ou que houve aprovação artística, registre também o resultado específico. Os estudos desta edição foram feitos por leitura de código e documentação, sem nova execução.
 
 Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critério de aceitação, a revisão antes e depois, o resultado observado e o que falta verificar. Mantenha as conversas privadas fora do repositório. Ao comparar produtos externos, identifique a fonte publicada de cada capacidade. Semelhança funcional e proximidade de datas não demonstram transferência de código ou uso de dados de treinamento.
+
+## Auditoria modular complementar — 23/12/2026
+
+- [19 — Auditoria modular de GPT-Ada](19-auditoria-modular-gpt-ada.md): 538 arquivos com cabeçalhos fixados, 100 históricos e 77 revisões distintas nos três repositórios; estudo integrado e análise módulo a módulo do A7 Operator.
+- [20 — Inventário do A7 Operator (CSV)](20-inventario-operador-gpt-ada.csv): 27 arquivos e históricos.
+- [Dataset Forge — estudo](https://github.com/Softdown-prog/A7-dataset-/blob/main/docs/PESQUISA_GPT_ADA_MODULOS.md) · [CSV](https://github.com/Softdown-prog/A7-dataset-/blob/main/docs/PESQUISA_GPT_ADA_INVENTARIO.csv): 197 arquivos, 42 históricos.
+- [CH Blender — estudo](https://github.com/Softdown-prog/Ch_blender/blob/main/docs/PESQUISA_GPT_ADA_MODULOS.md) · [CSV](https://github.com/Softdown-prog/Ch_blender/blob/main/docs/PESQUISA_GPT_ADA_INVENTARIO.csv): 314 arquivos, 31 históricos.

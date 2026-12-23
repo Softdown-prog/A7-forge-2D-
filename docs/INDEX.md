@@ -161,3 +161,8 @@ Documentação técnica: [catálogo de oito áreas](../tools/visitor_forge_2d/do
 - [Verificador determinístico do Lote 002](../tools/visitor_forge_2d/docs/A7_TRANSFORM_VERIFICATION.md) — operações afins e Bézier, CPU, sem treino.
 
 - [Automação permanente de pilotos CPU](../tools/a7_code_learning/automation/README.md) — fila durável, checkpoints, logs e recuperação.
+
+## Pesquisa comparativa GPT-Ada
+
+- [Auditoria modular dos três projetos](pesquisa-softdown/19-auditoria-modular-gpt-ada.md).
+- [Inventário do operador](pesquisa-softdown/20-inventario-operador-gpt-ada.csv).

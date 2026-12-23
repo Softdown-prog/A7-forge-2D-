@@ -71,3 +71,8 @@ O jogo agora é mantido no [repositório independente](https://github.com/Softdo
 - [Workers e catálogo](docs/A7_WORKERS.md)
 - [Migração e limpeza](docs/A7_VOLUMETRIC_MIGRATION.md)
 - [Compatibilidade do renderizador legado](tools/visitor_forge_2d/README.md)
+
+## Pesquisa comparativa documentada
+
+- [Auditoria modular de A7 Operator Engine e GPT-Ada](docs/pesquisa-softdown/19-auditoria-modular-gpt-ada.md) — código e histórico fixados por revisão, capacidades públicas e limites da comparação.
+- [Inventário rastreável por arquivo](docs/pesquisa-softdown/20-inventario-operador-gpt-ada.csv).
