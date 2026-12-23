@@ -78,3 +78,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Pipelines integrados da Softdown — 23/12/2026
 
 - [24 — Pipelines de criação: procedural, Asset Forge 2D e CH Blender](24-pipelines-integrados-softdown.md): arquitetura, contratos, entradas/saídas, motivos e 54 revisões históricas com horários BRT/UTC, além de modelo para registrar futuras decisões e resultados.
+
+## Motion Lab, Voyager e registros do Claude Code — 23/12/2026
+
+- [25 — Comparação Motion Lab/Voyager e referências Claude](25-voyager-motion-lab-claude.md): análise visual de dois vídeos com hashes, cronologia, Void Explorer como controle separado, seis correspondências técnicas e cinco registros GitHub de assistência Claude.
