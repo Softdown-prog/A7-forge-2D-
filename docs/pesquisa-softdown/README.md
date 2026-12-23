@@ -14,9 +14,11 @@ O inventário fixa cada revisão e caminho para pesquisa. Cobre os diretórios d
 
 ## Comparação externa · 23/12/2026
 
-- [Comparação cronológica auditável: Softdown × anúncios da OpenAI](17-comparacao-openai-2026.md) — 58 revisões originais em oito repositórios (duas passagens), publicações primárias, datas em BRT/UTC, diferença em dias até GPT-Ada e matriz de correspondências/diferenças (incluindo Character Studio, CH Blender, mapas, animação, QA, Dataset Forge e operador).
+- [Comparação cronológica auditável: Softdown × anúncios da OpenAI](17-comparacao-openai-2026.md) — 114 revisões selecionadas em oito repositórios (três passagens), publicações primárias, datas em BRT/UTC, diferença em dias até GPT-Ada e matriz de correspondências/diferenças (incluindo Character Studio, CH Blender, mapas, animação, QA, Dataset Forge e operador).
 
 - [Acesso ao conteúdo, treinamento e proposta de reconhecimento](18-acesso-dados-treinamento-reconhecimento.md) — preferência relatada pelo responsável, fontes oficiais, titularidade, limites probatórios e proposta voluntária.
+
+- [Titularidade, licenças e preservação de evidências](21-titularidade-licencas-preservacao.md) — conferência de dez repositórios, licenças históricas, índice probatório, roteiro privado de preservação e demonstrativo de investimentos.
 
 ## Complementos históricos · 22/12/2026
 
