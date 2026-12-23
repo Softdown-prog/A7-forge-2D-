@@ -413,3 +413,50 @@ O caso do carrossel é registrado na seção 7 (recorte e validação Map Forge)
 | 2026-12-07 08:02 | [0a28521](https://github.com/Softdown-prog/Ch_blender/commit/0a285214f64d6e9b6dce521d05974f4f8d7975f3) | Merge pull request #19 from Softdown-prog/experiment/terrania-color-depth-pilot-20261207 · Terrania: piloto de fidelidade 160/256 cores vs RGBA em três sprites reais | consulta recente |
 | 2026-12-07 08:02 | [0dc197e](https://github.com/Softdown-prog/Ch_blender/commit/0dc197e1f689c5ef19085a960a88a95634850f83) | Merge pull request #20 from Softdown-prog/claude/terrania-npc-bakes · terrania: 33 moradores no executor canônico V2 (lote verificado, 33 de 33) | consulta recente |
 | 2026-12-12 00:54 | [499f103](https://github.com/Softdown-prog/Ch_blender/commit/499f1031f34482027db1c598c24830302a766dc1) | Export Terrania V2 walking review GIF with candidate sheet [skip ci] | consulta recente |
+
+## 12. G2d · pesquisa de consistência gráfica e cliente 2D anterior ao Terranium
+
+Repositório [Softdown-prog/G2d](https://github.com/Softdown-prog/G2d), indicado pelo desenvolvedor em 23/12/2026. A consulta retornou 29 revisões, de 24–25/08/2026 (Brasília), anteriores aos seis commits do Terranium já estudados. O projeto é um jogo de estratégia próprio, não uma versão do adaptador CH Blender.
+
+- **24/08, 22h59:** [conceito inicial](https://github.com/Softdown-prog/G2d/commit/5df5b1b095d6de18f1e6ed2a48a90fdc5b6363a9), jogo de estratégia inicialmente de navegador, produção por timestamps e preferência por PNG.
+- **24/08, 23h00:** [bíblia visual ce25a68](https://github.com/Softdown-prog/G2d/commit/ce25a6815694bf9a66754d71ca0880df2627f476). O diff de 173 linhas especifica câmera isométrica consistente, ângulo, inclinação, distância, escala relativa e sombra estáveis. A evolução de edifícios deveria manter base e posição, adicionando detalhes em vez de redesenhar identidades. O escopo inicial admitia unidades representadas por cartões PNG. **Decisão:** definir consistência visual antes de gerar assets em massa.
+- **25/08, 01h59:** [40efeb8](https://github.com/Softdown-prog/G2d/commit/40efeb8dc84319c892df4ced156b940bc7a1b95c) troca um espaço gráfico provisório pelo PNG isométrico de Aurora, mantendo regiões clicáveis de edifícios. Outro commit ajusta a imagem sob os pontos interativos. **Decisão:** usar imagem de cidade separada da lógica do jogo.
+- **25/08, 12h09–12h10:** [implementação nativa 1851bdf](https://github.com/Softdown-prog/G2d/commit/1851bdf15ec6d0829a456453697136bdc169af43) carrega o mesmo PNG em janela raylib redimensionável e ajusta a textura proporcionalmente. [Arquitetura 35053ff](https://github.com/Softdown-prog/G2d/commit/35053ff4a6c99474883854b8e2bedf628ef495a4) registra a troca do cliente principal React/Vite por Windows C++20/raylib, motivada pela intenção de cidade viva com barcos, trabalhadores, fumaça, água e animação local, controle de memória e desempenho. O protótipo React é mantido como referência e laboratório visual. Esta mudança é uma decisão registrada, não comprovação de que todas as animações planejadas tenham sido implementadas.
+
+Este documento acrescenta um antecedente técnico verificável da preocupação com câmera, luz, escala e consistência entre imagens. Não pressupõe transferência de código do G2d a projetos posteriores; a trilha dessa transferência, se houver, depende dos respectivos arquivos e revisões.
+
+### 29 revisões retornadas
+
+| Data de Brasília | Commit | Mensagem registrada |
+|---|---|---|
+| 2026-08-24 22:49 | [4a78f84](https://github.com/Softdown-prog/G2d/commit/4a78f84333341d89401ea8c1603dc3e8d4944f80) | Add new file N with initial content |
+| 2026-08-24 22:59 | [5df5b1b](https://github.com/Softdown-prog/G2d/commit/5df5b1b095d6de18f1e6ed2a48a90fdc5b6363a9) | docs: initialize G2d game concept |
+| 2026-08-24 23:00 | [3e273e0](https://github.com/Softdown-prog/G2d/commit/3e273e0e46c9f091c7043ecf1ef0f96696011c36) | docs: add initial game design document |
+| 2026-08-24 23:00 | [ce25a68](https://github.com/Softdown-prog/G2d/commit/ce25a6815694bf9a66754d71ca0880df2627f476) | docs: add initial visual art bible |
+| 2026-08-24 23:00 | [313c21c](https://github.com/Softdown-prog/G2d/commit/313c21ca72f5b485ce1ac8d52c49222b7c84b7f0) | docs: add initial MVP roadmap |
+| 2026-08-24 23:14 | [0ab4e72](https://github.com/Softdown-prog/G2d/commit/0ab4e72281057878f35a4d565c0e2c4ddbb1ab3c) | docs: define landing and game frontend architecture |
+| 2026-08-25 00:10 | [9abe511](https://github.com/Softdown-prog/G2d/commit/9abe5116143418d465f48a008298456873c105e5) | chore: bootstrap G2d monorepo structure |
+| 2026-08-25 00:13 | [8b434ea](https://github.com/Softdown-prog/G2d/commit/8b434ea6e23e54a8f82dc46fd52f3116fa4194d3) | feat(game): build first city interface shell |
+| 2026-08-25 00:14 | [33ef62a](https://github.com/Softdown-prog/G2d/commit/33ef62a7a9f6ae5b77cf7e3036dfe630e7008567) | style(game): add responsive strategy game layout |
+| 2026-08-25 00:28 | [51dde05](https://github.com/Softdown-prog/G2d/commit/51dde05c50286f0013185d5144853c4103993be3) | build(server): add static asset serving |
+| 2026-08-25 00:28 | [042224d](https://github.com/Softdown-prog/G2d/commit/042224d0674b238c8a1114e7083141286c164e33) | build(game): set base path for unified deploy |
+| 2026-08-25 00:28 | [8ec6d92](https://github.com/Softdown-prog/G2d/commit/8ec6d926b36a932d516012fc5f223b9ca3f38ee0) | fix(site): point CTA to deployed game route |
+| 2026-08-25 00:28 | [979ce4e](https://github.com/Softdown-prog/G2d/commit/979ce4e13345e5c023490a2a4fa2631b32391ddc) | feat(server): serve landing and game from Fastify |
+| 2026-08-25 00:28 | [28e607c](https://github.com/Softdown-prog/G2d/commit/28e607c26cf0a37f684e9ef7418eaec6d75a347b) | build: add unified Cloud Run container |
+| 2026-08-25 01:17 | [8073367](https://github.com/Softdown-prog/G2d/commit/80733679e01bae56c0963e2ae9df19f37ee90827) | fix: declare Vite client asset imports |
+| 2026-08-25 01:32 | [b830af6](https://github.com/Softdown-prog/G2d/commit/b830af6727a557601a1d8c1a4537fdf2ea559e13) | fix: avoid duplicate root static route |
+| 2026-08-25 01:51 | [1ab0e3f](https://github.com/Softdown-prog/G2d/commit/1ab0e3f9ed45b466071bd39b3816fea85db0ba94) | Create city-base |
+| 2026-08-25 01:52 | [a522802](https://github.com/Softdown-prog/G2d/commit/a5228023ff1dc242a72f28b42206394fbda5d0fd) | Add files via upload |
+| 2026-08-25 01:56 | [a41a7d4](https://github.com/Softdown-prog/G2d/commit/a41a7d4ae019ed59725776dfc1909386da0b774c) | chore(assets): fix duplicated city base path |
+| 2026-08-25 01:59 | [7050f76](https://github.com/Softdown-prog/G2d/commit/7050f76790087b0d89f0e33049c24149f1fc25da) | feat(server): serve shared game assets |
+| 2026-08-25 01:59 | [b6f2fcd](https://github.com/Softdown-prog/G2d/commit/b6f2fcdbce8812ae2d537c8848265923854ca80c) | build: include shared assets in Cloud Run image |
+| 2026-08-25 01:59 | [40efeb8](https://github.com/Softdown-prog/G2d/commit/40efeb8dc84319c892df4ced156b940bc7a1b95c) | feat(game): show Aurora city base PNG |
+| 2026-08-25 02:00 | [b3c7acb](https://github.com/Softdown-prog/G2d/commit/b3c7acbe55a7ecaaf22f29f0bfa2273a2d00e50c) | style(game): fit Aurora PNG beneath building hotspots |
+| 2026-08-25 12:09 | [65d4275](https://github.com/Softdown-prog/G2d/commit/65d427565cf39d0795a091b788787bfd78fcefce) | feat(client): add native Windows raylib client base |
+| 2026-08-25 12:09 | [1851bdf](https://github.com/Softdown-prog/G2d/commit/1851bdf15ec6d0829a456453697136bdc169af43) | feat(client): render Aurora base in native window |
+| 2026-08-25 12:09 | [a0c1b3e](https://github.com/Softdown-prog/G2d/commit/a0c1b3e790776857bb80405191eb1236e1aa450d) | docs(client): add Windows build instructions |
+| 2026-08-25 12:09 | [75e64de](https://github.com/Softdown-prog/G2d/commit/75e64de1914926cbaaf9ea097ad19816aaf6e0ba) | chore: ignore native client build artifacts |
+| 2026-08-25 12:10 | [35053ff](https://github.com/Softdown-prog/G2d/commit/35053ff4a6c99474883854b8e2bedf628ef495a4) | docs: adopt native Windows client architecture |
+| 2026-08-25 12:15 | [43fefe5](https://github.com/Softdown-prog/G2d/commit/43fefe5c4a9a3c40542836f15bce7242651adb03) | refactor: isolate native Windows client and assets |
+
+Quatro diffs centrais foram abertos diretamente: bíblia visual, exibição PNG, cliente nativo e arquitetura. Os demais itens são metadados do índice de commits. Não houve execução ou nova alteração no G2d.
