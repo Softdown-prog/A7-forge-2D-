@@ -1,20 +1,22 @@
 # Linha do tempo · Pesquisa e desenvolvimento de jogos da Softdown
 
-**Autoria e pesquisa: Softdown** · Síntese de 22 de dezembro de 2026
+**Autoria e pesquisa: Softdown** · Síntese de 22 de dezembro de 2026, complementada em 23 de dezembro de 2026
 
 [Índice do caderno](README.md) · [Histórico detalhado](A7-PESQUISA-SOFTDOWN.md) · [CH Blender](13-ch-blender.md) · [Asset Forge 2D](14-asset-forge.md) · [Ferramentas complementares](15-oficinas.md)
 
 ## Marcos técnicos verificáveis
 
-Datas em Brasília (UTC−3), conforme o registro dos commits consultados. Cada linha aponta para a revisão original, não para uma descrição reescrita posteriormente.
+Datas em Brasília (UTC−3), segundo os commits consultados ou os horários das sessões históricas recuperadas. Os links de commits apontam para revisões originais; os registros de conversas estão identificados como sínteses, não como código versionado nem logs de execução.
 
 | Data | Projeto e revisão | Resultado registrado |
 |---|---|---|
 | 22/11/2024 | [StartPCGame · 411c087](https://github.com/Softdown-prog/StartPCGame-Scripts/commit/411c08733500f130f01def6c872c0c784e0bc988) | Ajustes gráficos para Cities: Skylines 2; antecedente da pesquisa de desempenho, sem presumir desenvolvimento de motor próprio nessa data. |
 | 26/08/2026 | [Worldgame / Terranium · bc813cd](https://github.com/Softdown-prog/2d2/commit/bc813cd4839067099af5aa4110a82b105a57e8fd) | Primeiro conjunto versionado com arquivos de personagem, folhas de caminhada e montaria, manifestos por direção e motor de jogo. |
 | 29/08/2026 | [Worldgame · eb7db5d](https://github.com/Softdown-prog/2d2/commit/eb7db5d9d12d3a2757fd03c8abb479f73797e1ab) | Expansão da jogabilidade e revisão dos quadros de animação. O estudo detalhado compara 136 PNGs e 17 manifestos na revisão final de agosto. |
+| 30/08/2026 | [Origem dos requisitos](origem-prompts-pipeline.md#1-agosto-o-problema-original-do-terranium) e [árvore histórica do Terranium](https://github.com/Softdown-prog/2d2/tree/a2ad28e6acec3e905d36a331c7b7a47dde54464c) | Proposta de animação com representação 3D intermediária, rig, câmera e render 2D às 16h52–16h56; às 21h48, relato de dificuldade na conversão. O backend da tentativa não está identificado. |
+| 05/09/2026 | [Sessões históricas recuperadas](origem-prompts-pipeline.md#2-setembro-do-teste-de-personagem-à-fábrica-de-sprites) | Pedido explícito de uso do Blender com Codex às 10h03; às 12h37, avaliação relatada de três renders da cafeteria. Ainda não foram associados os arquivos originais e logs. |
 | 14/09/2026 | [tools_python · 01604c5](https://github.com/Softdown-prog/tools_python/commit/01604c5da353ec6606271a5e60e0046fd6ac268b) | Ferramentas de máscaras indexadas e transições de terreno: variar regiões preservando partes independentes da arte. |
-| 19/09/2026 | [City Horizon · d1c3c8a](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997) | Orquestrador Blender por contrato JSON: execução sem interface, quatro direções, pós-processamento, validação e relatório de produção. |
+| 19/09/2026 | [City Horizon · d1c3c8a](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997) | Formalização versionada do orquestrador Blender (não o início da pesquisa) por contrato JSON: execução sem interface, quatro direções, pós-processamento, validação e relatório de produção. |
 | 24/09/2026 | [City Horizon · 4a85051](https://github.com/Softdown-prog/City-horizon-/commit/4a850511043015d8f85f634c89f4cc656a4eb284) | Candidato de caminhada em quatro direções mantendo a identidade do visitante. O estudo registra as limitações de articulação da arte plana. |
 | 29/09/2026 | [City Horizon · 8dd9ac3](https://github.com/Softdown-prog/City-horizon-/commit/8dd9ac327dfc8067fdbe10b7b23b1828af5219b3) | Orquestrador do CH Audio Lab V1, ampliando o trabalho de autoria para som. |
 | 01/10/2026 | [A7 Forge 2D · ecd77b1](https://github.com/Softdown-prog/A7-forge-2D-/commit/ecd77b12945c9490695c13a7b3c915a3c44f5836) | Separação do Forge a partir do City Horizon. O [estudo por hashes](03-transferencia.md) identifica 14 arquivos comuns, incluindo poses, imagens e teste de rig. |

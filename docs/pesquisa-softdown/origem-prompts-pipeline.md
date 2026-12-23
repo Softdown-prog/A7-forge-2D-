@@ -6,7 +6,7 @@
 
 ## 1. Agosto: o problema original do Terranium
 
-**30/08/2026, 16h56 — sessão “Separar Frames Sul”.** O autor pediu uma instrução para o Codex construir uma ferramenta de animação que importasse PNGs 2D, usasse uma representação intermediária manipulável de profundidade/volume somente para dar movimentos e controlar câmera, e voltasse a renderizar PNGs. O objetivo não era reconstruir o Blender nem migrar o jogo para 3D. O problema observado era a dificuldade de manter pernas, braços, proporções e ângulo constantes entre quadros.
+**30/08/2026, 16h52 e 16h56 — sessão “Separar Frames Sul”.** A mensagem das 16h52 registra a proposta inicial da conversão 2D→3D intermediário→2D; às 16h56, o autor pediu uma instrução para o Codex construir uma ferramenta de animação que importasse PNGs 2D, usasse uma representação intermediária manipulável de profundidade/volume somente para dar movimentos e controlar câmera, e voltasse a renderizar PNGs. O objetivo não era reconstruir o Blender nem migrar o jogo para 3D. O problema observado era a dificuldade de manter pernas, braços, proporções e ângulo constantes entre quadros.
 
 ### Prompt de desenvolvimento recuperado (síntese)
 
@@ -22,9 +22,15 @@
 
 Esse é um requisito explícito de agosto para autoria intermediária, não a implementação final do CH Blender naquela data. A árvore preservada do [Worldgame](https://github.com/Softdown-prog/2d2/tree/a2ad28e6acec3e905d36a331c7b7a47dde54464c) e a [auditoria de ciclos](07-animacoes.md) mostram os PNG e manifestos existentes. As limitações da tentativa online continuam descritas em [10-terranium-online.md](10-terranium-online.md).
 
+**30/08/2026, 21h48 — retorno sobre a tentativa.** O autor relatou que a conversão para 3D não estava funcionando bem e que a alternativa seria abandonada naquele momento. O relato aponta uma tentativa anterior à formalização do CH Blender, mas não identifica qual software executou a conversão nem permite confirmar que o Blender já foi executado naquele dia. A busca nas conversas não encontrou, nesta revisão, um registro anterior a 30/08 que identifique nominalmente o Blender.
+
 ## 2. Setembro: do teste de personagem à fábrica de sprites
 
+**05/09/2026, 10h03 e 10h13 — Blender explicitamente identificado.** O autor perguntou se o Codex poderia utilizar o Blender para produzir prédios e assets PNG e solicitou uma instrução de avaliação do ambiente, instalação e produção com autorização prévia. A orientação registrada propunha automatizar Blender por Python, fixar câmera ortográfica e exportar PNG RGBA para integração ao jogo C++/SDL3.
+
 **05/09, 10h32 — “Definir contrato do projeto”.** A proposta para o Terranium usa personagem 3D, esqueleto, caminhada animada no Blender, câmera fixa, render de cada pose e spritesheet PNG, mantendo o jogo em SDL/C++. A técnica atacava inconsistências de escala, pernas e perspectiva.
+
+**05/09/2026, 12h37 — primeiros renders explicitamente relatados na busca atual.** A resposta contemporânea registra a avaliação de três renders de uma cafeteria e aponta consistência de câmera, geometria, escala e iluminação, mas qualidade artística insuficiente. O episódio demonstra que a conversa já tratava de resultados de testes Blender, não só de um plano. Os arquivos originais do render, logs e projeto `.blend` ainda precisam ser associados à sessão para verificação independente; não foram recuperados nesta revisão.
 
 **12/09, 11h27 — mesma sessão.** O prompt para o Codex agora restringe o primeiro piloto do City Horizon a um humano genérico, andamento neutro in place, uma única direção SE, quatro quadros e câmera ortográfica. A folha final seria transparente e o ponto de contato dos pés permaneceria fixo. O movimento no mundo continuaria em NavigationNetwork/MobileEntity, não no rig; a animação visual precisaria ser calibrada à velocidade real para evitar patinação. Critérios de reprovação: corpo flutuando/pulando, deslizamento e alteração de escala.
 
