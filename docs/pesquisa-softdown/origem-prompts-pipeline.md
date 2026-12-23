@@ -95,3 +95,36 @@ A busca do domínio antigo do StartPCGame encontrou uma discussão na [comunidad
 ## Nota de cobertura
 
 Este complemento registra os requisitos e a evolução técnica de ferramentas da Softdown. A cobertura histórica depende das conversas recuperáveis e das revisões preservadas. Um prompt de desenvolvimento é evidência de uma decisão/proposta anterior; uma revisão, de implementação registrada; um teste, do comportamento medido sob certas condições. Preservar essas diferenças é o que permite utilizar o caderno como portfólio técnico e registro histórico.
+
+## 6. Registro consolidado das decisões de engenharia
+
+**Consolidação: 23/12/2026 (Brasília).** Esta matriz relaciona decisões anteriores aos problemas que as motivaram, às alternativas experimentadas e aos resultados documentados. Não cria novos eventos históricos: remete aos registros primários e aos relatos datados nos capítulos indicados.
+
+| Data do registro | Problema e alternativas | Decisão e consequência | Evidência |
+|---|---|---|---|
+| 30/08/2026 | Inconsistência de membros, escala e câmera em quadros 2D isolados; reconstrução 3D integral seria mais complexa. | Usar volume intermediário manipulável e renderizar novamente para sprites 2D, mantendo SDL3. | Seção 1; [Terranium](05-terranium.md), [animações](07-animacoes.md). |
+| 12/09/2026 | Unity Hub não terminou a instalação; TLS e EPIPE impediram o piloto. | Experimentar Blender portátil e headless, inicialmente com um humano, quatro quadros e uma direção. | Seção 2, registros 11h27–13h11. |
+| 12–13/09/2026 | FBX de movimento sem malha; rig Ch22 em T mesmo com quantidade de ossos semelhante. | Separar animação, skin e compatibilidade do rig; experimentar rig canônico e, em seguida, construção própria de corpo e esqueleto. | Seção 2, registros 13h53–18h17 e 13/09 08h02. |
+| 19/09/2026 | Repetir enquadramento e iluminação manualmente para cada lado dificulta a uniformidade. | Rotacionar AssetRoot com câmera/luz fixas, registrar pivô e automatizar bake por contrato JSON. | [d1c3c8a](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997), [execução](https://github.com/Softdown-prog/City-horizon-/actions/runs/35441167022). |
+| 24/09–06/10/2026 | Caminhada direcional e geração de personagem exigem ferramentas reaproveitáveis fora do jogo. | Separar Visitor Forge e construir geradores especializados; distinguir locomoção visual de deslocamento no motor do jogo. | [Movimentação](movimentacao-personagens.md), [ecd77b1](https://github.com/Softdown-prog/A7-forge-2D-/commit/ecd77b12945c9490695c13a7b3c915a3c44f5836). |
+| 29–30/09/2026 | Detalhe facial aprovado em 192×256 desaparecia em 48×64. | Priorizar legibilidade na escala de jogo e separar aparência/mascaras da pose aprovada. | Seção 2; [Character Studio](15-oficinas.md). |
+| 03/10/2026 | Scripts acoplados ao City Horizon e dependências dispersas dificultavam reutilização. | Extrair CH Blender para repositório independente, com CLI, worker e contratos de entrada/saída. | [76172a8](https://github.com/Softdown-prog/Ch_blender/commit/76172a8c6afb9c39fc21e9961a5f9763e188507f). |
+| 03/10/2026, 22h48 | Pedidos textuais não são uma cena pronta; mudanças globais podem destruir partes aprovadas. | Propor compilador de receitas, intenção, preflight, proxy, linhagem, correção localizada e validação; Blender permanece backend. | Seção 3 (prompt mestre), [CH Blender](13-ch-blender.md). |
+| 04–05/12/2026 | Edição manual de demonstrações exige repetir seleção, montagem e exportação. | SoftVideo recebe timeline JSON por API/MCP; FFmpeg executa, Playwright captura, relatórios e miniaturas apoiam a revisão. | [SoftVideo](softvideo.md), [e4dcf50](https://github.com/Softdown-prog/SoftVideo-Engine/commit/e4dcf500071253dc960114e36b156e33152f355b). |
+| 05–07/12/2026 | Render consome RAM; transferência HTTP 502 pode falhar após o cálculo. | Isolar a execução em contêiner temporário, preservar o resultado e separar transferência de nova renderização. | [Diário Dot](diario-dot.md), seção 1; [execução](https://github.com/Softdown-prog/Ch_blender/actions/runs/47556322480). |
+| 06–13/12/2026 | Modelagem volumétrica necessita identidade estável, movimento e materiais; imagens translúcidas não justificam mapas físicos fictícios. | Usar partes, máscaras, receitas editáveis, prévia CPU e canais de composição distintos; comparar continuidade temporal e equivalência de pixels. | [Asset Forge](14-asset-forge.md), [515ee71](https://github.com/Softdown-prog/A7-dataset-/commit/515ee711ab4ea3a0db671a6ef94ecd005e419b86), [78bec68](https://github.com/Softdown-prog/A7-dataset-/commit/78bec689f27d2976230f87b76cedd6af753fe0cd). |
+| 11/12/2026 | Túnica/capa ocultavam botas; cajado precisava acompanhar a mão. | Alterar o comprimento da roupa, preservar contato dos pés e encaixe do equipamento; repouso discreto e disparo sincronizado com o quadro. | [Diário Dot](diario-dot.md), seção 2, revisões do Mago. |
+| 12/12/2026 | Phaser 4.3 apresentou inicialização Android emulada mais lenta e JS acima do orçamento. | Manter Phaser 3; experimento comparativo não alterou a produção. | [Diário Dot](diario-dot.md), seção 1. |
+| 12–16/12/2026 | Espelhamento não preservava todos os detalhes; referência de escala variava; NPCs não atingiam a qualidade desejada. | Renderizar direções reais, usar Cavaleiro como referência de escala, revisar encaixe de montaria, preservar mecânicas e reprovar candidatos antes de integrar. | [Diário Dot](diario-dot.md), seção 3; [demonstrações](demonstracoes-visuais.md). |
+| 13/12/2026 | Efeitos repetiam quadros e podiam apresentar inconsistências semânticas mesmo com hash recalculado. | Comparar quadros únicos e fechamento do ciclo; validar canais, metadados e corrupções intencionais. | [0c0f388](https://github.com/Softdown-prog/A7-dataset-/commit/0c0f3884720c97fa6a2ac97fd835e98830eb5111), [35b0bf6](https://github.com/Softdown-prog/A7-dataset-/commit/35b0bf65d40346f7de843d78929c84ae00bba0dc). |
+| 16–21/12/2026 | Queda de perda no treino não demonstrava generalização; ambiente interrompia experimentos. | Separar geração de corpus, homologação, checkpoints, avaliação inédita e promoção; preservar pesos sem publicar candidato não aprovado. | [Diário Dot](diario-dot.md), seção 4 e registros horários de 20/12; [operador](04-operador.md). |
+
+### Leitura por camada
+
+- **Autoria:** descrição e referência visual, requisitos semânticos, escala e critérios de movimento.
+- **Representação:** receitas JSON, componentes, geometria, rig, máscaras, iluminação e animação.
+- **Execução:** worker, CLI ou API, backend gráfico ou audiovisual, processamento isolado e artefatos persistentes.
+- **Revisão:** prévia, métricas, comparação visual em escala real, correção localizada e homologação.
+- **Entrega:** PNG/atlas, manifesto, exportação e integração somente após aprovação.
+
+As alternativas e decisões acima são atribuídas ao projeto Softdown e às respectivas datas documentadas. A existência de uma especificação não equivale à homologação de todos os requisitos; os links preservam quais resultados foram relatados e quais arquivos foram versionados.
