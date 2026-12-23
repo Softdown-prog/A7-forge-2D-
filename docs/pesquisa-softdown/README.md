@@ -82,3 +82,8 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Motion Lab, Voyager e registros do Claude Code — 23/12/2026
 
 - [25 — Comparação Motion Lab/Voyager e referências Claude](25-voyager-motion-lab-claude.md): análise visual de dois vídeos com hashes, cronologia, Void Explorer como controle separado, seis correspondências técnicas e cinco registros GitHub de assistência Claude.
+
+## Recuperação do Codex local — 23/12/2026
+
+- [26 — Histórico local do Codex](26-codex-historico-local.md): sete sessões, 555 turnos, Sprite Tool desde 26/08, protótipo 2.5D e proposta Blender headless em 30/08, renders de 05/09, evolução City Horizon, CH Blender Legacy, Terrania e IK A7. Dez commits e oito PRs conferidos.
+- [27 — Inventário cronológico de 555 turnos (CSV)](27-codex-inventario-local.csv): horários BRT/UTC e marcadores técnicos; sem transcrição privada, anexos ou credenciais.
