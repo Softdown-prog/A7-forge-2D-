@@ -4,6 +4,22 @@
 
 O CH Blender produz imagens pré-renderizadas que o jogo pode carregar sem executar o Blender. A receita preserva as decisões sobre modelo, câmera e escala. A folha reúne as poses. O jogo ainda precisa saber qual célula ler, onde o pé encosta no chão e onde encaixar o cavaleiro.
 
+## Trilha de desenvolvimento do adaptador Softdown
+
+**Consolidada em 23/12/2026.** A documentação a seguir relaciona os pedidos datados e as implementações versionadas do próprio projeto. Os detalhes das sessões e as decisões posteriores encontram-se em [origem dos prompts e arquitetura](origem-prompts-pipeline.md).
+
+| Data (Brasília) | Problema ou decisão | Registro correspondente |
+|---|---|---|
+| 30/08/2026 | Dificuldade de animar PNGs coerentes e controlar câmera e proporção. Proposta de representação intermediária manipulável 2D→3D→2D, com esqueleto e pivôs, preservando o jogo 2D. | [Prompt histórico recuperado](origem-prompts-pipeline.md#1-agosto-o-problema-original-do-terranium) e [árvore Terranium](https://github.com/Softdown-prog/2d2/tree/a2ad28e6acec3e905d36a331c7b7a47dde54464c). |
+| 12–13/09/2026 | Unity não concluiu instalação; incompatibilidade de FBX/rig produziu T-pose. Fallback Blender e tentativa de rig próprio. | [Relatos das sessões](origem-prompts-pipeline.md#2-setembro-do-teste-de-personagem-à-fábrica-de-sprites). |
+| 19/09/2026 | Tornar geração de assets reproduzível: solicitação estruturada, rotação do AssetRoot, câmera e luz fixas, quatro PNGs, manifesto e relatório. | [Orquestrador Python d1c3c8a](https://github.com/Softdown-prog/City-horizon-/commit/d1c3c8aec37ba4cef3e55ed8fa759a40430e4997) e [execução 35441167022](https://github.com/Softdown-prog/City-horizon-/actions/runs/35441167022). |
+| 21–29/09/2026 | Aplicar autoria procedural a atrações e trilhos do City Horizon. | [Roda-gigante](https://github.com/Softdown-prog/City-horizon-/commit/929243ed5661c1ffdbc42d63a6df91981309f64d), [montanha-russa](https://github.com/Softdown-prog/City-horizon-/commit/9cf61e168b73d6e24525383bf6cbbfe08c96618f), [trilho](https://github.com/Softdown-prog/City-horizon-/commit/f3372e5aaa26e0a2593e3e4f7a98da4032547a49). |
+| 03/10/2026 | Desacoplar o núcleo do jogo, preservar CLI, contratos, receitas e verificações em ferramenta independente. | [Migração 76172a8](https://github.com/Softdown-prog/Ch_blender/commit/76172a8c6afb9c39fc21e9961a5f9763e188507f), [transferência de dependências 564ec96](https://github.com/Softdown-prog/Ch_blender/commit/564ec96d490f8f065bb19db72e5bd81b68fbec1c). |
+| 03/10/2026, 22h48 | Proposta de compilador/fábrica de assets para instruções de humanos e agentes: intenção, receita, preflight, proxy, revisão localizada, render e pacote. | [Prompt mestre e decisões](origem-prompts-pipeline.md#3-outubro-especificação-do-ch-blender-como-ferramenta-para-agentes). |
+| Dezembro/2026 | Revisar implementação independente com contratos de pedido, geometria, render, cache, montagem e auditoria; aplicar ao Terrania. | [Revisão 499f103](https://github.com/Softdown-prog/Ch_blender/tree/499f1031f34482027db1c598c24830302a766dc1), [guia de bake](https://github.com/Softdown-prog/Ch_blender/blob/499f1031f34482027db1c598c24830302a766dc1/tools/terrania/BAKE.md). |
+
+A arquitetura do adaptador é a combinação de entrada estruturada, receita, produção por backend Blender, validação e exportação para o jogo. O Blender permanece uma dependência; o adaptador, os contratos, os scripts e a integração são o objeto desta cronologia. As datas dos prompts não devem ser confundidas com a data de conclusão de cada implementação. O [índice cronológico ampliado](origem-prompts-pipeline.md#11-índice-ampliado-de-revisões-do-repositório-ch-blender) permite examinar as 161 revisões recuperadas.
+
 ## Como o trabalho foi separado
 
 O [piloto de setembro](https://github.com/Softdown-prog/City-horizon-/commit/7cfca72eb659b5c74de416818809829a5ba5e7f3) ainda estava no City Horizon. Em 03/10, a [migração](https://github.com/Softdown-prog/Ch_blender/commit/76172a8c6afb9c39fc21e9961a5f9763e188507f) reuniu CLI, receitas, contratos e verificações num projeto independente. O [histórico do City Horizon](https://github.com/Softdown-prog/Ch_blender/blob/499f1031f34482027db1c598c24830302a766dc1/docs/CH_BLENDER_INTERNAL.md) trata da base 4.2.3 LTS. O [guia de Terrania](https://github.com/Softdown-prog/Ch_blender/blob/499f1031f34482027db1c598c24830302a766dc1/tools/terrania/BAKE.md) especifica bpy 5.3.0. Cada perfil precisa da sua configuração de referência.
