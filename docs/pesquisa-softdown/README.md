@@ -66,3 +66,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Cronologia interna e ferramentas específicas do GPT-Ada — 23/12/2026
 
 - [21 — Investigação de datas de desenvolvimento do GPT-Ada e Character Studio](21-cronologia-desenvolvimento-gpt-ada.md): versões pré-lançamento documentadas, 13 capacidades e ferramentas analíticas, PR de integração de CH Character Studio, precedentes do filme e do nome, fontes públicas, lacunas de datas internas e perguntas para esclarecimento. Distingue início de avaliação (22/11) de início de desenvolvimento e anúncio (21/12).
+
+## Origem da decisão procedural — 23/12/2026
+
+- [22 — Origem do fluxo procedural → CH Blender → Blender → asset final](22-origem-procedural-ch-blender.md): trajetória de agosto a dezembro, erros e decisões, conversão orientada à fonte real do Terrania em 06/12, código e contratos, limites dos resultados e constatação de que a gênese técnica integral do método da OpenAI não foi identificada nas fontes públicas consultadas.
