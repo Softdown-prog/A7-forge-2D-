@@ -1742,5 +1742,8 @@ Mapa físico inicial de 1181 arquivos versionados, um link por caminho, incluind
 - [07-animacoes.md](pesquisa-softdown/07-animacoes.md)
 - [08-migracao.md](pesquisa-softdown/08-migracao.md)
 - [09-historico-2d2.csv](pesquisa-softdown/09-historico-2d2.csv)
+- [10-terranium-online.md](pesquisa-softdown/10-terranium-online.md)
+- [11-antes-de-agosto.md](pesquisa-softdown/11-antes-de-agosto.md)
+- [12-revisoes-ate-julho.csv](pesquisa-softdown/12-revisoes-ate-julho.csv)
 - [A7-PESQUISA-SOFTDOWN.md](pesquisa-softdown/A7-PESQUISA-SOFTDOWN.md)
 - [README.md](pesquisa-softdown/README.md)

@@ -4,6 +4,10 @@
 
 Como manter o mesmo personagem reconhecível quando mudam a câmera, a pose e o tamanho na tela? A pesquisa passou por três decisões que podem ser examinadas separadamente. O autor descreve partes e poses. O motor reproduz a receita em vistas comparáveis. A revisão verifica se o resultado funciona na escala do jogo.
 
+## Primeiros registros e tentativa online
+
+O [levantamento anterior a agosto](11-antes-de-agosto.md) começa em novembro de 2024 e inclui [51 revisões com links](12-revisoes-ate-julho.csv). A [pesquisa sobre Terranium Online](10-terranium-online.md) situa a tentativa de navegador entre o RPG nativo e City Horizon e distingue o que veio do chat do que está demonstrado no código.
+
 ## Antes do Forge · Terranium (2d2)
 
 Comece pela [origem do RPG](05-terranium.md) e pelo [diário das sessões](06-sessoes.md). Consulte a [auditoria das animações](07-animacoes.md), a [migração para Terrania](08-migracao.md) e o [histórico por arquivo das seis revisões](09-historico-2d2.csv). O recorte de agosto amplia o levantamento original sem alterar a contagem anterior.

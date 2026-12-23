@@ -13,6 +13,8 @@ Em 29/10/2026 às 14h13, a conversa propôs reaproveitar ideias do RPG em um jog
 
 Compare o [carregamento nativo](https://github.com/Softdown-prog/2d2/blob/a2ad28e6acec3e905d36a331c7b7a47dde54464c/src/game/Game.cpp) com o [desenho inicial em Canvas](https://github.com/Softdown-prog/Terrania/blob/7aedc099cb1debadb0d730bf8b1c0998bfa80924/src/render/actors.ts). Para experimentar uma passada menor em Canvas, o ponto de partida era a amplitude do seno. No conjunto antigo, trocar apenas os fps altera a duração, mas mantém a distância desenhada entre os pés. Essa diferença liga a exigência artística de agosto a uma escolha técnica de outubro.
 
+A [investigação de Terranium Online](10-terranium-online.md) reúne as sessões de setembro e a comparação com o catálogo de dezembro.
+
 ## Como situar os demais projetos
 
 A [retrospectiva de setembro](06-sessoes.md) coloca City Horizon depois das dificuldades do RPG. A [comparação entre City Horizon e Forge](03-transferencia.md) demonstra arquivos comuns nesses dois projetos. Para Terranium e Terrania, o documento de outubro comprova a intenção de reaproveitar conceitos seletivamente. São relações distintas.
