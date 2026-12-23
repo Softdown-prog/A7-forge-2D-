@@ -214,3 +214,34 @@ Quatro commits originais foram abertos e seus diffs conferidos. A criação grá
 **01/10/2026, 04h42 — revisão independente da geometria:** [67ad375](https://github.com/Softdown-prog/City-horizon-/commit/67ad375f319d1f58b97d675dea071872e2c38aae) introduz `tools/rail_visual_proof/render_rail_proof.py`. O script Python lê vértices e triângulos do contrato `CH_RAIL_VISUAL_PROOF_V1`, projeta a geometria isometricamente, ordena triângulos por profundidade e desenha a prancha com PIL. Separa cores de lastro, dormentes e barras de aço. **Decisão:** gerar demonstrações PNG/GIF para conferir a geometria exportada sem confundir o diagnóstico visual com a simulação dos trens.
 
 A cadeia documentada é receita JSON, autoria Blender, malha procedural C++ e prova visual em Python. Ela complementa os módulos de mapa e estradas de [15-oficinas.md](15-oficinas.md). Os commits atestam a presença da implementação; esta revisão não fez novo render nem reexecutou testes.
+
+## 10. City Horizon · atrações animadas e autoria procedural no CH Blender
+
+A sequência seguinte recupera contratos e alterações de autoria gráfica em três atrações do parque. Foram abertos seis commits; os eventos adicionais da fila são localizados pelos seus títulos no histórico. Datas de Brasília.
+
+### 21/09/2026 — roda-gigante
+
+- **20h39:** [929243e](https://github.com/Softdown-prog/City-horizon-/commit/929243ed5661c1ffdbc42d63a6df91981309f64d) introduz `CITY_HORIZON_FERRIS_WHEEL_V1` em `tools/tycoon_photo_studio/assets/park_ferris_wheel_3x2.ferris.json`. Footprint 3×2, 12 gôndolas, raio 2,65, materiais configuráveis, ciclo de 12 quadros a 8 fps, giro em Y e regra de conservar gôndolas verticais.
+- **20h40–21h11:** o histórico registra protótipo Blender [2d91f0b](https://github.com/Softdown-prog/City-horizon-/commit/2d91f0b25b3c025c84e26b262eb250ada534c7db), gate de autoria [fe8942f](https://github.com/Softdown-prog/City-horizon-/commit/fe8942f51e8bb81dc823a0d8d8378ebe6f6ea675) e primeira prévia sul [a2d3218](https://github.com/Softdown-prog/City-horizon-/commit/a2d3218c4546586b6a81e53ae9314bf3dc3c9b08).
+- **22h02:** [65f4bd6](https://github.com/Softdown-prog/City-horizon-/commit/65f4bd6ddff6ba5cd04f6a22a3c84af720585958) revisa `build_ferris_wheel.py` para melhorar gôndolas e base. O código e a descrição deixam explícito o emprego do Blender como produção determinística de RGBA, sem transformar o jogo em 3D. Mais tarde o histórico registra um passe de detalhes para legibilidade 2D [4e73f1e](https://github.com/Softdown-prog/City-horizon-/commit/4e73f1eead3266ba7857109c2689cdc44a91f2c0).
+
+**Decisão:** separar parâmetros mecânicos e artísticos, movimento das cabines e rotação da roda; revisar gôndolas, base e legibilidade antes de produzir sprites finais.
+
+### 27–28/09/2026 — montanha-russa
+
+- **27/09, 20h50:** [9cf61e1](https://github.com/Softdown-prog/City-horizon-/commit/9cf61e168b73d6e24525383bf6cbbfe08c96618f) introduz `CH_COASTER_TRACK_V0`, explicitamente protótipo. Define módulo reto, curva esquerda/direita, subida e descida; 3 unidades Blender por tile, passo vertical de 0,75, entradas/saídas com altura e orientação. Define representação visual por sprites pré-renderizados e modelo lógico de grafo mais linha central amostrada em 3D. Movimento do trem por distância ao longo da trajetória; ocupação, folgas e blocos são requisitos futuros no contrato.
+- **20h50–21h15:** o histórico registra o protótipo procedural [68f71af](https://github.com/Softdown-prog/City-horizon-/commit/68f71afaa930c5c2fa93f69d28da38553082f081) e prévia reta [7cc74d5](https://github.com/Softdown-prog/City-horizon-/commit/7cc74d5ba8456fe3d5e2df00167b4503721ba3c8).
+- **21h43:** [24b9ef2](https://github.com/Softdown-prog/City-horizon-/commit/24b9ef2b9c7329c5ece722441bffde4de55ef875) refina `build_coaster_track_guarded.py`, alterando raio da barra de 0,08 para 0,06; dormentes orientados pela tangente e inclinação; pórticos de apoio com vigas e pés dos dois lados da trajetória.
+- **28/09:** fila de preflight de [curva esquerda](https://github.com/Softdown-prog/City-horizon-/commit/ebc1b2226d33bf1cd890efb6cf6b1c9be5aa5c81), [curva direita](https://github.com/Softdown-prog/City-horizon-/commit/efd1f6b0c296fea747a770e68095575a980d1224), [subida](https://github.com/Softdown-prog/City-horizon-/commit/6c4312056c1693c80c277aa7afb356ab11ddf0ca) e [descida](https://github.com/Softdown-prog/City-horizon-/commit/02c20a9823124307b379744ed50ca8860c4051db).
+
+**Decisão:** compor o percurso com peças que conhecem o encaixe e a altura, em lugar de girar imagens estáticas; alinhar dormentes e suportes à geometria; manter simulação de movimento distinta da apresentação 2D. A fila não garante homologação de todos os módulos.
+
+### 03/10/2026 — barca viking
+
+- **08h10:** [6a2f86c](https://github.com/Softdown-prog/City-horizon-/commit/6a2f86c74f89c1199cbf345c1be145e1b517f197) introduz `CH_PIRATE_SHIP_CLEAN_SHEET_V1`, `pirate_ship_ride_clean_7x6.json`. Autoriza construção nova com base em fotografias de parques fornecidas pelo desenvolvedor, sem reaproveitar a geometria anterior da barca viking. Footprint 7×6, plataforma, torre, eixo de oscilação, casco, doze fileiras de assentos e materiais.
+- **08h12–08h35:** histórico do [builder novo](https://github.com/Softdown-prog/City-horizon-/commit/77fed495378f89136b82f86d01b42037ce9ac6b6), prévia [691a732](https://github.com/Softdown-prog/City-horizon-/commit/691a732de9fe1947d2ea2b49c8563ff8cf02bd65), revisão da gôndola aberta [0ea04fc](https://github.com/Softdown-prog/City-horizon-/commit/0ea04fc2a21afaad243e7088f188d56226bc2a47) e ampliação da margem de câmera [1f25631](https://github.com/Softdown-prog/City-horizon-/commit/1f256318f2a5fe8c53af5059b6d1819e21ec0a46).
+- **09h02:** [e3441e5](https://github.com/Softdown-prog/City-horizon-/commit/e3441e5e70924485d125582ce9135e4120df1efe) cria `build_pirate_ship_reference_driven.py`, contrato V2. Recebe JSON, utiliza bpy para gerar peças, vigas e casco parametrizado, aplica materiais e integra os estágios de revisão.
+
+**Decisão:** reconstruir uma atração por referência, sem herdar automaticamente a geometria antiga; ajustar gôndola e margem de câmera em ciclos de prévia. O builder V2 representa a passagem para autoria por receita da nova solução.
+
+O caso do carrossel é registrado na seção 7 (recorte e validação Map Forge). Estes casos complementam o estudo dos trilhos na seção 9. Não houve nova renderização ou homologação nesta consulta.
