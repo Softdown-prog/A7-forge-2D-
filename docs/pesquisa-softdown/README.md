@@ -148,3 +148,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Matemática, física e cálculo computacional — 24/12/2026
 
 - [45 — Matemática, física e cálculo computacional: Softdown e GPT-Ada Physics](45-matematica-fisica-gpt-ada.md): comparação com os dois preprints científicos, 57 arquivos documentais/inventários consultados, oito revisões históricas adicionais com diffs e excertos originais, currículo STEM, conservação de energia, gravidade, validação numérica, geometria, cinemática, sequência de Sturm e validação racional de contornos; separa correspondências metodológicas de equivalência científica e registra antecedentes externos.
+
+## Arquitetura de agentes e execução supervisionada — 24/12/2026
+
+- [46 — Arquitetura de agentes e execução supervisionada](46-arquitetura-agentes-execucao.md): histórico de 26 revisões do Operator Engine, seis diffs selecionados, fontes e horários UTC/BRT; comparação de planos, persistência, recuperação, limites, validação e correções com Astra, Voyager e os testes públicos do interpretador jillclimb. Distingue persistência de tarefas de estado de execução ECMAScript.
