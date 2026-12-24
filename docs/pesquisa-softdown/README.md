@@ -118,3 +118,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 
 - [36 — Claude Code: histórico de commits e marcos técnicos](36-historico-claude-code.md): 417 objetos Git distintos em sete repositórios públicos, 387 com coautoria e sessão, 30 com branch/merge; 44 objetos conferidos diretamente, 49 já referenciados e 368 novos para o acervo.
 - [37 — Inventário dos 417 commits (CSV)](37-inventario-commits-claude.csv): datas UTC/BRT, SHAs, marcadores, assuntos, links públicos, nível de verificação e referências anteriores para deduplicação.
+
+## Revisão cruzada entre assistentes e motor de geometria — 23/12/2026
+
+- [38 — Claude Code, ChatGPT, Codex e motor de geometria](38-revisao-cruzada-claude-codex-chatgpt.md): nove objetos Claude do inventário conferidos por diff (53/417), quatro janelas ChatGPT, 23 turnos/1.317 itens Codex em três sessões (duas parciais), oito contratos Visitor Forge versionados, três revisões City Horizon e seis dos contratos sem referência anterior encontrada; cinco runs e registros PR/Issue públicos verificados. Antigravity: confirmação cruzada, leitura direta restante pendente.
