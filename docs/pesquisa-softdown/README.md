@@ -109,3 +109,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Antigravity local: gráficos procedurais e animações — 23/12/2026
 
 - [34 — Antigravity local: gráficos e animações procedurais do Terrania](34-antigravity-local-terrania-procedural.md): sete sessões identificadas; correspondência do painel de revisão com commit de 07/11, 11 módulos (2.687 linhas), seis revisões, dois PRs e quatro execuções históricas; restante da sessão de 743 entradas pendente de acesso.
+
+## Três sessões Codex: MapForge2 e A7 Operator — 23/12/2026
+
+- [35 — Codex: Building Composer, escultura de terreno e evolução do A7 Operator](35-codex-building-composer-terreno-a7-operator.md): 13 turnos e 1.234 itens estruturados em três sessões paginadas, 25 revisões Git, oito arquivos históricos, dois PRs e 15 runs de terreno; resultados arquivados de 15 campanhas neurais e benchmark operacional.
