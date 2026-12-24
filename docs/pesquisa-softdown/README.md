@@ -144,3 +144,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Comparador visual da galeria Voyager — 24/12/2026
 
 - [44 — A Summer in One Turn e The dragon in the wind](44-comparador-visual-summer-dragon.md): 11 posições visuais identificadas diretamente no comparador render/malha de dois filmes, nove revisões históricas adicionais em três repositórios, dez fontes e blobs Git; conexões com articulação, objetos manipulados e água procedural. Amostragem por instante, não extração exaustiva de frames nativos.
+
+## Matemática, física e cálculo computacional — 24/12/2026
+
+- [45 — Matemática, física e cálculo computacional: Softdown e GPT-Ada Physics](45-matematica-fisica-gpt-ada.md): comparação com os dois preprints científicos, 57 arquivos documentais/inventários consultados, seis revisões históricas adicionais com diffs e excertos originais, currículo STEM, conservação de energia, gravidade, validação numérica, geometria e cinemática; separa correspondências metodológicas de equivalência científica e registra antecedentes externos.
