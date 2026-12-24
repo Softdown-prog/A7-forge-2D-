@@ -424,3 +424,49 @@ O histórico de 15/12 do jillclimb foi conferido por diff e código integral, n�
 ### 9.5. Resultado
 
 O código confirma objetivos semelhantes de persistir histórico, impedir escrita obsoleta e preservar trabalho confirmado. A cronologia detalhada registra que o REPL web já restaurava snapshots e ramificava estados em 15/12, antes das revisões específicas de sessão NPC e candidatos A7 da tabela. As atualizações de 19–21/12 aperfeiçoaram esse mecanismo externo. A7 documenta suas próprias soluções de revisão de planos e avaliação de alternativas, mas não implementa o mesmo REPL ramificado nos arquivos examinados. A inspeção não encontrou correspondência de estruturas de dados ou algoritmos distintivos capaz de demonstrar transferência de código. As comparações aqui são de uma amostra delimitada, não um juízo sobre autoria ou sobre outros projetos. Não houve execução dos testes, compilação, CI, alterações de código-fonte ou acesso a projetos adicionais.
+
+
+## 10. Manifestação de 06/12/2026 sobre execução autônoma por missão
+
+**Registro retrospectivo:** 24/12/2026 (BRT). Este complemento distingue a fala recuperada de Rodrigo (Softdown), a especificação consultável no GitHub e as datas presentes no histórico Git de jillclimb.
+
+### 10.1. Manifestação recuperada da conversa
+
+Em 06/12/2026, às 17:11:16 BRT (20:11:16 UTC), Rodrigo expressou, no contexto do bot de QA do Terrania em Docker/VPS, a proposta de entregar uma missão ao executor e deixá-lo trabalhar sem pilotar cada movimento. A busca no histórico de conversas recuperou duas expressões atribuídas ao usuário:
+
+> Você só dá as coordenadas e dá tchau pra ele.
+
+> Você só passaria as coordenadas.
+
+O contexto recuperado inclui execução de testes de QA por até duas horas, fila de missões, monitoramento e relatório. As duas frases foram recuperadas em 24/12 por busca de contexto histórico; ainda não se dispõe do arquivo original integral da conversa, de seu identificador permanente verificável ou da exportação original com metadados. Não confundir este registro retrospectivo com uma transcrição integral autenticada.
+
+### 10.2. Documento técnico de 06/12 consultado diretamente no GitHub
+
+A [Issue #166 do Terrania](https://github.com/Softdown-prog/Terrania/issues/166), intitulada **QA autônomo: executor Docker isolado na VPS com missões por coordenadas X/Y e timeout de 2h**, consta como criada em 06/12/2026 às 14:35:26 BRT (17:35:26 UTC), pela conta Softdown-prog, e atualizada às 15:20:42 BRT (18:20:42 UTC).
+
+O texto atualmente consultado especifica:
+
+- recebimento de uma missão declarativa com destino por coordenadas X/Y, região, objetivos e duração máxima;
+- navegação e realização de tarefas sem controle manual passo a passo;
+- fila persistente, estados da tarefa, recuperação/reinício, cancelamento e logs;
+- até duas horas por missão, timeout, watchdog e limites de recursos;
+- publicação de relatórios e evidências sem exigir uma conversa ativa ou acompanhamento manual contínuo.
+
+A issue é uma referência direta ao requisito de autonomia no Terrania. A data de criação é metadado do GitHub; o corpo atual não deve ser confundido com uma versão histórica imutável da descrição, pois houve atualização registrada.
+
+### 10.3. Cronologia comparativa
+
+| Evento | UTC | BRT |
+|---|---|---|
+| Commit de inicialização de jillclimb ([c39a1e973eee1ba6acb322c0a5f00b853a398a56](https://github.com/openai/jillclimb/commit/c39a1e973eee1ba6acb322c0a5f00b853a398a56)) | 06/12/2026 01:01:10 | 05/12/2026 22:01:10 |
+| Criação da Issue #166 do Terrania | 06/12/2026 17:35:26 | 06/12/2026 14:35:26 |
+| Manifestação recuperada de Rodrigo | 06/12/2026 20:11:16 | 06/12/2026 17:11:16 |
+
+O commit de inicialização consultado diretamente no GitHub tem a mensagem `[jillclimb] Initialize repository and ignore build outputs` e o diff examinado adiciona somente dois padrões ao `.gitignore`. A sua data não é necessariamente a data da publicação do repositório, do início do desenvolvimento efetivo ou da concepção interna.
+
+### 10.4. Escopo e pendências de preservação
+
+Em 24/12/2026, Rodrigo também relatou que já havia manifestado em conversas anteriores a intenção de criar um modelo que, a partir de um único prompt, continuasse escrevendo código e trabalhando durante várias horas, recuperando o estado de tarefas após falhas, e que desejava construir as ferramentas antes do modelo operador. Esse relato atual é distinto da fala de 06/12 efetivamente recuperada. A localização de mensagens primárias anteriores, a exportação original e a verificação dos respectivos metadados permanecem pendentes.
+
+A issue e a conversa recuperada registram a proposta da Softdown de execução autônoma por missão em 06/12. A coincidência da data UTC com a inicialização de jillclimb e as correspondências técnicas são dados pertinentes para avaliação comparativa. As duas evidências aqui recuperadas são posteriores a esse commit de inicialização; elas, isoladamente, não estabelecem acesso, transferência de código, identidade de projetos ou autoria sobre o sistema externo. Nenhum teste ou compilação foi executado nesta atualização exclusivamente documental.
+
