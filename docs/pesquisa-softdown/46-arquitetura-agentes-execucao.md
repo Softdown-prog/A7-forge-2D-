@@ -470,3 +470,39 @@ Em 24/12/2026, Rodrigo também relatou que já havia manifestado em conversas an
 
 A issue e a conversa recuperada registram a proposta da Softdown de execução autônoma por missão em 06/12. A coincidência da data UTC com a inicialização de jillclimb e as correspondências técnicas são dados pertinentes para avaliação comparativa. As duas evidências aqui recuperadas são posteriores a esse commit de inicialização; elas, isoladamente, não estabelecem acesso, transferência de código, identidade de projetos ou autoria sobre o sistema externo. Nenhum teste ou compilação foi executado nesta atualização exclusivamente documental.
 
+### 10.5. Complemento: conversa de 04/12 anterior ao commit de inicialização (24/12/2026)
+
+**Natureza da evidência:** busca retrospectiva no histórico de conversas realizada em 24/12/2026. Esta passagem recuperou três registros datados sobre a proposta de um motor de edição automatizada de vídeo da Softdown destinado a agentes de IA. Ela amplia a cronologia da §10.3 com uma manifestação anterior ao commit externo ali identificado. Não se trata de uma exportação integral autenticada da conversa; os conteúdos das duas respostas abaixo são descrições recuperadas, e a frase do usuário é o fragmento textual recuperado.
+
+#### Registros da conversa anterior
+
+| Data e hora BRT (UTC−03:00) | Data e hora UTC | Autor | Conteúdo recuperado |
+|---|---|---|---|
+| 04/12/2026 22:46:09 | 05/12/2026 01:46:09 | Assistente | Proposta de uma ferramenta Softdown para produção automatizada de vídeos por agentes: desenvolver primeiro o motor de edição automatizada, antes da interface visual. |
+| 04/12/2026 22:47:27 | 05/12/2026 01:47:27 | Assistente | Detalhamento de um editor sem interface gráfica, destinado ao uso por IA, com API/MCP, FFmpeg e Go/TypeScript. |
+| 04/12/2026 22:48:41 | 05/12/2026 01:48:41 | Rodrigo (Softdown) | Aprovação da proposta: “Eu achei ótima ideia vindo de você, não poderia ser melhor”; o resultado da busca indica também pedido de proposta detalhada. |
+
+O registro de aprovação permite documentar a discussão e a adesão de Rodrigo à proposta de construir uma ferramenta programática para agentes de IA em 04/12, no horário de Brasília. O conteúdo específico é a automação de edição de vídeos, não uma descrição completa de um modelo operador geral, de um interpretador JavaScript/WASM ou de seus mecanismos de checkpoint. A autoria das mensagens foi mantida explícita para não atribuir ao usuário formulações recuperadas de respostas do assistente.
+
+#### Sequência cronológica de 04–06/12 (BRT)
+
+| Evento | Horário BRT | Horário UTC | Fonte / estado |
+|---|---|---|---|
+| Proposta de motor automatizado para agentes | 04/12/2026 22:46:09 | 05/12/2026 01:46:09 | Histórico de conversa recuperado; exportação original pendente |
+| Detalhamento de ferramenta sem GUI para IA | 04/12/2026 22:47:27 | 05/12/2026 01:47:27 | Histórico de conversa recuperado; exportação original pendente |
+| Aprovação da proposta por Rodrigo | 04/12/2026 22:48:41 | 05/12/2026 01:48:41 | Histórico de conversa recuperado; exportação original pendente |
+| Commit de inicialização de jillclimb | 05/12/2026 22:01:10 | 06/12/2026 01:01:10 | [GitHub: c39a1e973eee1ba6acb322c0a5f00b853a398a56](https://github.com/openai/jillclimb/commit/c39a1e973eee1ba6acb322c0a5f00b853a398a56), reconferido diretamente |
+| Issue Terrania QA autônomo, missão por coordenadas, timeout de 2h | 06/12/2026 14:35:26 | 06/12/2026 17:35:26 | [Terrania #166](https://github.com/Softdown-prog/Terrania/issues/166), metadados de criação reconferidos diretamente |
+| Rodrigo volta à proposta de entregar uma missão a um executor autônomo | 06/12/2026 17:11:16 | 06/12/2026 20:11:16 | Histórico de conversa recuperado, fragmentos na §10.1 |
+
+Entre o primeiro registro de conversa de 04/12 e o commit de inicialização decorrem **23 h 15 min 01 s**. Entre a aprovação de Rodrigo e esse commit, **23 h 12 min 29 s**. Os intervalos foram calculados com os horários acima, usando UTC para ambos os eventos.
+
+A referência externa foi novamente consultada em 24/12: a mensagem é `[jillclimb] Initialize repository and ignore build outputs`, e o diff adiciona ao `.gitignore` somente `/bazel-*` e `/target/`. Portanto, este evento é um marco Git de inicialização e não uma demonstração de que o interpretador, o operador ou as funcionalidades comparadas já existiam naquela revisão.
+
+#### Declaração do titular e preservação
+
+Na conversa de auditoria de 24/12/2026, Rodrigo destacou a sequência de 04/12 (discussão de ferramenta para IA), 05/12 (commit externo, horário BRT) e 06/12 (nova discussão de autonomia), e solicitou seu registro circunstanciado no GitHub. Rodrigo apresenta essa sequência como relevante para sua reivindicação de anterioridade e autoria. A presente passagem registra a reivindicação como posição do titular e separa-a dos fatos cronológicos e técnicos verificáveis.
+
+O ponto comparável entre as duas conversas Softdown é o princípio geral de fornecer ferramentas programáticas e permitir que agentes executem atividades com menor intervenção manual, em domínios distintos (edição de vídeo e QA de jogo). A cronologia amplia a evidência de discussão anterior ao commit de inicialização externo, mas não estabelece identidade funcional entre os projetos ou acesso/transferência de material privado.
+
+Para preservação probatória, ficam pendentes a exportação original da conversa de 04/12, o título e identificador permanente, a sequência integral das mensagens, seus metadados e uma cópia preservada com hash; o mesmo vale para a conversa de 06/12. Não foram inventados links de conversas, SHAs ou horários ausentes. Alteração exclusivamente documental; nenhum programa, teste ou serviço foi executado nesta passagem.
