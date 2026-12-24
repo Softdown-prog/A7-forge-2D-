@@ -101,3 +101,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Proveniência e estado de pesquisa pré-anúncio — 23/12/2026
 
 - [32 — Proveniência dos datasets e estado técnico anterior ao anúncio](32-proveniencia-datasets-e-estado-pre-anuncio.md): decisões de 29/09 e 09/12, dez revisões verificadas, sete arquivos históricos, sete registros de evolução técnica e matriz de pontos verificados e pendentes.
+
+## Referências externas sobre direitos autorais e uso justo — 23/12/2026
+
+- [33 — Suchir Balaji: direitos autorais, treinamento e uso justo](33-suchir-balaji-uso-justo.md): análise original de 23/10/2024, quatro critérios de fair use, cronologia, referências públicas e roteiro de questões para assessoria jurídica.
