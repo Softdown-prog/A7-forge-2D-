@@ -113,3 +113,8 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Três sessões Codex: MapForge2 e A7 Operator — 23/12/2026
 
 - [35 — Codex: Building Composer, escultura de terreno e evolução do A7 Operator](35-codex-building-composer-terreno-a7-operator.md): 13 turnos e 1.234 itens estruturados em três sessões paginadas, 25 revisões Git, oito arquivos históricos, dois PRs e 15 runs de terreno; resultados arquivados de 15 campanhas neurais e benchmark operacional.
+
+## Histórico Claude Code — 23/12/2026
+
+- [36 — Claude Code: histórico de commits e marcos técnicos](36-historico-claude-code.md): 417 objetos Git distintos em sete repositórios públicos, 387 com coautoria e sessão, 30 com branch/merge; 44 objetos conferidos diretamente, 49 já referenciados e 368 novos para o acervo.
+- [37 — Inventário dos 417 commits (CSV)](37-inventario-commits-claude.csv): datas UTC/BRT, SHAs, marcadores, assuntos, links públicos, nível de verificação e referências anteriores para deduplicação.
