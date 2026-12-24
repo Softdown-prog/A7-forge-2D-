@@ -105,3 +105,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Referências externas sobre direitos autorais e uso justo — 23/12/2026
 
 - [33 — Suchir Balaji: direitos autorais, treinamento e uso justo](33-suchir-balaji-uso-justo.md): análise original de 23/10/2024, quatro critérios de fair use, cronologia, referências públicas e roteiro de questões para assessoria jurídica.
+
+## Antigravity local: gráficos procedurais e animações — 23/12/2026
+
+- [34 — Antigravity local: gráficos e animações procedurais do Terrania](34-antigravity-local-terrania-procedural.md): sete sessões identificadas; correspondência do painel de revisão com commit de 07/11, 11 módulos (2.687 linhas), seis revisões, dois PRs e quatro execuções históricas; restante da sessão de 743 entradas pendente de acesso.
