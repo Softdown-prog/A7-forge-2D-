@@ -43,3 +43,5 @@ O resultado é parcial, baseado em fragmentos e sínteses retornados pelas busca
 Para revisão independente, exportar os históricos brutos e preservar separadamente datas, IDs, mensagens completas, anexos, e-mails de retorno e respectivos hashes, sem alterar versões originais. Manter conversas privadas, dados pessoais, credenciais e materiais sensíveis fora do repositório público. Ao complementar esta lista, usar a data original (não a data da busca) e classificar cada registro segundo o conteúdo realmente demonstrado.
 
 Nenhuma alteração de código de produção, nenhuma ação sobre a conta ou configurações de privacidade e nenhuma afirmação de acesso humano direcionado foram realizadas nesta revisão.
+
+**Complemento:** a [rodada 32](32-proveniencia-datasets-e-estado-pre-anuncio.md) amplia a documentação da origem dos dados e do estado de desenvolvimento. Os fragmentos adicionais recuperados não foram classificados como novas manifestações explícitas de suspeita; a contagem deste capítulo permanece inalterada.

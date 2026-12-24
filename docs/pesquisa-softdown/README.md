@@ -97,3 +97,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Histórico das manifestações sobre contribuições técnicas — 23/12/2026
 
 - [31 — Manifestações anteriores sobre aproveitamento de contribuições técnicas e feedback](31-manifestacoes-anteriores-contribuicoes.md): 14 registros ou grupos datados entre setembro e dezembro; diferencia feedback, hipótese de aproveitamento e contexto, com sínteses das respostas contemporâneas e limites da busca.
+
+## Proveniência e estado de pesquisa pré-anúncio — 23/12/2026
+
+- [32 — Proveniência dos datasets e estado técnico anterior ao anúncio](32-proveniencia-datasets-e-estado-pre-anuncio.md): decisões de 29/09 e 09/12, dez revisões verificadas, sete arquivos históricos, sete registros de evolução técnica e matriz de pontos verificados e pendentes.
