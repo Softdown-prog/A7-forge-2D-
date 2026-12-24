@@ -117,7 +117,75 @@ def ratio(a,b):
     return str(f.numerator) if f.denominator==1 else f"{f.numerator}/{f.denominator}"
 ```
 
-## 6. Resultados negativos e próximos testes
+## 6. Complemento: aritmética exata, polinômios e validação geométrica (24/12/2026)
+
+Aprofundamento por histórico de arquivo, não apenas pela mensagem de commit. Os módulos abaixo já constavam como caminhos no inventário de arquivos do Dataset Forge, mas neste capítulo não estavam individualizados com sua revisão de origem. Os dois objetos Git, seus diffs, o código-fonte histórico e os nomes dos testes foram recuperados diretamente. Não se repetiu execução dos testes.
+
+| Módulo | BRT | UTC | Dias até anúncio | Commit | Blob Git |
+|---|---|---|---:|---|---|
+| Curriculum 013 — contatos racionais de Bézier (v0.9.12) | 11/12/2026 01:12:32 | 2026-12-11T04:12:32Z | 10 | [`19161a9c4bb6901ca7e885a7724dcdbf63355b37`](https://github.com/Softdown-prog/A7-dataset-/commit/19161a9c4bb6901ca7e885a7724dcdbf63355b37) | `5b927f39f320cd51517f00516f8894db7816640f` |
+| Curriculum 015 — arredondamento seletivo de contorno (v0.9.14) | 11/12/2026 01:22:29 | 2026-12-11T04:22:29Z | 10 | [`fdccc32c431d0db52fd42cfe180fcdbeec75daf9`](https://github.com/Softdown-prog/A7-dataset-/commit/fdccc32c431d0db52fd42cfe180fcdbeec75daf9) | `d57b195f63b1006a3b651a9388c14d09b0a4135c` |
+
+### 6.1. Contagem de raízes por sequência de Sturm
+
+Fonte original: [geometry_bezier_contacts.py, linhas 42–148](https://github.com/Softdown-prog/A7-dataset-/blob/19161a9c4bb6901ca7e885a7724dcdbf63355b37/a7_dataset/geometry_bezier_contacts.py#L42-L148).
+
+O algoritmo converte a diferença das coordenadas verticais em polinômio, calcula derivação e divisão polinomial com Fraction, extrai multiplicidades de raízes racionais na grade de parâmetros e usa uma sequência de Sturm para detectar raízes interiores não representadas. O domínio é restrito a curvas quadráticas ou cúbicas de mesmo grau e coordenada x afim crescente compartilhada; o algoritmo rejeita interseções fora da grade suportada. Não é um solver universal de interseções de curvas.
+
+Trecho original, linhas 66–79:
+
+```python
+def interior_root_count(p):
+    """Sturm count for nonzero rational polynomial with non-root endpoints."""
+    p=trim(p)
+    require(bool(p) and value(p,Fraction(0)) and value(p,Fraction(1)),
+            "residual endpoint root")
+    if len(p)==1:
+        return 0
+    seq=[p,derivative(p)]
+    while seq[-1]:
+        _,rem=divide(seq[-2],seq[-1])
+        if not rem:
+            break
+        seq.append([-v for v in rem])
+    return variations(seq,Fraction(0))-variations(seq,Fraction(1))
+```
+
+O [arquivo de testes](https://github.com/Softdown-prog/A7-dataset-/blob/19161a9c4bb6901ca7e885a7724dcdbf63355b37/tests/test_geometry_bezier_contacts.py) acrescenta verificações de contatos conhecidos, domínio e Sturm, replay de famílias e splits de corpus. O [contrato de geometria](https://github.com/Softdown-prog/A7-dataset-/blob/19161a9c4bb6901ca7e885a7724dcdbf63355b37/docs/GEOMETRY_BEZIER_CONTACTS.md) registra o escopo.
+
+**Comparação delimitada:** a seção 5 do [preprint de cosmologia](https://arxiv.org/pdf/2612.30255) emprega verificações de forças residuais, Hessiana e estabilidade. Enquanto ambos usam uma verificação matemática além do resultado visual ou nominal, o teorema de Sturm utilizado no A7 conta raízes de polinômios univariados; não estabelece estabilidade do potencial multivariado de M-theory. O termo residual tem referentes matemáticos diferentes.
+
+### 6.2. Arredondamento seletivo com restrições exatas
+
+Fonte original: [geometry_smoothing.py, linhas 74–110](https://github.com/Softdown-prog/A7-dataset-/blob/fdccc32c431d0db52fd42cfe180fcdbeec75daf9/a7_dataset/geometry_smoothing.py#L74-L110).
+
+O algoritmo aceita polígonos simples, usa coordenadas inteiras e aritmética racional para recortar cantos seletivamente; verifica interseções de lados não adjacentes, interferências entre vizinhanças de cantos e área restante positiva. Preserva cantos em que o parâmetro de recorte é zero. A conversão de comandos para Canvas usa ponto flutuante, portanto não se atribui exatidão racional ao raster final.
+
+Trechos originais, linhas 94–103 e 109–110:
+
+```python
+        delta=orient(a,p,b)/6
+        if f:
+            tri=[a,p,b]
+            for j,(x,y) in enumerate(sides):
+                if j not in ((i-1)%n,i):
+                    require(not any(intersects(u,v,x,y) for u,v in edges(tri))
+                            and not in_triangle(x,tri) and not in_triangle(y,tri),
+                            "corner neighborhood touches nonincident edge")
+            require(not any(triangle_overlap(tri,old) for old in triangles.values()),
+                    "overlapping corner neighborhoods")
+```
+
+```python
+    before=signed_area(points);after=before-removed
+    require(after>0,"nonpositive smoothed area")
+```
+
+O [arquivo de testes](https://github.com/Softdown-prog/A7-dataset-/blob/fdccc32c431d0db52fd42cfe180fcdbeec75daf9/tests/test_geometry_smoothing.py) registra área exata de quadrado, canto côncavo, rejeições, geometria e tangência geradas e corpus. [Documentação original](https://github.com/Softdown-prog/A7-dataset-/blob/fdccc32c431d0db52fd42cfe180fcdbeec75daf9/docs/GEOMETRY_SMOOTHING.md).
+
+**Comparação delimitada:** a verificação de validade sob restrições e quantificação de mudanças é uma prática matemática computacional compartilhada em sentido amplo. Arredondamento planar e área de polígonos não equivalem à compactificação de dimensões, à energia de Casimir ou à evolução de uma teoria de gauge. O código demonstra o método específico da Softdown, sem estabelecer compartilhamento de implementação com terceiros.
+
+## 7. Resultados negativos e próximos testes
 
 A busca por mensagens com os termos quantum, Casimir, Hamiltonian, lattice e Hessian não retornou commits correspondentes nesta primeira rodada. Isso não demonstra a inexistência de qualquer arquivo com esses conteúdos; a busca foi limitada a mensagens Git e ao acervo disponível. Não foi localizada implementação Softdown específica de uma construção de Sitter M-theory ou de uma teoria de gauge quiral SU(5). O passo seguinte é revisar arquivos de matemática avançada independentemente das mensagens dos commits e, se houver uma correspondência especializada, comparar fórmulas, parâmetros e testes lado a lado com as seções dos preprints.
 
