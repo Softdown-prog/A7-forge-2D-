@@ -1,6 +1,6 @@
 # 39 — Codex: Visitor Forge para modelos menores, agentes de pedestres e cadeia de máscaras
 
-23/12/2026 BRT. Complementa capítulo 38 com a segunda página das duas sessões ainda abertas: **20 turnos, 1.411 itens estruturados adicionais** (774 + 637). Nove turnos têm itens adicionais; ambos os históricos retornam mais páginas. Transcrições, imagens e anexos privados não publicados. Dez objetos Git originais foram consultados, oito sem SHA curto encontrado nos 50 documentos anteriores (exceto README e CSV Claude; tampouco constam do capítulo 38), dois revisitados pela evidência de intenção contemporânea.
+23/12/2026 BRT. Complementa capítulo 38 com a segunda página das duas sessões ainda abertas: **20 turnos, 1.411 itens estruturados adicionais** (774 + 637). 10 turnos têm itens adicionais; ambos os históricos retornam mais páginas. Transcrições, imagens e anexos privados não publicados. Dez objetos Git originais foram consultados, oito sem SHA curto encontrado nos 50 documentos anteriores (exceto README e CSV Claude; tampouco constam do capítulo 38), dois revisitados pela evidência de intenção contemporânea.
 
 ## 1. Marco específico de autoria de ferramentas para agentes — 24/09
 
