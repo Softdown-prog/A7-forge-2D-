@@ -132,3 +132,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Conclusão dos históricos Codex de setembro — 23/12/2026
 
 - [41 — Histórico de duas sessões Codex: workers 2D/3D, caminhada e promoção](41-codex-historico-integral-workers-assets.md): 94 turnos, 9.617 itens estruturados e paginação esgotada (54 turnos/6.951 itens adicionais sobre capítulos 38–39); 24 objetos Git diretamente conferidos, 11 sem referência anterior encontrada; cinco workers determinísticos em 27/09 e execução histórica 7/7 jobs aprovada.
+
+## Física, colisões e composição procedural — 24/12/2026
+
+- [42 — Física, colisões, hierarquia volumétrica e composição procedural](42-fisica-colisoes-hierarquia-composicao.md): oito commits históricos adicionais em cinco repositórios, oito arquivos e blobs Git, datas BRT/UTC, excertos de código e comparação com as descrições oficiais de CRITTERZ e Bite Size Town; separa correspondências funcionais e diferenças de implementação.
