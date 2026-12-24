@@ -122,3 +122,5 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Revisão cruzada entre assistentes e motor de geometria — 23/12/2026
 
 - [38 — Claude Code, ChatGPT, Codex e motor de geometria](38-revisao-cruzada-claude-codex-chatgpt.md): nove objetos Claude do inventário conferidos por diff (53/417), quatro janelas ChatGPT, 23 turnos/1.317 itens Codex em três sessões (duas parciais), oito contratos Visitor Forge versionados, três revisões City Horizon e seis dos contratos sem referência anterior encontrada; cinco runs e registros PR/Issue públicos verificados. Antigravity: confirmação cruzada, leitura direta restante pendente.
+
+- [39 — Visitor Forge para modelos menores, pedestres e cadeia de máscaras](39-codex-visitor-forge-modelos-menores-pedestres.md): 20 turnos e 1.411 itens adicionais de Codex; pedido de 24/09 para ferramentas de desenho por modelos menores, dez objetos Git conferidos (oito sem referência anterior encontrada), sequência de clima, máscaras de roupa e guarda-chuva CH Blender.
