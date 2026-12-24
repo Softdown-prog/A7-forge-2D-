@@ -140,3 +140,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Materiais, texturas, iluminação e animação mecânica — 24/12/2026
 
 - [43 — Materiais, texturas, iluminação e animação mecânica](43-materiais-texturas-iluminacao-mecanica.md): 14 revisões históricas adicionais em quatro repositórios, 14 fontes fixadas por commit e blob, datas UTC/BRT, excertos técnicos e matriz por oito estudos/demonstrações; comparação dos materiais e desgaste editáveis, projeção de texturas, sombras e movimento por pivô com os excertos oficiais. Nenhuma nova minutagem de vídeo afirmada.
+
+## Comparador visual da galeria Voyager — 24/12/2026
+
+- [44 — A Summer in One Turn e The dragon in the wind](44-comparador-visual-summer-dragon.md): 11 posições visuais identificadas diretamente no comparador render/malha de dois filmes, nove revisões históricas adicionais em três repositórios, dez fontes e blobs Git; conexões com articulação, objetos manipulados e água procedural. Amostragem por instante, não extração exaustiva de frames nativos.
