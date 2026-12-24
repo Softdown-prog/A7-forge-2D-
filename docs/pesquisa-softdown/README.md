@@ -128,3 +128,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Voyager, Animating Worlds e ferramentas Softdown — 23/12/2026
 
 - [40 — Comparação por demonstração e aprofundamento técnico](40-voyager-demonstracoes-ferramentas-softdown.md): 12 revisões históricas adicionais com horários BRT/UTC, 16 arquivos-fonte/manifestos fixados por blob Git, três posições visuais do comparador ferroviário, análise de sete estudos complementares pelos excertos e descrições oficiais, sincronização de chuva/áudio e matriz das áreas do Voyager. Distingue evidência visual direta, descrição externa e limites da comparação.
+
+## Conclusão dos históricos Codex de setembro — 23/12/2026
+
+- [41 — Histórico de duas sessões Codex: workers 2D/3D, caminhada e promoção](41-codex-historico-integral-workers-assets.md): 94 turnos, 9.617 itens estruturados e paginação esgotada (54 turnos/6.951 itens adicionais sobre capítulos 38–39); 24 objetos Git diretamente conferidos, 11 sem referência anterior encontrada; cinco workers determinísticos em 27/09 e execução histórica 7/7 jobs aprovada.
