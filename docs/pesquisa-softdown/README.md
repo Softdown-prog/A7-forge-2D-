@@ -136,3 +136,7 @@ Para acrescentar um caso, registre a pergunta, a alternativa tentada, o critéri
 ## Física, colisões e composição procedural — 24/12/2026
 
 - [42 — Física, colisões, hierarquia volumétrica e composição procedural](42-fisica-colisoes-hierarquia-composicao.md): oito commits históricos adicionais em cinco repositórios, oito arquivos e blobs Git, datas BRT/UTC, excertos de código e comparação com as descrições oficiais de CRITTERZ e Bite Size Town; separa correspondências funcionais e diferenças de implementação.
+
+## Materiais, texturas, iluminação e animação mecânica — 24/12/2026
+
+- [43 — Materiais, texturas, iluminação e animação mecânica](43-materiais-texturas-iluminacao-mecanica.md): 14 revisões históricas adicionais em quatro repositórios, 14 fontes fixadas por commit e blob, datas UTC/BRT, excertos técnicos e matriz por oito estudos/demonstrações; comparação dos materiais e desgaste editáveis, projeção de texturas, sombras e movimento por pivô com os excertos oficiais. Nenhuma nova minutagem de vídeo afirmada.
