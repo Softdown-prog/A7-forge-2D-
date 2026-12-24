@@ -4,7 +4,7 @@
 
 ## Escopo
 
-Esta revisão confronta os módulos matemáticos, físicos e de validação da Softdown com a [publicação GPT-Ada Physics de 21/12/2026](https://openai.com/pt-BR/index/gpt-ada-physics/) e os dois preprints aos quais ela remete. A consulta abrangeu 57 documentos/inventários indexados e uma primeira rodada de 19 termos na busca de mensagens Git da organização. A segunda rodada foi interrompida pelo limite temporário de consultas da API GitHub. Não se afirma leitura exaustiva de todos os repositórios, reprodução dos experimentos ou acesso ao código privado dos modelos. Distinguem-se fonte original, referência já documentada e metadados de candidato ainda não inspecionado.
+Esta revisão confronta os módulos matemáticos, físicos e de validação da Softdown com a [publicação GPT-Ada Physics de 21/12/2026](https://openai.com/pt-BR/index/gpt-ada-physics/) e os dois preprints aos quais ela remete. A consulta abrangeu 57 documentos/inventários indexados e uma primeira rodada de 19 termos na busca de mensagens Git da organização. A segunda rodada de buscas foi interrompida pelo limite temporário de consultas da API GitHub; após o restabelecimento, foram recuperados os seis diffs selecionados. Não se afirma leitura exaustiva de todos os repositórios, reprodução dos experimentos ou acesso ao código privado dos modelos. Distinguem-se fonte original, referência já documentada e metadados de candidato ainda não inspecionado.
 
 ## 1. O conteúdo científico externo
 
@@ -18,7 +18,7 @@ O commit [a5c38fd](https://github.com/Softdown-prog/A7-forge-2D-/commit/a5c38fd0
 
 O gerador declara habilidades de probabilidade, estatística, cálculo, física clássica, geometria e animação. Emprega aritmética racional com Fraction; gera exercícios de limites, derivadas, integrais definidas, movimento uniforme e acelerado, força resultante, energia cinética, interseção AABB, área poligonal e funções de interpolação. Trata-se de geração curricular programática com respostas calculadas, não de descoberta científica ou demonstração de que um modelo treinado domina as habilidades.
 
-A alteração imediatamente anterior [4aa103ac](https://github.com/Softdown-prog/A7-forge-2D-/commit/4aa103ac22eb424b7838a672839705146b06924b) registra a criação de currículo STEM e computação em português na mensagem Git. A leitura integral de seu diff ficou pendente nesta rodada.
+A alteração imediatamente anterior [4aa103ac](https://github.com/Softdown-prog/A7-forge-2D-/commit/4aa103ac22eb424b7838a672839705146b06924b) registra a criação de currículo STEM e computação em português na mensagem Git. O diff foi posteriormente recuperado nesta rodada; detalhes e fonte na seção 5.
 
 ## 3. Comparação por implementação e nível de especificidade
 
@@ -34,20 +34,91 @@ A alteração imediatamente anterior [4aa103ac](https://github.com/Softdown-prog
 
 ## 4. Cronologia complementar Git
 
-Seis SHAs candidatos não foram encontrados nos 57 arquivos consultados, nem por prefixo na inspeção atual. Eles fornecem referências adicionais de histórico (mensagem e data da busca de commits); não devem ser contados como seis novos algoritmos nem como seis implementações comprovadas por diff. A revisão de 16/12 já indexada é incluída para contextualização. As datas BRT/UTC são do registro retornado pela busca; a diferença é em dias civis até 21/12, não tempo de desenvolvimento ou data de início/publicação de terceiros.
+Seis SHAs não foram encontrados nos 57 arquivos consultados, nem por prefixo na inspeção atual. Seus objetos Git e diffs foram recuperados. Eles fornecem referências adicionais de histórico, mas não devem ser contados como seis novos algoritmos: parte documenta e testa o mesmo sistema. A revisão de 16/12 já indexada é incluída para contextualização. As datas BRT/UTC são do registro retornado pela busca; a diferença é em dias civis até 21/12, não tempo de desenvolvimento ou data de início/publicação de terceiros.
 
 | BRT | UTC | Dias | Projeto / mensagem | SHA | Nível de verificação |
 |---|---|---:|---|---|---|
-| 2026-09-29 23:37:13 | 2026-09-30T02:37:13Z | 83 | City-horizon- — Fix math report validation in road proof | [`5cef63e5e6779e541d17d3e4d3f080b7d1f8fe59`](https://github.com/Softdown-prog/City-horizon-/commit/5cef63e5e6779e541d17d3e4d3f080b7d1f8fe59) | SHA não localizado; metadados da busca |
-| 2026-10-01 16:46:24 | 2026-10-01T19:46:24Z | 81 | City-horizon- — coaster: add gravity and energy physics core | [`03712260dd82a862d9035aa15d7b784e84b325c8`](https://github.com/Softdown-prog/City-horizon-/commit/03712260dd82a862d9035aa15d7b784e84b325c8) | SHA não localizado; metadados da busca |
-| 2026-10-01 16:47:22 | 2026-10-01T19:47:22Z | 81 | City-horizon- — coaster: define CH_COASTER_PHYSICS_V1 | [`489c8eddd2417e56cdf567f4ec4cd079283ecaf5`](https://github.com/Softdown-prog/City-horizon-/commit/489c8eddd2417e56cdf567f4ec4cd079283ecaf5) | SHA não localizado; metadados da busca |
-| 2026-10-01 16:47:43 | 2026-10-01T19:47:43Z | 81 | City-horizon- — docs: document coaster gravity and energy model | [`799189a06e85610a58dfcdef2c4a1519fa2f8842`](https://github.com/Softdown-prog/City-horizon-/commit/799189a06e85610a58dfcdef2c4a1519fa2f8842) | SHA não localizado; metadados da busca |
-| 2026-10-03 15:21:04 | 2026-10-03T18:21:04Z | 79 | City-horizon- — coaster: make promoted rail-anchor parity check numerically stable | [`639b1d2c57e10b0a4e2a9e7f5bf9ed04387b9251`](https://github.com/Softdown-prog/City-horizon-/commit/639b1d2c57e10b0a4e2a9e7f5bf9ed04387b9251) | SHA não localizado; metadados da busca |
-| 2026-12-16 18:19:25 | 2026-12-16T21:19:25Z | 5 | A7-forge-2D- — feat(a7): add Portuguese STEM and computing curriculum with masked instruction data | [`4aa103ac22eb424b7838a672839705146b06924b`](https://github.com/Softdown-prog/A7-forge-2D-/commit/4aa103ac22eb424b7838a672839705146b06924b) | SHA não localizado; metadados da busca |
+| 2026-09-29 23:37:13 | 2026-09-30T02:37:13Z | 83 | City-horizon- — Fix math report validation in road proof | [`5cef63e5e6779e541d17d3e4d3f080b7d1f8fe59`](https://github.com/Softdown-prog/City-horizon-/commit/5cef63e5e6779e541d17d3e4d3f080b7d1f8fe59) | SHA não localizado no acervo anterior; diff conferido |
+| 2026-10-01 16:46:24 | 2026-10-01T19:46:24Z | 81 | City-horizon- — coaster: add gravity and energy physics core | [`03712260dd82a862d9035aa15d7b784e84b325c8`](https://github.com/Softdown-prog/City-horizon-/commit/03712260dd82a862d9035aa15d7b784e84b325c8) | SHA não localizado no acervo anterior; diff conferido |
+| 2026-10-01 16:47:22 | 2026-10-01T19:47:22Z | 81 | City-horizon- — coaster: define CH_COASTER_PHYSICS_V1 | [`489c8eddd2417e56cdf567f4ec4cd079283ecaf5`](https://github.com/Softdown-prog/City-horizon-/commit/489c8eddd2417e56cdf567f4ec4cd079283ecaf5) | SHA não localizado no acervo anterior; diff conferido |
+| 2026-10-01 16:47:43 | 2026-10-01T19:47:43Z | 81 | City-horizon- — docs: document coaster gravity and energy model | [`799189a06e85610a58dfcdef2c4a1519fa2f8842`](https://github.com/Softdown-prog/City-horizon-/commit/799189a06e85610a58dfcdef2c4a1519fa2f8842) | SHA não localizado no acervo anterior; diff conferido |
+| 2026-10-03 15:21:04 | 2026-10-03T18:21:04Z | 79 | City-horizon- — coaster: make promoted rail-anchor parity check numerically stable | [`639b1d2c57e10b0a4e2a9e7f5bf9ed04387b9251`](https://github.com/Softdown-prog/City-horizon-/commit/639b1d2c57e10b0a4e2a9e7f5bf9ed04387b9251) | SHA não localizado no acervo anterior; diff conferido |
+| 2026-12-16 18:19:25 | 2026-12-16T21:19:25Z | 5 | A7-forge-2D- — feat(a7): add Portuguese STEM and computing curriculum with masked instruction data | [`4aa103ac22eb424b7838a672839705146b06924b`](https://github.com/Softdown-prog/A7-forge-2D-/commit/4aa103ac22eb424b7838a672839705146b06924b) | SHA não localizado no acervo anterior; diff conferido |
 | 2026-12-16 18:33:52 | 2026-12-16T21:33:52Z | 5 | A7-forge-2D- — feat(a7): expand STEM curriculum with calculus, physics and procedural geometry | [`a5c38fd06ec99f48337ded20b89e9a72fb0edc76`](https://github.com/Softdown-prog/A7-forge-2D-/commit/a5c38fd06ec99f48337ded20b89e9a72fb0edc76) | já listado; código do currículo consultado |
 
-## 5. Resultados negativos e próximos testes
+## 5. Diffs e fontes originais dos seis registros adicionais
 
-A busca por mensagens com os termos quantum, Casimir, Hamiltonian, lattice e Hessian não retornou commits correspondentes nesta primeira rodada. Isso não demonstra a inexistência de qualquer arquivo com esses conteúdos; a busca foi limitada a mensagens Git e ao acervo disponível. Não foi localizada implementação Softdown específica de uma construção de Sitter M-theory ou de uma teoria de gauge quiral SU(5). O passo seguinte é abrir os diffs dos seis candidatos, revisar arquivos de matemática avançada independentemente das mensagens dos commits e, se houver uma correspondência especializada, comparar fórmulas, parâmetros e testes lado a lado com as seções dos preprints.
+Após o restabelecimento do acesso GitHub, os seis objetos Git candidatos acima foram recuperados diretamente por SHA, com diffs. As datas UTC de cada objeto coincidem com a busca. Os trechos a seguir são do material Softdown versionado; nenhum dos testes históricos foi executado nesta rodada.
+
+### 1. Validação de relatório matemático de estrada
+
+A revisão troca a verificação genérica de status pela exigência do contrato CH_MATH_WORKER_V1 e de um resultado estruturado não vazio. É verificação de interface e não prova matemática formal.
+
+Fonte: [`.github/workflows/ch-procedural-road-proof.yml`](https://github.com/Softdown-prog/City-horizon-/blob/5cef63e5e6779e541d17d3e4d3f080b7d1f8fe59/.github/workflows/ch-procedural-road-proof.yml) · objeto Git `5cef63e5e6779e541d17d3e4d3f080b7d1f8fe59`.
+
+```python
+assert data['workerContract'] == 'CH_MATH_WORKER_V1'
+assert isinstance(data.get('result'), dict) and data['result']
+```
+
+### 2. Núcleo de energia e gravidade
+
+Implementação original C++ adicionada em 221 linhas. Calcula energia mecânica específica, velocidade ideal após variação de altura, gravidade tangencial, resistências e arrasto. O trecho a seguir é das linhas 85–86; o cálculo de velocidade está nas linhas 92–94.
+
+Fonte: [`src/coaster_physics.h`](https://github.com/Softdown-prog/City-horizon-/blob/03712260dd82a862d9035aa15d7b784e84b325c8/src/coaster_physics.h#L82-L95) · objeto Git `03712260dd82a862d9035aa15d7b784e84b325c8`.
+
+```cpp
+const double v = std::max(0.0, speed_mps);
+return 0.5 * v * v + gravity_mps2 * height_m;
+```
+
+### 3. Contrato físico com unidades
+
+Define estado longitudinal, unidades SI, modelos de energia específica, forças G, escalas e perdas. É formalização determinística de mecânica clássica, não Hamiltoniana quântica.
+
+Fonte: [`tools/ch_blender/contracts/ch_coaster_physics_v1.json`](https://github.com/Softdown-prog/City-horizon-/blob/489c8eddd2417e56cdf567f4ec4cd079283ecaf5/tools/ch_blender/contracts/ch_coaster_physics_v1.json) · objeto Git `489c8eddd2417e56cdf567f4ec4cd079283ecaf5`.
+
+```json
+"gravityProjection": "a_g = -g * tangent.z",
+"potentialEnergy": "g * height",
+"kineticEnergy": "0.5 * speed^2",
+```
+
+### 4. Registro contemporâneo do modelo
+
+A documentação versionada registra energia por massa, troca de energia com altura, perdas, controladores, curvatura e forças G. É documentação da mesma implementação, não um algoritmo adicional.
+
+Fonte: [`docs/COASTER_PHYSICS_V1.md`](https://github.com/Softdown-prog/City-horizon-/blob/799189a06e85610a58dfcdef2c4a1519fa2f8842/docs/COASTER_PHYSICS_V1.md) · objeto Git `799189a06e85610a58dfcdef2c4a1519fa2f8842`.
+
+```text
+E/m = 0.5 * v^2 + g * h
+```
+
+### 5. Robustez de verificação numérica da projeção
+
+O diff passa a comparar os dígitos significativos estáveis de literais gerados entre Python e C++, evitando falha por arredondamento final. É checagem textual de paridade, não análise de estabilidade de solução diferencial.
+
+Fonte: [`tools/animation_preview/patch_coaster_camera_parity_v1.py`](https://github.com/Softdown-prog/City-horizon-/blob/639b1d2c57e10b0a4e2a9e7f5bf9ed04387b9251/tools/animation_preview/patch_coaster_camera_parity_v1.py) · objeto Git `639b1d2c57e10b0a4e2a9e7f5bf9ed04387b9251`.
+
+```python
+and "kRailAnchorSourceX = 128.0" in text
+and "kRailAnchorSourceY = 154.212752736043" in text
+```
+
+### 6. Currículo matemático inicial e oráculos exatos
+
+O diff introduz 18 habilidades (aritmética, geometria e trigonometria), famílias disjuntas, Fraction para razões exatas e testes que confrontam respostas com oráculos independentes. Também cria preparação de perda mascarada somente nas respostas; não comprova treinamento nem capacidade científica do modelo.
+
+Fonte: [`tools/a7_code_learning/curriculum.py`](https://github.com/Softdown-prog/A7-forge-2D-/blob/4aa103ac22eb424b7838a672839705146b06924b/tools/a7_code_learning/curriculum.py#L19-L35) · objeto Git `4aa103ac22eb424b7838a672839705146b06924b`.
+
+```python
+def ratio(a,b):
+    f=Fraction(a,b)
+    return str(f.numerator) if f.denominator==1 else f"{f.numerator}/{f.denominator}"
+```
+
+## 6. Resultados negativos e próximos testes
+
+A busca por mensagens com os termos quantum, Casimir, Hamiltonian, lattice e Hessian não retornou commits correspondentes nesta primeira rodada. Isso não demonstra a inexistência de qualquer arquivo com esses conteúdos; a busca foi limitada a mensagens Git e ao acervo disponível. Não foi localizada implementação Softdown específica de uma construção de Sitter M-theory ou de uma teoria de gauge quiral SU(5). O passo seguinte é revisar arquivos de matemática avançada independentemente das mensagens dos commits e, se houver uma correspondência especializada, comparar fórmulas, parâmetros e testes lado a lado com as seções dos preprints.
 
 **Conclusão:** o acervo Softdown documenta trabalho efetivo em cálculo aplicado, geometria, física clássica, validação de simulações e automação matemática por ferramentas; sua cronologia merece preservação. As correspondências desta rodada são de fundamentos matemáticos e metodologia computacional, não identidade demonstrada de código, prova ou resultado científico. A anterioridade ao anúncio não estabelece acesso, uso ou transferência de código. Não se executou treinamento, simulação ou verificação de resultados dos preprints nesta rodada.
