@@ -587,3 +587,32 @@ O registro mais diretamente relacionado à continuidade de tarefas após indispo
 ### 12.5. Síntese técnica e limites
 
 O histórico registra três mecanismos distintos: (i) execução de scripts e lotes de renderização por contratos, com validação e isolamento de falhas em setembro/outubro; (ii) publicação de serviços com estado persistente e reconciliação em 25/10; (iii) terminal assíncrono e posterior execução SSH desvinculada do processo da API em 31/10, evoluindo a proteção contra duplicidade e falhas transitórias. São fatos sobre arquiteturas dos próprios projetos Softdown. O material não demonstra treinamento de um modelo autônomo de código nessas datas nem acesso por terceiros a conversas privadas. Não foram recuperadas novas transcrições originais anteriores a novembro nesta rodada. A interpretação comparativa deve preservar as distinções entre relatório, estado de workflow, processo de host e snapshot de VM. Nenhum teste, compilação, render, alteração de execução, operação na VPS ou CI foi solicitado nesta atualização exclusivamente documental.
+
+## 13. Antecedentes de arquitetura do Solaris Code — outubro de 2026 (25/12/2026)
+
+### 13.1. Revisões públicas e escopo
+
+Esta complementação examina fontes públicas do repositório Softloadv4. As datas abaixo são metadados Git/GitHub convertidos para BRT; cada registro é separado de qualquer inferência sobre origem de implementações de terceiros. Não se reproduzem conversas privadas nem seu conteúdo neste documento.
+
+| Data BRT | Registro público | Conteúdo verificável |
+|---|---|---|
+| 25/10 04:12:41 | [259faefdb5cba61a002c131c8ace788945197e0f](https://github.com/Softdown-prog/Softloadv4/commit/259faefdb5cba61a002c131c8ace788945197e0f) | Migração do rastreador de planos e extração de arquivos para TypeScript. |
+| 28/10 19:21:44 | [Issue #65](https://github.com/Softdown-prog/Softloadv4/issues/65) | Especificação da arquitetura do Worker Agent: execução HTTP, roteamento e autorização de operações, capacidades de arquivos, compilação, testes, diagnóstico, MCP e Asset Forge; critérios de aceite e limites de recursos. |
+| 28/10 19:48:08 | [PR #68](https://github.com/Softdown-prog/Softloadv4/pull/68) | Teste integrado do Worker HTTP real em workspace temporário, cobrindo criação, detecção de erro, edição, validação e relatório. |
+| 28/10 20:35:19 | [1f192a6523a40dd184a6f880ae7a52884802686a](https://github.com/Softdown-prog/Softloadv4/commit/1f192a6523a40dd184a6f880ae7a52884802686a) | Merge do PR #68. |
+
+### 13.2. Código e critérios de comparação
+
+- [plan-tracker.ts](https://github.com/Softdown-prog/Softloadv4/blob/259faefdb5cba61a002c131c8ace788945197e0f/agent/src/capabilities/plan-tracker.ts), blob `017a3bf639b1801c65ee51f20fbacacc30798cda`: rastreador de planos e estados `pending`, `in_progress`, `completed`, com autorização por operação. Usa `Map` em memória e explicita a perda do estado após reinício do container. Trata-se de antecedente de acompanhamento de tarefas, não checkpoint durável.
+- [Diff do PR #68](https://github.com/Softdown-prog/Softloadv4/pull/68/files): teste de 175 linhas que aciona o servidor HTTP do Worker em diretório temporário; verifica autenticação, criação de arquivos, detecção de build/teste, falha real em `node --check`, falha de teste, edição pontual, revalidação e relatório de etapas. Exercita também negação de exclusão, escape do workspace e render sem permissão, além de documentar capacidade placeholder de storage. O roteiro é determinístico: não comprova correção autônoma pelo modelo, integração do chat, deploy ou execução de longo prazo na VPS.
+
+| Função | Solaris (25–28/10) | Comparação com §§6–12 |
+|---|---|---|
+| Planejamento e acompanhamento | Plano e itens com status em memória | Registro de progresso por tarefa; distinto da fila durável do Painel/Data Library e da restauração de frames de uma VM. |
+| Autorização | Permissões por capacidade e restrição de comandos | Controle de operações do Worker; distinto da permissão de compilação dinâmica de um interpretador. |
+| Verificação e correção | Teste HTTP executa verificação sintática, teste, edição e revalidação | Ciclo de verificação de artefatos em nível de projeto, distinto da validação de bytecode ou de snapshots. |
+| Diagnóstico e relatório | Etapas registradas e resultado estruturado | Registro auditável de execução, sem equivalência automática com recibos/checkpoints do A7 Operator. |
+
+### 13.3. Síntese e limites
+
+Os registros ampliam a documentação cronológica de arquitetura de agentes da Softdown com fontes de outubro, anteriores às revisões de dezembro já examinadas. A §12 permanece a referência para continuidade de tarefas diante de falhas do Painel. As fontes não demonstram que um modelo continuava programando após uma falha HTTP 502, nem transferência de código ou acesso a dados privados por terceiros. O teste foi inspecionado em seu diff histórico; não foi executado nesta revisão. A alteração é exclusivamente documental.
