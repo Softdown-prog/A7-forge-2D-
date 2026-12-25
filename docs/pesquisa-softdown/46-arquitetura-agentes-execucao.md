@@ -619,7 +619,7 @@ Os registros ampliam a documentação cronológica de arquitetura de agentes da 
 
 ## 14. Antecedente histórico do Solaris no Softload-engine-v4 (10/08/2026)
 
-A revisão anterior do §13 é de outubro, mas não representa o início do desenvolvimento. A busca em um segundo repositório da organização, `Softdown-prog/Softload-engine-v4`, localizou registros de 10/08/2026 anteriores ao intervalo da exportação das conversas consultada. A data de junho ou julho indicada pelo titular ainda não foi corroborada por um commit recuperado nesta passagem; não se confunde ausência de registro localizado com ausência de desenvolvimento.
+A revisão anterior do §13 é de outubro, mas não representa o início do desenvolvimento. A busca em um segundo repositório da organização, `Softdown-prog/Softload-engine-v4`, localizou registros de 10/08/2026 anteriores ao intervalo da exportação das conversas consultada. Na passagem inicial do §14, junho ou julho ainda não tinham sido corroborados; ver a nova localização de julho no §15; não se confunde ausência de registro localizado com ausência de desenvolvimento.
 
 | Data BRT | Revisão | Conteúdo verificado |
 |---|---|---|
@@ -638,3 +638,24 @@ A revisão anterior do §13 é de outubro, mas não representa o início do dese
 ### 14.2. Resultado
 
 O histórico recuperado documenta o nome Solaris e código de execução supervisionada, validação iterativa e gerenciamento de falhas já em 10/08/2026, 111 dias corridos antes de 29/11 e 117 dias corridos antes de 05/12. O antecedente é anterior ao teste integrado de outubro. O código histórico não foi executado nesta revisão; não se afirma integração operacional de todas as capacidades, persistência após reinício, nem uso por terceiros. A busca por data anterior permanece limitada aos registros acessíveis; os commits das fontes examinadas são preservados por SHA.
+
+## 15. Registros mais antigos do Solaris — julho e agosto de 2026
+
+A busca retroativa em outros repositórios da organização localizou um marco anterior ao §14 e uma revisão de código imediatamente anterior à importação no Softload-engine-v4. Distingue-se a presença do nome do projeto da presença efetiva de código.
+
+| Data BRT | Registro | Natureza |
+|---|---|---|
+| 24/07/2026 14:03:15 | [Ollama-Solaris_code — 020b9d629a4902b1d4d844ecd0aba2558533f38f](https://github.com/Softdown-prog/Ollama-Solaris_code/commit/020b9d629a4902b1d4d844ecd0aba2558533f38f) | Commit inicial, com README de uma linha contendo o nome Ollama-Solaris_code. O registro confirma o nome e a existência do repositório em julho; não contém uma implementação executável. |
+| 09/08/2026 19:12:16 | [agent — edae338eb63e1138bd35502dcb3fc86728c717a8](https://github.com/Softdown-prog/agent/commit/edae338eb63e1138bd35502dcb3fc86728c717a8) | Upload da árvore do Worker: Dockerfile, README, roteador, executor de tarefas, capabilities de código e ferramentas, protocolo, políticas de segurança e ciclo Programador–Validador. |
+| 10/08/2026 11:29:32 | [Softload-engine-v4 — 6da3dd7a46415849435d7cc731a499e364d50e93](https://github.com/Softdown-prog/Softload-engine-v4/commit/6da3dd7a46415849435d7cc731a499e364d50e93) | Nova publicação examinada no §14, com os quatro blobs abaixo idênticos aos do dia anterior. |
+
+### 15.1. Continuidade verificável por identidade de conteúdo
+
+| Arquivo em 09/08 (repositório agent) | Blob idêntico em 09/08 e 10/08 |
+|---|---|
+| [agent.js](https://github.com/Softdown-prog/agent/blob/edae338eb63e1138bd35502dcb3fc86728c717a8/agent/src/agent.js) | `7115b479734566939ca3081637cd64dd2384a058` |
+| [coder-validator-loop.js](https://github.com/Softdown-prog/agent/blob/edae338eb63e1138bd35502dcb3fc86728c717a8/agent/src/orchestration/coder-validator-loop.js) | `b8f313b2f93371b9495deb718c8e48cdc38005be` |
+| [build.js](https://github.com/Softdown-prog/agent/blob/edae338eb63e1138bd35502dcb3fc86728c717a8/agent/src/capabilities/build.js) | `8985e587561319941e84a045609a5732915e7053` |
+| [task-runner.js](https://github.com/Softdown-prog/agent/blob/edae338eb63e1138bd35502dcb3fc86728c717a8/agent/src/core/task-runner.js) | `6f7f5defbe074ebc8a250cdf7734f8e6a92bcb50` |
+
+A igualdade dos blobs comprova identidade dos quatro conteúdos entre as duas revisões da Softdown. O primeiro registro do nome recuperado nesta rodada é de 24/07; o código efetivamente inspecionado está registrado em 09/08. A pesquisa não localizou ainda uma revisão de junho contendo o Solaris nem código executável no primeiro commit do repositório de julho. Não foram executados testes ou alterados os fontes históricos; este complemento é documental.
