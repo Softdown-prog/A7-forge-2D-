@@ -616,3 +616,25 @@ Esta complementação examina fontes públicas do repositório Softloadv4. As da
 ### 13.3. Síntese e limites
 
 Os registros ampliam a documentação cronológica de arquitetura de agentes da Softdown com fontes de outubro, anteriores às revisões de dezembro já examinadas. A §12 permanece a referência para continuidade de tarefas diante de falhas do Painel. As fontes não demonstram que um modelo continuava programando após uma falha HTTP 502, nem transferência de código ou acesso a dados privados por terceiros. O teste foi inspecionado em seu diff histórico; não foi executado nesta revisão. A alteração é exclusivamente documental.
+
+## 14. Antecedente histórico do Solaris no Softload-engine-v4 (10/08/2026)
+
+A revisão anterior do §13 é de outubro, mas não representa o início do desenvolvimento. A busca em um segundo repositório da organização, `Softdown-prog/Softload-engine-v4`, localizou registros de 10/08/2026 anteriores ao intervalo da exportação das conversas consultada. A data de junho ou julho indicada pelo titular ainda não foi corroborada por um commit recuperado nesta passagem; não se confunde ausência de registro localizado com ausência de desenvolvimento.
+
+| Data BRT | Revisão | Conteúdo verificado |
+|---|---|---|
+| 10/08 11:24:40 | [053c4aae2959bae1ea4951aed77253435c83313c](https://github.com/Softdown-prog/Softload-engine-v4/commit/053c4aae2959bae1ea4951aed77253435c83313c) | Commit inicial do repositório, limitado ao README. |
+| 10/08 11:29:32 | [6da3dd7a46415849435d7cc731a499e364d50e93](https://github.com/Softdown-prog/Softload-engine-v4/commit/6da3dd7a46415849435d7cc731a499e364d50e93) | Estrutura do Worker Agent do Solaris, roteamento de tarefas, ferramentas, políticas de segurança, orquestração Programador–Validador e documentação. |
+| 10/08 12:20:51 | [9d05876e61d9af4069ade19f7b880914f751b713](https://github.com/Softdown-prog/Softload-engine-v4/commit/9d05876e61d9af4069ade19f7b880914f751b713) | Migração de rotas de chat, histórico e workspace; frontend `Solaris.jsx` e rota Solaris registrados no diff. |
+
+### 14.1. Fontes do Worker verificadas na revisão histórica
+
+- [agent.js:15–82](https://github.com/Softdown-prog/Softload-engine-v4/blob/6da3dd7a46415849435d7cc731a499e364d50e93/agent/src/agent.js#L15-L82), blob `7115b479734566939ca3081637cd64dd2384a058`: identifica explicitamente o worker como Solaris; organiza workspace compartilhável, permissões por papel, política de comandos e ferramentas.
+- [coder-validator-loop.js:24–182](https://github.com/Softdown-prog/Softload-engine-v4/blob/6da3dd7a46415849435d7cc731a499e364d50e93/agent/src/orchestration/coder-validator-loop.js#L24-L182), blob `b8f313b2f93371b9495deb718c8e48cdc38005be`: executa uma etapa do Programador por callback, invoca o Validador com comando real, usa código de saída e feedback stdout/stderr na tentativa seguinte, limita tentativas (três por padrão) e admite tratamento de falha e rollback por callback. A decisão de edição do modelo é externa ao módulo.
+- [build.js:20–110](https://github.com/Softdown-prog/Softload-engine-v4/blob/6da3dd7a46415849435d7cc731a499e364d50e93/agent/src/capabilities/build.js#L20-L110), blob `8985e587561319941e84a045609a5732915e7053`: detecta ambientes Node/npm, PHP/Composer, Laravel e Python; exige autorização e validação da política de comandos antes de build.
+- [task-runner.js:1–70](https://github.com/Softdown-prog/Softload-engine-v4/blob/6da3dd7a46415849435d7cc731a499e364d50e93/agent/src/core/task-runner.js#L1-L70), blob `6f7f5defbe074ebc8a250cdf7734f8e6a92bcb50`: roteia a execução, mede duração e retorna resultado estruturado ou erro.
+- [agent/README.md](https://github.com/Softdown-prog/Softload-engine-v4/blob/6da3dd7a46415849435d7cc731a499e364d50e93/agent/README.md), blob `a603333bb6776e2efa615a0d682117bb2c3e5f4b`: descreve investigadora, arquitetura, programação, validação, empacotamento e orquestração como papéis com permissões distintas; explicita capacidades ainda em stub.
+
+### 14.2. Resultado
+
+O histórico recuperado documenta o nome Solaris e código de execução supervisionada, validação iterativa e gerenciamento de falhas já em 10/08/2026, 111 dias corridos antes de 29/11 e 117 dias corridos antes de 05/12. O antecedente é anterior ao teste integrado de outubro. O código histórico não foi executado nesta revisão; não se afirma integração operacional de todas as capacidades, persistência após reinício, nem uso por terceiros. A busca por data anterior permanece limitada aos registros acessíveis; os commits das fontes examinadas são preservados por SHA.
