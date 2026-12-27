@@ -76,3 +76,7 @@ O jogo agora é mantido no [repositório independente](https://github.com/Softdo
 
 - [Auditoria modular de A7 Operator Engine e GPT-Ada](docs/pesquisa-softdown/19-auditoria-modular-gpt-ada.md) — código e histórico fixados por revisão, capacidades públicas e limites da comparação.
 - [Inventário rastreável por arquivo](docs/pesquisa-softdown/20-inventario-operador-gpt-ada.csv).
+
+## Contato para licenciamento
+
+Para consultas sobre licenciamento de materiais de titularidade da Softdown, escreva para **softloady@gmail.com**. As licenças e permissões existentes permanecem inalteradas.
